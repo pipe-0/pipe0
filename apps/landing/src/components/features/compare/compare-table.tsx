@@ -1,5 +1,26 @@
 import { Check, Minus, X } from "lucide-react";
-import type { CompareCell, CompareRow } from "@/lib/compare/types";
+
+/**
+ * Table cell.
+ * - "yes"/"no" render a Check/X icon; `note` is a short caveat beside it.
+ *   A bare Check is a complete answer, prefer it over restating the feature.
+ * - "partial" renders a Minus and REQUIRES a note; a bare "partial" says nothing.
+ * - "text" renders plain muted text, no icon. Use for facts that aren't
+ *   yes/no ("Annual contract", "Not published"). When the competitor
+ *   publishes no number, write "Not published"; never guess.
+ * Never mirror phrasing across the two columns; asymmetry reads human.
+ */
+export type CompareCell =
+  | { v: "yes"; note?: string }
+  | { v: "no"; note?: string }
+  | { v: "partial"; note: string }
+  | { v: "text"; text: string };
+
+export type CompareRow = {
+  feature: string;
+  pipe0: CompareCell;
+  competitor: CompareCell;
+};
 
 function CellView({ cell }: { cell: CompareCell }) {
   if (cell.v === "text") {

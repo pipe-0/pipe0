@@ -5,7 +5,7 @@ date: 2026-07-12
 ---
 
 The pipe0 MCP server lets you search and enrich data directly from any MCP-compatible client. This includes
-Claude, ChatGPT, Claude Code, Cursor, and custom agents.
+Claude, ChatGPT, Codex, Claude Code, Cursor, and custom agents.
 
 The server exposes pipe0's <AppLink linkType="pipeCatalog">enrichment</AppLink> and <AppLink linkType="searchCatalog">search</AppLink> capabilities as MCP tools.
 
@@ -73,7 +73,22 @@ Add the server to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` inside a projec
 Open **Settings > MCP**. Cursor shows a login prompt next to `pipe0`. Click it to sign in and approve
 access.
 
-## ChatGPT
+## ChatGPT and Codex
+
+pipe0 is an official plugin in the Plugins directory that ChatGPT and Codex share. Installing it adds the
+MCP server for you.
+
+<Steps>
+<Step>
+Open the [pipe0 plugin](https://chatgpt.com/plugins/plugin_asdk_app_6abe3a28001c8191ab3d473543bcad6c), or
+search for **pipe0** under **Plugins**.
+</Step>
+<Step>
+Click **Install plugin**. Sign in to pipe0 in the browser window and approve access.
+</Step>
+</Steps>
+
+To add the server by hand instead:
 
 <Steps>
 <Step>

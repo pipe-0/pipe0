@@ -4,6 +4,9 @@ import { appInfo } from "@/lib/const";
 import { cn } from "@/lib/utils";
 import {
   forwardRef,
+  useEffect,
+  useRef,
+  useState,
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react";
@@ -253,14 +256,30 @@ export const panel =
  * A head is simply there when it scrolls into view. It used to fade and
  * rise into place; that read as a template effect, and was removed.
  */
-function Head({ title, lede }: { title: ReactNode; lede?: ReactNode }) {
+function Head({
+  title,
+  lede,
+  align = "center",
+}: {
+  title: ReactNode;
+  lede?: ReactNode;
+  align?: "center" | "start";
+}) {
+  const centred = align === "center";
   return (
-    <div className="sm:mx-auto sm:max-w-[820px] sm:text-center">
+    <div
+      className={cn("sm:max-w-[820px]", centred && "sm:mx-auto sm:text-center")}
+    >
       <h2 className={type.title}>{title}</h2>
       {lede && (
         <p
           className={cn(
-            "mt-3 max-w-[58ch] text-pretty sm:mx-auto sm:mt-4 sm:text-balance",
+            "mt-3 text-pretty sm:mt-4",
+            // On the left edge the line under a title can run to a
+            // paragraph, so it gets a reading measure and is not balanced.
+            centred
+              ? "max-w-[58ch] sm:mx-auto sm:text-balance"
+              : "max-w-[66ch]",
             type.lede,
           )}
         >
@@ -281,13 +300,18 @@ const headSpaceTight = "pb-8 pt-12";
 export function SectionHead({
   title,
   lede,
+  align,
 }: {
   title: ReactNode;
   lede?: ReactNode;
+  /** "start" keeps the head on the left edge at every width, for a section
+   *  that carries real text: a centred paragraph is hard to read, and
+   *  nothing under it lines up with it. Centred when left out. */
+  align?: "center" | "start";
 }) {
   return (
     <div className={cn("px-6 sm:bg-background sm:px-10 lg:px-12", headSpace)}>
-      <Head title={title} lede={lede} />
+      <Head title={title} lede={lede} align={align} />
     </div>
   );
 }
@@ -460,6 +484,46 @@ const ButtonAnchor = forwardRef<
 /** A link styled as a grid button, for pages whose actions aren't the
  *  Start free / Book a demo pair. */
 export const ButtonLink = createLink(ButtonAnchor);
+
+/**
+ * A hero's Start free, marked for the header. While it is on screen the
+ * header leaves its own Start free out, so one view never offers the same
+ * button twice; once it has scrolled under the header, the header's grows
+ * in. The rule that reads these attributes is `.header-cta` in globals.css.
+ * Wrap only actions that hold a sign-up button: a hero without one leaves
+ * the header's in place from the start.
+ */
+export function HeroActions({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [offscreen, setOffscreen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    // The top 64px of the screen is the header: under it counts as gone.
+    const observer = new IntersectionObserver(
+      ([entry]) => setOffscreen(!entry.isIntersecting),
+      { rootMargin: "-64px 0px 0px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      data-hero-cta=""
+      data-offscreen={offscreen ? "" : undefined}
+      className={className}
+    >
+      {children}
+    </div>
+  );
+}
 
 /** Primary + demo pair. */
 export function GridCtas({

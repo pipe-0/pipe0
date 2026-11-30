@@ -1,6 +1,13 @@
 import { seo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
-import { Band, ButtonLink, Cell, Cells, SectionHead } from "@/components/grid";
+import {
+  Band,
+  ButtonLink,
+  Cell,
+  Cells,
+  HeroActions,
+  SectionHead,
+} from "@/components/grid";
 import { PageHero } from "@/components/landing-shell";
 import { jsonLd, breadcrumbJsonLd } from "@/components/seo/json-ld";
 import { appInfo } from "@/lib/const";
@@ -87,7 +94,9 @@ function GoogleWorkspaceIntegration() {
         actions={
           <div className="flex flex-col items-center gap-6">
             <div className="flex flex-col items-center gap-4 sm:flex-row">
-              <ButtonLink to={appInfo.links.signupUrl}>Start free</ButtonLink>
+              <HeroActions>
+                <ButtonLink to={appInfo.links.signupUrl}>Start free</ButtonLink>
+              </HeroActions>
               <Link
                 to="/docs/$"
                 params={{ _splat: "connections" }}

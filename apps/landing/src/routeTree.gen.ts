@@ -43,7 +43,13 @@ import { Route as ArticleBlogChar123slugChar125DotmdRouteImport } from './routes
 import { Route as ArticleReviewsIndexRouteImport } from './routes/_article/reviews/index'
 import { Route as ArticleReviewsSlugRouteImport } from './routes/_article/reviews/$slug'
 import { Route as ArticleReviewsChar123slugChar125DotmdRouteImport } from './routes/_article/reviews/{$slug}[.]md'
-import { Route as LandingCompareSlugRouteImport } from './routes/_landing/compare/$slug'
+import { Route as LandingComparePipe0VsApolloRouteImport } from './routes/_landing/compare/pipe0-vs-apollo'
+import { Route as LandingComparePipe0VsClayRouteImport } from './routes/_landing/compare/pipe0-vs-clay'
+import { Route as LandingComparePipe0VsDeeplineRouteImport } from './routes/_landing/compare/pipe0-vs-deepline'
+import { Route as LandingComparePipe0VsFullenrichRouteImport } from './routes/_landing/compare/pipe0-vs-fullenrich'
+import { Route as LandingComparePipe0VsLandbaseRouteImport } from './routes/_landing/compare/pipe0-vs-landbase'
+import { Route as LandingComparePipe0VsTregRouteImport } from './routes/_landing/compare/pipe0-vs-treg'
+import { Route as LandingComparePipe0VsZoominfoRouteImport } from './routes/_landing/compare/pipe0-vs-zoominfo'
 import { Route as LandingIntegrationsGoogleWorkspaceRouteImport } from './routes/_landing/integrations/google-workspace'
 import { Route as LandingIntegrationsSlackRouteImport } from './routes/_landing/integrations/slack'
 import { Route as LandingToolsLemlistApiKeyEncoderRouteImport } from './routes/_landing/tools/lemlist-api-key-encoder'
@@ -231,11 +237,48 @@ const ArticleReviewsChar123slugChar125DotmdRoute =
     path: '/reviews/{$slug}.md',
     getParentRoute: () => ArticleRoute,
   } as any)
-const LandingCompareSlugRoute = LandingCompareSlugRouteImport.update({
-  id: '/compare/$slug',
-  path: '/compare/$slug',
-  getParentRoute: () => LandingRoute,
-} as any)
+const LandingComparePipe0VsApolloRoute =
+  LandingComparePipe0VsApolloRouteImport.update({
+    id: '/compare/pipe0-vs-apollo',
+    path: '/compare/pipe0-vs-apollo',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingComparePipe0VsClayRoute =
+  LandingComparePipe0VsClayRouteImport.update({
+    id: '/compare/pipe0-vs-clay',
+    path: '/compare/pipe0-vs-clay',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingComparePipe0VsDeeplineRoute =
+  LandingComparePipe0VsDeeplineRouteImport.update({
+    id: '/compare/pipe0-vs-deepline',
+    path: '/compare/pipe0-vs-deepline',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingComparePipe0VsFullenrichRoute =
+  LandingComparePipe0VsFullenrichRouteImport.update({
+    id: '/compare/pipe0-vs-fullenrich',
+    path: '/compare/pipe0-vs-fullenrich',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingComparePipe0VsLandbaseRoute =
+  LandingComparePipe0VsLandbaseRouteImport.update({
+    id: '/compare/pipe0-vs-landbase',
+    path: '/compare/pipe0-vs-landbase',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingComparePipe0VsTregRoute =
+  LandingComparePipe0VsTregRouteImport.update({
+    id: '/compare/pipe0-vs-treg',
+    path: '/compare/pipe0-vs-treg',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingComparePipe0VsZoominfoRoute =
+  LandingComparePipe0VsZoominfoRouteImport.update({
+    id: '/compare/pipe0-vs-zoominfo',
+    path: '/compare/pipe0-vs-zoominfo',
+    getParentRoute: () => LandingRoute,
+  } as any)
 const LandingIntegrationsGoogleWorkspaceRoute =
   LandingIntegrationsGoogleWorkspaceRouteImport.update({
     id: '/integrations/google-workspace',
@@ -345,7 +388,13 @@ export interface FileRoutesByFullPath {
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/reviews/$slug': typeof ArticleReviewsSlugRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
-  '/compare/$slug': typeof LandingCompareSlugRoute
+  '/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
+  '/compare/pipe0-vs-clay': typeof LandingComparePipe0VsClayRoute
+  '/compare/pipe0-vs-deepline': typeof LandingComparePipe0VsDeeplineRoute
+  '/compare/pipe0-vs-fullenrich': typeof LandingComparePipe0VsFullenrichRoute
+  '/compare/pipe0-vs-landbase': typeof LandingComparePipe0VsLandbaseRoute
+  '/compare/pipe0-vs-treg': typeof LandingComparePipe0VsTregRoute
+  '/compare/pipe0-vs-zoominfo': typeof LandingComparePipe0VsZoominfoRoute
   '/integrations/google-workspace': typeof LandingIntegrationsGoogleWorkspaceRoute
   '/integrations/slack': typeof LandingIntegrationsSlackRoute
   '/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
@@ -393,7 +442,13 @@ export interface FileRoutesByTo {
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/reviews/$slug': typeof ArticleReviewsSlugRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
-  '/compare/$slug': typeof LandingCompareSlugRoute
+  '/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
+  '/compare/pipe0-vs-clay': typeof LandingComparePipe0VsClayRoute
+  '/compare/pipe0-vs-deepline': typeof LandingComparePipe0VsDeeplineRoute
+  '/compare/pipe0-vs-fullenrich': typeof LandingComparePipe0VsFullenrichRoute
+  '/compare/pipe0-vs-landbase': typeof LandingComparePipe0VsLandbaseRoute
+  '/compare/pipe0-vs-treg': typeof LandingComparePipe0VsTregRoute
+  '/compare/pipe0-vs-zoominfo': typeof LandingComparePipe0VsZoominfoRoute
   '/integrations/google-workspace': typeof LandingIntegrationsGoogleWorkspaceRoute
   '/integrations/slack': typeof LandingIntegrationsSlackRoute
   '/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
@@ -445,7 +500,13 @@ export interface FileRoutesById {
   '/_article/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/_article/reviews/$slug': typeof ArticleReviewsSlugRoute
   '/_article/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
-  '/_landing/compare/$slug': typeof LandingCompareSlugRoute
+  '/_landing/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
+  '/_landing/compare/pipe0-vs-clay': typeof LandingComparePipe0VsClayRoute
+  '/_landing/compare/pipe0-vs-deepline': typeof LandingComparePipe0VsDeeplineRoute
+  '/_landing/compare/pipe0-vs-fullenrich': typeof LandingComparePipe0VsFullenrichRoute
+  '/_landing/compare/pipe0-vs-landbase': typeof LandingComparePipe0VsLandbaseRoute
+  '/_landing/compare/pipe0-vs-treg': typeof LandingComparePipe0VsTregRoute
+  '/_landing/compare/pipe0-vs-zoominfo': typeof LandingComparePipe0VsZoominfoRoute
   '/_landing/integrations/google-workspace': typeof LandingIntegrationsGoogleWorkspaceRoute
   '/_landing/integrations/slack': typeof LandingIntegrationsSlackRoute
   '/_landing/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
@@ -496,7 +557,13 @@ export interface FileRouteTypes {
     | '/blog/{$slug}.md'
     | '/reviews/$slug'
     | '/reviews/{$slug}.md'
-    | '/compare/$slug'
+    | '/compare/pipe0-vs-apollo'
+    | '/compare/pipe0-vs-clay'
+    | '/compare/pipe0-vs-deepline'
+    | '/compare/pipe0-vs-fullenrich'
+    | '/compare/pipe0-vs-landbase'
+    | '/compare/pipe0-vs-treg'
+    | '/compare/pipe0-vs-zoominfo'
     | '/integrations/google-workspace'
     | '/integrations/slack'
     | '/tools/lemlist-api-key-encoder'
@@ -544,7 +611,13 @@ export interface FileRouteTypes {
     | '/blog/{$slug}.md'
     | '/reviews/$slug'
     | '/reviews/{$slug}.md'
-    | '/compare/$slug'
+    | '/compare/pipe0-vs-apollo'
+    | '/compare/pipe0-vs-clay'
+    | '/compare/pipe0-vs-deepline'
+    | '/compare/pipe0-vs-fullenrich'
+    | '/compare/pipe0-vs-landbase'
+    | '/compare/pipe0-vs-treg'
+    | '/compare/pipe0-vs-zoominfo'
     | '/integrations/google-workspace'
     | '/integrations/slack'
     | '/tools/lemlist-api-key-encoder'
@@ -595,7 +668,13 @@ export interface FileRouteTypes {
     | '/_article/blog/{$slug}.md'
     | '/_article/reviews/$slug'
     | '/_article/reviews/{$slug}.md'
-    | '/_landing/compare/$slug'
+    | '/_landing/compare/pipe0-vs-apollo'
+    | '/_landing/compare/pipe0-vs-clay'
+    | '/_landing/compare/pipe0-vs-deepline'
+    | '/_landing/compare/pipe0-vs-fullenrich'
+    | '/_landing/compare/pipe0-vs-landbase'
+    | '/_landing/compare/pipe0-vs-treg'
+    | '/_landing/compare/pipe0-vs-zoominfo'
     | '/_landing/integrations/google-workspace'
     | '/_landing/integrations/slack'
     | '/_landing/tools/lemlist-api-key-encoder'
@@ -873,11 +952,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticleReviewsChar123slugChar125DotmdRouteImport
       parentRoute: typeof ArticleRoute
     }
-    '/_landing/compare/$slug': {
-      id: '/_landing/compare/$slug'
-      path: '/compare/$slug'
-      fullPath: '/compare/$slug'
-      preLoaderRoute: typeof LandingCompareSlugRouteImport
+    '/_landing/compare/pipe0-vs-apollo': {
+      id: '/_landing/compare/pipe0-vs-apollo'
+      path: '/compare/pipe0-vs-apollo'
+      fullPath: '/compare/pipe0-vs-apollo'
+      preLoaderRoute: typeof LandingComparePipe0VsApolloRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/compare/pipe0-vs-clay': {
+      id: '/_landing/compare/pipe0-vs-clay'
+      path: '/compare/pipe0-vs-clay'
+      fullPath: '/compare/pipe0-vs-clay'
+      preLoaderRoute: typeof LandingComparePipe0VsClayRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/compare/pipe0-vs-deepline': {
+      id: '/_landing/compare/pipe0-vs-deepline'
+      path: '/compare/pipe0-vs-deepline'
+      fullPath: '/compare/pipe0-vs-deepline'
+      preLoaderRoute: typeof LandingComparePipe0VsDeeplineRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/compare/pipe0-vs-fullenrich': {
+      id: '/_landing/compare/pipe0-vs-fullenrich'
+      path: '/compare/pipe0-vs-fullenrich'
+      fullPath: '/compare/pipe0-vs-fullenrich'
+      preLoaderRoute: typeof LandingComparePipe0VsFullenrichRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/compare/pipe0-vs-landbase': {
+      id: '/_landing/compare/pipe0-vs-landbase'
+      path: '/compare/pipe0-vs-landbase'
+      fullPath: '/compare/pipe0-vs-landbase'
+      preLoaderRoute: typeof LandingComparePipe0VsLandbaseRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/compare/pipe0-vs-treg': {
+      id: '/_landing/compare/pipe0-vs-treg'
+      path: '/compare/pipe0-vs-treg'
+      fullPath: '/compare/pipe0-vs-treg'
+      preLoaderRoute: typeof LandingComparePipe0VsTregRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/compare/pipe0-vs-zoominfo': {
+      id: '/_landing/compare/pipe0-vs-zoominfo'
+      path: '/compare/pipe0-vs-zoominfo'
+      fullPath: '/compare/pipe0-vs-zoominfo'
+      preLoaderRoute: typeof LandingComparePipe0VsZoominfoRouteImport
       parentRoute: typeof LandingRoute
     }
     '/_landing/integrations/google-workspace': {
@@ -1020,7 +1141,13 @@ interface LandingRouteChildren {
   LandingPrivacyRequestRoute: typeof LandingPrivacyRequestRoute
   LandingSupportRoute: typeof LandingSupportRoute
   LandingIndexRoute: typeof LandingIndexRoute
-  LandingCompareSlugRoute: typeof LandingCompareSlugRoute
+  LandingComparePipe0VsApolloRoute: typeof LandingComparePipe0VsApolloRoute
+  LandingComparePipe0VsClayRoute: typeof LandingComparePipe0VsClayRoute
+  LandingComparePipe0VsDeeplineRoute: typeof LandingComparePipe0VsDeeplineRoute
+  LandingComparePipe0VsFullenrichRoute: typeof LandingComparePipe0VsFullenrichRoute
+  LandingComparePipe0VsLandbaseRoute: typeof LandingComparePipe0VsLandbaseRoute
+  LandingComparePipe0VsTregRoute: typeof LandingComparePipe0VsTregRoute
+  LandingComparePipe0VsZoominfoRoute: typeof LandingComparePipe0VsZoominfoRoute
   LandingIntegrationsGoogleWorkspaceRoute: typeof LandingIntegrationsGoogleWorkspaceRoute
   LandingIntegrationsSlackRoute: typeof LandingIntegrationsSlackRoute
   LandingToolsLemlistApiKeyEncoderRoute: typeof LandingToolsLemlistApiKeyEncoderRoute
@@ -1034,7 +1161,13 @@ const LandingRouteChildren: LandingRouteChildren = {
   LandingPrivacyRequestRoute: LandingPrivacyRequestRoute,
   LandingSupportRoute: LandingSupportRoute,
   LandingIndexRoute: LandingIndexRoute,
-  LandingCompareSlugRoute: LandingCompareSlugRoute,
+  LandingComparePipe0VsApolloRoute: LandingComparePipe0VsApolloRoute,
+  LandingComparePipe0VsClayRoute: LandingComparePipe0VsClayRoute,
+  LandingComparePipe0VsDeeplineRoute: LandingComparePipe0VsDeeplineRoute,
+  LandingComparePipe0VsFullenrichRoute: LandingComparePipe0VsFullenrichRoute,
+  LandingComparePipe0VsLandbaseRoute: LandingComparePipe0VsLandbaseRoute,
+  LandingComparePipe0VsTregRoute: LandingComparePipe0VsTregRoute,
+  LandingComparePipe0VsZoominfoRoute: LandingComparePipe0VsZoominfoRoute,
   LandingIntegrationsGoogleWorkspaceRoute:
     LandingIntegrationsGoogleWorkspaceRoute,
   LandingIntegrationsSlackRoute: LandingIntegrationsSlackRoute,

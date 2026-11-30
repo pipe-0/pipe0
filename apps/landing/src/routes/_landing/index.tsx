@@ -13,6 +13,7 @@ import { LandingValue } from "@/components/landing/landing-value";
 import {
   Band,
   GridCtas,
+  HeroActions,
   panel,
   SectionHead,
   type,
@@ -209,7 +210,9 @@ function Home() {
             </span>
             <br /> for agentic GTM.
           </h1>
-          <GridCtas className="mt-8 justify-center" />
+          <HeroActions className="mt-8">
+            <GridCtas className="justify-center" />
+          </HeroActions>
         </div>
       </Band>
 

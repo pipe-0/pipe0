@@ -53,10 +53,6 @@ export async function prerenderPages() {
   const categories = ["thinking", "engineering", "sales-data"];
   const legal = contentSlugs("legal");
   const authors = ["florian-martens"];
-  // One file per comparison, named after its competitor.
-  const compare = globSync("*.ts", { cwd: "src/lib/compare/configs" }).map(
-    (file) => `pipe0-vs-${file.replace(/\.ts$/, "")}`,
-  );
 
   // One file per `readData()` key; see src/routes/data/{$}[.]json.ts.
   const data = [
@@ -67,7 +63,6 @@ export async function prerenderPages() {
   ];
 
   const paths = [
-    ...compare.map((slug) => `/compare/${slug}`),
     ...legal.map((slug) => `/resources/legal/${slug}`),
     ...docs,
     ...docs.map((path) => `${path}.mdx`),

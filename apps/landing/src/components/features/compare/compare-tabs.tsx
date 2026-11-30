@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import type { CompareGroup } from "@/lib/compare/types";
-import { CompareTable } from "./compare-table";
+import { CompareTable, type CompareRow } from "./compare-table";
+
+/** A tab of comparison rows ("Platform", "Automation", "Pricing"). */
+export type CompareGroup = {
+  label: string;
+  rows: CompareRow[];
+};
 
 /**
  * Text tabs over the comparison groups, set in a ruled strip like the folder
@@ -16,6 +21,7 @@ export function CompareTabs({
 }: {
   competitor: string;
   groups: CompareGroup[];
+  /** e.g. "Verified July 2026 against Clay's public docs and pricing page." */
   footnote?: string;
 }) {
   const [active, setActive] = useState(0);

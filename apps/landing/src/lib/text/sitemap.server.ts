@@ -6,7 +6,7 @@ import {
 import { sortedPosts } from "@/lib/blog";
 import { publishedReviews } from "@/lib/reviews";
 import { AUTHORS, authorUrl } from "@/lib/authors";
-import { compareConfigs } from "@/lib/compare/registry";
+import { comparePages } from "@/lib/compare/pages";
 import { catalogPages } from "@/lib/catalog.server";
 import { blog, legal } from "@/lib/collections.server";
 import { source } from "@/lib/source.server";
@@ -164,8 +164,8 @@ async function entries(): Promise<Entry[]> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    ...compareConfigs.map((config) => ({
-      url: url(`/compare/${config.slug}`),
+    ...comparePages.map((page) => ({
+      url: url(`/compare/${page.slug}`),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

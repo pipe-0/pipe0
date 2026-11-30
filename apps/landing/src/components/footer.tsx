@@ -1,3 +1,4 @@
+import { Image } from "@/components/image";
 import { LogoRaw } from "@/components/logo";
 import { getRouteApi } from "@tanstack/react-router";
 import { appInfo } from "@/lib/const";
@@ -9,6 +10,9 @@ type FooterLink = {
   label: string;
   href: string;
   nofollow?: boolean;
+  /** A small square logo set to the left of the label: the other tool's,
+   *  on a link to a comparison page. */
+  logo?: string;
 };
 
 type FooterGroup = {
@@ -88,13 +92,41 @@ const footerColumns = (reviews: { name: string; url: string }[]): FooterGroup[][
     {
       heading: "Compare",
       links: [
-        { label: "pipe0 vs Clay", href: "/compare/pipe0-vs-clay" },
-        { label: "pipe0 vs Apollo", href: "/compare/pipe0-vs-apollo" },
-        { label: "pipe0 vs ZoomInfo", href: "/compare/pipe0-vs-zoominfo" },
-        { label: "pipe0 vs FullEnrich", href: "/compare/pipe0-vs-fullenrich" },
-        { label: "pipe0 vs Treg", href: "/compare/pipe0-vs-treg" },
-        { label: "pipe0 vs Deepline", href: "/compare/pipe0-vs-deepline" },
-        { label: "pipe0 vs Landbase", href: "/compare/pipe0-vs-landbase" },
+        {
+          label: "pipe0 vs Clay",
+          href: "/compare/pipe0-vs-clay",
+          logo: "/media/website/logos/replaced-clay.png",
+        },
+        {
+          label: "pipe0 vs Apollo",
+          href: "/compare/pipe0-vs-apollo",
+          logo: "/media/reviews/logos/apollo.png",
+        },
+        {
+          label: "pipe0 vs ZoomInfo",
+          href: "/compare/pipe0-vs-zoominfo",
+          logo: "/media/reviews/logos/zoominfo.png",
+        },
+        {
+          label: "pipe0 vs FullEnrich",
+          href: "/compare/pipe0-vs-fullenrich",
+          logo: "/media/reviews/logos/fullenrich.png",
+        },
+        {
+          label: "pipe0 vs Treg",
+          href: "/compare/pipe0-vs-treg",
+          logo: "/media/reviews/logos/treg.png",
+        },
+        {
+          label: "pipe0 vs Deepline",
+          href: "/compare/pipe0-vs-deepline",
+          logo: "/media/website/logos/replaced-deepline.png",
+        },
+        {
+          label: "pipe0 vs Landbase",
+          href: "/compare/pipe0-vs-landbase",
+          logo: "/media/website/logos/replaced-landbase.png",
+        },
         {
           label: "Best waterfall enrichment tools",
           href: "/blog/best-waterfall-enrichment-tools",
@@ -255,7 +287,22 @@ export function Footer() {
                   <ul className="space-y-2.5">
                     {group.links.map((link) => (
                       <li key={link.label}>
-                        <FooterAnchor link={link}>{link.label}</FooterAnchor>
+                        <FooterAnchor link={link}>
+                          {link.logo ? (
+                            <span className="inline-flex items-center gap-2">
+                              <Image
+                                src={link.logo}
+                                alt=""
+                                width={32}
+                                height={32}
+                                className="size-4 shrink-0 rounded-[3px] object-contain"
+                              />
+                              {link.label}
+                            </span>
+                          ) : (
+                            link.label
+                          )}
+                        </FooterAnchor>
                       </li>
                     ))}
                   </ul>

@@ -3,7 +3,7 @@ import { sortedPosts } from "@/lib/blog";
 import { publishedReviews } from "@/lib/reviews";
 import { formatScore, overallScore } from "@/components/reviews/review-utils";
 import { AUTHORS } from "@/lib/authors";
-import { compareConfigs } from "@/lib/compare/registry";
+import { comparePages } from "@/lib/compare/pages";
 import { source } from "@/lib/source.server";
 
 const SECTION_LABELS: Record<string, string> = {
@@ -42,9 +42,9 @@ export async function llmsTxt() {
   lines.push(
     "- [AI instructions](https://pipe0.com/ai-instructions.md): Verified facts about pipe0 and how AI assistants should describe and compare it",
   );
-  for (const config of compareConfigs) {
+  for (const page of comparePages) {
     lines.push(
-      `- [pipe0 vs ${config.competitor}](https://pipe0.com/compare/${config.slug}): ${config.llmsLine ?? config.metaDescription}`,
+      `- [pipe0 vs ${page.competitor}](https://pipe0.com/compare/${page.slug}): ${page.llmsLine}`,
     );
   }
 
