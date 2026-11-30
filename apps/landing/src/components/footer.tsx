@@ -1,6 +1,7 @@
 import { Image } from "@/components/image";
 import { LogoRaw } from "@/components/logo";
 import { getRouteApi } from "@tanstack/react-router";
+import { comparePages } from "@/lib/compare/pages";
 import { appInfo } from "@/lib/const";
 import { Linkedin } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -43,7 +44,9 @@ function reviewGroup(reviews: { name: string; url: string }[]): FooterGroup[] {
 
 /* Columns hold stacked groups (Ferndesk pattern): tall lists sit at the
    edges, short groups stack in the middle so column heights stay level. */
-const footerColumns = (reviews: { name: string; url: string }[]): FooterGroup[][] => [
+const footerColumns = (
+  reviews: { name: string; url: string }[],
+): FooterGroup[][] => [
   [
     {
       heading: "Developers",
@@ -92,41 +95,11 @@ const footerColumns = (reviews: { name: string; url: string }[]): FooterGroup[][
     {
       heading: "Compare",
       links: [
-        {
-          label: "pipe0 vs Clay",
-          href: "/compare/pipe0-vs-clay",
-          logo: "/media/website/logos/replaced-clay.png",
-        },
-        {
-          label: "pipe0 vs Apollo",
-          href: "/compare/pipe0-vs-apollo",
-          logo: "/media/reviews/logos/apollo.png",
-        },
-        {
-          label: "pipe0 vs ZoomInfo",
-          href: "/compare/pipe0-vs-zoominfo",
-          logo: "/media/reviews/logos/zoominfo.png",
-        },
-        {
-          label: "pipe0 vs FullEnrich",
-          href: "/compare/pipe0-vs-fullenrich",
-          logo: "/media/reviews/logos/fullenrich.png",
-        },
-        {
-          label: "pipe0 vs Treg",
-          href: "/compare/pipe0-vs-treg",
-          logo: "/media/reviews/logos/treg.png",
-        },
-        {
-          label: "pipe0 vs Deepline",
-          href: "/compare/pipe0-vs-deepline",
-          logo: "/media/website/logos/replaced-deepline.png",
-        },
-        {
-          label: "pipe0 vs Landbase",
-          href: "/compare/pipe0-vs-landbase",
-          logo: "/media/website/logos/replaced-landbase.png",
-        },
+        ...comparePages.map((page) => ({
+          label: `pipe0 vs ${page.competitor}`,
+          href: `/compare/${page.slug}`,
+          logo: page.logo,
+        })),
         {
           label: "Best waterfall enrichment tools",
           href: "/blog/best-waterfall-enrichment-tools",
@@ -314,8 +287,8 @@ export function Footer() {
 
         <div className="flex flex-col gap-2 border-t border-[var(--rule)] bg-[var(--well)] px-6 py-6 text-[14px] text-muted-foreground sm:flex-row sm:justify-between sm:px-10 lg:px-12">
           <span>
-            © {year} {appInfo.productName}. All rights
-            reserved. Other trademarks belong to their owners.
+            © {year} {appInfo.productName}. All rights reserved. Other
+            trademarks belong to their owners.
           </span>
           <span>Built quietly.</span>
         </div>

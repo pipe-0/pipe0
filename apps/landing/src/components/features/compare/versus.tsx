@@ -3,165 +3,197 @@ import { useId, useRef, type ReactNode } from "react";
 import {
   ease,
   GREY,
-  Grid,
   Hatch,
   INDIGO,
   INK,
   LINE,
   Mark,
+  Named,
   span,
+  Strip,
   useAppear,
   usePlayOnce,
+  type Tool,
 } from "@/components/features/compare/blueprint";
 import { type } from "@/components/grid";
 import { cn } from "@/lib/utils";
 
 /**
- * A like-for-like comparison: the two tools side by side as columns, each
+ * A like-for-like comparison: pipe0 and the other tool as columns, each
  * under a figure, and one row per thing compared.
  *
- * On top runs a strip of blueprint paper, the same paper and the same cell
- * size as the sheets beside the limitations, with one figure per column
- * drawn ten cells wide and four tall. Like those, the strip plays once
- * when the reader reaches it and then it is still.
+ * On top runs a strip of blueprint paper with one figure per tool. Like
+ * the sheets beside the limitations, it plays once when the reader reaches
+ * it and then it is still.
  *
- * Under it the rows read like a typeset table: a line between rows, no
- * walls between columns, and one piece of text per side. The columns stand on the paper's grid (sixteen
- * cells for the topic, twenty for each tool), and a column's text starts
- * two cells in, on the same line as the left edge of its figure. Below
- * desktop width the topic moves above its row and the two tools share the
- * width.
+ * Under it is a table, and it is marked up as one, so a screen reader or a
+ * crawler gets rows, columns and headers. It is laid out as a grid: a line
+ * between rows, no walls between columns, one piece of text per side. The
+ * columns stand on the paper's cells, and a column's text starts on the
+ * left edge of the figure over it. Below desktop width the topic moves
+ * above its row and the two tools share the width.
  */
 
-type Stand = {
-  /** The answer, whole: a number, a few words, or a sentence or two.
-   *  Nothing is set under it. */
-  value: string;
-  /** Set in grey: the answer is "not here". */
-  quiet?: boolean;
-};
-export type VersusRow = { topic: string; pipe0: Stand; Clay: Stand };
-type Art = (props: { progress: MotionValue<number> }) => ReactNode;
+/** One side's answer, whole: a number, a few words, or a sentence or two.
+ *  Nothing is set under it. `quiet` sets it in grey: the answer is "not
+ *  here". */
+type Stand = string | { value: string; quiet: true };
+export type VersusRow = { topic: string; pipe0: Stand; them: Stand };
+/** A strip figure: ten cells by four, drawn from its own top left corner. */
+export type StripArt = (props: { progress: MotionValue<number> }) => ReactNode;
 
-/* The strip, in cells. Desktop shows all of it; below that the same
-   drawing is cropped to its left half, and the figures move into it. */
-const STRIP = { width: 56, height: 12 };
-/** Where each figure's top left corner stands: two cells into its column. */
-const stands = {
+const sides = ["pipe0", "them"] as const;
+type Side = (typeof sides)[number];
+
+/* Where each figure's top left corner stands on the strip: two cells into
+   its column from desktop up, two cells into its half below that. */
+const stands: Record<Side, string> = {
   pipe0: "[translate:2px_4px] lg:[translate:18px_4px]",
-  Clay: "[translate:16px_4px] lg:[translate:38px_4px]",
-} as const;
+  them: "[translate:16px_4px] lg:[translate:38px_4px]",
+};
 
-const columns =
+/* The columns, on the paper's grid: sixteen cells for the topic, twenty
+   for each tool. A tool's text starts two cells into its column (a tenth
+   of it), on the left edge of the figure over it.
+
+   The table's elements are laid out as grids, which makes some browsers
+   forget what they are; the roles in the markup say it again. */
+const row =
   "grid grid-cols-2 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,5fr)]";
-const first = "col-span-2 px-6 sm:px-10 lg:col-span-1 lg:px-12";
-/* Ten percent of a tool's column is two cells of the paper. */
-const side = "pl-6 pr-4 sm:pl-10 sm:pr-6 lg:pl-[10%] lg:pr-10";
+const topic =
+  "col-span-2 px-6 text-left font-normal sm:px-10 lg:col-span-1 lg:px-12";
+const side = "pl-6 pr-4 text-left sm:pl-10 sm:pr-6 lg:pl-[10%] lg:pr-10";
 
 export function Versus({
+  them,
   label,
+  shows,
   seconds,
   art,
   names,
-  caption,
+  legend,
   rows,
 }: {
-  /** What is compared, for a screen reader. */
+  /** The tool pipe0 is compared with. */
+  them: Tool;
+  /** What is compared: the table's caption, read but not shown. */
   label: string;
+  /** What the strip shows and what it stands for, in a sentence or two,
+   *  read in place of the drawing. */
+  shows: string;
   /** How long the strip takes to play. */
   seconds: number;
-  /** The figure over each column, drawn from its own top left corner. */
-  art: { pipe0: Art; Clay: Art };
+  /** The figure over each column. */
+  art: Record<Side, StripArt>;
   /** What each tool calls the thing compared, set beside its mark. */
-  names?: { pipe0: string; Clay: string };
-  /** A line that the strip needs to be read, such as its scale. */
-  caption?: string;
+  names?: Record<Side, string>;
+  /** A line the strip needs to be read, such as its scale. */
+  legend?: string;
   rows: VersusRow[];
 }) {
   const strip = useRef<HTMLElement>(null);
   const progress = usePlayOnce(strip, seconds);
-  const Ours = art.pipe0;
-  const Theirs = art.Clay;
+  const tool: Record<Side, Tool> = { pipe0: "pipe0", them };
 
   return (
     <div className="border-t border-[var(--rule)]">
-      <figure
+      <Strip
         ref={strip}
-        aria-hidden
-        className="relative aspect-[28/12] overflow-hidden border-b border-[var(--rule)] bg-[var(--well)] lg:aspect-[56/12]"
+        cells={56}
+        caption={shows}
+        className="border-b border-[var(--rule)]"
       >
-        <svg
-          viewBox={`0 0 ${STRIP.width} ${STRIP.height}`}
-          preserveAspectRatio="xMinYMin slice"
-          fill="none"
-          className="absolute inset-0 size-full"
-        >
-          <Grid width={STRIP.width} height={STRIP.height} />
-          <g className={stands.pipe0}>
-            <Ours progress={progress} />
-          </g>
-          <g className={stands.Clay}>
-            <Theirs progress={progress} />
-          </g>
-        </svg>
-      </figure>
+        {sides.map((which) => {
+          const Figure = art[which];
+          return (
+            <g key={which} className={stands[which]}>
+              <Figure progress={progress} />
+            </g>
+          );
+        })}
+      </Strip>
 
-      <div role="table" aria-label={label}>
-        <div role="row" className={cn(columns, "lg:items-center")}>
-          <div
-            role="columnheader"
-            className={cn(first, caption && "pt-6 lg:py-7")}
-          >
-            <span className="sr-only">Compared</span>
-            {caption && (
-              <p aria-hidden className={cn("text-balance", type.small)}>
-                {caption}
-              </p>
-            )}
-          </div>
-          {(["pipe0", "Clay"] as const).map((tool) => (
-            <div
-              key={tool}
+      <table role="table" className="block w-full">
+        <caption className="sr-only">{label}</caption>
+        <thead role="rowgroup" className="block">
+          <tr role="row" className={cn(row, "lg:items-center")}>
+            <th
               role="columnheader"
-              className={cn(side, "flex items-center gap-3 py-6 lg:py-7")}
+              scope="col"
+              className={cn(topic, legend && "pt-6 lg:py-7")}
             >
-              <Mark tool={tool} className="size-7 shrink-0" />
-              {names && <span className={type.subheading}>{names[tool]}</span>}
-            </div>
-          ))}
-        </div>
-
-        {rows.map((row) => (
-          <div
-            key={row.topic}
-            role="row"
-            className={cn(
-              columns,
-              "border-t border-[var(--rule)] lg:items-baseline",
-            )}
-          >
-            <div
-              role="rowheader"
-              className={cn(first, "pb-3 pt-7 lg:py-8", type.body)}
-            >
-              {row.topic}
-            </div>
-            {[row.pipe0, row.Clay].map((stand, i) => (
-              <div key={i} role="cell" className={cn(side, "pb-7 lg:py-8")}>
-                <p
-                  className={cn(
-                    "max-w-[34ch] text-pretty max-sm:text-[16px]",
-                    type.subheading,
-                    stand.quiet && "text-[var(--mark-text)]",
-                  )}
-                >
-                  {stand.value}
-                </p>
-              </div>
+              <span className="sr-only">Compared</span>
+              {legend && (
+                <p className={cn("text-balance", type.small)}>{legend}</p>
+              )}
+            </th>
+            {sides.map((which) => (
+              <th
+                key={which}
+                role="columnheader"
+                scope="col"
+                className={cn(
+                  side,
+                  "flex items-center gap-3 py-6 lg:py-7",
+                  type.subheading,
+                )}
+              >
+                <Mark tool={tool[which]} className="size-7 shrink-0" />
+                <Named tool={tool[which]} />
+                {names?.[which]}
+              </th>
             ))}
-          </div>
-        ))}
-      </div>
+          </tr>
+        </thead>
+        <tbody role="rowgroup" className="block">
+          {rows.map((line) => (
+            <tr
+              key={line.topic}
+              role="row"
+              className={cn(
+                row,
+                "border-t border-[var(--rule)] lg:items-baseline",
+              )}
+            >
+              <th
+                role="rowheader"
+                scope="row"
+                className={cn(topic, "pb-3 pt-7 lg:py-8", type.body)}
+              >
+                {line.topic}
+              </th>
+              {sides.map((which) => {
+                const stand = line[which];
+                const quiet = typeof stand !== "string";
+                return (
+                  <td
+                    key={which}
+                    role="cell"
+                    className={cn(side, "pb-7 lg:py-8")}
+                  >
+                    {/* Below desktop width the column heads scroll out of
+                        sight long before the last row, so each answer
+                        carries its tool's mark. */}
+                    <Mark
+                      tool={tool[which]}
+                      className="mb-2 size-4 lg:hidden"
+                    />
+                    <p
+                      className={cn(
+                        "max-w-[34ch] text-pretty max-sm:text-[16px]",
+                        type.subheading,
+                        quiet && "text-[var(--mark-text)]",
+                      )}
+                    >
+                      {quiet ? stand.value : stand}
+                    </p>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -425,3 +457,178 @@ export function Remote({ progress }: { progress: MotionValue<number> }) {
     </>
   );
 }
+
+/* ---- One source, and several ----------------------------------------- */
+
+/* A circle is a dataset. One side has one; the other has four, laid over
+   each other the way their contents overlap. */
+export function OneSource({ progress }: { progress: MotionValue<number> }) {
+  const id = useId();
+  const there = useAppear(progress, 0.1, 0.25);
+  return (
+    <motion.g style={{ opacity: there }}>
+      <defs>
+        <Hatch id={id} colour={GREY} />
+      </defs>
+      <circle cx={2} cy={2} r={2} fill="#fff" />
+      <circle
+        cx={2}
+        cy={2}
+        r={2}
+        fill={`url(#${id})`}
+        stroke={INK}
+        strokeWidth={LINE}
+      />
+    </motion.g>
+  );
+}
+
+export function ManySources({ progress }: { progress: MotionValue<number> }) {
+  const there = [
+    useAppear(progress, 0.1, 0.25),
+    useAppear(progress, 0.3, 0.45),
+    useAppear(progress, 0.5, 0.65),
+    useAppear(progress, 0.7, 0.85),
+  ];
+  return (
+    <>
+      {[2, 4, 6, 8].map((cx, i) => (
+        <motion.circle
+          key={cx}
+          cx={cx}
+          cy={2}
+          r={2}
+          fill={INDIGO}
+          fillOpacity={0.1}
+          stroke={INDIGO}
+          strokeWidth={LINE}
+          style={{ opacity: there[i] }}
+        />
+      ))}
+    </>
+  );
+}
+
+/* ---- A closed box, and steps in the open ----------------------------- */
+
+/* Something goes into a box and comes out of it: what happens inside is
+   not shown. Beside it, three steps in the open, and the last of them
+   moved to the top. */
+export function ClosedBox({ progress }: { progress: MotionValue<number> }) {
+  const x = useTransform(progress, (p) => 9.3 * ease(span(p, 0.1, 0.8)));
+  return (
+    <>
+      <path d="M0 2H10" stroke={GREY} strokeWidth={LINE} />
+      <motion.circle cx={0.35} cy={2} r={0.35} fill={INK} style={{ x }} />
+      <rect
+        x={3}
+        width={4}
+        height={4}
+        fill="#fff"
+        stroke={INK}
+        strokeWidth={LINE}
+      />
+    </>
+  );
+}
+
+const OPEN = [
+  { y: 0.5, dash: undefined, moves: 1.5 },
+  { y: 2, dash: "1.5 0.45", moves: 1.5 },
+  { y: 3.5, dash: "0.5 0.4", moves: -3 },
+] as const;
+
+function OpenStep({
+  progress,
+  step,
+}: {
+  progress: MotionValue<number>;
+  step: (typeof OPEN)[number];
+}) {
+  const y = useTransform(
+    progress,
+    (p) => step.moves * ease(span(p, 0.3, 0.75)),
+  );
+  return (
+    <motion.g style={{ y }}>
+      <rect y={step.y - 0.3} width={0.6} height={0.6} fill={INDIGO} />
+      <path
+        d={`M1.2 ${step.y}H10`}
+        stroke={INDIGO}
+        strokeWidth={LINE * 2.2}
+        strokeDasharray={step.dash}
+      />
+    </motion.g>
+  );
+}
+
+export function OpenSteps({ progress }: { progress: MotionValue<number> }) {
+  return (
+    <>
+      {OPEN.map((step) => (
+        <OpenStep key={step.y} progress={progress} step={step} />
+      ))}
+    </>
+  );
+}
+
+/* ---- A tally --------------------------------------------------------- */
+
+/* Twenty dots in two rows of ten. The first `filled` of them are filled in,
+   one after the other: a share of twenty, or a count out of twenty. */
+const TALLY = { cols: 10, rows: 2, pitch: 2 };
+const tallied = Array.from({ length: TALLY.cols * TALLY.rows }, (_, i) => ({
+  cx: (i % TALLY.cols) + 0.5,
+  cy: Math.floor(i / TALLY.cols) * TALLY.pitch + 1,
+}));
+
+/** The outline of the first `n` dots' cells, in reading order. */
+const tallyClip = (n: number) => {
+  const full = Math.floor(n / TALLY.cols) * TALLY.pitch;
+  const rest = n % TALLY.cols;
+  if (n <= 0) return "M0 0";
+  if (!rest) return `M0 0H${TALLY.cols}V${full}H0Z`;
+  if (!full) return `M0 0H${rest}V${TALLY.pitch}H0Z`;
+  return `M0 0H${TALLY.cols}V${full}H${rest}V${full + TALLY.pitch}H0Z`;
+};
+
+/** A tally of `filled` out of twenty, in pipe0's colour or the other's. */
+export const tally = (filled: number, side: Side): StripArt =>
+  function Tally({ progress }) {
+    const id = useId();
+    const colour = side === "pipe0" ? INDIGO : INK;
+    const d = useTransform(progress, (p) =>
+      tallyClip(Math.round(filled * span(p, 0.1, 0.8))),
+    );
+    return (
+      <>
+        <defs>
+          <clipPath id={id}>
+            <motion.path d={d} />
+          </clipPath>
+        </defs>
+        {tallied.map((dot) => (
+          <circle
+            key={`${dot.cx} ${dot.cy}`}
+            {...dot}
+            r={0.34}
+            fill="#fff"
+            stroke={GREY}
+            strokeWidth={LINE}
+          />
+        ))}
+        <g clipPath={`url(#${id})`}>
+          {tallied.map((dot) => (
+            <circle
+              key={`${dot.cx} ${dot.cy}`}
+              {...dot}
+              r={0.34}
+              fill={colour}
+              stroke={colour}
+              strokeWidth={LINE}
+            />
+          ))}
+        </g>
+      </>
+    );
+  };

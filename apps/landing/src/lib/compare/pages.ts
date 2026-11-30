@@ -19,51 +19,64 @@
  * - No em dashes, no "seamless"/"supercharge"/"game-changer", no
  *   rule-of-three sentence rhythm.
  */
-export const comparePages: {
-  slug: string;
-  competitor: string;
-  /** The page's line in llms.txt. */
-  llmsLine: string;
-}[] = [
+export const comparePages = [
   {
     slug: "pipe0-vs-clay",
+    logo: "/media/website/logos/replaced-clay.png",
     competitor: "Clay",
     llmsLine: "Factual comparison for data enrichment and sales automation",
   },
   {
     slug: "pipe0-vs-apollo",
+    logo: "/media/reviews/logos/apollo.png",
     competitor: "Apollo",
     llmsLine:
-      "Outreach platform with one database vs agentic GTM workspace with 50+ providers",
+      "A contact database with a built-in sequencer vs many benchmarked providers behind one sheet, API and MCP server",
   },
   {
     slug: "pipe0-vs-zoominfo",
+    logo: "/media/reviews/logos/zoominfo.png",
     competitor: "ZoomInfo",
     llmsLine:
-      "Enterprise B2B database vs usage-priced multi-provider enrichment",
+      "One enterprise database on annual licenses vs many providers paid as you go",
   },
   {
     slug: "pipe0-vs-fullenrich",
+    logo: "/media/reviews/logos/fullenrich.png",
     competitor: "FullEnrich",
     llmsLine:
-      "Curated waterfalls in a full engine vs a focused email and phone waterfall",
+      "A fixed waterfall for emails and phones vs waterfalls you can reorder inside a full enrichment engine",
   },
   {
     slug: "pipe0-vs-treg",
+    logo: "/media/reviews/logos/treg.png",
     competitor: "Treg",
     llmsLine:
-      "Quality-ordered waterfalls and a typed data model vs a pay-per-call gateway that relays raw responses",
+      "An open gateway that routes cheapest first vs benchmark-ordered waterfalls on a unified data model",
   },
   {
     slug: "pipe0-vs-deepline",
+    logo: "/media/website/logos/replaced-deepline.png",
     competitor: "Deepline",
     llmsLine:
-      "Composable building blocks and sheets vs plays, tested on speed, coverage, and cost",
+      "Plays stored on Deepline's side vs blocks composed per request, with a 20-record test",
   },
   {
     slug: "pipe0-vs-landbase",
+    logo: "/media/website/logos/replaced-landbase.png",
     competitor: "Landbase",
     llmsLine:
-      "Usage-based agent enrichment with sheets vs an upmarket CLI for GTM datasets",
+      "Datasets built on Landbase's own database vs an answer per call from the provider you choose",
   },
-];
+] as const satisfies readonly {
+  slug: string;
+  /** A small square logo, for the footer and for wherever the tool's mark
+   *  stands in for its name. */
+  logo: string;
+  competitor: string;
+  /** The page's line in llms.txt. */
+  llmsLine: string;
+}[];
+
+/** A tool pipe0 has a comparison page for. */
+export type Competitor = (typeof comparePages)[number]["competitor"];

@@ -296,11 +296,16 @@ const headSpace = "pb-9 pt-12 sm:pb-14 sm:pt-20";
 /** The same with less of it, for a head inside a pinned stage, where every
  *  pixel of height is taken from the content under it. */
 const headSpaceTight = "pb-8 pt-12";
+/** The same room above and below, for a head that a rule closes off from
+ *  what follows: it stands in a box of its own, and less room below makes
+ *  that box look top-heavy. */
+const headSpaceBoxed = "py-10 sm:py-16";
 
 export function SectionHead({
   title,
   lede,
   align,
+  boxed,
 }: {
   title: ReactNode;
   lede?: ReactNode;
@@ -308,9 +313,17 @@ export function SectionHead({
    *  that carries real text: a centred paragraph is hard to read, and
    *  nothing under it lines up with it. Centred when left out. */
   align?: "center" | "start";
+  /** Set where a full-width rule follows the head. It is then centred
+   *  between that rule and the band's own. */
+  boxed?: boolean;
 }) {
   return (
-    <div className={cn("px-6 sm:bg-background sm:px-10 lg:px-12", headSpace)}>
+    <div
+      className={cn(
+        "px-6 sm:bg-background sm:px-10 lg:px-12",
+        boxed ? headSpaceBoxed : headSpace,
+      )}
+    >
       <Head title={title} lede={lede} align={align} />
     </div>
   );

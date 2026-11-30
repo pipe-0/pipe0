@@ -1,20 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  CompareTabs,
-  type CompareGroup,
-} from "@/components/features/compare/compare-tabs";
+  Ahead,
+  Watch,
+  type AheadFeature,
+} from "@/components/features/compare/ahead";
 import {
-  DifferenceCards,
-  type DifferenceCard,
-} from "@/components/features/compare/difference-cards";
-import { RelatedLinks } from "@/components/features/compare/related-links";
-import { TheirEdgePanel } from "@/components/features/compare/their-edge-panel";
+  Limitation,
+  Loop,
+  Said,
+  Vessels,
+  Weight,
+} from "@/components/features/compare/agent-stages";
+import { Stations, Stored } from "@/components/features/compare/figures";
+import { Questions } from "@/components/features/compare/questions";
+import { Sources } from "@/components/features/compare/sources";
+import {
+  tally,
+  Versus,
+  type VersusRow,
+} from "@/components/features/compare/versus";
+import { Friends } from "@/components/features/compare/versus-friends";
 import { Band, SectionHead } from "@/components/grid";
-import { LandingFaq, type Faq } from "@/components/landing/landing-faq";
+import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
-import { seo } from "@/lib/seo";
+import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
  * Comparison page: pipe0 vs Deepline.
@@ -29,115 +40,71 @@ const path = "/compare/pipe0-vs-deepline";
 /** The whole <title>, written for search results; both brand names. */
 const title = "pipe0 vs Deepline: Agent Enrichment Compared";
 const description =
-  "Compare pipe0 and Deepline for GTM enrichment with AI agents: small blocks vs plays, sheets, and our 20-record test: 18 vs 12 mobiles found, 17s vs 145s, 14¢ vs 41¢ per mobile.";
+  "Compare pipe0 and Deepline for GTM enrichment with AI agents: blocks composed per request vs Plays stored on Deepline's side, and our 20-record test: 18 vs 12 mobile numbers found, 17 vs 145 seconds.";
 
-/* ---- Side by side ---------------------------------------------------- */
+/* ---- Where Deepline is ahead ------------------------------------------- */
 
-const table: CompareGroup[] = [
+/* What Deepline has and pipe0 does not have yet. An icon, a name and one
+   line, a dozen words at most. */
+const ahead: AheadFeature[] = [
   {
-    label: "Platform",
-    rows: [
-      {
-        feature: "How agents connect",
-        pipe0: { v: "text", text: "MCP server and REST API" },
-        competitor: { v: "text", text: "CLI with skill files, API, SDK, MCP" },
-      },
-      { feature: "Public API", pipe0: { v: "yes" }, competitor: { v: "yes" } },
-      {
-        feature: "Unit of work",
-        pipe0: {
-          v: "text",
-          text: "Single pipes and searches, composed freely",
-        },
-        competitor: { v: "text", text: "Prebuilt and custom plays" },
-      },
-      {
-        feature: "Spreadsheet tables",
-        pipe0: { v: "yes", note: "Sheets, up to 2M rows" },
-        competitor: { v: "text", text: "Not advertised" },
-      },
-      {
-        feature: "Schedules",
-        pipe0: { v: "yes" },
-        competitor: { v: "yes", note: "15 scheduled plays on pay as you go" },
-      },
-      {
-        feature: "CRM sync",
-        pipe0: { v: "yes", note: "HubSpot, Salesforce, and more" },
-        competitor: { v: "partial", note: "Growth plan and up" },
-      },
-    ],
-  },
-  {
-    label: "Our test",
-    rows: [
-      {
-        feature: "Mobiles found (20 records)",
-        pipe0: { v: "text", text: "18" },
-        competitor: { v: "text", text: "12" },
-      },
-      {
-        feature: "Time per mobile",
-        pipe0: { v: "text", text: "17 seconds" },
-        competitor: { v: "text", text: "2.5 to 4 minutes" },
-      },
-      {
-        feature: "Cost per mobile",
-        pipe0: { v: "text", text: "14¢" },
-        competitor: { v: "text", text: "41¢, read from our balance" },
-      },
-      {
-        feature: "Cost per work email",
-        pipe0: { v: "text", text: "4.5¢" },
-        competitor: { v: "text", text: "6.6¢" },
-      },
-    ],
-  },
-  {
-    label: "Pricing",
-    rows: [
-      {
-        feature: "Pricing model",
-        pipe0: {
-          v: "text",
-          text: "Credits from $49/mo, bills on success only",
-        },
-        competitor: {
-          v: "text",
-          text: "$0/mo plus usage, or $395/mo Growth with $200 usage",
-        },
-      },
-      {
-        feature: "Free tier",
-        pipe0: { v: "yes", note: "20 credits, no card" },
-        competitor: { v: "text", text: "Pay as you go, no minimum" },
-      },
-    ],
+    name: "Website visitor identification",
+    what: "Names the companies that visit your site.",
+    icon: <Watch />,
   },
 ];
 
-/* ---- Differences ----------------------------------------------------- */
+/* ---- Like for like --------------------------------------------------- */
 
-const differences: DifferenceCard[] = [
+/* Compared row by row. One line of text per side and nothing under it. */
+const results: VersusRow[] = [
   {
-    title: "Blocks the agent composes",
-    body: "pipe0 exposes small pipes and searches with fixed inputs and outputs. An agent strings them together for whatever the request is. With Deepline, anything outside a prebuilt play means creating a custom play on Deepline's server first, which took longer in our test and was harder for the agent to reason about.",
-    link: {
-      label: "Read the full Deepline test",
-      href: "/blog/deepline-alternatives",
-    },
+    topic: "Mobile numbers found",
+    pipe0: "18 of 20",
+    them: "12 of 20",
   },
   {
-    title: "17 seconds instead of minutes",
-    body: "Asked for one phone number from a LinkedIn URL, Deepline pulled the whole profile and reasoned about it before answering, 2.5 to 4 minutes per record. pipe0 returned the number in 17 seconds. Both used the same agent at the same effort setting.",
+    topic: "Time per mobile number",
+    pipe0: "17 seconds",
+    them: "145 seconds",
   },
   {
-    title: "Verification inside the waterfall",
-    body: "Deepline has the agent verify each result after the fact, which is careful but slow and billed as agent time. pipe0 orders its waterfalls by measured agreement with premium providers and verifies inside the pipe, so the check costs a lookup, not a reasoning session.",
-    link: {
-      label: "What is waterfall enrichment?",
-      href: "/blog/what-is-waterfall-enrichment",
-    },
+    topic: "Cost per mobile number",
+    pipe0: "14 cents",
+    them: "41 cents",
+  },
+  {
+    topic: "Cost per work email",
+    pipe0: "4.5 cents",
+    them: "6.6 cents",
+  },
+];
+
+/* The strip over that table: a tally out of twenty for each tool. */
+const resultsTally = {
+  pipe0: tally(18, "pipe0"),
+  them: tally(12, "them"),
+};
+
+/* ---- Sources ---------------------------------------------------------- */
+
+/* Deepline's own pages that its side of the page is taken from. */
+const sources = [
+  {
+    label: "Deepline Plays",
+    href: "https://deepline.com/docs/plays/plays-overview",
+  },
+  {
+    label: "Deepline data lifecycle",
+    href: "https://deepline.com/docs/data-lifecycle",
+  },
+  {
+    label: "Deepline API reference",
+    href: "https://deepline.com/docs/api-reference",
+  },
+  {
+    label: "Deepline pricing",
+    href: "https://deepline.com/pricing",
   },
 ];
 
@@ -147,19 +114,19 @@ const differences: DifferenceCard[] = [
 const faqs: Faq[] = [
   {
     q: "Is pipe0 a Deepline alternative?",
-    a: "Yes. Both give AI agents GTM enrichment. Deepline organizes the work into plays; pipe0 gives the agent single pipes and searches to compose, with sheets when the data needs a home.",
-  },
-  {
-    q: "Is pipe0 faster than Deepline?",
-    a: "Yes, in our test. Finding a mobile number from a LinkedIn URL took 17 seconds with pipe0 and 2.5 to 4 minutes with Deepline, on 20 records with the same agent and effort setting.",
-  },
-  {
-    q: "How much does Deepline cost per enrichment?",
-    a: "Deepline lists phone finding from $0.17 per result on its pricing page. In our September 2026 test we paid 41 cents per mobile number and 6.6 cents per work email, measured from the account balance. pipe0 averaged 14 cents and 4.5 cents.",
+    a: "Yes. Both give coding agents GTM enrichment and search. Deepline organizes work as Plays stored on its side. pipe0 composes small blocks per request, and adds sheets when the data should stay.",
   },
   {
     q: "Does Deepline have an MCP server?",
-    a: "Yes. Deepline ships a CLI with skill files, a REST API, an SDK, and a remote MCP server. Our September 2026 test used the CLI.",
+    a: "Yes. Deepline has a remote MCP server, a CLI, a TypeScript SDK, and an HTTP API. The CLI is its main surface.",
+  },
+  {
+    q: "How much does Deepline cost per enrichment?",
+    a: "Deepline's Solo plan is $0 a month plus usage at $0.10 per credit, with work emails from 1.3 cents and mobile numbers from 6.5 cents. In our test of 20 records, a mobile number cost 41 cents on Deepline and 14 cents on pipe0.",
+  },
+  {
+    q: "Is pipe0 faster than Deepline?",
+    a: "In our test of 20 records, yes. Finding a mobile number from a LinkedIn URL took 17 seconds on pipe0 and 145 seconds on Deepline, measured once per tool.",
   },
 ];
 
@@ -167,8 +134,19 @@ export const Route = createFileRoute("/_landing/compare/pipe0-vs-deepline")({
   head: () => ({
     ...seo({ title, documentTitle: title, description, path }),
     scripts: [
+      // Says in data what the title says in words: a page about two tools.
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        description,
+        url: absoluteUrl(path),
+        about: [
+          { "@type": "Thing", name: "pipe0", url: absoluteUrl("/") },
+          { "@type": "Thing", name: "Deepline", url: "https://deepline.com" },
+        ],
+      }),
       jsonLd(faqJsonLd(faqs)),
-
       jsonLd(
         breadcrumbJsonLd([
           { name: "pipe0", url: "/" },
@@ -184,65 +162,161 @@ function DeeplinePage() {
   return (
     <>
       <PageHero
-        title="pipe0 vs Deepline."
-        lede="Deepline gives agents plays: prebuilt workflows, or custom ones built on Deepline's server, run through its CLI, API, or MCP server. pipe0 gives agents small blocks they compose on their own, and sheets when the result needs a home. In our test of 20 records, pipe0 returned a mobile number in 17 seconds. Deepline took about two and a half minutes."
+        art={<Friends them="Deepline" />}
+        wide
+        title="Comparing pipe0 and Deepline."
+        lede="Deepline and pipe0 both give agents GTM data. Deepline organizes the work as Plays, workflows that live on its side, and writes results into a database it keeps for you. pipe0 keeps the work in the request. That one difference explains most of what follows."
       />
 
-      {/* ===== Comparison, tabbed ===== */}
+      {/* ===== Limitations ===== */}
       <Band>
-        <SectionHead title="Side by side." />
-        <CompareTabs
-          competitor="Deepline"
-          groups={table}
-          footnote="Verified October 2026 against Deepline's public pricing page. Test figures are from our 20-record test in September 2026; Deepline's prices may have changed since."
+        <SectionHead
+          align="start"
+          boxed
+          title="Five Deepline limitations and how we addressed them."
         />
+        {/* Set like an article: each limitation is a passage on the left
+            half and a figure on the right half, on blueprint paper. Every
+            passage says what Deepline does and then what pipe0 does, each
+            under its mark. */}
+        <div className="border-t border-[var(--rule)]">
+          <Limitation
+            n={1}
+            them="Deepline"
+            title="A waterfall has to exist before it can answer"
+            seconds={4.5}
+            figure={Weight}
+            shows="Two balls get the same push. Deepline's carries a saved workflow inside it, rolls two cells and settles back. pipe0's is empty and rolls fifteen cells."
+          >
+            <Said by="Deepline">
+              A waterfall in Deepline is a Play: a versioned workflow that is
+              saved, run, and polled. 32 come prebuilt. Anything else has to be
+              created.
+            </Said>
+            <Said by="pipe0">
+              Blocks compose on the fly. The agent names the pipes it wants and
+              gets the answer back in the same call. In our test of 20 records,
+              a mobile number took <b>17 seconds with pipe0</b>, against{" "}
+              <b>145 seconds with Deepline</b>.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={2}
+            them="Deepline"
+            title="The agent works on something outside its context"
+            seconds={7}
+            figure={Loop}
+            shows="An agent bounces from wall to wall inside a closed box, crossing its own path again and again, and ends up dizzy close to where it started. It stands for the back and forth between an AI agent and a Play that lives on Deepline's side."
+          >
+            <Said by="Deepline">
+              A Play lives on Deepline&apos;s side. Before the agent changes
+              one, it has to read it, and it has to check whether somebody
+              published a new revision in the meantime.
+            </Said>
+            <Said by="pipe0">
+              The request is the whole program, and it fits into context. There
+              is nothing to look up and nothing that changes behind the
+              agent&apos;s back.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={3}
+            them="Deepline"
+            title="Results land in a database"
+            seconds={6}
+            figure={Stored}
+            shows="An agent asks a provider for something. On Deepline's side the answer is put into a database on the way back, and the agent has to query it there. On pipe0's side the answer comes straight back to the agent."
+          >
+            <Said by="Deepline">
+              Play runs write their rows into a Postgres database that Deepline
+              keeps for each customer. It is a database of record with a schema,
+              and the agent queries it to read its results.
+            </Said>
+            <Said by="pipe0">
+              The answer comes straight back to the caller. Keeping it is your
+              decision: move it into a sheet when you want it to stay.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={4}
+            them="Deepline"
+            title="Tool calls alone break at scale"
+            seconds={5}
+            figure={Vessels}
+            shows="Two vessels of the same size, each standing for an agent's context. Four raw answers fill Deepline's and a fifth is left outside. The same answers in pipe0's data model are hair-thin rows, and many more fit."
+          >
+            <Said by="Deepline">
+              Things start to break after a few hundred rows. The responses no
+              longer fit into the agent&apos;s context, and the agent is forced
+              to make up workarounds.
+            </Said>
+            <Said by="pipe0">
+              pipe0 gives the agent a data model for lists. The model is compact
+              enough to keep working in context as the data grows. When a list
+              outgrows the local environment, it moves into a sheet in the
+              cloud. There, lists of up to 2M rows are still fast.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={5}
+            them="Deepline"
+            title="The API runs one tool at a time"
+            seconds={5}
+            figure={Stations}
+            shows="A record on a line. Through Deepline's API it passes one station per call. Through pipe0's it passes three in the same call."
+          >
+            <Said by="Deepline">
+              The HTTP API runs one provider tool per call. A waterfall has to
+              be a saved Play run that you start and then poll.
+            </Said>
+            <Said by="pipe0">
+              One stateless call runs a single pipe or a chain of them,
+              waterfalls included. That is an API you can build a product on.
+            </Said>
+          </Limitation>
+        </div>
       </Band>
 
-      {/* ===== Differences ===== */}
+      {/* ===== Comparing results in a test of 20 records ===== */}
       <Band>
-        <SectionHead title="Blocks, not plays." />
-        <DifferenceCards cards={differences} />
+        <SectionHead
+          align="start"
+          boxed
+          title="Comparing results in a test of 20 records."
+        />
+        <Versus
+          them="Deepline"
+          label="pipe0's results compared with Deepline's in our test of 20 records"
+          shows="Twenty dots per tool, one for each record in the test. Eighteen are filled for pipe0 and twelve for Deepline: the mobile numbers each one found."
+          seconds={4}
+          art={resultsTally}
+          legend="One run each through each tool's agent interface, September 2026. One dot is one record."
+          rows={results}
+        />
       </Band>
 
       {/* ===== Honest verdict ===== */}
       <Band>
-        <SectionHead
-          title="Where Deepline is ahead."
-          lede="Deepline is thorough by design, and it has grown into scheduling and monitoring."
-        />
-        <TheirEdgePanel
-          competitor="Deepline"
-          points={[
-            "An automatic verification step after each enrichment",
-            "Prebuilt plays for common GTM jobs",
-            "Scheduled plays and live monitors, with CRM sync on the Growth plan",
-            "A pay-as-you-go plan with no monthly fee",
-          ]}
-          pickThem="You live in the terminal, like plays you can version and schedule, and prefer an agent that double-checks every answer even when it takes minutes."
-          pickUs="You want answers in seconds, more numbers found per dollar, and tables your team and your agent can both look at."
-        />
+        <SectionHead align="start" title="Where Deepline is ahead." />
+        <Ahead them="Deepline" features={ahead} />
       </Band>
 
       {/* ===== Questions ===== */}
       <Band>
         <SectionHead title="Common questions." />
-        <LandingFaq items={faqs} />
-        <RelatedLinks
-          links={[
-            {
-              label: "Stateless or stateful: GTM data for agents",
-              href: "/blog/gtm-data-for-agents-stateless-stateful",
-            },
-            { label: "pipe0 vs Treg", href: "/compare/pipe0-vs-treg" },
-            { label: "pipe0 vs Landbase", href: "/compare/pipe0-vs-landbase" },
-          ]}
-        />
+        <Questions items={faqs} />
       </Band>
 
       <CloseBand
         title="Try the 17-second version."
         lede="The first 20 credits are on us. No credit card required."
       />
+
+      <Sources items={sources} checked="November 2026" />
     </>
   );
 }

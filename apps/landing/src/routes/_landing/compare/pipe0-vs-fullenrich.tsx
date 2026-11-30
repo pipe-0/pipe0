@@ -1,29 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  CompareTabs,
-  type CompareGroup,
-} from "@/components/features/compare/compare-tabs";
+  Ahead,
+  Handset,
+  Packed,
+  People,
+  type AheadFeature,
+} from "@/components/features/compare/ahead";
 import {
-  CompareVideos,
-  type CompareVideo,
-} from "@/components/features/compare/compare-videos";
+  Cover,
+  Limitation,
+  Said,
+} from "@/components/features/compare/agent-stages";
+import { Sealed, Stations } from "@/components/features/compare/figures";
+import { Questions } from "@/components/features/compare/questions";
+import { Sources } from "@/components/features/compare/sources";
 import {
-  DifferenceCards,
-  type DifferenceCard,
-} from "@/components/features/compare/difference-cards";
-import { RelatedLinks } from "@/components/features/compare/related-links";
-import { TheirEdgePanel } from "@/components/features/compare/their-edge-panel";
+  ClosedBox,
+  OpenSteps,
+  Versus,
+  type VersusRow,
+} from "@/components/features/compare/versus";
+import { Friends } from "@/components/features/compare/versus-friends";
 import { Band, SectionHead } from "@/components/grid";
-import { LandingFaq, type Faq } from "@/components/landing/landing-faq";
+import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
-import {
-  breadcrumbJsonLd,
-  faqJsonLd,
-  jsonLd,
-  videoJsonLd,
-} from "@/components/seo/json-ld";
-import { seo } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
+import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
  * Comparison page: pipe0 vs FullEnrich.
@@ -38,118 +41,84 @@ const path = "/compare/pipe0-vs-fullenrich";
 /** The whole <title>, written for search results; both brand names. */
 const title = "pipe0 vs FullEnrich: Waterfall Enrichment Compared";
 const description =
-  "Compare pipe0 and FullEnrich for waterfall enrichment: curated providers vs 20+ vendors, emails and phones vs 100+ enrichments, billing models, and agent access.";
+  "Compare pipe0 and FullEnrich for waterfall enrichment: a waterfall you can reorder vs a fixed one, contact data vs a full enrichment engine, and what an email or a mobile number costs.";
 
-/* ---- Side by side ---------------------------------------------------- */
+/* ---- Where FullEnrich is ahead ------------------------------------------- */
 
-const table: CompareGroup[] = [
+/* What FullEnrich has and pipe0 does not have yet. An icon, a name and one
+   line, a dozen words at most. */
+const ahead: AheadFeature[] = [
   {
-    label: "Platform",
-    rows: [
-      {
-        feature: "Spreadsheet enrichment UI",
-        pipe0: { v: "yes", note: "Sheets, up to 2M rows" },
-        competitor: { v: "no", note: "upload lists, export results" },
-      },
-      {
-        feature: "Public API",
-        pipe0: { v: "yes", note: "pipes, searches, and actions" },
-        competitor: { v: "yes" },
-      },
-      {
-        feature: "AI agents over MCP",
-        pipe0: {
-          v: "yes",
-          note: "any MCP client, 100+ enrichments for agents",
-        },
-        competitor: { v: "yes", note: "Claude via MCP" },
-      },
-      {
-        feature: "Scheduled workflows",
-        pipe0: { v: "yes", note: "cron runs plus emailed reports" },
-        competitor: { v: "text", text: "Not advertised" },
-      },
-    ],
+    name: "Phone verification",
+    what: "Checks line status and, in North America, the owner's name.",
+    icon: <Handset />,
   },
   {
-    label: "Data",
-    rows: [
-      {
-        feature: "What it enriches",
-        pipe0: {
-          v: "text",
-          text: "Emails, phones, company data, 100+ enrichments",
-        },
-        competitor: { v: "text", text: "Emails and mobile numbers" },
-      },
-      {
-        feature: "Provider approach",
-        pipe0: {
-          v: "text",
-          text: "50+ curated providers, incl. exclusive Amplemarket data",
-        },
-        competitor: { v: "text", text: "20+ vendors" },
-      },
-      {
-        feature: "Advertised find rate",
-        pipe0: { v: "text", text: "We don't publish one. Test on your list" },
-        competitor: { v: "text", text: "80%+ (their claim)" },
-      },
-    ],
+    name: "No-code apps",
+    what: "Zapier, Make, and n8n nodes run enrichment without code.",
+    icon: <Packed />,
   },
   {
-    label: "Pricing",
-    rows: [
-      {
-        feature: "Pricing model",
-        pipe0: {
-          v: "text",
-          text: "Usage-based credits, from $49/mo, bills on success only",
-        },
-        competitor: { v: "text", text: "Credits, from $29/mo" },
-      },
-      {
-        feature: "Free tier",
-        pipe0: { v: "yes", note: "20 credits, no card" },
-        competitor: { v: "yes", note: "50 leads, no card" },
-      },
-    ],
+    name: "Sub-accounts",
+    what: "Separate API activity and webhook routing inside one workspace.",
+    icon: <People />,
   },
 ];
 
-/* ---- Differences ----------------------------------------------------- */
+/* ---- Like for like --------------------------------------------------- */
 
-const differences: DifferenceCard[] = [
+/* Compared row by row. One line of text per side and nothing under it. */
+const waterfalls: VersusRow[] = [
   {
-    title: "Fewer, better providers",
-    body: "Source counts are the wrong metric: cheap providers resell the same data. A provider joins a pipe0 waterfall only when it adds unique coverage, and we negotiate custom rates with the strong ones. pipe0 is the only waterfall allowed to serve Amplemarket data. In our pricing comparisons this comes out roughly 7x as cost effective; run your own list and check.",
-    link: { label: "Browse the pipe catalog", href: "/docs/pipe-catalog" },
+    topic: "Providers",
+    pipe0: "Named, benchmarked, and yours to pick.",
+    them: "20+ providers behind one brand.",
   },
   {
-    title: "A waterfall you can see and control",
-    body: "Every pipe0 waterfall shows its providers. Reorder them, remove them, or plug in your own API keys for providers you already pay for. The chain is your configuration, not a black box.",
-    link: {
-      label: "What is waterfall enrichment?",
-      href: "/blog/what-is-waterfall-enrichment",
-    },
+    topic: "Order",
+    pipe0: "You set it, per waterfall.",
+    them: "Set by FullEnrich, by location and industry.",
   },
   {
-    title: "The waterfall is one piece, not the product",
-    body: "In pipe0 the same waterfalls run inside sheets that hold up to 2M rows, behind a REST API, and under AI agents over MCP. Enrich a list today, put the refresh on a schedule, and write results back to HubSpot or Salesforce without a second tool.",
-    link: { label: "Read the Sheets docs", href: "/docs/sheets" },
+    topic: "Validation",
+    pipe0: "A step you add, with the validator you choose.",
+    them: "Built in: every email is checked before it is returned.",
+  },
+  {
+    topic: "Work email",
+    pipe0: "About 3 cents",
+    them: "3.5 to 5.8 cents",
+  },
+  {
+    topic: "Mobile number",
+    pipe0: "About 10 cents",
+    them: "35 to 58 cents",
   },
 ];
 
-/* ---- Video ----------------------------------------------------------- */
+/* ---- Sources ---------------------------------------------------------- */
 
-const videos: CompareVideo[] = [
+/* FullEnrich's own pages that its side of the page is taken from. */
+const sources = [
   {
-    youtubeId: "zFNhJiC2laQ",
-    title: "Clay.com vs pipe0: The Data Enrichment Frontier Has Moved",
-    description:
-      "A seven minute walkthrough of pipe0 next to Clay. It shows the sheet, the waterfalls, and the agent side of the product, which is the part a pure waterfall API does not have.",
-    uploadDate: "2026-09-21",
-    duration: "PT7M17S",
+    label: "FullEnrich waterfall enrichment",
+    href: "https://fullenrich.com/waterfall-enrichment",
+  },
+  {
+    label: "FullEnrich pricing",
+    href: "https://fullenrich.com/pricing",
+  },
+  {
+    label: "FullEnrich API docs",
+    href: "https://docs.fullenrich.com",
+  },
+  {
+    label: "FullEnrich providers",
+    href: "https://docs.fullenrich.com/api/v2/providers/overview.md",
+  },
+  {
+    label: "FullEnrich MCP server",
+    href: "https://help.fullenrich.com/en/articles/14190120-mcp-server",
   },
 ];
 
@@ -159,19 +128,19 @@ const videos: CompareVideo[] = [
 const faqs: Faq[] = [
   {
     q: "Is pipe0 a FullEnrich alternative?",
-    a: "Yes. Both run waterfall enrichment for emails and phone numbers. pipe0 adds company data and 100+ other enrichments, plus sheets, a public API, and AI agent access over MCP. FullEnrich is the smaller, single-purpose option.",
+    a: "Yes. pipe0 runs waterfalls for work emails and mobile numbers like FullEnrich does, and you can change the providers and their order. It also covers company data, search, formulas, and classification in the same engine.",
   },
   {
     q: "Which is cheaper, FullEnrich or pipe0?",
-    a: "FullEnrich starts lower at $29/mo against pipe0's $49/mo. On real workloads our pricing comparisons come out roughly 7x as cost effective for pipe0, because waterfalls are curated and you only pay the provider that returned a result. Both have free tiers, so test with your own list.",
+    a: "pipe0. A work email is about 3 cents and a mobile number about 10 cents. FullEnrich charges 3.5 to 5.8 cents and 35 to 58 cents, depending on the plan. For 1,000 of each, that is about $130 against $385 to $638.",
   },
   {
     q: "Does FullEnrich have an API?",
-    a: "Yes. FullEnrich offers an API and MCP access for Claude. The difference is scope: its waterfall covers emails and mobile numbers, while pipe0's API runs 100+ enrichments and searches, including company data and CRM write-back.",
+    a: "Yes. Enrichment is asynchronous: you send up to 100 contacts per request and results arrive by webhook. FullEnrich also has an MCP server and a CLI.",
   },
   {
     q: "What is waterfall enrichment?",
-    a: "Querying several data providers in sequence and stopping at the first one that returns a result. It raises find rates because no single provider covers every segment. Good waterfall tools bill only the provider that delivered.",
+    a: "A waterfall asks several data providers for the same thing, one after the other, and stops at the first answer. It raises coverage. Which provider comes first decides how accurate the result is.",
   },
 ];
 
@@ -179,8 +148,23 @@ export const Route = createFileRoute("/_landing/compare/pipe0-vs-fullenrich")({
   head: () => ({
     ...seo({ title, documentTitle: title, description, path }),
     scripts: [
+      // Says in data what the title says in words: a page about two tools.
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        description,
+        url: absoluteUrl(path),
+        about: [
+          { "@type": "Thing", name: "pipe0", url: absoluteUrl("/") },
+          {
+            "@type": "Thing",
+            name: "FullEnrich",
+            url: "https://fullenrich.com",
+          },
+        ],
+      }),
       jsonLd(faqJsonLd(faqs)),
-      ...videos.map((video) => jsonLd(videoJsonLd(video))),
       jsonLd(
         breadcrumbJsonLd([
           { name: "pipe0", url: "/" },
@@ -196,74 +180,119 @@ function FullEnrichPage() {
   return (
     <>
       <PageHero
-        title="pipe0 vs FullEnrich."
-        lede="FullEnrich finds emails and mobile numbers through a waterfall of 20+ vendors. pipe0 runs curated waterfalls inside a bigger engine: sheets, an API, and AI agents. Which one fits depends on how much of the job you want one tool to do."
+        art={<Friends them="FullEnrich" />}
+        wide
+        title="Comparing pipe0 and FullEnrich."
+        lede="FullEnrich does one thing well: it runs a waterfall of 20+ providers and returns an email or a mobile number. pipe0 has waterfalls like it, with the lid off. You can change them, and they sit next to everything else an enrichment workflow needs."
       />
 
-      {/* ===== Comparison, tabbed ===== */}
+      {/* ===== Limitations ===== */}
       <Band>
-        <SectionHead title="Side by side." />
-        <CompareTabs
-          competitor="FullEnrich"
-          groups={table}
-          footnote="Verified July 2026 against FullEnrich's public website and pricing page."
+        <SectionHead
+          align="start"
+          boxed
+          title="Three limitations and how we addressed them."
         />
+        {/* Set like an article: each limitation is a passage on the left
+            half and a figure on the right half, on blueprint paper. Every
+            passage says what FullEnrich does and then what pipe0 does, each
+            under its mark. */}
+        <div className="border-t border-[var(--rule)]">
+          <Limitation
+            n={1}
+            them="FullEnrich"
+            title="A waterfall you can't open"
+            seconds={5}
+            figure={Sealed}
+            shows="On FullEnrich's side a request goes into a closed box and an answer comes out; the steps inside are not shown. On pipe0's side the same steps lie open, and one of them is moved to the top."
+          >
+            <Said by="FullEnrich">
+              FullEnrich picks the providers and their order for each contact,
+              by location and industry. The order is not published, and the
+              result does not say which provider found it.
+            </Said>
+            <Said by="pipe0">
+              You choose the providers and their order for every waterfall.
+              Chain a validation step behind it, and choose who validates.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={2}
+            them="FullEnrich"
+            title="Built for one job"
+            seconds={5}
+            figure={Stations}
+            shows="A record on a line. With FullEnrich it passes one station and has one more thing written on it. With pipe0 it passes three stations of three kinds and comes out with all of it."
+          >
+            <Said by="FullEnrich">
+              FullEnrich finds emails and mobile numbers, and it does that well.
+              The steps before and after belong to another tool.
+            </Said>
+            <Said by="pipe0">
+              Contact data is one operation among many: company data, news,
+              formulas, classification. They sit behind one interface and chain
+              into a workflow.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={3}
+            them="FullEnrich"
+            title="Coverage ends at one waterfall"
+            seconds={5}
+            figure={Cover}
+            shows="A square stands for everyone you are looking for. One circle, FullEnrich's waterfall, covers part of it. Three more circles, further providers in pipe0, cover the rest."
+          >
+            <Said by="FullEnrich">
+              What FullEnrich finds is what its 20+ providers find together.
+            </Said>
+            <Said by="pipe0">
+              A whole waterfall provider is one step for us. Surfe runs inside
+              pipe0&apos;s default waterfalls, next to providers like Wiza and
+              Crustdata, and we keep adding more. Our coverage and accuracy are
+              industry-leading.
+            </Said>
+          </Limitation>
+        </div>
       </Band>
 
-      {/* ===== Differences ===== */}
+      {/* ===== Comparing waterfalls and price ===== */}
       <Band>
-        <SectionHead title="Curation over chaining." />
-        <DifferenceCards cards={differences} />
+        <SectionHead
+          align="start"
+          boxed
+          title="Comparing waterfalls and price."
+        />
+        <Versus
+          them="FullEnrich"
+          label="pipe0's waterfalls and prices compared with FullEnrich's"
+          shows="pipe0 drawn as three steps in the open, with the last one moved to the top. FullEnrich drawn as a closed box: a request goes in and an answer comes out."
+          seconds={4}
+          art={{ pipe0: OpenSteps, them: ClosedBox }}
+          legend="FullEnrich's prices are from its Pro plans, November 2026."
+          rows={waterfalls}
+        />
       </Band>
 
       {/* ===== Honest verdict ===== */}
       <Band>
-        <SectionHead
-          title="Where FullEnrich is ahead."
-          lede="FullEnrich keeps the job small on purpose, and it does phone numbers particularly well."
-        />
-        <TheirEdgePanel
-          competitor="FullEnrich"
-          points={[
-            "Mobile-first phone enrichment with US and Canada ownership validation",
-            "Triple email verification with a claimed bounce rate under 1%",
-            "A $29/mo entry point and 50 free leads to test",
-            "A simple product a rep learns in minutes",
-          ]}
-          pickThem="You only need emails and mobile numbers for outreach lists, and you want the smallest tool that does it."
-          pickUs="You want waterfalls plus the sheet, the API, and the agents on one engine, more than contact data, and billing that only charges when a provider delivers."
-        />
-      </Band>
-
-      {/* ===== Video ===== */}
-      <Band>
-        <SectionHead title="More material." />
-        <CompareVideos videos={videos} />
+        <SectionHead align="start" title="Where FullEnrich is ahead." />
+        <Ahead them="FullEnrich" features={ahead} />
       </Band>
 
       {/* ===== Questions ===== */}
       <Band>
         <SectionHead title="Common questions." />
-        <LandingFaq items={faqs} />
-        <RelatedLinks
-          links={[
-            {
-              label: "Best waterfall enrichment tools",
-              href: "/blog/best-waterfall-enrichment-tools",
-            },
-            {
-              label: "What is waterfall enrichment?",
-              href: "/blog/what-is-waterfall-enrichment",
-            },
-            { label: "pipe0 vs Clay", href: "/compare/pipe0-vs-clay" },
-          ]}
-        />
+        <Questions items={faqs} />
       </Band>
 
       <CloseBand
         title="Waterfalls, and the rest of the job."
         lede="The first 20 credits are on us. No credit card required."
       />
+
+      <Sources items={sources} checked="November 2026" />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import { motion, useTransform, type MotionValue } from "motion/react";
 import { useId, useRef, type ReactNode } from "react";
 import {
+  caption,
   clamp01,
   ease,
   easeOut,
@@ -11,6 +12,7 @@ import {
   INK,
   LINE,
   Mark,
+  Named,
   Pin,
   pinned,
   Plate,
@@ -22,6 +24,7 @@ import {
   type Tool,
 } from "@/components/features/compare/blueprint";
 import { type } from "@/components/grid";
+import { cn } from "@/lib/utils";
 
 /**
  * A limitation, set like a page of an article: the words on the left half,
@@ -42,15 +45,22 @@ import { type } from "@/components/grid";
 export function Limitation({
   n,
   title,
+  them,
   seconds,
-  figure,
+  figure: Figure,
+  shows,
   children,
 }: {
   n: number;
   title: string;
+  /** The tool pipe0 is compared with. */
+  them: Tool;
   /** How long the figure takes to play. */
   seconds: number;
-  figure: (progress: MotionValue<number>) => ReactNode;
+  figure: (props: Shown) => ReactNode;
+  /** What the figure shows and what it stands for, in a sentence or two.
+   *  Read by screen readers and crawlers in place of the drawing. */
+  shows: string;
   /** The passage: what the other tool does, then what pipe0 does. */
   children: ReactNode;
 }) {
@@ -61,29 +71,38 @@ export function Limitation({
     <section className="lg:grid lg:grid-cols-2">
       <div className="px-6 pb-10 pt-12 sm:px-10 lg:px-12 lg:py-16">
         <h3 className={type.heading}>
-          <span className="text-[var(--mark-text)]">{n}.</span> {title}
+          {n}. {title}
         </h3>
-        <div className="mt-6 max-w-[50ch] space-y-5 text-[16px] leading-[1.65] text-foreground/75 sm:text-[17px]">
+        <div className={cn("mt-6 max-w-[52ch] space-y-5", type.body)}>
           {children}
         </div>
       </div>
       {/* The sheet is at least as tall as its figure, and as tall as the
           words beside it when they run longer; the grid goes on under the
           figure either way. */}
-      <figure ref={sheet} aria-hidden className="relative">
+      <figure ref={sheet} className="relative">
+        <figcaption className={caption}>{shows}</figcaption>
         <div style={{ aspectRatio: `${W} / ${H}` }} />
-        {figure(progress)}
+        <Figure progress={progress} them={them} />
       </figure>
     </section>
   );
 }
 
-/** One side of a passage, opened with the tool's mark, not its name. */
+/** What every figure is given: the clock of its one run, and the tool
+ *  that stands beside pipe0 in it. */
+export type Shown = { progress: MotionValue<number>; them: Tool };
+
+/** One side of a passage, opened with the tool's mark in place of its
+ *  name. */
 export function Said({ by, children }: { by: Tool; children: ReactNode }) {
   return (
     <div className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3.5">
-      <Mark tool={by} className="mt-[3px] size-6" />
-      <p>{children}</p>
+      <Mark tool={by} className="mt-px size-6" />
+      <p>
+        <Named tool={by} colon />
+        {children}
+      </p>
     </div>
   );
 }
@@ -99,7 +118,7 @@ const FACE = "#5a1a0e";
  * origin. The rays turn as it travels; the face stays upright, and goes
  * dizzy when it has been at it too long.
  */
-function Spark({
+export function Spark({
   r,
   spin,
   dizzy,
@@ -225,7 +244,7 @@ const course = (() => {
   return { d: `M${points.map((p) => p.join(" ")).join("L")}`, at, total };
 })();
 
-export function Loop({ progress }: { progress: MotionValue<number> }) {
+export function Loop({ progress, them }: Shown) {
   // It sets off briskly and tires.
   const covered = (p: number) => 1 - (1 - span(p, 0.03, 0.97)) ** 1.5;
   const x = useTransform(progress, (p) => course.at(covered(p))[0]);
@@ -238,7 +257,7 @@ export function Loop({ progress }: { progress: MotionValue<number> }) {
   const dizzy = useTransform(progress, (p) => ease(span(covered(p), 0.5, 0.7)));
 
   return (
-    <Plate over={<Corner tool="Clay" />}>
+    <Plate over={<Corner tool={them} />}>
       <rect
         x={BOX.x}
         y={BOX.y}
@@ -323,7 +342,7 @@ function Ball({
   );
 }
 
-export function Weight({ progress }: { progress: MotionValue<number> }) {
+export function Weight({ progress, them }: Shown) {
   const [upper, lower] = ROLL.floors;
   const heavy = useTransform(
     progress,
@@ -341,7 +360,7 @@ export function Weight({ progress }: { progress: MotionValue<number> }) {
       over={
         <>
           <Pin x={2.5} y={upper - ROLL.r}>
-            <Mark tool="Clay" className={pinned} />
+            <Mark tool={them} className={pinned} />
           </Pin>
           <Pin x={2.5} y={lower - ROLL.r}>
             <Mark tool="pipe0" className={pinned} />
@@ -392,7 +411,7 @@ function useDrop(progress: MotionValue<number>, at: number) {
   };
 }
 
-export function Vessels({ progress }: { progress: MotionValue<number> }) {
+export function Vessels({ progress, them }: Shown) {
   const id = useId();
   const [a, b] = VESSEL.left;
   // Each block falls into place from above the rim.
@@ -418,7 +437,7 @@ export function Vessels({ progress }: { progress: MotionValue<number> }) {
       over={
         <>
           <Pin x={a + VESSEL.width / 2} y={VESSEL.bottom + 1.7}>
-            <Mark tool="Clay" className={pinned} />
+            <Mark tool={them} className={pinned} />
           </Pin>
           <Pin x={b + VESSEL.width / 2} y={VESSEL.bottom + 1.7}>
             <Mark tool="pipe0" className={pinned} />
@@ -521,7 +540,7 @@ const tokens = `M${FROM.join(" ")}H${END}`;
 const credit = `M${FROM.join(" ")}L${END} 6.1`;
 const overpaid = `M${FROM.join(" ")}L${END} 6.1V13.7C14.5 13.2 8.6 11.2 ${FROM.join(" ")}Z`;
 
-export function Curves({ progress }: { progress: MotionValue<number> }) {
+export function Curves({ progress, them }: Shown) {
   const id = useId();
   const drawData = useAppear(progress, 0.04, 0.3);
   const drawTokens = useAppear(progress, 0.3, 0.46);
@@ -553,7 +572,7 @@ export function Curves({ progress }: { progress: MotionValue<number> }) {
             contact data
           </Pin>
           <Pin x={END + 1.9} y={6.1} style={{ opacity: theirs }}>
-            <Mark tool="Clay" className={pinned} />
+            <Mark tool={them} className={pinned} />
           </Pin>
           <Pin x={END + 1.9} y={13.7} style={{ opacity: named }}>
             <Mark tool="pipe0" className={pinned} />
@@ -619,7 +638,7 @@ const MORE = [
   { cx: 11.5, cy: 13.5, r: 3 },
 ];
 
-export function Cover({ progress }: { progress: MotionValue<number> }) {
+export function Cover({ progress, them }: Shown) {
   const id = useId();
   const one = useAppear(progress, 0.05, 0.2);
   const found = useAppear(progress, 0.18, 0.3);
@@ -635,7 +654,7 @@ export function Cover({ progress }: { progress: MotionValue<number> }) {
       over={
         <>
           <Pin x={6.3} y={6.2} style={{ opacity: one }}>
-            <Mark tool="Clay" className={pinned} />
+            <Mark tool={them} className={pinned} />
           </Pin>
           <Pin x={22} y={10.5} style={{ opacity: ours }}>
             <Mark tool="pipe0" className={pinned} />
@@ -755,12 +774,15 @@ function Dot({
   gap,
   from,
   to,
+  wrong,
 }: {
   progress: MotionValue<number>;
   stack: Stack;
   gap: number;
   from: number;
   to: number;
+  /** It is caught, but by an answer that is not the right one. */
+  wrong?: boolean;
 }) {
   const start = SIEVE.top - 1.3;
   const caught = stack.lines.findIndex((open) => !open.includes(gap));
@@ -778,6 +800,9 @@ function Dot({
   const lost = useTransform(progress, (p) =>
     caught < 0 ? span(p, to - 0.03, to + 0.02) : 0,
   );
+  const mistaken = useTransform(progress, (p) =>
+    wrong ? span(p, to, to + 0.05) : 0,
+  );
 
   return (
     <motion.g style={{ y, opacity: there }}>
@@ -792,17 +817,34 @@ function Dot({
         strokeWidth={LINE}
         style={{ opacity: lost }}
       />
+      {/* Found, and wrong: it ends crossed out. */}
+      <motion.g style={{ opacity: mistaken }}>
+        <circle
+          cx={cx}
+          cy={start}
+          r={DOT}
+          fill="#fff"
+          stroke={GREY}
+          strokeWidth={LINE}
+        />
+        <path
+          d={`M${cx - 0.36} ${start - 0.36}l0.72 0.72m0 -0.72l-0.72 0.72`}
+          stroke={INK}
+          strokeWidth={LINE}
+          strokeLinecap="round"
+        />
+      </motion.g>
     </motion.g>
   );
 }
 
-export function Sieves({ progress }: { progress: MotionValue<number> }) {
+export function Sieves({ progress, them }: Shown) {
   return (
     <Plate
       over={
         <>
           <Pin x={LONG.x + SIEVE.width / 2} y={1.5}>
-            <Mark tool="Clay" className={pinned} />
+            <Mark tool={them} className={pinned} />
           </Pin>
           <Pin x={SHORT.x + SIEVE.width / 2} y={1.5}>
             <Mark tool="pipe0" className={pinned} />
@@ -818,6 +860,51 @@ export function Sieves({ progress }: { progress: MotionValue<number> }) {
       <Dot progress={progress} stack={SHORT} gap={0} from={0.56} to={0.62} />
       <Dot progress={progress} stack={SHORT} gap={1} from={0.64} to={0.74} />
       <Dot progress={progress} stack={SHORT} gap={2} from={0.76} to={0.9} />
+    </Plate>
+  );
+}
+
+/* ---- The first answer wins ------------------------------------------- */
+
+/* The same four providers twice. A waterfall stops at the first answer,
+   so the order decides what you get. On one side the provider that always
+   answers stands first: nothing gets past it, right or wrong. On the
+   other it stands last, behind three that say nothing when they do not
+   know. */
+const EAGER: Stack = { x: 3, step: 4, lines: [[], [1, 2], [0, 2], [0, 1]] };
+const CAREFUL: Stack = { x: 16, step: 4, lines: [[1, 2], [0, 2], [0, 1], []] };
+const eager = drawn(EAGER);
+const careful = drawn(CAREFUL);
+
+export function FirstAnswer({ progress, them }: Shown) {
+  return (
+    <Plate
+      over={
+        <>
+          <Pin x={EAGER.x + SIEVE.width / 2} y={1.5}>
+            <Mark tool={them} className={pinned} />
+          </Pin>
+          <Pin x={CAREFUL.x + SIEVE.width / 2} y={1.5}>
+            <Mark tool="pipe0" className={pinned} />
+          </Pin>
+        </>
+      }
+    >
+      <path d={eager} stroke={GREY} strokeWidth={LINE * 1.6} />
+      <path d={careful} stroke={INDIGO} strokeWidth={LINE * 2.2} />
+      <Dot progress={progress} stack={EAGER} gap={0} from={0.04} to={0.1} />
+      <Dot
+        progress={progress}
+        stack={EAGER}
+        gap={1}
+        from={0.14}
+        to={0.2}
+        wrong
+      />
+      <Dot progress={progress} stack={EAGER} gap={2} from={0.24} to={0.3} />
+      <Dot progress={progress} stack={CAREFUL} gap={0} from={0.52} to={0.58} />
+      <Dot progress={progress} stack={CAREFUL} gap={1} from={0.62} to={0.72} />
+      <Dot progress={progress} stack={CAREFUL} gap={2} from={0.76} to={0.9} />
     </Plate>
   );
 }

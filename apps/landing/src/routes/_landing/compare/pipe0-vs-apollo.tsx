@@ -1,29 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  CompareTabs,
-  type CompareGroup,
-} from "@/components/features/compare/compare-tabs";
+  Ahead,
+  Handset,
+  Lens,
+  Letters,
+  type AheadFeature,
+} from "@/components/features/compare/ahead";
 import {
-  CompareVideos,
-  type CompareVideo,
-} from "@/components/features/compare/compare-videos";
+  Cover,
+  Limitation,
+  Loop,
+  Said,
+} from "@/components/features/compare/agent-stages";
 import {
-  DifferenceCards,
-  type DifferenceCard,
-} from "@/components/features/compare/difference-cards";
-import { RelatedLinks } from "@/components/features/compare/related-links";
-import { TheirEdgePanel } from "@/components/features/compare/their-edge-panel";
+  Docked,
+  Stations,
+  StepByStep,
+} from "@/components/features/compare/figures";
+import { Questions } from "@/components/features/compare/questions";
+import { Sources } from "@/components/features/compare/sources";
+import {
+  Engine,
+  ManySources,
+  OneSource,
+  Remote,
+  Versus,
+  type VersusRow,
+} from "@/components/features/compare/versus";
+import { Friends } from "@/components/features/compare/versus-friends";
 import { Band, SectionHead } from "@/components/grid";
-import { LandingFaq, type Faq } from "@/components/landing/landing-faq";
+import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
-import {
-  breadcrumbJsonLd,
-  faqJsonLd,
-  jsonLd,
-  videoJsonLd,
-} from "@/components/seo/json-ld";
-import { seo } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
+import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
  * Comparison page: pipe0 vs Apollo.
@@ -38,117 +48,93 @@ const path = "/compare/pipe0-vs-apollo";
 /** The whole <title>, written for search results; both brand names. */
 const title = "pipe0 vs Apollo.io: Data Enrichment & GTM Automation Compared";
 const description =
-  "Compare pipe0 and Apollo.io: an agentic GTM workspace with 50+ provider waterfalls vs an outreach platform with one owned database. Tables, APIs, MCP, and pricing.";
+  "Compare pipe0 and Apollo.io: many benchmarked data providers behind one sheet, API and MCP server vs a contact database with a built-in sequencer. Data sources, waterfalls, API and MCP access.";
 
-/* ---- Side by side ---------------------------------------------------- */
+/* ---- Where Apollo is ahead ------------------------------------------- */
 
-const table: CompareGroup[] = [
+/* What Apollo has and pipe0 does not have yet. An icon, a name and one
+   line, a dozen words at most. */
+const ahead: AheadFeature[] = [
   {
-    label: "Platform",
-    rows: [
-      {
-        feature: "Data sources",
-        pipe0: { v: "text", text: "50+ providers and waterfalls" },
-        competitor: { v: "text", text: "Apollo's own database" },
-      },
-      {
-        feature: "Spreadsheet enrichment UI",
-        pipe0: { v: "yes", note: "Sheets, up to 2M rows" },
-        competitor: { v: "no", note: "list views, not an enrichment table" },
-      },
-      {
-        feature: "Public API",
-        pipe0: { v: "yes", note: "pipes, searches, and actions" },
-        competitor: { v: "yes", note: "Apollo data, rate-limited by plan" },
-      },
-      {
-        feature: "AI agents over MCP",
-        pipe0: { v: "yes", note: "100+ enrichments and searches for agents" },
-        competitor: { v: "no" },
-      },
-    ],
+    name: "Sequences",
+    what: "Multichannel outreach cadences, sent from the same tool.",
+    icon: <Letters />,
   },
   {
-    label: "Automation",
-    rows: [
-      {
-        feature: "Automation scope",
-        pipe0: {
-          v: "text",
-          text: "CRM enrichment, lead routing, signal engines, scheduled reports",
-        },
-        competitor: { v: "text", text: "Sequences and outreach workflows" },
-      },
-      {
-        feature: "Email sequences and dialer",
-        pipe0: {
-          v: "no",
-          note: "pipes hand off to lemlist, Amplemarket, Gmail",
-        },
-        competitor: { v: "yes", note: "built in" },
-      },
-      {
-        feature: "Point-in-time recovery",
-        pipe0: { v: "yes" },
-        competitor: { v: "no" },
-      },
-    ],
+    name: "Dialer",
+    what: "Calls with recording and AI transcripts inside the product.",
+    icon: <Handset />,
   },
   {
-    label: "Pricing",
-    rows: [
-      {
-        feature: "Pricing model",
-        pipe0: {
-          v: "text",
-          text: "Usage-based credits, from $49/mo, no seats",
-        },
-        competitor: { v: "text", text: "Per seat, credits on top" },
-      },
-      {
-        feature: "Free tier",
-        pipe0: { v: "yes", note: "20 credits, no card" },
-        competitor: { v: "yes", note: "generous free seat" },
-      },
-    ],
+    name: "Free people search",
+    what: "Searching its own 240M+ contacts costs no credits.",
+    icon: <Lens />,
   },
 ];
 
-/* ---- Differences ----------------------------------------------------- */
+/* ---- Like for like --------------------------------------------------- */
 
-const differences: DifferenceCard[] = [
+/* Compared row by row. One line of text per side and nothing under it. */
+const data: VersusRow[] = [
   {
-    title: "Waterfalls beat any single source",
-    body: "Apollo's coverage is Apollo's database. A pipe0 waterfall tries several providers per lookup and stops at the first hit, so coverage compounds where single databases thin out: Europe, niche titles, small companies. You pay for the provider that delivered.",
-    link: { label: "Browse the pipe catalog", href: "/docs/pipe-catalog" },
+    topic: "Sources",
+    pipe0: "Many benchmarked providers, with billions of profiles.",
+    them: "Its own database of 240M+ contacts.",
   },
   {
-    title: "Every GTM workflow, not a few",
-    body: "Enrich your CRM on a schedule, route leads round-robin, watch for signups and fire alerts, deliver a report every Monday. The jobs teams otherwise split across reverse-ETL tools like Hightouch or Polytomic, CRM enrichment add-ons, and separate data vendors run in one place.",
-    link: { label: "Schedule runs", href: "/docs/sheets/schedules" },
+    topic: "Waterfalls",
+    pipe0: "You choose the providers and their order.",
+    them: "Apollo is always first. An admin orders up to 20 other sources behind it.",
   },
   {
-    title: "Agents and humans, one workspace",
-    body: "An agent builds the workflow over MCP; you open the same sheet and watch cells fill. Take over anytime: every agent action lands in the shared history with undo, so handing work between chat and table costs nothing.",
-    link: { label: "Work with AI agents", href: "/docs/sheets/ai-agents" },
+    topic: "Search",
+    pipe0: "A catalog of searches across providers.",
+    them: "Search one database.",
   },
   {
-    title: "An enrichment table, not a list view",
-    body: "pipe0 Sheets holds up to 2 million rows where columns run pipes, with cell-level statuses and point-in-time recovery. Apollo's lists filter its database; they are not a workspace for composing enrichment.",
-    link: { label: "Read the Sheets docs", href: "/docs/sheets" },
+    topic: "Sending",
+    pipe0: "Hands leads to lemlist, Instantly, Amplemarket, or Nooks.",
+    them: "Built in: sequences and a dialer.",
   },
 ];
 
-/* ---- Video ----------------------------------------------------------- */
-
-const videos: CompareVideo[] = [
+const access: VersusRow[] = [
   {
-    youtubeId: "zFNhJiC2laQ",
-    title: "Clay.com vs pipe0: The Data Enrichment Frontier Has Moved",
-    description:
-      "A seven minute walkthrough of pipe0 next to Clay, the table tool most teams shortlist alongside Apollo. Useful for seeing what an agentic workspace looks like in practice.",
-    uploadDate: "2026-09-21",
-    duration: "PT7M17S",
+    topic: "API",
+    pipe0:
+      "A full stateless enrichment API that you can build your product or workflow on.",
+    them: "Search and enrichment on Apollo's data, plus access to the contacts, deals, and sequences in an Apollo account.",
+  },
+  {
+    topic: "MCP server",
+    pipe0: "Build complex workflows right in the agent without opening pipe0.",
+    them: "Searches, enriches, builds sequences, and edits CRM records in Apollo.",
+  },
+];
+
+/* ---- Sources ---------------------------------------------------------- */
+
+/* Apollo's own pages that its side of the page is taken from. */
+const sources = [
+  {
+    label: "Apollo pricing",
+    href: "https://www.apollo.io/pricing",
+  },
+  {
+    label: "Apollo data overview",
+    href: "https://knowledge.apollo.io/hc/en-us/articles/45824429846669-Apollo-Data-Overview",
+  },
+  {
+    label: "Apollo waterfall enrichment",
+    href: "https://knowledge.apollo.io/hc/en-us/articles/34071089002509-Waterfall-Enrichment-Overview",
+  },
+  {
+    label: "Apollo API rate limits",
+    href: "https://docs.apollo.io/reference/rate-limits",
+  },
+  {
+    label: "Apollo MCP docs",
+    href: "https://docs.apollo.io/docs/apollo-mcp",
   },
 ];
 
@@ -158,19 +144,19 @@ const videos: CompareVideo[] = [
 const faqs: Faq[] = [
   {
     q: "Is pipe0 an Apollo alternative?",
-    a: "For data enrichment and GTM automation, yes. pipe0 replaces Apollo's enrichment with waterfalls across 50+ providers and runs workflows Apollo does not cover, like CRM enrichment and lead routing. For sequencing and dialing it is not: pipe0 hands enriched lists to outreach tools rather than sending email itself.",
+    a: "For data, yes. pipe0 covers contact and company enrichment and search across many providers, as a sheet, an API, and an MCP server. It is not a sequencer or a dialer. For sending, it hands leads to the tool you already use.",
   },
   {
     q: "Does Apollo have an API?",
-    a: "Yes. Apollo offers a REST API for its own database, rate-limited by plan. The difference is scope: pipe0's API queries 50+ providers in waterfalls instead of one database, and bills only on returned results.",
+    a: "Yes. Apollo's API searches and enriches against its own database and gives access to the contacts, deals, and sequences in an Apollo account. Bulk enrichment takes up to 10 records per call.",
+  },
+  {
+    q: "Does Apollo have an MCP server?",
+    a: "Yes. Apollo runs a hosted MCP server on every plan, including the free one. An agent can search, enrich, build sequences, and edit CRM records through it.",
   },
   {
     q: "Can I use Apollo and pipe0 together?",
-    a: "Yes, and teams do. A common setup keeps Apollo for sequencing while pipe0 enriches and routes the lists first, so emails and phone numbers come from waterfalls instead of a single source.",
-  },
-  {
-    q: "Can pipe0 replace reverse-ETL tools like Hightouch or Polytomic?",
-    a: "For enrichment-driven CRM sync it can: scheduled sheets enrich records and write them back to HubSpot, Salesforce, or Attio without a separate sync tool. It is not a general-purpose warehouse sync platform; Postgres and Databricks connect as sources today.",
+    a: "Yes. Keep Apollo for sequences and calls, and run enrichment in pipe0, where you choose the providers. pipe0 can also hand leads to lemlist, Instantly, Amplemarket, or Nooks.",
   },
 ];
 
@@ -178,8 +164,19 @@ export const Route = createFileRoute("/_landing/compare/pipe0-vs-apollo")({
   head: () => ({
     ...seo({ title, documentTitle: title, description, path }),
     scripts: [
+      // Says in data what the title says in words: a page about two tools.
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        description,
+        url: absoluteUrl(path),
+        about: [
+          { "@type": "Thing", name: "pipe0", url: absoluteUrl("/") },
+          { "@type": "Thing", name: "Apollo", url: "https://www.apollo.io" },
+        ],
+      }),
       jsonLd(faqJsonLd(faqs)),
-      ...videos.map((video) => jsonLd(videoJsonLd(video))),
       jsonLd(
         breadcrumbJsonLd([
           { name: "pipe0", url: "/" },
@@ -195,72 +192,176 @@ function ApolloPage() {
   return (
     <>
       <PageHero
-        title="pipe0 vs Apollo."
-        lede="Apollo is an outreach platform: one owned database with automation built around sequencing. pipe0 is an agentic workspace for the entire GTM motion, where CRM enrichment, lead routing, and signal engines run as scheduled workflows that agents and humans operate on the same tables."
+        art={<Friends them="Apollo" />}
+        wide
+        title="Comparing pipe0 and Apollo."
+        lede="Apollo is a contact database with a sequencer on top. pipe0 is an orchestrator: many providers and tools, feeding the sequencer you already run. If you only need one of those two halves, the difference matters."
       />
 
-      {/* ===== Comparison, tabbed ===== */}
+      {/* ===== Limitations ===== */}
       <Band>
-        <SectionHead title="Side by side." />
-        <CompareTabs
-          competitor="Apollo"
-          groups={table}
-          footnote="Verified July 2026 against Apollo's public docs and pricing page."
+        <SectionHead
+          align="start"
+          boxed
+          title="Five limitations and how we addressed them."
+        />
+        {/* Set like an article: each limitation is a passage on the left
+            half and a figure on the right half, on blueprint paper. Every
+            passage says what Apollo does and then what pipe0 does, each
+            under its mark. */}
+        <div className="border-t border-[var(--rule)]">
+          <Limitation
+            n={1}
+            them="Apollo"
+            title="Search comes from one database"
+            seconds={5}
+            figure={Cover}
+            shows="A square stands for everyone you are looking for. One circle, Apollo's own database, covers part of it. Three more circles, datasets from pipe0's search catalog, cover the rest."
+          >
+            <Said by="Apollo">
+              Every search runs on Apollo&apos;s own database. Searching it is
+              free, which is great (ours is not). It also means whoever that
+              database misses stays missing. Apollo&apos;s own data also comes
+              first in every enrichment waterfall.
+            </Said>
+            <Said by="pipe0">
+              You get a catalog of searches from providers like Amplemarket,
+              Crustdata, and Exa. We keep adding more, and no provider is fixed
+              in first place.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={2}
+            them="Apollo"
+            title="The sequencer and the data come as one"
+            seconds={5}
+            figure={Docked}
+            shows="Above, a dataset and a sequencer joined into one piece: Apollo. Below, pipe0's data left open, with three different sequencers plugged into it."
+          >
+            <Said by="Apollo">
+              Apollo is a sequencer and a dialer with a database attached.
+              Choose it for one and you have chosen the other, and every seat
+              pays for both.
+            </Said>
+            <Said by="pipe0">
+              pipe0 is a data and orchestration layer. Build lead lists from
+              trusted providers and forward them to external sequencers and
+              dialers: lemlist, Instantly, Amplemarket, or Nooks.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={3}
+            them="Apollo"
+            title="Automation comes as fixed features"
+            seconds={6}
+            figure={StepByStep}
+            shows="On Apollo's side, three separate boxes, each with a request running through it from start to finish: a feature. On pipe0's side, one table that fills a column at a time, each step added after looking at the last."
+          >
+            <Said by="Apollo">
+              Apollo automates through fixed features: sequences, rule-based
+              workflows, AI research, and enrichment jobs. Its orchestration is
+              rudimentary.
+            </Said>
+            <Said by="pipe0">
+              Rich orchestration for every workflow. You add a step, add the
+              next one, then put the whole workflow on a schedule. Lead routing,
+              CRM enrichment, signal engines, webhooks, and more: it is one
+              flexible orchestration layer, not a list of features.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={4}
+            them="Apollo"
+            title="Working with AI can feel slow and brittle"
+            seconds={7}
+            figure={Loop}
+            shows="An agent bounces from wall to wall inside a closed box, crossing its own path again and again, and ends up dizzy close to where it started. It stands for the back and forth between an AI agent and work that lives in an Apollo account, outside the agent's context."
+          >
+            <Said by="Apollo">
+              Switching between sequences, lists, and enrichment can feel slow.
+              Agents have to read Apollo&apos;s workspace state before each
+              change, making agentic workflows slow.
+            </Said>
+            <Said by="pipe0">
+              The agent receives a sheet as a contract. The contract fits into
+              context, and every change is committed to it. No round trips.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={5}
+            them="Apollo"
+            title="An API for looking things up"
+            seconds={5}
+            figure={Stations}
+            shows="A record on a line. With Apollo it passes one station and has one more thing written on it. With pipe0 it passes three stations of three kinds and comes out with all of it."
+          >
+            <Said by="Apollo">
+              The API uses Apollo&apos;s data to search and enrich. Records are
+              managed via your Apollo workspace. Bulk enrichment takes 10
+              records a call, and general endpoints stop at 2,000 calls a day on
+              Basic and Professional.
+            </Said>
+            <Said by="pipe0">
+              Every operation is a stateless call: contact data, company news,
+              firmographics, formulas, classification. Chain them and you have a
+              workflow, and something to build a product on.
+            </Said>
+          </Limitation>
+        </div>
+      </Band>
+
+      {/* ===== Comparing data ===== */}
+      <Band>
+        <SectionHead align="start" boxed title="Comparing data." />
+        <Versus
+          them="Apollo"
+          label="pipe0's data compared with Apollo's"
+          shows="pipe0 drawn as four overlapping datasets. Apollo drawn as one."
+          seconds={4}
+          art={{ pipe0: ManySources, them: OneSource }}
+          rows={data}
         />
       </Band>
 
-      {/* ===== Differences ===== */}
+      {/* ===== Comparing API and MCP server ===== */}
       <Band>
-        <SectionHead title="An outreach tool or a GTM workspace." />
-        <DifferenceCards cards={differences} />
+        <SectionHead
+          align="start"
+          boxed
+          title="Comparing API and MCP server."
+        />
+        <Versus
+          them="Apollo"
+          label="The API and MCP server of pipe0 compared with Apollo's"
+          shows="pipe0 drawn as an engine: a record goes in on one side and comes out enriched on the other. Apollo drawn as a remote control: a signal changes a record in an account that stays where it is."
+          seconds={4.5}
+          art={{ pipe0: Engine, them: Remote }}
+          rows={access}
+        />
       </Band>
 
       {/* ===== Honest verdict ===== */}
       <Band>
-        <SectionHead
-          title="Where Apollo is ahead."
-          lede="Apollo bundles more of the outreach funnel than pipe0 does, and its self-serve database is the largest in the category."
-        />
-        <TheirEdgePanel
-          competitor="Apollo"
-          points={[
-            "Sequences, a dialer, and meeting booking in the same product",
-            "A genuinely useful free plan for small teams",
-          ]}
-          pickThem="You want one per-seat tool and a single-provider database."
-          pickUs="You want the whole GTM data motion automated: CRM enrichment, routing, and signals running on schedules, coverage from waterfalls instead of one database, and agents doing the work over MCP."
-        />
-      </Band>
-
-      {/* ===== Video ===== */}
-      <Band>
-        <SectionHead title="More material." />
-        <CompareVideos videos={videos} />
+        <SectionHead align="start" title="Where Apollo is ahead." />
+        <Ahead them="Apollo" features={ahead} />
       </Band>
 
       {/* ===== Questions ===== */}
       <Band>
         <SectionHead title="Common questions." />
-        <LandingFaq items={faqs} />
-        <RelatedLinks
-          links={[
-            { label: "pipe0 vs Clay", href: "/compare/pipe0-vs-clay" },
-            {
-              label: "Best MCP servers for GTM",
-              href: "/blog/best-mcp-servers-gtm",
-            },
-            {
-              label: "ZoomInfo alternatives",
-              href: "/blog/zoominfo-alternatives",
-            },
-          ]}
-        />
+        <Questions items={faqs} />
       </Band>
 
       <CloseBand
         title="Automate the whole motion."
         lede="The first 20 credits are on us. No credit card required."
       />
+
+      <Sources items={sources} checked="November 2026" />
     </>
   );
 }

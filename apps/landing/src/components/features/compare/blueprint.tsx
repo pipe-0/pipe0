@@ -8,8 +8,16 @@ import {
   type AnimationPlaybackControls,
   type MotionValue,
 } from "motion/react";
-import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import {
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type ReactNode,
+  type Ref,
+  type RefObject,
+} from "react";
 import { Image } from "@/components/image";
+import { comparePages, type Competitor } from "@/lib/compare/pages";
 import { cn } from "@/lib/utils";
 
 /**
@@ -20,30 +28,50 @@ import { cn } from "@/lib/utils";
  * A figure is drawn on the paper's own grid, in cells, so a shape's edge is
  * a grid line and its size can be read off the paper. It is made of
  * circles, squares and lines, in ink, with indigo for pipe0.
+ *
+ * A drawing says nothing to a screen reader or a crawler, so every figure
+ * that makes a point carries it in words too, as a caption only they read
+ * (`caption`); the drawing itself is hidden from them.
  */
 
 /* ---- The marks ------------------------------------------------------- */
 
+export type Tool = "pipe0" | Competitor;
+
 const marks = {
-  Clay: "/media/website/logos/replaced-clay.png",
   // The app icon: the same mark as the header's, drawn heavier, so it
   // still reads at the size of a letter.
   pipe0: "/icon.png",
-} as const;
-export type Tool = keyof typeof marks;
+  ...Object.fromEntries(
+    comparePages.map((page) => [page.competitor, page.logo]),
+  ),
+} as Record<Tool, string>;
 
-/** A tool's mark, standing in for its name. */
+/**
+ * A tool's mark, standing in for its name on screen. It has no alt text of
+ * its own: where the name matters, write it beside the mark with `Named`,
+ * so it is real text for a screen reader and for a crawler that drops
+ * images.
+ */
 export function Mark({ tool, className }: { tool: Tool; className?: string }) {
   return (
     <Image
       src={marks[tool]}
-      alt={tool}
+      alt=""
       width={64}
       height={64}
-      className={cn("object-contain", className)}
+      className={cn("rounded-[3px] object-contain", className)}
     />
   );
 }
+
+/** A tool's name, for readers who do not see its mark. */
+export function Named({ tool, colon }: { tool: Tool; colon?: boolean }) {
+  return <span className="sr-only">{colon ? `${tool}: ` : tool}</span>;
+}
+
+/** What a figure shows, in words, for readers who do not see it. */
+export const caption = "sr-only";
 
 /* ---- The clock ------------------------------------------------------- */
 
@@ -124,13 +152,14 @@ export const INDIGO = "var(--primary)";
 export const LINE = 0.065;
 
 const ruled = new Map<string, { minor: string; major: string }>();
-function rules(width: number, height: number) {
-  const key = `${width} ${height}`;
+function rules(width: number, height: number, from: number) {
+  const key = `${width} ${height} ${from}`;
   let found = ruled.get(key);
   if (!found) {
     const draw = (every: (i: number) => boolean) => {
       let d = "";
-      for (let x = 0; x <= width; x++) if (every(x)) d += `M${x} 0V${height}`;
+      for (let x = from; x <= width; x++)
+        if (every(x)) d += `M${x} 0V${height}`;
       for (let y = 0; y <= height; y++) if (every(y)) d += `M0 ${y}H${width}`;
       return d;
     };
@@ -143,9 +172,19 @@ function rules(width: number, height: number) {
   return found;
 }
 
-/** The paper's grid for an SVG whose units are cells. */
-export function Grid({ width, height }: { width: number; height: number }) {
-  const { minor, major } = rules(width, height);
+/** The paper's grid for an SVG whose units are cells. `open` leaves out
+ *  the line on the left edge, for paper that joins something with a line
+ *  of its own there. */
+export function Grid({
+  width,
+  height,
+  open,
+}: {
+  width: number;
+  height: number;
+  open?: boolean;
+}) {
+  const { minor, major } = rules(width, height, open ? 1 : 0);
   return (
     <g shapeRendering="crispEdges" strokeWidth={0.0425}>
       <path d={minor} stroke="hsl(228 26% 93.5%)" />
@@ -172,6 +211,7 @@ export function Plate({
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="xMidYMin meet"
         fill="none"
+        aria-hidden
         className="absolute inset-0 size-full bg-[var(--well)]"
       >
         <Grid width={W} height={DEEP} />
@@ -179,6 +219,7 @@ export function Plate({
       </svg>
       {over && (
         <div
+          aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0"
           style={{ aspectRatio: `${W} / ${H}` }}
         >
@@ -186,6 +227,64 @@ export function Plate({
         </div>
       )}
     </>
+  );
+}
+
+/* ---- A strip --------------------------------------------------------- */
+
+/** A strip's height, in cells. A figure on one is ten cells by four and
+ *  stands two cells in and four down, between two of the stronger lines. */
+export const STRIP = 12;
+
+/**
+ * A strip of the same paper, at the same cell size as a full sheet: the
+ * band over a comparison's columns. From desktop up it is `cells` wide;
+ * below that it shows its first 28 cells, a full sheet's width, so a
+ * figure keeps its size against the grid on every screen.
+ *
+ * Its `caption` says in words what the drawing shows.
+ */
+export function Strip({
+  ref,
+  cells,
+  caption: shows,
+  className,
+  children,
+}: {
+  ref?: Ref<HTMLElement>;
+  cells: number;
+  caption: string;
+  className?: string;
+  /** The drawing, in cells, as SVG. */
+  children: ReactNode;
+}) {
+  const across = Math.max(cells, W);
+  return (
+    <figure
+      ref={ref}
+      className={cn(
+        "relative aspect-[var(--phone)] overflow-hidden bg-[var(--well)] lg:aspect-[var(--desk)]",
+        className,
+      )}
+      style={
+        {
+          "--phone": `${W} / ${STRIP}`,
+          "--desk": `${cells} / ${STRIP}`,
+        } as CSSProperties
+      }
+    >
+      <figcaption className={caption}>{shows}</figcaption>
+      <svg
+        viewBox={`0 0 ${across} ${STRIP}`}
+        preserveAspectRatio="xMinYMin slice"
+        fill="none"
+        aria-hidden
+        className="absolute inset-0 size-full"
+      >
+        <Grid width={across} height={STRIP} open />
+        {children}
+      </svg>
+    </figure>
   );
 }
 

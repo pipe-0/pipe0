@@ -11,9 +11,12 @@ import {
   Weight,
 } from "@/components/features/compare/agent-stages";
 import {
-  CompareVideos,
-  type CompareVideo,
-} from "@/components/features/compare/compare-videos";
+  Ahead,
+  Letters,
+  Packed,
+  People,
+  type AheadFeature,
+} from "@/components/features/compare/ahead";
 import { Questions } from "@/components/features/compare/questions";
 import { Sources } from "@/components/features/compare/sources";
 import {
@@ -25,18 +28,11 @@ import {
   type VersusRow,
 } from "@/components/features/compare/versus";
 import { VersusFriends } from "@/components/features/compare/versus-friends";
-import { Band, SectionHead, type } from "@/components/grid";
-import { Image } from "@/components/image";
+import { Band, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
-import {
-  breadcrumbJsonLd,
-  faqJsonLd,
-  jsonLd,
-  videoJsonLd,
-} from "@/components/seo/json-ld";
-import { seo } from "@/lib/seo";
-import { cn } from "@/lib/utils";
+import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
+import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
  * Comparison page: pipe0 vs Clay.
@@ -55,20 +51,23 @@ const description =
 
 /* ---- Where Clay is ahead -------------------------------------------- */
 
-/* What Clay has and pipe0 does not have yet. A name and one line, a dozen
-   words at most. */
-const ahead = [
+/* What Clay has and pipe0 does not have yet. An icon, a name and one line,
+   a dozen words at most. */
+const ahead: AheadFeature[] = [
   {
     name: "Functions",
     what: "Package enrichment steps into one reusable column that any table can call.",
+    icon: <Packed />,
   },
   {
     name: "Sequencer",
     what: "Send cold email sequences to the leads in a table.",
+    icon: <Letters />,
   },
   {
     name: "Audiences",
     what: "Keep one profile per contact, segment it, and sync it to ads.",
+    icon: <People />,
   },
 ];
 
@@ -79,45 +78,37 @@ const ahead = [
 const sheets: VersusRow[] = [
   {
     topic: "Scale",
-    pipe0: { value: "2 million rows" },
-    Clay: { value: "50,000 rows" },
+    pipe0: "2 million rows",
+    them: "50,000 rows",
   },
   {
     topic: "Schedules",
-    pipe0: { value: "Schedule any operation, simple or complex." },
-    Clay: { value: "A schedule can run the rows of a table." },
+    pipe0: "Schedule any operation, simple or complex.",
+    them: "A schedule can run the rows of a table.",
   },
   {
     topic: "Point-in-time recovery",
-    pipe0: { value: "Built in" },
-    Clay: { value: "Not available", quiet: true },
+    pipe0: "Built in",
+    them: { value: "Not available", quiet: true },
   },
   {
     topic: "Search, filter, sort",
-    pipe0: { value: "Included" },
-    Clay: { value: "Included" },
+    pipe0: "Included",
+    them: "Included",
   },
 ];
 
 const access: VersusRow[] = [
   {
     topic: "API",
-    pipe0: {
-      value:
-        "A full stateless enrichment API that you can build your product or workflow on.",
-    },
-    Clay: {
-      value:
-        "The API gives programmatic access to tables and workflows. It's designed to manipulate state.",
-    },
+    pipe0:
+      "A full stateless enrichment API that you can build your product or workflow on.",
+    them: "The API gives programmatic access to tables and workflows. It's designed to manipulate state.",
   },
   {
     topic: "MCP server",
-    pipe0: {
-      value:
-        "Build complex workflows right in the agent without opening pipe0.",
-    },
-    Clay: { value: "A remote control for tables and workflows." },
+    pipe0: "Build complex workflows right in the agent without opening pipe0.",
+    them: "A remote control for tables and workflows.",
   },
 ];
 
@@ -133,19 +124,6 @@ const sources = [
   {
     label: "Clay API and CLI guide",
     href: "https://university.clay.com/docs/clay-api-cli",
-  },
-];
-
-/* ---- Video ----------------------------------------------------------- */
-
-const videos: CompareVideo[] = [
-  {
-    youtubeId: "zFNhJiC2laQ",
-    title: "Clay.com vs pipe0: The Data Enrichment Frontier Has Moved",
-    description:
-      "A seven minute walkthrough of Clay and pipe0 on the same data enrichment work: where the two tables overlap and where they part ways.",
-    uploadDate: "2026-09-21",
-    duration: "PT7M17S",
   },
 ];
 
@@ -179,8 +157,19 @@ export const Route = createFileRoute("/_landing/compare/pipe0-vs-clay")({
   head: () => ({
     ...seo({ title, documentTitle: title, description, path }),
     scripts: [
+      // Says in data what the title says in words: a page about two tools.
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        description,
+        url: absoluteUrl(path),
+        about: [
+          { "@type": "Thing", name: "pipe0", url: absoluteUrl("/") },
+          { "@type": "Thing", name: "Clay", url: "https://www.clay.com" },
+        ],
+      }),
       jsonLd(faqJsonLd(faqs)),
-      ...videos.map((video) => jsonLd(videoJsonLd(video))),
       jsonLd(
         breadcrumbJsonLd([
           { name: "pipe0", url: "/" },
@@ -206,6 +195,7 @@ function ClayPage() {
       <Band>
         <SectionHead
           align="start"
+          boxed
           title="Six limitations and how we addressed them."
           lede=""
         />
@@ -217,29 +207,36 @@ function ClayPage() {
         <div className="border-t border-[var(--rule)]">
           <Limitation
             n={1}
+            them="Clay"
             title="Working with AI can feel slow and brittle"
             seconds={7}
-            figure={(progress) => <Loop progress={progress} />}
+            figure={Loop}
+            shows="An agent bounces from wall to wall inside a closed box, crossing its own path again and again, and ends up dizzy close to where it started. It stands for the back and forth between an AI agent and a Clay table."
           >
             <Said by="Clay">
-              The agent reads the table before each change. No teammate can edit the table while it thinks.
-              It applies a change and checks again. It fetches more context and... checks again. The constant back and forth slows agents down.
-              Eventually they get confused.
+              The agent reads the table before each change. No teammate can edit
+              the table while it thinks. It applies a change and checks again.
+              It fetches more context and... checks again. The constant back and
+              forth slows agents down. Eventually they get confused.
             </Said>
             <Said by="pipe0">
-              In pipe0, the agent receives a table as a contract. The contract fits into context. Every change is committed to the contract. No
+              In pipe0, the agent receives a table as a contract. The contract
+              fits into context. Every change is committed to the contract. No
               round trips. 30x faster agent loops.
             </Said>
           </Limitation>
 
           <Limitation
             n={2}
+            them="Clay"
             title="A question needs a table or a workflow"
             seconds={4.5}
-            figure={(progress) => <Weight progress={progress} />}
+            figure={Weight}
+            shows="Two balls get the same push. The Clay ball carries its state inside it, rolls two cells and settles back. The empty pipe0 ball rolls fifteen cells."
           >
             <Said by="Clay">
-              Every question creates a table or a workflow. A simple question turns into a multi-step construction.
+              Every question creates a table or a workflow. A simple question
+              turns into a multi-step construction.
             </Said>
             <Said by="pipe0">
               Nothing has to be built to get an answer. If all you want is an
@@ -250,49 +247,56 @@ function ClayPage() {
 
           <Limitation
             n={3}
+            them="Clay"
             title="Scaling past 50,000 rows"
             seconds={5}
-            figure={(progress) => <Vessels progress={progress} />}
+            figure={Vessels}
+            shows="Two vessels of the same size. Four heavy rows fill the Clay vessel and a fifth is left outside. The pipe0 vessel fills with hair-thin rows."
           >
             <Said by="Clay">
               Every row is a heavy, highly contextualized thing that is costly
               to write. That limits a table to around 50,000 rows.
             </Said>
             <Said by="pipe0">
-              A row is a simple database row, thin and nimble. A sheet grows
-              to millions of rows.
+              A row is a simple database row, thin and nimble. A sheet grows to
+              millions of rows.
             </Said>
           </Limitation>
 
           <Limitation
             n={4}
+            them="Clay"
             title="Pricing at scale"
             seconds={5.5}
-            figure={(progress) => <Curves progress={progress} />}
+            figure={Curves}
+            shows="A chart of price against volume. Contact data gets much cheaper as volume grows, AI tokens stay level, and Clay's one credit for both can only fall a little. The area between the credit and the contact data is what a buyer overpays for data at scale. pipe0 prices data on its own curve."
           >
             <Said by="Clay">
-              One credit pays for everything. You pay more and credits become cheaper.
-              But the real world does not work this way. Contact data gets far cheaper at
-              volume. AI tokens don&apos;t. A credit that buys both has to
-              stay priced for the one that never gets cheaper, so at scale
-              Clay has to overcharge for data or run in the red.
+              One credit pays for everything. You pay more and credits become
+              cheaper. But the real world does not work this way. Contact data
+              gets far cheaper at volume. AI tokens don&apos;t. A credit that
+              buys both has to stay priced for the one that never gets cheaper,
+              so at scale Clay has to overcharge for data or run in the red.
             </Said>
             <Said by="pipe0">
               We discount the operation, not the currency. Each lookup follows
-              its own volume curve, and AI is billed by the tokens a run uses. We&apos;re 6–12x cheaper.
+              its own volume curve, and AI is billed by the tokens a run uses.
+              We&apos;re 6–12x cheaper.
             </Said>
           </Limitation>
 
           <Limitation
             n={5}
+            them="Clay"
             title="Searching more than one provider"
             seconds={5}
-            figure={(progress) => <Cover progress={progress} />}
+            figure={Cover}
+            shows="A square stands for everyone a search is looking for. One circle, the single dataset behind Clay's standard search, covers part of it. Three more circles, datasets from pipe0's search catalog, cover the rest."
           >
             <Said by="Clay">
-              Standard search is free, which is great (ours is not). It also means every
-              list comes from one dataset, powered by one provider, and
-              whoever that provider misses stays missing.
+              Standard search is free, which is great (ours is not). It also
+              means every list comes from one dataset, powered by one provider,
+              and whoever that provider misses stays missing.
             </Said>
             <Said by="pipe0">
               You get a whole catalog of searches, from providers like
@@ -303,17 +307,21 @@ function ClayPage() {
 
           <Limitation
             n={6}
+            them="Clay"
             title="Great data quality is hard to reach with cheap providers"
             seconds={7}
-            figure={(progress) => <Sieves progress={progress} />}
+            figure={Sieves}
+            shows="A waterfall drawn as a stack of sieves, with three contacts dropped into each stack. Clay's fourteen sieves have nearly the same gaps, and one contact falls through all of them. pipe0's four sieves have different gaps and catch all three."
           >
             <Said by="Clay">
-              The default waterfalls for emails and mobile numbers each chain
-              14 providers, many of them on the cheaper side. The strategy is
+              The default waterfalls for emails and mobile numbers each chain 14
+              providers, many of them on the cheaper side. The strategy is
               breadth: what one misses, the next may find.
             </Said>
             <Said by="pipe0">
-              We found that the datasets of most cheap providers overlap {">"}99%. There is no benefit in chaining them. We bet on benchmarked premium providers at custom rates.
+              We found that the datasets of most cheap providers overlap by more
+              than 99%. There is no benefit in chaining them. We bet on
+              benchmarked premium providers at custom rates.
             </Said>
           </Limitation>
         </div>
@@ -321,63 +329,44 @@ function ClayPage() {
 
       {/* ===== Sheets and tables ===== */}
       <Band>
-        <SectionHead align="start" title="pipe0 sheets vs Clay tables." />
+        <SectionHead
+          align="start"
+          boxed
+          title="Comparing pipe0 sheets and Clay tables."
+        />
         <Versus
-          label="pipe0 sheets and Clay tables"
+          them="Clay"
+          label="pipe0 sheets compared with Clay tables"
+          shows="Drawn to scale, with one cell of the paper for 50,000 rows. A pipe0 sheet of 2 million rows fills forty cells. A Clay table of 50,000 rows fills one."
           seconds={4}
-          art={{ pipe0: SheetToScale, Clay: TableToScale }}
-          names={{ pipe0: "Sheets", Clay: "Tables" }}
-          caption="To scale: one cell is 50,000 rows."
+          art={{ pipe0: SheetToScale, them: TableToScale }}
+          names={{ pipe0: "Sheets", them: "Tables" }}
+          legend="To scale: one cell is 50,000 rows."
           rows={sheets}
         />
       </Band>
 
       {/* ===== API and MCP server ===== */}
       <Band>
-        <SectionHead align="start" title="The API and the MCP server." />
+        <SectionHead
+          align="start"
+          boxed
+          title="Comparing API and MCP server."
+        />
         <Versus
-          label="The API and MCP server of pipe0 and of Clay"
+          them="Clay"
+          label="The API and MCP server of pipe0 compared with Clay's"
+          shows="pipe0 drawn as an engine: a record goes in on one side and comes out enriched on the other. Clay drawn as a remote control: a signal fills a row in a table that stays where it is."
           seconds={4.5}
-          art={{ pipe0: Engine, Clay: Remote }}
+          art={{ pipe0: Engine, them: Remote }}
           rows={access}
         />
       </Band>
 
       {/* ===== Honest verdict ===== */}
       <Band>
-        <SectionHead
-          align="start"
-          title="Where Clay is ahead."
-          lede=""
-        />
-        <div className="grid gap-10 px-6 pb-14 sm:px-10 lg:grid-cols-12 lg:gap-x-16 lg:px-12 lg:pb-20">
-          <div className="lg:col-span-3">
-            <Image
-              src="/media/website/logos/replaced-clay.png"
-              alt="Clay"
-              width={128}
-              height={128}
-              className="size-16"
-            />
-            <p className={cn("mt-4 max-w-[24ch]", type.small)}>
-              Three things Clay has that pipe0 doesn&apos;t have yet.
-            </p>
-          </div>
-          <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-3 lg:col-span-9">
-            {ahead.map((feature) => (
-              <li key={feature.name}>
-                <h3 className={type.subheading}>{feature.name}</h3>
-                <p className={cn("mt-2", type.body)}>{feature.what}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Band>
-
-      {/* ===== Video ===== */}
-      <Band>
-        <SectionHead align="start" title="Watch the comparison." />
-        <CompareVideos videos={videos} />
+        <SectionHead align="start" title="Where Clay is ahead." />
+        <Ahead them="Clay" features={ahead} />
       </Band>
 
       {/* ===== Questions ===== */}

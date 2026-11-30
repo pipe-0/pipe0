@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
  */
 export function Questions({ items }: { items: Faq[] }) {
   return (
-    <div className="px-6 pb-14 sm:px-10 sm:pb-24">
+    <div className="px-6 pb-14 sm:px-10 sm:pb-20">
       <div className="mx-auto max-w-[720px] border-t border-[var(--rule)]">
         {items.map((item) => (
           <details key={item.q} className="group border-b border-[var(--rule)]">

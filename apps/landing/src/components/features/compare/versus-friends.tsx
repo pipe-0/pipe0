@@ -1,4 +1,6 @@
 import { useEffect, useRef } from "react";
+import { Image } from "@/components/image";
+import type { Competitor } from "@/lib/compare/pages";
 
 /**
  * pipe0 and Clay holding hands, above the title of /compare/pipe0-vs-clay.
@@ -51,6 +53,27 @@ export function VersusFriends({ className }: { className?: string }) {
       height={400}
       aria-hidden
       className={`h-auto w-[340px] max-w-full mix-blend-multiply ${className ?? ""}`}
+    />
+  );
+}
+
+/**
+ * pipe0 and another tool holding hands, as a still: the art above the
+ * title of the other comparison pages. Like the clip above, it is rendered
+ * on white and multiplied onto the page, so it needs a white or very light
+ * ground.
+ *
+ * Files: public/media/website/illustrations/pipe0-<tool>.webp, 780 by 400.
+ */
+export function Friends({ them }: { them: Exclude<Competitor, "Clay"> }) {
+  return (
+    <Image
+      src={`/media/website/illustrations/pipe0-${them.toLowerCase()}.webp`}
+      alt=""
+      width={780}
+      height={400}
+      priority
+      className="h-auto w-[340px] max-w-full mix-blend-multiply"
     />
   );
 }

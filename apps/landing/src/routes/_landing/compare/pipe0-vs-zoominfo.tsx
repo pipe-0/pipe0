@@ -1,29 +1,33 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  CompareTabs,
-  type CompareGroup,
-} from "@/components/features/compare/compare-tabs";
+  Ahead,
+  Shield,
+  Voice,
+  type AheadFeature,
+} from "@/components/features/compare/ahead";
 import {
-  CompareVideos,
-  type CompareVideo,
-} from "@/components/features/compare/compare-videos";
+  Cover,
+  Limitation,
+  Loop,
+  Said,
+} from "@/components/features/compare/agent-stages";
+import { Sealed, Whole } from "@/components/features/compare/figures";
+import { Questions } from "@/components/features/compare/questions";
+import { Sources } from "@/components/features/compare/sources";
 import {
-  DifferenceCards,
-  type DifferenceCard,
-} from "@/components/features/compare/difference-cards";
-import { RelatedLinks } from "@/components/features/compare/related-links";
-import { TheirEdgePanel } from "@/components/features/compare/their-edge-panel";
+  Engine,
+  ManySources,
+  OneSource,
+  Versus,
+  type VersusRow,
+} from "@/components/features/compare/versus";
+import { Friends } from "@/components/features/compare/versus-friends";
 import { Band, SectionHead } from "@/components/grid";
-import { LandingFaq, type Faq } from "@/components/landing/landing-faq";
+import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
-import {
-  breadcrumbJsonLd,
-  faqJsonLd,
-  jsonLd,
-  videoJsonLd,
-} from "@/components/seo/json-ld";
-import { seo } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
+import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
  * Comparison page: pipe0 vs ZoomInfo.
@@ -38,98 +42,92 @@ const path = "/compare/pipe0-vs-zoominfo";
 /** The whole <title>, written for search results; both brand names. */
 const title = "pipe0 vs ZoomInfo: Data Enrichment Compared";
 const description =
-  "Compare pipe0 and ZoomInfo for B2B data: annual contracts vs usage-based credits, one database vs 50+ provider waterfalls, plus spreadsheet, API, and MCP access.";
+  "Compare pipe0 and ZoomInfo for B2B data: one enterprise database on annual licenses vs many providers paid as you go. Data sources, waterfalls, compliance, API and MCP access.";
 
-/* ---- Side by side ---------------------------------------------------- */
+/* ---- Where ZoomInfo is ahead ------------------------------------------- */
 
-const table: CompareGroup[] = [
+/* What ZoomInfo has and pipe0 does not have yet. An icon, a name and one
+   line, a dozen words at most. */
+const ahead: AheadFeature[] = [
   {
-    label: "Platform",
-    rows: [
-      {
-        feature: "Spreadsheet enrichment UI",
-        pipe0: { v: "yes", note: "Sheets, up to 2M rows" },
-        competitor: { v: "no" },
-      },
-      {
-        feature: "Public API",
-        pipe0: { v: "yes", note: "included on every plan" },
-        competitor: { v: "yes", note: "enterprise add-on" },
-      },
-      {
-        feature: "AI agents over MCP",
-        pipe0: { v: "yes", note: "Claude Code, ChatGPT, Cursor" },
-        competitor: { v: "no" },
-      },
-      {
-        feature: "Point-in-time recovery",
-        pipe0: { v: "yes", note: "undo, restore points, time travel" },
-        competitor: { v: "no" },
-      },
-    ],
+    name: "Security certifications",
+    what: "SOC 2 Type II and three ISO certifications. pipe0 holds none yet.",
+    icon: <Shield />,
   },
   {
-    label: "Data & coverage",
-    rows: [
-      {
-        feature: "Data sources",
-        pipe0: { v: "text", text: "50+ providers in waterfalls" },
-        competitor: { v: "text", text: "ZoomInfo's own database" },
-      },
-      {
-        feature: "Org charts and intent signals",
-        pipe0: { v: "no" },
-        competitor: { v: "yes" },
-      },
-    ],
-  },
-  {
-    label: "Pricing",
-    rows: [
-      {
-        feature: "Pricing",
-        pipe0: { v: "text", text: "Usage-based credits, from $49/mo" },
-        competitor: { v: "text", text: "Annual contract, not published" },
-      },
-      {
-        feature: "Self-serve start",
-        pipe0: { v: "yes", note: "20 free credits, no card" },
-        competitor: { v: "no", note: "sales-led" },
-      },
-    ],
+    name: "Conversation intelligence",
+    what: "Chorus records, transcribes, and analyzes your sales calls.",
+    icon: <Voice />,
   },
 ];
 
-/* ---- Differences ----------------------------------------------------- */
+/* ---- Like for like --------------------------------------------------- */
 
-const differences: DifferenceCard[] = [
+/* Compared row by row. One line of text per side and nothing under it. */
+const data: VersusRow[] = [
   {
-    title: "Usage pricing, not procurement",
-    body: "ZoomInfo starts with a sales call and an annual commitment. pipe0 starts with 20 free credits, then bills per successful enrichment from $49/mo. A failed lookup costs nothing, and re-running a finished sheet costs nothing.",
-    link: { label: "See pricing", href: "/pricing" },
+    topic: "Sources",
+    pipe0: "Many benchmarked providers, with new ones added continuously.",
+    them: "Its own database, with 25+ unnamed vendors behind it.",
   },
   {
-    title: "Coverage that compounds",
-    body: "Every database is strong somewhere and thin elsewhere; ZoomInfo's strength is US enterprise. A waterfall across findymail, Prospeo, Hunter, Crustdata, and 30 more providers falls through until someone has the answer, which is what holds up outside the US.",
-    link: { label: "Browse the pipe catalog", href: "/docs/pipe-catalog" },
+    topic: "Waterfalls",
+    pipe0: "You choose the providers and their order.",
+    them: "ZoomInfo first. The rest is chosen for you.",
   },
   {
-    title: "A workspace, not an export",
-    body: "Database exports go stale in your CRM. In pipe0 the same engine runs as Sheets, a REST API, and an MCP server, so scheduled workflows and agents keep CRM enrichment, lead routing, and signal engines converging instead of aging. One toolset instead of a database plus sync and enrichment add-ons.",
-    link: { label: "Read the Sheets docs", href: "/docs/sheets" },
+    topic: "Pricing",
+    pipe0: "Credits as you go, from the first lookup.",
+    them: "Annual licenses without a public price.",
+  },
+  {
+    topic: "Compliance",
+    pipe0: "A GDPR processor with a DPA.",
+    them: "SOC 2 Type II and ISO 27001, 27701, and 27017.",
   },
 ];
 
-/* ---- Video ----------------------------------------------------------- */
-
-const videos: CompareVideo[] = [
+const access: VersusRow[] = [
   {
-    youtubeId: "zFNhJiC2laQ",
-    title: "Clay.com vs pipe0: The Data Enrichment Frontier Has Moved",
-    description:
-      "A seven minute walkthrough of pipe0 next to Clay. If you are leaving a database vendor for a workflow tool, this shows the difference in how the work runs.",
-    uploadDate: "2026-09-21",
-    duration: "PT7M17S",
+    topic: "API",
+    pipe0:
+      "A full stateless enrichment API that you can build your product or workflow on.",
+    them: "Search and enrichment on ZoomInfo's data. 25 records per search request, one credit per record.",
+  },
+  {
+    topic: "MCP server",
+    pipe0: "Build complex workflows right in the agent without opening pipe0.",
+    them: "Search and enrichment from an agent, 10 records per search.",
+  },
+];
+
+/* ---- Sources ---------------------------------------------------------- */
+
+/* ZoomInfo's own pages that its side of the page is taken from. */
+const sources = [
+  {
+    label: "ZoomInfo trust center",
+    href: "https://www.zoominfo.com/trust-center",
+  },
+  {
+    label: "ZoomInfo data sources",
+    href: "https://www.zoominfo.com/data-sources",
+  },
+  {
+    label: "ZoomInfo waterfall enrichment",
+    href: "https://pipeline.zoominfo.com/operations/gtm-studio-waterfall-enrichment",
+  },
+  {
+    label: "ZoomInfo license terms",
+    href: "https://www.zoominfo.com/legal/ltc",
+  },
+  {
+    label: "GTM.AI pricing",
+    href: "https://gtm.ai/pricing",
+  },
+  {
+    label: "GTM.AI API rate limits",
+    href: "https://docs.gtm.ai/docs/rate-limits",
   },
 ];
 
@@ -139,19 +137,19 @@ const videos: CompareVideo[] = [
 const faqs: Faq[] = [
   {
     q: "Is pipe0 a ZoomInfo alternative?",
-    a: "For data enrichment, yes. pipe0 finds emails, phones, and company data by waterfalling 50+ providers instead of querying one database. It does not replace ZoomInfo's org charts or intent signals.",
+    a: "For contact and company data, yes. pipe0 enriches and searches across many providers from a sheet, an API, or an MCP server, and you pay as you go. It does not have ZoomInfo's call recording or certifications.",
   },
   {
-    q: "How much does ZoomInfo cost compared to pipe0?",
-    a: "ZoomInfo sells annual contracts that are orders of magnitude more expensive than pipe0. pipe0 is usage-based from $49/mo.",
+    q: "Is pipe0 as compliant as ZoomInfo?",
+    a: "No. ZoomInfo holds SOC 2 Type II and ISO 27001, 27701, and 27017. pipe0 does not hold SOC 2 or ISO 27001 yet. pipe0 acts as a GDPR processor, signs a DPA with standard contractual clauses, and keeps no contact database of its own.",
   },
   {
-    q: "Does pipe0 have better data than ZoomInfo?",
-    a: "No single vendor wins everywhere, including ZoomInfo. pipe0's waterfall model means coverage is the union of many providers, which typically holds up better outside US enterprise segments. Test on your own list; marketing claims do not survive contact with real data.",
+    q: "How much does ZoomInfo cost compared with pipe0?",
+    a: "ZoomInfo's main plans have no public price and are sold as annual licenses. Its self-serve plan, GTM.AI, sells data credits from $0.38 each at the $1,000 tier. pipe0 sells credits as you go: about 3 cents for a work email and 10 cents for a mobile number.",
   },
   {
-    q: "Can AI agents use pipe0 or ZoomInfo?",
-    a: "pipe0 ships an MCP server, so Claude Code, ChatGPT, and Cursor can search, enrich, and schedule work directly. ZoomInfo does not offer an MCP server; its API is an enterprise add-on.",
+    q: "Can AI agents use ZoomInfo?",
+    a: "Yes. ZoomInfo has a hosted MCP server that works with Claude, ChatGPT, and Cursor. A search returns up to 10 records.",
   },
 ];
 
@@ -159,8 +157,23 @@ export const Route = createFileRoute("/_landing/compare/pipe0-vs-zoominfo")({
   head: () => ({
     ...seo({ title, documentTitle: title, description, path }),
     scripts: [
+      // Says in data what the title says in words: a page about two tools.
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        description,
+        url: absoluteUrl(path),
+        about: [
+          { "@type": "Thing", name: "pipe0", url: absoluteUrl("/") },
+          {
+            "@type": "Thing",
+            name: "ZoomInfo",
+            url: "https://www.zoominfo.com",
+          },
+        ],
+      }),
       jsonLd(faqJsonLd(faqs)),
-      ...videos.map((video) => jsonLd(videoJsonLd(video))),
       jsonLd(
         breadcrumbJsonLd([
           { name: "pipe0", url: "/" },
@@ -176,74 +189,152 @@ function ZoomInfoPage() {
   return (
     <>
       <PageHero
-        title="pipe0 vs ZoomInfo."
-        lede="ZoomInfo is the enterprise reference database for US B2B data, sold on annual contracts. pipe0 is an agentic GTM workspace on usage-based credits: 50+ providers in waterfalls, with agents and schedules keeping CRM enrichment and signal engines running instead of exporting lists that age."
+        art={<Friends them="ZoomInfo" />}
+        wide
+        title="Comparing pipe0 and ZoomInfo."
+        lede="ZoomInfo is the enterprise standard: one large database, sold by annual license. pipe0 is younger and more powerful. It puts many providers behind one engine. You pay for what you use."
       />
 
-      {/* ===== Comparison, tabbed ===== */}
+      {/* ===== Limitations ===== */}
       <Band>
-        <SectionHead title="Side by side." />
-        <CompareTabs
-          competitor="ZoomInfo"
-          groups={table}
-          footnote="Verified July 2026 against ZoomInfo's public docs. Contract terms vary; ZoomInfo does not publish list prices."
+        <SectionHead
+          align="start"
+          boxed
+          title="Four ZoomInfo limitations and how we addressed them."
+        />
+        {/* Set like an article: each limitation is a passage on the left
+            half and a figure on the right half, on blueprint paper. Every
+            passage says what ZoomInfo does and then what pipe0 does, each
+            under its mark. */}
+        <div className="border-t border-[var(--rule)]">
+          <Limitation
+            n={1}
+            them="ZoomInfo"
+            title="Search comes from one database"
+            seconds={5}
+            figure={Cover}
+            shows="A square stands for everyone you are looking for. One circle, ZoomInfo's own database, covers part of it. Three more circles, datasets from pipe0's search catalog, cover the rest."
+          >
+            <Said by="ZoomInfo">
+              Search runs on ZoomInfo&apos;s own database. It is large and
+              maintained, but whoever it misses stays missing.
+            </Said>
+            <Said by="pipe0">
+              You get a catalog of searches from providers like Amplemarket,
+              Crustdata, and Exa. Search the ones that know your market. The
+              list of search providers is growing each month.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={2}
+            them="ZoomInfo"
+            title="A waterfall you can't see into"
+            seconds={5}
+            figure={Sealed}
+            shows="On ZoomInfo's side a request goes into a closed box and an answer comes out; the steps inside are not shown. On pipe0's side the same steps lie open, and one of them is moved to the top."
+          >
+            <Said by="ZoomInfo">
+              ZoomInfo now has waterfalls: its own data first, then 25+
+              third-party vendors. The vendors are not named, and the order is
+              ZoomInfo&apos;s.
+            </Said>
+            <Said by="pipe0">
+              Every provider in a waterfall is named and benchmarked. You choose
+              which ones run and in what order.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={3}
+            them="ZoomInfo"
+            title="Bought by the year"
+            seconds={5}
+            figure={Whole}
+            shows="ZoomInfo's side shows a block bought up front, of which a part is used. pipe0's side shows only the cells that were used."
+          >
+            <Said by="ZoomInfo">
+              The main plans have no public price. They are sold as licenses
+              with monthly credits, and the license terms say the agreement is
+              not cancellable.
+            </Said>
+            <Said by="pipe0">
+              Start free and buy credits as you go. You pay for the results you
+              get, and there is no contract.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={4}
+            them="ZoomInfo"
+            title="Working with AI can feel slow and brittle"
+            seconds={7}
+            figure={Loop}
+            shows="An agent bounces from wall to wall inside a closed box, crossing its own path again and again, and ends up dizzy close to where it started. It stands for the back and forth between an AI agent and work that lives in ZoomInfo's workspace, outside the agent's context."
+          >
+            <Said by="ZoomInfo">
+              Orchestration lives in GTM Studio, a workspace of audiences and
+              plays on ZoomInfo&apos;s side. Agents have to manage
+              ZoomInfo&apos;s internal data assets.
+            </Said>
+            <Said by="pipe0">
+              The agent receives a sheet as a contract that fits into its
+              context. Every change is committed to the contract. No round
+              trips. The same sheet runs schedules, lead routing, and CRM
+              enrichment: one flexible orchestration layer.
+            </Said>
+          </Limitation>
+        </div>
+      </Band>
+
+      {/* ===== Comparing data ===== */}
+      <Band>
+        <SectionHead align="start" boxed title="Comparing data." />
+        <Versus
+          them="ZoomInfo"
+          label="pipe0's data compared with ZoomInfo's"
+          shows="pipe0 drawn as four overlapping datasets. ZoomInfo drawn as one."
+          seconds={4}
+          art={{ pipe0: ManySources, them: OneSource }}
+          rows={data}
         />
       </Band>
 
-      {/* ===== Differences ===== */}
+      {/* ===== Comparing API and MCP server ===== */}
       <Band>
-        <SectionHead title="Contract database or metered waterfall." />
-        <DifferenceCards cards={differences} />
+        <SectionHead
+          align="start"
+          boxed
+          title="Comparing API and MCP server."
+        />
+        <Versus
+          them="ZoomInfo"
+          label="The API and MCP server of pipe0 compared with ZoomInfo's"
+          shows="pipe0 drawn as an engine: a record goes in on one side and comes out enriched on the other. ZoomInfo drawn as one dataset: its API and MCP server read from it."
+          seconds={4.5}
+          art={{ pipe0: Engine, them: OneSource }}
+          rows={access}
+        />
       </Band>
 
       {/* ===== Honest verdict ===== */}
       <Band>
-        <SectionHead
-          title="Where ZoomInfo is ahead."
-          lede="ZoomInfo is the incumbent for a reason, and for large US-focused sales organizations several of its strengths have no real substitute."
-        />
-        <TheirEdgePanel
-          competitor="ZoomInfo"
-          points={[
-            "Deep US enterprise coverage with org charts",
-            "Intent signals and buyer-interest data",
-            "The compliance posture large procurement teams require",
-            "A brand security reviews already know",
-          ]}
-          pickThem="You are a US-focused enterprise sales org that needs org charts, intent data, and a vendor your procurement team has already approved."
-          pickUs="You want to start today without a contract, your pipeline extends beyond US enterprise, or you need enrichment inside sheets, your product, or your AI agents."
-        />
-      </Band>
-
-      {/* ===== Video ===== */}
-      <Band>
-        <SectionHead title="More material." />
-        <CompareVideos videos={videos} />
+        <SectionHead align="start" title="Where ZoomInfo is ahead." />
+        <Ahead them="ZoomInfo" features={ahead} />
       </Band>
 
       {/* ===== Questions ===== */}
       <Band>
         <SectionHead title="Common questions." />
-        <LandingFaq items={faqs} />
-        <RelatedLinks
-          links={[
-            {
-              label: "ZoomInfo alternatives",
-              href: "/blog/zoominfo-alternatives",
-            },
-            {
-              label: "Best MCP servers for GTM",
-              href: "/blog/best-mcp-servers-gtm",
-            },
-            { label: "pipe0 vs Clay", href: "/compare/pipe0-vs-clay" },
-          ]}
-        />
+        <Questions items={faqs} />
       </Band>
 
       <CloseBand
         title="Start without the sales call."
         lede="The first 20 credits are on us. No credit card required."
       />
+
+      <Sources items={sources} checked="November 2026" />
     </>
   );
 }
