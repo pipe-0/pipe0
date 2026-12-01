@@ -31,6 +31,7 @@ import {
   FilmSky,
   InlineScene,
 } from "@/components/landing/film-hero";
+import { LandingData } from "@/components/landing/landing-data";
 import type { Faq } from "@/components/landing/landing-faq";
 import { LandingValue } from "@/components/landing/landing-value";
 import { CloseBand } from "@/components/landing-shell";
@@ -264,7 +265,7 @@ function McpPage() {
 
       {/* ===== The UI: a picture and nothing to read. The page's one break
               from the grid: a card on the muted ground. ===== */}
-      <Break into="well">
+      <Break>
         <BreakHead title="A beautiful UI, right inside your agent." />
         <div className={breakFrame}>
           <InlineTable className="mx-auto max-w-[1040px]" />
@@ -272,6 +273,15 @@ function McpPage() {
         {/* Room for the ground to settle under the card. */}
         <div aria-hidden className="h-24 sm:h-44" />
       </Break>
+
+      {/* ===== Which data, as on the homepage ===== */}
+      <Band>
+        <SectionHead
+          title="Far more than contact data."
+          lede="People, companies, the web, and your own systems. All in one account."
+        />
+        <LandingData />
+      </Band>
 
       {/* ===== Data quality and cost ===== */}
       <Band tone="muted">

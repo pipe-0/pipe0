@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { FilmHero, FilmSky } from "@/components/landing/film-hero";
 import { HeroMorph } from "@/components/landing/hero-morph";
 import { KnifeLoop } from "@/components/landing/knife-loop";
+import { LandingData } from "@/components/landing/landing-data";
 import { LandingFaq, faqItems } from "@/components/landing/landing-faq";
 import { LandingFounder } from "@/components/landing/landing-founder";
 import { LandingReplaces } from "@/components/landing/landing-replaces";
@@ -333,6 +334,18 @@ function Home() {
           title="Replace a tangled stack with one system."
         />
         <LandingReplaces />
+      </Band>
+
+      {/* ===== What the one system holds: far more kinds of data than
+              the emails and mobile numbers the proof below is about. A
+              head and one line of the kinds, with nothing else in the
+              band; shared with /mcp. ===== */}
+      <Band>
+        <SectionHead
+          title="Far more than contact data."
+          lede="People, companies, the web, and your own systems. All in one account."
+        />
+        <LandingData />
       </Band>
 
       {/* ===== Proof: how much comes back and what it costs, side by
