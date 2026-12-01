@@ -340,10 +340,10 @@ function Home() {
               the emails and mobile numbers the proof below is about. A
               head and one line of the kinds, with nothing else in the
               band; shared with /mcp. ===== */}
-      <Band>
+      <Band inner="sm:pt-8">
         <SectionHead
-          title="Far more than contact data."
-          lede="People, companies, the web, and your own systems. All in one account."
+          title="An entire catalog of GTM data."
+          lede="High-quality & curated."
         />
         <LandingData />
       </Band>
