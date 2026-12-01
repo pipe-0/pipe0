@@ -1,202 +1,112 @@
 ---
 title: "Crustdata review (2026): live B2B data built for agents"
-description: "Crustdata is the best company and people data API we have used
-  for agents: fresh headcount, hiring, funding and contact data, with one of
-  the most complete MCP setups. It is the weaker choice if you only need
-  emails and phones, or want a prospecting app for reps. Build on it; don't
-  buy it as a contact finder."
+description: "Crustdata is a company and people data API built for agents. It
+  crawls the web itself, and it has its own query language for complex
+  searches. A company record carries headcount, hiring, funding, and web
+  traffic. Emails and phone numbers need an Enterprise plan."
 tool:
   name: Crustdata
   url: https://crustdata.com
   logo: /media/reviews/logos/crustdata.png
   category: Agent data tools
-verdict: "The best company and people data API we have used for agents:
-  broad, fresh, and fast, with one of the most complete MCP setups in the
-  category. Opaque pricing and tight rate limits are the catch."
+verdict: "The best company and people data API we have used for agents: broad,
+  fresh, and fast, with a very complete MCP setup. Opaque pricing, tight rate
+  limits."
 relationship: supplier
+sourcesChecked: 2026-12-01
+sources:
+  - title: Crustdata
+    url: https://crustdata.com
+  - title: About Crustdata
+    url: https://crustdata.com/about
+  - title: Crustdata pricing
+    url: https://crustdata.com/pricing
+  - title: Crustdata docs
+    url: https://docs.crustdata.com
+  - title: Crustdata docs, pricing
+    url: https://docs.crustdata.com/general/pricing
+  - title: Crustdata docs, rate limits
+    url: https://docs.crustdata.com/general/rate-limits
+  - title: Crustdata docs, Person Search
+    url: https://docs.crustdata.com/person-docs/search/introduction
+  - title: Crustdata docs, Person Search reference
+    url: https://docs.crustdata.com/person-docs/search/reference
+  - title: Crustdata docs, MCP
+    url: https://docs.crustdata.com/for-agents/mcp
+  - title: Crustdata company enrichment
+    url: https://crustdata.com/apis/company-enrichment
+  - title: "Crustdata blog: seed round"
+    url: https://crustdata.com/blog/crustdata-closes-6m-seed-round
+  - title: "Crustdata blog: data enrichment cost"
+    url: https://crustdata.com/blog/data-enrichment-cost
+  - title: Crustdata at Y Combinator
+    url: https://www.ycombinator.com/companies/crustdata
+  - title: "Crustdata press release: $6M seed round (October 2025)"
+    url: https://www.einpresswire.com/article/859226176/crustdata-closes-6m-seed-round-lead-investor-garry-tan-doubles-down
 scores:
   easeOfUse:
     score: 4.1
-    why: "An API, not an app. Through its MCP server, though, anyone with
-      Claude or ChatGPT can query it in plain language in minutes."
+    why: "An API, not an app. Through its MCP server, anyone can query it in
+      plain language."
   dataQuality:
     score: 4.5
-    why: "Deep company data (headcount, hiring, funding, web traffic, tech
-      stack) with live lookups on request, and 78% mobile coverage in our
-      benchmark."
+    why: "Deep company data with live lookups on request. 78% mobile coverage
+      in our benchmark."
   pricingValue:
     score: 4
-    why: "Searches cost 0.03 credits a result and misses are cheap, but plan
-      prices aren't published and contact data needs an Enterprise plan."
+    why: "Searches cost 0.03 credits a result and misses are cheap. Plan
+      prices aren't published."
   agentAccess:
     score: 4.7
-    why: "The most agent-ready data API we have used: MCP for every major
-      client, a dry-run mode that spends nothing, watchers with webhooks, and
-      agent-readable docs. Default rate limits are low."
+    why: "MCP for every major client, a dry-run mode, watchers with webhooks.
+      Default rate limits are low."
 bestFor:
-  - "Teams building agents or products on top of B2B data"
-  - "Account research that needs hiring, headcount, and funding signals"
-  - "Signal-based outbound that watches companies for changes"
+  - "You build agents or products on top of B2B data"
+  - "Your account research needs hiring, headcount, and funding signals"
+  - "You run signal-based outbound that watches companies for changes"
 skipIf:
   - "You want a prospecting app with a UI for reps"
   - "You need thousands of lookups a minute on a self-serve plan"
   - "You only need emails and phone numbers"
-pros:
-  - title: "Company data with real depth"
-    body: "A company record carries headcount and its trend, funding, job
-      postings, web traffic and its sources, technographics, news, reviews,
-      and the leadership team. Few APIs return that much from one call."
-  - title: "Fresh when it matters"
-    body: "The standard dataset refreshes every 14 to 28 days, and live
-      endpoints fetch a person or company on request when that isn't fresh
-      enough."
-  - title: "Fast, high-coverage mobile numbers"
-    body: "In our benchmark Crustdata found a mobile number for 78% of 150
-      LinkedIn profiles, within two points of the best single premium source,
-      with a median response of 0.9 seconds."
-  - title: "Built for agents from the start"
-    body: "Its MCP server works in Claude, ChatGPT, Cursor, VS Code, and
-      Codex, signs in with OAuth, and has a dry-run mode that shows what a
-      call would cost without spending credits."
-cons:
-  - title: "Pricing you have to ask about"
-    body: "Crustdata publishes credit costs per endpoint but not what a
-      credit costs. Its own blog puts the lowest tier at $95 a month."
-  - title: "Contact data is Enterprise-only"
-    body: "Emails and phone numbers come from the contact enrichment
-      endpoint, which self-serve keys can't call."
-  - title: "Tight rate limits"
-    body: "Person and company enrichment allow 15 requests a minute and
-      search 30, by default. Large jobs go through batch endpoints instead."
-  - title: "No app for reps"
-    body: "There is no prospecting UI, Chrome extension, or sequencer. Sales
-      teams reach it through an agent, a spreadsheet tool, or their own code."
 pricing:
-  asOf: 2026-10-06
+  asOf: 2026-12-01
   source: https://docs.crustdata.com/general/pricing
   startingAt: 95
   startingAtNote: "for the lowest self-serve tier, according to Crustdata's
     blog"
   freePlan: false
-  plans:
-    - name: Self-serve API
-      price: "From $95/mo"
-      includes: "Credits for search, enrichment, web, and watcher endpoints.
-        One-time or automatic top-ups by card. Free trial on request."
-    - name: Enterprise
-      price: "Custom"
-      includes: "Contact enrichment (emails and phones), live endpoints, and
-        higher rate limits."
-    - name: Datasets
-      price: "Custom"
-      includes: "Flat files of company and people data, refreshed monthly."
-  notes:
-    - "People and company search cost 0.03 credits per result. A person
-      enrichment costs 1 to 7 credits depending on what comes back, a company
-      enrichment 2 to 4."
-    - "Contact enrichment costs 1 credit per work email, 2 per personal email
-      and 2 per phone, up to 5.5 per person with verification."
-    - "Watchers that track companies or people for changes cost 0.5 to 5
-      credits per record on a 30-day cycle, or 150 on a one-day cycle."
-    - "Your account's own prices are free to read from the API, and the MCP
-      server can dry-run any call at zero cost."
-facts:
-  - label: Founders
-    value: "Abhilash Chowdhary, Manmohit Grewal, and Chris Pisarski"
-    source: https://crustdata.com/about
-  - label: Headquarters
-    value: "San Francisco"
-    source: https://crustdata.com/about
-  - label: Accelerator
-    value: "Y Combinator, Fall 2024"
-    source: https://www.ycombinator.com/companies/crustdata
-  - label: Funding
-    value: "$6M seed, October 2025"
-    source: https://crustdata.com/blog/crustdata-closes-6m-seed-round
-  - label: Dataset
-    value: "1B+ people, 60M+ companies"
-    source: https://crustdata.com
-  - label: Freshness
-    value: "Every 14 to 28 days, live lookups on request"
-    source: https://crustdata.com/about
-  - label: Signals
-    value: "Company, people, job and post webhooks"
-    source: https://docs.crustdata.com
-  - label: MCP server
-    value: "OAuth or API key"
-    source: https://docs.crustdata.com/for-agents/mcp
-benchmark:
-  period: "August 2026"
-  rows:
-    - test: "LinkedIn URL to mobile"
-      run: 20260804T202803Z-237d
-      n: 150
-      coverage: 78
-      latency: "0.9 s"
-      waterfall:
-        providers: [Wiza, Surfe, Crustdata]
-        coverage: 96.7
-  notes:
-    - "Crustdata answered mobile lookups in a median of 0.9 seconds, against
-      4.4 for Surfe and 3 for Wiza."
-    - "This benchmark measures contact data only. Crustdata's company and
-      people data, which is what most teams buy it for, is not part of it."
-  latency:
-    test: "LinkedIn URL to mobile"
-    run: 20260804T202803Z-237d
-    seconds: 0.9
-    others:
-      - provider: Surfe
-        seconds: 4.4
-      - provider: Wiza
-        seconds: 3.0
-alternatives:
-  - name: pipe0
-    href: /enrichment-api
-    why: "You want Crustdata's data alongside 50+ other providers through
-      one API and MCP server, without a separate contract."
-  - name: Surfe
-    href: /reviews/surfe
-    why: "Contact coverage is the priority, especially mobile numbers, and
-      your reps work from LinkedIn into a CRM."
-  - name: Clay
-    href: /reviews/clay
-    why: "You want company research and enrichment in a table people can
-      edit, and someone on the team will build it."
-  - name: Apollo
-    href: /reviews/apollo
-    why: "You want a prospecting app with sequences rather than an API."
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-06
+updated: 2026-12-01
 faq:
   - q: "What is Crustdata?"
     a: "Crustdata is a B2B data API for company and people data, built for
       AI agents and products. It returns firmographics, headcount trends,
-      hiring, funding, web traffic, and contact details, with live lookups
-      when cached data isn't fresh enough."
+      hiring, funding, web traffic, and contact details. Live lookups fetch a
+      record on request when stored data isn't fresh enough."
   - q: "How much does Crustdata cost?"
-    a: "Crustdata sells credits. Searches cost 0.03 credits per result,
-      person enrichment 1 to 7 credits, and company enrichment 2 to 4. It
-      doesn't publish what a credit costs; its blog puts the lowest tier at
-      $95 a month. Contact data needs an Enterprise plan."
+    a: "Crustdata sells credits. A search costs 0.03 credits per result, a
+      person enrichment 1 to 14 credits, and a company enrichment 2 to 9. It
+      doesn't publish what a credit costs. The lowest tier is $95 a month. Contact data needs an Enterprise plan."
   - q: "Does Crustdata have email and phone data?"
     a: "Yes, through its contact enrichment endpoint on Enterprise plans. In
       our benchmark it found a mobile number for 78% of 150 LinkedIn
       profiles, with a median response of 0.9 seconds."
   - q: "Does Crustdata have an MCP server?"
-    a: "Yes. It works in Claude, ChatGPT, Cursor, VS Code, and Codex, signs
-      in with OAuth or an API key, and bills at normal credit prices. A
-      dry-run mode shows what a call would cost without spending credits."
-  - q: "How fresh is Crustdata's data?"
-    a: "Crustdata refreshes its dataset every 14 to 28 days. Its live
-      endpoints fetch a person or company on request, for cases where that
-      isn't recent enough."
-  - q: "What are Crustdata's rate limits?"
-    a: "By default, person and company enrichment allow 15 requests a
-      minute, search 30, and live endpoints 10. Batch endpoints handle larger
-      jobs asynchronously."
+    a: "Yes. An agent can search and enrich through it at normal credit
+      prices. A dry-run mode shows what a call would cost without spending
+      credits."
+  - q: "Does Crustdata have live data?"
+    a: "Yes. Besides its stored dataset, Crustdata has live endpoints that
+      fetch a person or company at request time. They need an Enterprise
+      plan."
+  - q: "Does Crustdata have its own query language?"
+    a: "Yes. A search is written as conditions on fields, each with an
+      operator and a value. Conditions are grouped with AND and OR, and
+      groups can be nested. So one request can express a complex custom
+      query."
 ---
 
 {/*
@@ -235,77 +145,289 @@ FACT BASE (checked 2026-10-06 on primary sources unless marked):
 - Latency chart: p50 per provider for run 237d from evidence.md's
   phone table (Surfe 4.4 s, Crustdata 0.9 s, Wiza 3.0 s); the stored run
   was served from cache.
+
+REVISION OF 2026-12-01:
+- Moved to the single-file format: the frontmatter is the record, the body
+  is the page (sections, passages, notes, two-column tables). What `facts`,
+  `pros`, `cons`, `pricing.plans`, `pricing.notes`, `alternatives` and
+  `benchmark` held is in the body now. No benchmark number was added or
+  changed. There is no accuracy passage: the file holds no accuracy verdict
+  for Crustdata (agreement left out, see above).
+- Benchmark record, from the old frontmatter (period August 2026): LinkedIn
+  URL to mobile, run 20260804T202803Z-237d, n 150, coverage 78, latency 0.9
+  s, pipe0 default waterfall Wiza > Surfe > Crustdata 96.7. Latency others:
+  Surfe 4.4 s, Wiza 3.0 s.
+- Florian, 2026-12-01: Crustdata developed its own query language, in which
+  complex custom queries can be expressed, which is great; it does a lot of
+  its own scraping, which gives its dataset uniqueness. Both are said
+  plainly on the page.
+- How Crustdata describes it, read 2026-12-01. Seed post: "building a data
+  layer with real-time crawlers that index the web for AI Agents".
+  Homepage: "We index the entire web for people and companies and keep it
+  fresh"; "1B+ profiles and 60M+ companies". Company enrichment page:
+  "indexed directly from the public web". Search People endpoint: "Use
+  compound conditions with AND/OR logic to build complex queries". Person
+  Search docs: a condition is `field`, `type` (the operator) and `value`;
+  groups `op: "and"` / `"or"` nest; operators include =, !=, in, not_in,
+  is_null, has_all, (.), [.], geo_distance, geo_polygon; the docs' "Complex
+  nested filter example" is title VP or Director or seniority CXO, AND ten
+  or more years of experience, AND company headcount under 1,000. A
+  natural-language `search.query` can stand in for filters.
+- Changed on Crustdata's pages since 2026-10-06, read 2026-12-01. Docs
+  pricing: person enrich now 1-14 credits per record (base 1, personal email
+  +2, phone +2, business email +1, dev platform +1, research profiles +2,
+  social posts +5; was 1-7); company enrich 2-9 (was 2-4); everything else
+  as above; lookups with no match are not billed. Docs rate limits:
+  self-serve accounts sit on tiers by lifetime spend: Starter $0 5 RPM,
+  Standard $5 15 RPM, Plus $95 30 RPM for search, enrich and identify;
+  custom plans default to search 30, enrich 15; contact enrich 15, live 10.
+  Docs data updates: "every indexed person and company profile at least
+  once every 30 days", "every 1 to 30 days"; the about page still says
+  "every 14-28 days", which the page keeps. Blog still says $95/mo for the
+  lowest tier and "Dollar value per credit is set by plan". Pricing page:
+  datasets "fully refreshed dataset monthly"; the free-trial answer is not
+  in the page source (kept from 2026-10-06).
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claim as evidence,
+less detail, the company's story with the founders' photos):
+- Data quality rests on our own benchmark only. No outside test was added
+  and no benchmark number or score was touched.
+- Vendor claim off the page: "1B+ people and 60M+ companies" (homepage).
+- Vendor claim off the page: the refresh window, "every 14 to 28 days"
+  (about page; the docs say "at least once every 30 days"; the pricing page
+  says datasets are "fully refreshed monthly"). It stood in the note on
+  current data, the FAQ and the Company table. The FAQ entry "How fresh is
+  Crustdata's data?" is now "Does Crustdata have live data?" and says only
+  how the live endpoints work.
+- Vendor claim off the page: "Its customers include Y Combinator itself".
+- Vendor quote shortened: "a data layer with real-time crawlers that index
+  the web for AI Agents" is now "Crustdata says it runs its own crawlers to
+  index the web". Florian's two positions (its own scraping makes the
+  dataset unique; its own query language) stand as before.
+- Looked for outside tests of freshness and coverage on 2026-12-01. No test
+  of freshness with a stated method. One coverage test, not used:
+  CompanyEnrich (sells a competing company enrichment API), published April
+  25, 2026, updated May 8: 349 domains drawn at random from the Majestic
+  Million, six providers, a find counted when a profile came back, values
+  not verified, the Crustdata endpoint and plan not stated, the analysis
+  written by an AI model as the page itself says. Crustdata 50.1% (175 of
+  349), last of six; CompanyEnrich first with 67.6%. Left out because random
+  web domains are not the companies a buyer looks up and fields Crustdata
+  documents came back empty.
+  companyenrich.com/benchmarks/company-enrichment-api
+- Detail off the page: the MCP client list (Claude, ChatGPT, Cursor, VS
+  Code, Codex), sign-in by OAuth or API key, the `llms.txt` index.
+- Detail off the page: rate limits on custom plans (enrichment 15 a minute,
+  search 30, live 10) and the batch endpoints. Kept: 5 to 30 requests a
+  minute on self-serve accounts. The FAQ entry on rate limits is gone.
+- Detail off the page: watcher prices (0.5 to 5 credits per record on a
+  30-day cycle, 150 on a one-day cycle).
+- Detail off the page: datasets as flat files, custom price, refreshed
+  monthly.
+- Detail off the page: contact enrichment up to 5.5 credits per person with
+  verification; top-ups by card, one-time or automatic; free trial on
+  request; your own prices can be read from the API for free.
+- The Company section is gone. Founders, Y Combinator, the seed round and
+  San Francisco are in the story passage.
+- Company story. Chowdhary and Pisarski "met in 2023 through YC's
+  co-founder matching tool", Grewal joined as third co-founder; Pisarski
+  "was previously CEO of PrivCo, a private company database"; $6M seed led
+  by Y Combinator and A Capital, with General Catalyst, SV Angel and
+  Phosphor Capital (Crustdata's post and its press release on EIN
+  Presswire, October 22, 2025). The press release says founded in 2024,
+  profile sites say 2023; the page gives no founding year. Y Combinator
+  Fall 2024, Chowdhary "Founder/CEO" (YC page). "What started as a way to
+  stay ahead became a platform": new domains, stealth hires, quiet launches
+  (about page, "Our story").
+- Photos: crustdata.com/about, the three portraits above the founders'
+  names (1024 px), saved as
+  public/media/reviews/people/crustdata-abhilash-chowdhary.webp,
+  crustdata-manmohit-grewal.webp and crustdata-chris-pisarski.webp. The
+  images carry no alt text; each stands directly above its name, and the YC
+  company page shows the same two photos for Grewal and Pisarski under
+  their names.
 */}
 
-## What is Crustdata?
+<Section title="How Crustdata works.">
 
-Crustdata is a B2B data API, and it was designed for software to read rather
-than for people to click. You give it a company or a person and get back a
-structured record: for a company, headcount and how it is trending, funding
-rounds, open jobs, web traffic and where it comes from, the tech stack,
-news, reviews, and the leadership team; for a person, their profile, career,
-and on Enterprise plans their email and phone number.
+<Passage
+  title="What is Crustdata?"
+  figure="Index"
+  seconds={6}
+  shows="On the left, pages lie scattered across the open web. A crawler visits them and files each one into an index on the right. A question then picks out the few records that match."
+>
 
-Abhilash Chowdhary, Manmohit Grewal, and Chris Pisarski built it in San
-Francisco and went through Y Combinator in fall 2024. It raised a $6 million
-seed in October 2025, and its customers include YC itself.
+Crustdata is a B2B data API. It is built for software to read, not for people
+to click. You give it a company or a person and get back a structured record.
 
-## Company data that stays current
+**Crustdata does a lot of its own scraping.** It runs its own crawlers to
+index the web. That makes its dataset unique.
 
-The difference between Crustdata and most data providers is what a record
-contains and how old it is. A company lookup does not stop at industry and
-size. It shows whether headcount grew over the last six months, which roles
-the company is hiring for and where, and whether its web traffic jumped
-after a launch. Those are the facts outbound actually runs on.
+A company record carries headcount and its trend, funding, job postings, web
+traffic and its sources, the tech stack, news, reviews, and the leadership
+team. **Few APIs return that much from one call.** A person record carries
+the profile and career, and on Enterprise plans the email and phone number.
 
-Its dataset refreshes every 14 to 28 days. When that is too old, live
-endpoints fetch a person or company at request time. Watchers go one step
-further: you register the companies or people you care about, and Crustdata
-sends a webhook when something changes, such as a new job posting, a
-funding round, or a leadership move. For signal-based outbound, that
-replaces a pile of scrapers.
+</Passage>
 
-## Contact data
+<Passage
+  title="Who is behind Crustdata?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Photos: Crustdata", people: [{ name: "Abhilash Chowdhary", role: "Co-founder, CEO", photo: "/media/reviews/people/crustdata-abhilash-chowdhary.webp" }, { name: "Manmohit Grewal", role: "Co-founder", photo: "/media/reviews/people/crustdata-manmohit-grewal.webp" }, { name: "Chris Pisarski", role: "Co-founder", photo: "/media/reviews/people/crustdata-chris-pisarski.webp" }] }}
+  dated="Looked up on December 1, 2026."
+  shows="Photographs of Crustdata's three founders: Abhilash Chowdhary, Manmohit Grewal, and Chris Pisarski."
+>
 
-Crustdata also sells emails and phone numbers, through a contact endpoint on
-Enterprise plans. We benchmarked it: across 150 LinkedIn profiles, Crustdata
-found a mobile number for 78%. It was also the fastest of the high-coverage
-providers, with a median response of 0.9 seconds against 4.4 for Surfe and
-3 for Wiza. Speed like that matters when an agent is waiting on the answer.
+Abhilash Chowdhary and Chris Pisarski met in 2023 through Y Combinator's
+co-founder matching. Pisarski had run PrivCo, a database of private
+companies. Manmohit Grewal joined as the third founder.
 
-## Built for agents
+They set out to catch early signs of change inside companies: a new domain, a
+quiet hire, a launch. The system they built for that grew into the data API.
+Crustdata went through Y Combinator in fall 2024.
 
-Crustdata describes itself as a data provider for AI agents, and the tooling
-backs that up. The MCP server installs in Claude, ChatGPT, Cursor, VS Code,
-and Codex and signs in with OAuth. A dry-run mode shows what a call would
-cost before it spends anything, which is exactly what you want when an agent
-is deciding what to look up. The docs publish an `llms.txt` index, and your
-account's own prices can be read from the API for free.
+In October 2025 it raised **$6 million**, led by Y Combinator and A Capital.
+It is based in San Francisco. Chowdhary is CEO.
 
-The limits are on throughput. By default, enrichment allows 15 requests a
-minute and search 30, and contact data needs an Enterprise plan. Larger
-jobs go through batch endpoints that run asynchronously. For an agent doing
-account research, that is plenty; for bulk enrichment of a million rows, talk
-to Crustdata first.
+</Passage>
 
-## Crustdata and pipe0
+<Passage
+  title="A query language of its own"
+  figure="Query"
+  seconds={6}
+  shows="A block of records. One condition marks a band of rows. A second condition marks a band of columns. The records that lie in both bands are the answer to the query."
+>
+
+**Crustdata developed its own query language.** A search is a set of
+conditions. Each condition names a field, an operator, and a value.
+
+Conditions are joined with “and” and “or”. Groups can sit inside other
+groups. So one request can express a complex custom query.
+
+An example from Crustdata's docs: people who are a VP, a director, or in the
+C-suite, with ten or more years of experience, at a company with fewer than
+1,000 people.
+
+That is great for an agent. It can ask for exactly the list it needs, in one
+call.
+
+</Passage>
+
+<Note title="Signals and live lookups">
+
+A company lookup does not stop at industry and size. It shows whether
+headcount grew over the last six months, which roles the company is hiring
+for and where, and whether its web traffic jumped after a launch. Those are
+the facts outbound runs on.
+
+Crustdata keeps a stored dataset. When that is too old, live endpoints fetch
+a person or company at request time.
+
+Watchers go one step further. You register the companies or people you care
+about. Crustdata sends a webhook when something changes: a new job posting, a
+funding round, or a leadership move. For signal-based outbound, that replaces
+a pile of scrapers.
+
+</Note>
+
+<Note title="Built for agents">
+
+Crustdata is a data provider for AI agents, and the tooling shows it. It has
+an MCP server. A dry-run mode shows what a call would cost before it spends
+anything. That is what you want when an agent decides what to look up.
+
+The limits are on throughput. Self-serve accounts get 5 to 30 requests a
+minute for search and enrichment, depending on how much they have spent. For
+an agent doing account research, that is plenty. For bulk enrichment of a
+million rows, talk to Crustdata first.
+
+Crustdata is an API, not an app. Sales teams reach it through an agent, a
+spreadsheet tool, or their own code.
+
+</Note>
+
+<Note title="Crustdata and pipe0">
 
 We buy data from Crustdata. It runs in pipe0's default mobile and work email
-waterfalls, and it powers pipe0's people and company searches, job search,
-and company matching. We chose it for the freshness and depth of its company
-data and for the speed of its contact lookups.
+[waterfalls](/blog/what-is-waterfall-enrichment). A waterfall asks several
+providers for the same thing, one after another. Crustdata also powers
+pipe0's people and company searches, job search, and company matching. We
+chose it for the freshness and depth of its company data and for the speed of
+its contact lookups.
 
-If you want Crustdata's data without a separate contract, pipe0 is one way
-to get it: the same searches and enrichments sit next to 50+ other
-providers, behind one API and MCP server, billed per result.
+If you want Crustdata's data without a separate contract, pipe0 is one way to
+get it. The same searches and enrichments sit next to 50+ other providers,
+behind one API and MCP server, billed per result.
 
-## Who should buy Crustdata
+</Note>
 
-Buy Crustdata if you are building an agent or a product that needs current
-company and people data, or if your outbound runs on signals like hiring,
-headcount, and funding. It is the most agent-ready B2B data API we have
-worked with.
+</Section>
 
-Look elsewhere if your team wants a prospecting app with a UI, or if you
-only need contact details. For mobile numbers at the highest coverage,
-[Surfe](/reviews/surfe) led our benchmark.
+<Section title="Data quality.">
+
+<Passage
+  title="Coverage"
+  figure="Share"
+  dated="Tested in August 2026."
+  data={{ parts: [{ label: "Mobile numbers", hit: 117, of: 150 }] }}
+  shows="A block of a hundred cells, one cell for each percent of the people we looked up. 78 cells are filled: Crustdata found a mobile number for 117 of 150 people."
+>
+
+Crustdata also sells emails and phone numbers, through a contact endpoint on
+Enterprise plans. Self-serve keys can't call it.
+
+We tested it on 150 LinkedIn profiles. Crustdata found a mobile number for
+**117 of them**, 78%. That is within two points of the best single premium
+source.
+
+pipe0's default waterfall found a mobile number for 96.7% of the same people.
+Crustdata is one of its three providers, with Wiza and Surfe.
+
+This test measures contact data only. Crustdata's company and people data,
+which is what most teams buy it for, is not part of it.
+
+</Passage>
+
+<Passage
+  title="Speed"
+  figure="Bars"
+  dated="Tested in August 2026."
+  data={{ unit: " s", rows: [{ label: "Crustdata", value: 0.9, tone: "tool" }, { label: "Wiza", value: 3 }, { label: "Surfe", value: 4.4 }] }}
+  shows="Three bars on one scale: the median time to return a mobile number. Crustdata took 0.9 seconds, Wiza 3 seconds, and Surfe 4.4 seconds."
+>
+
+Crustdata answered mobile lookups in a median of **0.9 seconds**. Wiza took 3
+seconds on the same profiles and Surfe 4.4.
+
+It was the fastest of the high-coverage providers. Speed like that matters
+when an agent is waiting on the answer.
+
+</Passage>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Self-serve API | From $95 a month, by Crustdata's own blog. Credits for search and enrichment. |
+| Enterprise | Custom. Adds contact enrichment (emails and phones), live endpoints, and higher rate limits. |
+| A credit | Crustdata publishes the credits each endpoint costs. What a credit costs in dollars is set by your plan, so you have to ask. |
+| Search | 0.03 credits per result, for people and for companies |
+| Enrichment | 1 to 14 credits for a person, depending on what comes back. 2 to 9 credits for a company. |
+| Contact enrichment | 1 credit per work email, 2 per personal email, and 2 per phone. Enterprise only. |
+| Misses | A lookup with no match is not billed |
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0](/enrichment-api) | You want Crustdata's data alongside 50+ other providers through one API and MCP server, without a separate contract. |
+| [Surfe](/reviews/surfe) | Contact coverage is the priority, especially mobile numbers, and your reps work from LinkedIn into a CRM. Surfe led our mobile benchmark. |
+| [Clay](/reviews/clay) | You want company research and enrichment in a table people can edit, and someone on the team will build it. |
+| [Apollo](/reviews/apollo) | You want a prospecting app with sequences rather than an API. |
+
+</Section>

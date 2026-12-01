@@ -19,14 +19,25 @@ const ENRICHMENT_API_PROVIDERS: ProviderName[] = [
   "surfe",
   "wiza",
   "zerobounce",
+  "builtwith",
+  "dataforseo",
+  "mixrank",
+  "forager",
   "exa",
   "firecrawl",
+  "parallel",
   "perplexity",
   "openai",
   "anthropic",
   "gemini",
   "hubspot",
   "salesforce",
+  "attio",
+  "slack",
+  "gmail",
+  "googlesheets",
+  "postgres",
+  "databricks",
 ];
 
 export function providerTiles() {
@@ -57,4 +68,17 @@ export function catalogDocPaths() {
     }
   }
   return paths;
+}
+
+/** How many operations the catalog has today: every one that is not
+ *  deprecated. */
+export function catalogCounts() {
+  type Entry = {
+    lifecycle?: { deprecatedOn?: string | null; replacedBy?: string | null };
+  };
+  const live = (catalog: object) =>
+    Object.values(catalog as Record<string, Entry>).filter(
+      ({ lifecycle }) => !lifecycle?.deprecatedOn && !lifecycle?.replacedBy,
+    ).length;
+  return { pipes: live(pipeCatalog), searches: live(searchCatalog) };
 }

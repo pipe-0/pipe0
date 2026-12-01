@@ -5,7 +5,7 @@
 export const products = [
   {
     href: "/",
-    name: "GTM Teams",
+    name: "Tools to make GTM teams faster",
     description: "Describe a play. The agent builds a sheet your team can see, change, and trust.",
     /* A still from the scene set (assets/illustrations/scenes_fal.md),
        shown in the header's Products menu. */
@@ -13,8 +13,8 @@ export const products = [
   },
   {
     href: "/mcp",
-    name: "Coding agents",
-    description: "Searches, waterfalls, and sheets inside Claude Code, Cursor, and Codex.",
+    name: "GTM data for agents",
+    description: "Searches, waterfalls, and sheets inside Claude, ChatGPT, Cursor, and any other agent.",
     illustration: "/media/website/illustrations/scene-mcp.webp",
   },
   {

@@ -27,6 +27,7 @@ import { Band, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
+import { Term } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
@@ -235,9 +236,9 @@ function ZoomInfoPage() {
             shows="On ZoomInfo's side a request goes into a closed box and an answer comes out; the steps inside are not shown. On pipe0's side the same steps lie open, and one of them is moved to the top."
           >
             <Said by="ZoomInfo">
-              ZoomInfo now has waterfalls: its own data first, then 25+
-              third-party vendors. The vendors are not named, and the order is
-              ZoomInfo&apos;s.
+              ZoomInfo now has <Term is="waterfall">waterfalls</Term>: its own
+              data first, then 25+ third-party vendors. The vendors are not
+              named, and the order is ZoomInfo&apos;s.
             </Said>
             <Said by="pipe0">
               Every provider in a waterfall is named and benchmarked. You choose

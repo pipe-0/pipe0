@@ -32,6 +32,7 @@ import { Band, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
+import { Term } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
@@ -314,9 +315,10 @@ function ClayPage() {
             shows="A waterfall drawn as a stack of sieves, with three contacts dropped into each stack. Clay's fourteen sieves have nearly the same gaps, and one contact falls through all of them. pipe0's four sieves have different gaps and catch all three."
           >
             <Said by="Clay">
-              The default waterfalls for emails and mobile numbers each chain 14
-              providers, many of them on the cheaper side. The strategy is
-              breadth: what one misses, the next may find.
+              The default <Term is="waterfall">waterfalls</Term> for emails and
+              mobile numbers each chain 14 providers, many of them on the
+              cheaper side. The strategy is breadth: what one misses, the next
+              may find.
             </Said>
             <Said by="pipe0">
               We found that the datasets of most cheap providers overlap by more

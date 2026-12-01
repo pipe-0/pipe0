@@ -60,6 +60,7 @@ export async function prerenderPages() {
     ...docs.map((path) => path.slice(1)),
     "provider-tiles",
     "catalog-doc-paths",
+    "catalog-counts",
   ];
 
   const paths = [

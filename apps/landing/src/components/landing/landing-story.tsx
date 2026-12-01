@@ -15,8 +15,8 @@ import { cn } from "@/lib/utils";
  * heading. (Each cell used to open with a short claim, "Answer any research
  * question." and so on, above that sentence. The claims only repeated the
  * level's name from the cell above, so they went, 2026-11-17.) The
- * whole row is in the glossy indigo of pipe0's bars in the charts
- * (`barSkin.win`: the lit face, the darker rim, the highlight along the
+ * whole row is in the glossy indigo of the primary button
+ * (the buttons' gloss: the lit face, the darker rim, the highlight along the
  * top), with the words in white, and a tab at its corner in the same
  * material carries pipe0's mark. Indigo means pipe0 on this page, so the
  * row says whose it is before anything is read.
@@ -116,8 +116,7 @@ const levels: {
    other while the DOM keeps them together (a phone shows them as one card). */
 const column = ["lg:col-start-1", "lg:col-start-2", "lg:col-start-3"];
 
-/* pipe0's row, in the material of pipe0's bars (`barSkin.win` in grid.tsx,
-   as classes so they can change with the screen): the face lit from above,
+/* pipe0's row, in the glossy material of the buttons: the face lit from above,
    a darker rim, a highlight along the top edge. */
 const glossy =
   "border border-[#2c37b0] bg-[linear-gradient(180deg,#5f6ae8_0%,#3b49e0_60%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.34),inset_0_-1px_0_rgba(0,0,0,0.12),0_1px_2px_rgba(14,17,23,0.18)]";

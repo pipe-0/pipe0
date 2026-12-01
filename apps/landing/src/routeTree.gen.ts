@@ -41,7 +41,6 @@ import { Route as ArticleBlogSlugRouteImport } from './routes/_article/blog/$slu
 import { Route as ArticleBlogRssDotxmlRouteImport } from './routes/_article/blog/rss[.]xml'
 import { Route as ArticleBlogChar123slugChar125DotmdRouteImport } from './routes/_article/blog/{$slug}[.]md'
 import { Route as ArticleReviewsIndexRouteImport } from './routes/_article/reviews/index'
-import { Route as ArticleReviewsSlugRouteImport } from './routes/_article/reviews/$slug'
 import { Route as ArticleReviewsChar123slugChar125DotmdRouteImport } from './routes/_article/reviews/{$slug}[.]md'
 import { Route as LandingComparePipe0VsApolloRouteImport } from './routes/_landing/compare/pipe0-vs-apollo'
 import { Route as LandingComparePipe0VsClayRouteImport } from './routes/_landing/compare/pipe0-vs-clay'
@@ -52,6 +51,7 @@ import { Route as LandingComparePipe0VsTregRouteImport } from './routes/_landing
 import { Route as LandingComparePipe0VsZoominfoRouteImport } from './routes/_landing/compare/pipe0-vs-zoominfo'
 import { Route as LandingIntegrationsGoogleWorkspaceRouteImport } from './routes/_landing/integrations/google-workspace'
 import { Route as LandingIntegrationsSlackRouteImport } from './routes/_landing/integrations/slack'
+import { Route as LandingReviewsSlugRouteImport } from './routes/_landing/reviews/$slug'
 import { Route as LandingToolsLemlistApiKeyEncoderRouteImport } from './routes/_landing/tools/lemlist-api-key-encoder'
 import { Route as DocsPipeCatalogIndexRouteImport } from './routes/docs/pipe-catalog/index'
 import { Route as DocsPipeCatalogSplatRouteImport } from './routes/docs/pipe-catalog/$'
@@ -226,11 +226,6 @@ const ArticleReviewsIndexRoute = ArticleReviewsIndexRouteImport.update({
   path: '/reviews/',
   getParentRoute: () => ArticleRoute,
 } as any)
-const ArticleReviewsSlugRoute = ArticleReviewsSlugRouteImport.update({
-  id: '/reviews/$slug',
-  path: '/reviews/$slug',
-  getParentRoute: () => ArticleRoute,
-} as any)
 const ArticleReviewsChar123slugChar125DotmdRoute =
   ArticleReviewsChar123slugChar125DotmdRouteImport.update({
     id: '/reviews/{$slug}.md',
@@ -291,6 +286,11 @@ const LandingIntegrationsSlackRoute =
     path: '/integrations/slack',
     getParentRoute: () => LandingRoute,
   } as any)
+const LandingReviewsSlugRoute = LandingReviewsSlugRouteImport.update({
+  id: '/reviews/$slug',
+  path: '/reviews/$slug',
+  getParentRoute: () => LandingRoute,
+} as any)
 const LandingToolsLemlistApiKeyEncoderRoute =
   LandingToolsLemlistApiKeyEncoderRouteImport.update({
     id: '/tools/lemlist-api-key-encoder',
@@ -386,7 +386,6 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof ArticleBlogSlugRoute
   '/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
-  '/reviews/$slug': typeof ArticleReviewsSlugRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
   '/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
   '/compare/pipe0-vs-clay': typeof LandingComparePipe0VsClayRoute
@@ -397,6 +396,7 @@ export interface FileRoutesByFullPath {
   '/compare/pipe0-vs-zoominfo': typeof LandingComparePipe0VsZoominfoRoute
   '/integrations/google-workspace': typeof LandingIntegrationsGoogleWorkspaceRoute
   '/integrations/slack': typeof LandingIntegrationsSlackRoute
+  '/reviews/$slug': typeof LandingReviewsSlugRoute
   '/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
   '/docs/pipe-catalog/$': typeof DocsPipeCatalogSplatRoute
   '/docs/pipe-catalog/{$}.mdx': typeof DocsPipeCatalogChar123Char125DotmdxRoute
@@ -440,7 +440,6 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof ArticleBlogSlugRoute
   '/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
-  '/reviews/$slug': typeof ArticleReviewsSlugRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
   '/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
   '/compare/pipe0-vs-clay': typeof LandingComparePipe0VsClayRoute
@@ -451,6 +450,7 @@ export interface FileRoutesByTo {
   '/compare/pipe0-vs-zoominfo': typeof LandingComparePipe0VsZoominfoRoute
   '/integrations/google-workspace': typeof LandingIntegrationsGoogleWorkspaceRoute
   '/integrations/slack': typeof LandingIntegrationsSlackRoute
+  '/reviews/$slug': typeof LandingReviewsSlugRoute
   '/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
   '/docs/pipe-catalog/$': typeof DocsPipeCatalogSplatRoute
   '/docs/pipe-catalog/{$}.mdx': typeof DocsPipeCatalogChar123Char125DotmdxRoute
@@ -498,7 +498,6 @@ export interface FileRoutesById {
   '/_article/blog/$slug': typeof ArticleBlogSlugRoute
   '/_article/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/_article/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
-  '/_article/reviews/$slug': typeof ArticleReviewsSlugRoute
   '/_article/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
   '/_landing/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
   '/_landing/compare/pipe0-vs-clay': typeof LandingComparePipe0VsClayRoute
@@ -509,6 +508,7 @@ export interface FileRoutesById {
   '/_landing/compare/pipe0-vs-zoominfo': typeof LandingComparePipe0VsZoominfoRoute
   '/_landing/integrations/google-workspace': typeof LandingIntegrationsGoogleWorkspaceRoute
   '/_landing/integrations/slack': typeof LandingIntegrationsSlackRoute
+  '/_landing/reviews/$slug': typeof LandingReviewsSlugRoute
   '/_landing/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
   '/docs/pipe-catalog/$': typeof DocsPipeCatalogSplatRoute
   '/docs/pipe-catalog/{$}.mdx': typeof DocsPipeCatalogChar123Char125DotmdxRoute
@@ -555,7 +555,6 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/blog/rss.xml'
     | '/blog/{$slug}.md'
-    | '/reviews/$slug'
     | '/reviews/{$slug}.md'
     | '/compare/pipe0-vs-apollo'
     | '/compare/pipe0-vs-clay'
@@ -566,6 +565,7 @@ export interface FileRouteTypes {
     | '/compare/pipe0-vs-zoominfo'
     | '/integrations/google-workspace'
     | '/integrations/slack'
+    | '/reviews/$slug'
     | '/tools/lemlist-api-key-encoder'
     | '/docs/pipe-catalog/$'
     | '/docs/pipe-catalog/{$}.mdx'
@@ -609,7 +609,6 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/blog/rss.xml'
     | '/blog/{$slug}.md'
-    | '/reviews/$slug'
     | '/reviews/{$slug}.md'
     | '/compare/pipe0-vs-apollo'
     | '/compare/pipe0-vs-clay'
@@ -620,6 +619,7 @@ export interface FileRouteTypes {
     | '/compare/pipe0-vs-zoominfo'
     | '/integrations/google-workspace'
     | '/integrations/slack'
+    | '/reviews/$slug'
     | '/tools/lemlist-api-key-encoder'
     | '/docs/pipe-catalog/$'
     | '/docs/pipe-catalog/{$}.mdx'
@@ -666,7 +666,6 @@ export interface FileRouteTypes {
     | '/_article/blog/$slug'
     | '/_article/blog/rss.xml'
     | '/_article/blog/{$slug}.md'
-    | '/_article/reviews/$slug'
     | '/_article/reviews/{$slug}.md'
     | '/_landing/compare/pipe0-vs-apollo'
     | '/_landing/compare/pipe0-vs-clay'
@@ -677,6 +676,7 @@ export interface FileRouteTypes {
     | '/_landing/compare/pipe0-vs-zoominfo'
     | '/_landing/integrations/google-workspace'
     | '/_landing/integrations/slack'
+    | '/_landing/reviews/$slug'
     | '/_landing/tools/lemlist-api-key-encoder'
     | '/docs/pipe-catalog/$'
     | '/docs/pipe-catalog/{$}.mdx'
@@ -938,13 +938,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticleReviewsIndexRouteImport
       parentRoute: typeof ArticleRoute
     }
-    '/_article/reviews/$slug': {
-      id: '/_article/reviews/$slug'
-      path: '/reviews/$slug'
-      fullPath: '/reviews/$slug'
-      preLoaderRoute: typeof ArticleReviewsSlugRouteImport
-      parentRoute: typeof ArticleRoute
-    }
     '/_article/reviews/{$slug}.md': {
       id: '/_article/reviews/{$slug}.md'
       path: '/reviews/{$slug}.md'
@@ -1013,6 +1006,13 @@ declare module '@tanstack/react-router' {
       path: '/integrations/slack'
       fullPath: '/integrations/slack'
       preLoaderRoute: typeof LandingIntegrationsSlackRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/reviews/$slug': {
+      id: '/_landing/reviews/$slug'
+      path: '/reviews/$slug'
+      fullPath: '/reviews/$slug'
+      preLoaderRoute: typeof LandingReviewsSlugRouteImport
       parentRoute: typeof LandingRoute
     }
     '/_landing/tools/lemlist-api-key-encoder': {
@@ -1107,7 +1107,6 @@ interface ArticleRouteChildren {
   ArticleBlogSlugRoute: typeof ArticleBlogSlugRoute
   ArticleBlogRssDotxmlRoute: typeof ArticleBlogRssDotxmlRoute
   ArticleBlogChar123slugChar125DotmdRoute: typeof ArticleBlogChar123slugChar125DotmdRoute
-  ArticleReviewsSlugRoute: typeof ArticleReviewsSlugRoute
   ArticleReviewsChar123slugChar125DotmdRoute: typeof ArticleReviewsChar123slugChar125DotmdRoute
   ArticleAuthorsIndexRoute: typeof ArticleAuthorsIndexRoute
   ArticleBlogIndexRoute: typeof ArticleBlogIndexRoute
@@ -1121,7 +1120,6 @@ const ArticleRouteChildren: ArticleRouteChildren = {
   ArticleBlogRssDotxmlRoute: ArticleBlogRssDotxmlRoute,
   ArticleBlogChar123slugChar125DotmdRoute:
     ArticleBlogChar123slugChar125DotmdRoute,
-  ArticleReviewsSlugRoute: ArticleReviewsSlugRoute,
   ArticleReviewsChar123slugChar125DotmdRoute:
     ArticleReviewsChar123slugChar125DotmdRoute,
   ArticleAuthorsIndexRoute: ArticleAuthorsIndexRoute,
@@ -1150,6 +1148,7 @@ interface LandingRouteChildren {
   LandingComparePipe0VsZoominfoRoute: typeof LandingComparePipe0VsZoominfoRoute
   LandingIntegrationsGoogleWorkspaceRoute: typeof LandingIntegrationsGoogleWorkspaceRoute
   LandingIntegrationsSlackRoute: typeof LandingIntegrationsSlackRoute
+  LandingReviewsSlugRoute: typeof LandingReviewsSlugRoute
   LandingToolsLemlistApiKeyEncoderRoute: typeof LandingToolsLemlistApiKeyEncoderRoute
 }
 
@@ -1171,6 +1170,7 @@ const LandingRouteChildren: LandingRouteChildren = {
   LandingIntegrationsGoogleWorkspaceRoute:
     LandingIntegrationsGoogleWorkspaceRoute,
   LandingIntegrationsSlackRoute: LandingIntegrationsSlackRoute,
+  LandingReviewsSlugRoute: LandingReviewsSlugRoute,
   LandingToolsLemlistApiKeyEncoderRoute: LandingToolsLemlistApiKeyEncoderRoute,
 }
 

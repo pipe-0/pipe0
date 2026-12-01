@@ -8,7 +8,29 @@ import {
   type RefObject,
 } from "react";
 import {
-  colours,
+  BLOB,
+  Face,
+  LAVENDER,
+  MEDIA,
+  MONO,
+  POSE,
+  S,
+  Tile,
+  abs,
+  clamp01,
+  ease,
+  glide,
+  inOut,
+  keystrokes,
+  last,
+  lerp,
+  prog,
+  spring,
+  useFilmFrame,
+  useSceneScale,
+  type Pose,
+} from "@/components/landing/film-kit";
+import {
   tag,
   type Colour,
 } from "@/components/landing/landing-well";
@@ -53,42 +75,9 @@ import {
  * presses Run, a new row arrives) and hero-film.tsx.
  */
 
-const FPS = 30;
-const MEDIA = "/media/website/film";
-const MONO = "var(--font-geist-mono), ui-monospace, monospace";
 /** The scene's box is 500 tall; the sheet runs on below it and is cut off
  *  by the band's edge. */
 const DEPTH = 700;
-
-/* ---- Motion ---- */
-
-const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const ease = (t: number) => 1 - (1 - t) ** 3;
-const inOut = (t: number) =>
-  t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-const glide = (t: number) => t * t * (3 - 2 * t);
-const prog = (frame: number, start: number, dur: number) =>
-  ease(clamp01((frame - start) / dur));
-/** A spring's travel from 0 to 1. `period` is roughly how many frames it
- *  takes to arrive; `bounce` 0 does not overshoot, 0.5 clearly does. */
-function spring(frame: number, start: number, period: number, bounce = 0.2) {
-  const t = (frame - start) / period;
-  if (t <= 0) return 0;
-  if (t > 3) return 1;
-  const z = 1 - bounce;
-  const w = Math.PI * 2;
-  const wd = w * Math.sqrt(1 - z * z) || 1e-6;
-  return (
-    1 -
-    Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t))
-  );
-}
-/** The same number every time for the same n: a typist's uneven rhythm. */
-const noise = (n: number) => {
-  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
-  return x - Math.floor(x);
-};
 
 /* ---- The story's data ---- */
 
@@ -224,22 +213,6 @@ const PERCH = { x: RUN_X - 88, y: B.y + 9 };
 
 /* ---- Time, in frames ---- */
 
-/** When each letter of a prompt is typed. `slow` adds to every gap. */
-function keystrokes(text: string, start: number, seed: number, slow = 0) {
-  const at: number[] = [];
-  let t = start;
-  for (let k = 0; k < text.length; k++) {
-    t +=
-      0.34 +
-      slow +
-      noise(seed + k) * 0.56 +
-      (text[k - 1] === " " ? noise(seed * 3 + k) * 0.5 : 0);
-    at.push(t);
-  }
-  return at;
-}
-const last = (at: number[]) => Math.ceil(at[at.length - 1]);
-
 /* One: the question, and the agent's answer. */
 const KEYS = [keystrokes(ASK[0], 12, 1)];
 KEYS.push(keystrokes(ASK[1], last(KEYS[0]) + 1.5, 2));
@@ -312,18 +285,6 @@ const STILL = MAIL[2].leave - 2;
 
 /* ---- The helper's path ---- */
 
-const POSE = {
-  idle: 0,
-  blink: 1,
-  glance: 2,
-  look: 3,
-  look2: 4,
-  mail: 5,
-  sleep: 6,
-} as const;
-type Pose = keyof typeof POSE;
-const BLOB = { w: 78, h: 87.75 };
-
 /** Where it stands, and when it sets off for there (`hop` frames away). */
 const STOPS = [
   { go: BORN, hop: 0, x: MAIL_X, y: feet(0) },
@@ -388,68 +349,7 @@ function poseAt(frame: number, flying: boolean): Pose {
   return frame % 67 < 3 ? "blink" : "idle";
 }
 
-/* ---- The clock ---- */
-
-function useFilmFrame(host: RefObject<HTMLDivElement | null>) {
-  const [frame, setFrame] = useState(0);
-  useEffect(() => {
-    // Read after mount: the server cannot know, and a first render that
-    // disagreed with it would break hydration.
-    const held = new URLSearchParams(window.location.search).get("film");
-    if (held !== null) {
-      setFrame((((Number(held) || 0) % DURATION) + DURATION) % DURATION);
-      return;
-    }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setFrame(STILL);
-      return;
-    }
-    const el = host.current;
-    if (!el) return;
-    let raf = 0;
-    let start = 0;
-    let last = -1;
-    let kept = 0;
-    const tick = (now: number) => {
-      if (!start) start = now - (kept / FPS) * 1000;
-      // Whole frames only: the film is 30 a second, so most display frames
-      // would re-render the scene for a difference nobody can see.
-      const f = Math.floor(((now - start) / 1000) * FPS) % DURATION;
-      if (f !== last) {
-        last = f;
-        kept = f;
-        setFrame(f);
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    // Only while on screen, and it picks up where it left off.
-    const io = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(raf);
-      start = 0;
-      if (entry.isIntersecting) raf = requestAnimationFrame(tick);
-    });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [host]);
-  return frame;
-}
-
-/** Keep --hero-scale equal to renderedWidth / 1200 (see .hero-scene-inner). */
-function useSceneScale(host: RefObject<HTMLDivElement | null>) {
-  useEffect(() => {
-    const el = host.current;
-    if (!el) return;
-    const apply = () =>
-      el.style.setProperty("--hero-scale", String(el.clientWidth / 1200));
-    apply();
-    const ro = new ResizeObserver(apply);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [host]);
-}
+/* ---- Measuring ---- */
 
 /** How wide each measured string is in the sheet's type. Read from hidden
  *  copies once the fonts are in, so a word can re-set from mono to exactly
@@ -483,62 +383,7 @@ const N = {
   green: "#5fd6a0",
   orange: "#f2924f",
 };
-/** The sheet. */
-const S = {
-  ink: "#1c2333",
-  muted: "#5b6478",
-  line: "#e6e9f2",
-  soft: "#eef1f7",
-  head: "#f8f9fd",
-};
-/** The helper's lavender, which is also the cursor's. */
-const LAVENDER = "#cbc5f7";
-
 /* ---- Pieces ---- */
-
-const abs = (style: CSSProperties): CSSProperties => ({
-  position: "absolute",
-  ...style,
-});
-
-/** A portrait: a square of the sheet of faces, or, in the terminal, the
- *  same face at 8, 16 or 32 pixels, the way a terminal shows a picture. */
-function Face({
-  index,
-  x,
-  y,
-  size,
-  radius,
-  res = 0,
-  ring,
-}: {
-  index: number;
-  x: number;
-  y: number;
-  size: number;
-  radius: number;
-  res?: 0 | 8 | 16 | 32;
-  ring?: number;
-}) {
-  return (
-    <span
-      style={abs({
-        left: x,
-        top: y,
-        width: size,
-        height: size,
-        borderRadius: radius,
-        backgroundImage: `url(${MEDIA}/${res ? `faces-${res}.png` : "faces.webp"})`,
-        backgroundSize: `${(res ? 3 : 8) * size}px ${size}px`,
-        backgroundPosition: `${-index * size}px 0`,
-        imageRendering: res ? "pixelated" : undefined,
-        boxShadow: ring
-          ? `0 0 0 2px rgba(255,255,255,${ring}), 0 3px 10px rgba(20,26,90,${0.2 * ring})`
-          : undefined,
-      })}
-    />
-  );
-}
 
 /** The coding agent's mark: a pixel crab, as on the hero's knife. */
 const CRAB = [
@@ -575,69 +420,6 @@ function Crab({ x, y, unit }: { x: number; y: number; unit: number }) {
         ),
       )}
     </svg>
-  );
-}
-
-/** A provider, as a plastic tile. It drops into the cell; a miss goes grey
- *  and tips off, a hit stays as the mark in front of what it found. */
-function Tile({
-  frame,
-  at,
-  colour,
-  hit,
-  x,
-  y,
-}: {
-  frame: number;
-  at: number;
-  colour: Colour;
-  hit: boolean;
-  x: number;
-  y: number;
-}) {
-  const t = frame - at;
-  if (t < 0) return null;
-  const fall = 1 - ease(clamp01(t / 6));
-  const grey = hit ? 0 : clamp01((t - 5) / 3);
-  const off = hit ? 0 : clamp01((t - 8) / 7);
-  if (off >= 1) return null;
-  const pop = hit ? Math.max(0, 1 - Math.abs(t - 6.5) / 2.5) : 0;
-  const glow = hit ? clamp01((t - 5) / 10) : 0;
-  const [light, body, edge] = colours[colour];
-  const skin = (a: string, b: string, c: string): CSSProperties => ({
-    position: "absolute",
-    inset: 0,
-    borderRadius: 7,
-    background: `linear-gradient(180deg, ${a} 0%, ${b} 70%)`,
-    boxShadow: `inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -2px 0 ${c}, 0 1px 2px rgba(20,26,90,0.22)`,
-  });
-  return (
-    <span
-      style={abs({
-        left: x + off * off * 30,
-        top: y - 11 - fall * 34 + off * off * 50,
-        width: 22,
-        height: 22,
-        opacity: clamp01(t / 2) * (1 - off),
-        transform: `rotate(${off * 80}deg) scale(${1 + pop * 0.22})`,
-      })}
-    >
-      {glow > 0 && glow < 1 && (
-        <span
-          style={abs({
-            inset: -2,
-            borderRadius: 9,
-            border: `2px solid ${body}`,
-            opacity: 0.55 * (1 - glow),
-            transform: `scale(${1 + glow * 0.9})`,
-          })}
-        />
-      )}
-      <span style={skin(light, body, edge)} />
-      <span
-        style={{ ...skin("#eef0f6", "#d3d8e4", "#bcc2d2"), opacity: grey }}
-      />
-    </span>
   );
 }
 
@@ -753,7 +535,7 @@ function Measure({
 
 export function HeroMorph() {
   const host = useRef<HTMLDivElement>(null);
-  const frame = useFilmFrame(host);
+  const frame = useFilmFrame(host, DURATION, STILL);
   useSceneScale(host);
   const widths = useWidths(host);
 

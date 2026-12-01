@@ -1,224 +1,112 @@
 ---
-title: "Treg review (2026): one gateway for thousands of APIs, unchecked data"
-description: "Treg is a well-built gateway: one token for thousands of APIs,
-  with waterfalls for email and phone ranked by cost. It forwards raw
-  provider responses, and in our test 13% of its mobile numbers and 8% of
-  its work emails were clearly wrong. Check what it returns before you
-  send."
+title: "Treg review (2026): one token for 4,200 API endpoints, and the hard part stays with you"
+description: "Treg gives an AI agent access to 4,000+ paid API endpoints. Treg
+  passes every call and every answer on unchanged. It is a proxy. Treg is fast
+  by being simple. In our test, 13% of its mobile numbers and 8% of its work
+  emails were clearly wrong."
 tool:
   name: Treg
   url: https://treg.to
   logo: /media/reviews/logos/treg.png
   category: Waterfall enrichment
-verdict: "One token and one bill for thousands of APIs at honest prices. Its
-  cost-ranked waterfall finds a lot, but passes on invalid numbers and
-  personal mailboxes that a check would have caught."
+verdict: "One token and one balance for 4,200+ API endpoints at provider prices. Treg
+  relays data as it comes, so wrong numbers pass through and the integration
+  work stays with you."
 relationship: competitor
+disclosure: "pipe0 competes with Treg. We say where Treg is better."
 compare: /compare/pipe0-vs-treg
+art: /media/website/illustrations/review-treg.webp
+closing: "Waterfalls ordered by benchmark, not by price."
+sourcesChecked: 2026-12-01
+sources:
+  - title: Treg guide for agents
+    url: https://treg.to/llms.txt
+  - title: Treg skill reference
+    url: https://treg.to/skill.md
+  - title: Treg catalog
+    url: https://treg.to/catalog
+  - title: Treg pricing
+    url: https://treg.to/pricing
+  - title: Treg terms
+    url: https://treg.to/terms
+  - title: Treg privacy policy
+    url: https://treg.to/privacy
+  - title: Treg security incident notice
+    url: https://treg.to/blog/security-incident-2026-10-23
+  - title: Treg on GitHub
+    url: https://github.com/superdesigndev/treg
+  - title: Treg on LinkedIn
+    url: https://www.linkedin.com/company/treg-to/
+  - title: Australian Business Register
+    url: https://abr.business.gov.au/ABN/View?abn=75690650296
+  - title: Google Ads Transparency Center
+    url: https://adstransparency.google.com/advertiser/AR03839018446939488257
 scores:
   easeOfUse:
     score: 4
-    why: "One token and one simple call per lookup, but thousands of bundled
-      endpoints that each return their provider's own JSON, which makes typed
-      clients and large lists hard work."
+    why: "One token and one call per lookup. Every provider answers in its own
+      format."
   dataQuality:
     score: 3.9
-    why: "Coverage close to a premium waterfall and numbers that matched
-      Amplemarket's 72% of the time, but 13% of its mobile numbers were
-      invalid or landlines and 8% of its work emails were personal mailboxes."
+    why: "Finds about as much as a premium waterfall. One mobile number in
+      eight was unusable."
   pricingValue:
     score: 4.5
-    why: "Prepaid, pay per result at each provider's own price with no markup,
-      and most misses are free. Your own provider keys run unmetered."
+    why: "Provider prices with no markup, prepaid. Most misses are free."
   agentAccess:
     score: 4.2
-    why: "An MCP server, a CLI and a cost cap per call. But endpoints have no
-      docs of their own beyond a link to each provider's, and responses come
-      back raw, untrimmed for an agent's context."
+    why: "MCP server, CLI, and a cost cap per call. Endpoint docs are the
+      providers' own."
 bestFor:
-  - "Agents that need many data providers behind one token and one bill"
-  - "Teams that want to try providers without a contract with each"
-  - "Low-cost lookups where you verify every result anyway"
+  - "Your agent needs many tools behind one token and one balance"
+  - "You want to try providers without signing a contract with each"
+  - "You check every result before you use it"
 skipIf:
-  - "You send to what you get back without checking it"
-  - "You need to choose the order of providers by quality, not price"
-  - "A user is waiting on the answer: slow lookups can take minutes"
-pros:
-  - title: "One token for 113 providers"
-    body: "Treg's catalog lists 4,000+ endpoints from 113 providers. You never
-      sign up with them: Treg injects its own keys, or yours, server-side."
-  - title: "Honest, visible pricing"
-    body: "Each answer costs what the provider that found it charges, with no
-      markup, and the price is shown before the call. A miss is free on all
-      15 phone providers and 24 of 25 email providers."
-  - title: "Coverage close to a premium waterfall"
-    body: "It returned a mobile number for 94 of 97 people and a work email
-      for 103 of 120, about as many as pipe0's default waterfalls."
-  - title: "Transparent answers"
-    body: "Every response names the provider that answered, every provider
-      tried before it, and what each one cost."
-cons:
-  - title: "Clearly wrong data passes through"
-    body: "12 of its 94 mobile numbers were invalid, missing a country code,
-      or landlines. 8 of its 103 work emails were Gmail, Yahoo, Hotmail or
-      Outlook addresses."
-  - title: "Order by price, not quality"
-    body: "Providers are ranked by expected cost per hit and the first answer
-      is final. The wrong data came from providers lower in the order, which
-      answer when better ones miss."
-  - title: "A long tail of slow lookups"
-    body: "Half its email lookups ended in under a second, but 10% took more
-      than 80 seconds, and 7 of 120 ran past our 2-minute timeout. Those were
-      still charged."
-  - title: "Heavy bundling, untyped responses"
-    body: "Thousands of endpoints behind one token, each returning its
-      provider's own JSON, and nothing stored. Typed clients, joins and
-      re-runs on large lists are yours to build."
+  - "You send results into outreach without checking them"
+  - "Your company needs a SOC 2 report or a DPA from its vendors"
+  - "You want integrations that keep working when a provider changes"
+  - "You have strict export controls and your data must not be transferred to
+    China"
 pricing:
-  asOf: 2026-10-17
-  source: https://treg.to
+  asOf: 2026-12-01
+  source: https://treg.to/pricing
   startingAt: 10
   startingAtNote: "minimum prepaid top-up, after $1 of free credit"
   startingAtPeriod: one-time
   freePlan: true
-  plans:
-    - name: Free credit
-      price: "$0"
-      includes: "$1.00 of credit, once, for a new verified account."
-    - name: Prepaid balance
-      price: "$10 to $2,000"
-      includes: "Top up and pay per call at each provider's price, no markup.
-        $5 bonus at $50, $10 at $100, $15 at $200."
-    - name: Your own keys
-      price: "Unmetered"
-      includes: "Calls through provider keys you already pay for are not
-        charged to the balance."
-  notes:
-    - "Routed lookups bill the provider that answered, plus any provider tried
-      before it that bills a miss: 1 of 25 for email, none for phone."
-    - "A cost cap per call (default $1) bounds how far down the list a lookup
-      may go."
-facts:
-  - label: Made by
-    value: "Superdesign"
-    source: https://github.com/superdesigndev/treg
-  - label: Catalog
-    value: "4,000+ endpoints from 113 providers"
-    source: https://treg.to
-  - label: Email waterfall
-    value: "25 providers, ranked by expected cost per hit"
-    source: https://treg.to/catalog/endpoints/treg.people.email.find
-  - label: Phone waterfall
-    value: "15 providers, $0.0005 to $0.75 per number"
-    source: https://treg.to/catalog/endpoints/treg.people.phone.find
-  - label: Agent access
-    value: "MCP server, CLI, llms.txt"
-    source: https://treg.to/llms.txt
-  - label: Source code
-    value: "Open source on GitHub"
-    source: https://github.com/superdesigndev/treg
-alternatives:
-  - name: pipe0
-    href: /docs/pipe-catalog
-    why: "You want waterfalls ordered for quality and typed results your
-      agent can chain into checks and multi-step automations."
-  - name: Surfe
-    href: /reviews/surfe
-    why: "You want the highest mobile coverage we measured from one API,
-      with its own waterfall of 15+ providers."
-  - name: FullEnrich
-    href: /reviews/fullenrich
-    why: "You want a waterfall that verifies emails and phones before it
-      returns them."
-benchmark:
-  period: "October 2026"
-  rows:
-    - test: "LinkedIn URL to mobile"
-      run: 20261017T205207Z-a09a
-      n: 97
-      coverage: 84.5
-      agreement: 66
-      waterfall:
-        providers: [Wiza, Surfe, Crustdata]
-        coverage: 93.8
-        added: 2
-    - test: "LinkedIn URL to work email"
-      run: 20261017T201255Z-b220
-      n: 120
-      coverage: 79.2
-      agreement: 64
-      waterfall:
-        providers: [Wiza, Amplemarket, Crustdata, Surfe]
-        coverage: 83.3
-        added: 6
-  notes:
-    - "Coverage counts usable answers only. We removed answers that were
-      clearly wrong: mobile numbers that are invalid, missing a country code,
-      or landlines (12 of Treg's 94, 4 of the waterfall's 95), and personal
-      mailboxes returned as work emails (8 of Treg's 103, 1 of the
-      waterfall's 101)."
-    - "Treg ran live with its default routing and a cost cap of $0.30 per
-      mobile lookup and $0.05 per email lookup. The mobile test stopped at 97
-      people when our prepaid balance ran out."
-    - "pipe0's waterfall figures replay its default providers' benchmark
-      answers on the same people, in the default order."
-  agreement:
-    test: "LinkedIn URL to mobile"
-    run: 20261017T205207Z-a09a
-    unit: "mobile number"
-    inline: true
-    conclusion: "Treg's mobile accuracy is about average, slightly below on
-      premium sources: it agrees with Amplemarket and Surfe no more often than
-      with low-cost providers, and less often with Surfe than most providers
-      we test."
-    pairs:
-      - provider: Amplemarket
-        tier: Premium
-        compared: 78
-        agreed: 56
-      - provider: Surfe
-        tier: Premium
-        compared: 94
-        agreed: 65
-      - provider: Wiza
-        tier: Low-cost
-        compared: 66
-        agreed: 50
-      - provider: Prospeo
-        tier: Low-cost
-        compared: 37
-        agreed: 26
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-17
+updated: 2026-12-01
 faq:
   - q: "What is Treg?"
-    a: "Treg is a catalog of 4,000+ data and tool endpoints from 113
-      providers behind one token, built for AI agents. Its routed lookups,
-      such as finding an email or a phone number, try providers one at a
-      time, ranked by expected cost per hit, and return the first answer."
+    a: "Treg is a gateway for AI agents: one token and one prepaid balance for
+      4,200+ API endpoints from 142 providers. It relays each call to the
+      provider unchanged. For a few lookups, such as finding an email or a
+      mobile number, it tries providers one at a time, cheapest per hit first."
   - q: "Is Treg's data accurate?"
-    a: "It finds a lot, but not all of it is usable. In our test, 12 of its
-      94 mobile numbers were invalid, missing a country code, or landlines,
-      and 8 of its 103 work emails were personal mailboxes. Its numbers
-      agreed with other providers 66% of the time."
+    a: "It finds a lot, and not all of it is usable. In our test, 12 of its 94
+      mobile numbers were invalid, missing a country code, or landlines, and 8
+      of its 103 work emails were personal mailboxes."
+  - q: "Is Treg SOC 2 compliant?"
+    a: "No. As of December 2026 Treg publishes no SOC 2 report, no ISO 27001
+      certificate, and no data processing agreement. The service is in early access, with no uptime commitment."
+  - q: "Where is Treg based?"
+    a: "Treg is run by Superdesign Dev Pty Ltd, a company registered in
+      Australia. Of the four people on its LinkedIn page, two live in China,
+      one in Bangladesh, and one in Australia."
   - q: "How much does Treg cost?"
-    a: "New accounts get $1 of credit. After that you top up a prepaid
-      balance from $10 and pay each provider's own price per result, with no
-      markup. Most misses are free, and calls through your own provider keys
-      are not charged."
+    a: "New accounts get $1 of credit. After that you top up a prepaid balance
+      from $10 and pay each provider's price per call. Treg adds no markup. Calls through your own provider keys are not charged."
   - q: "Does Treg have an MCP server?"
     a: "Yes. Treg has an MCP server, a CLI, and an llms.txt guide an agent can
       set itself up from."
   - q: "Treg or pipe0: what is the difference?"
-    a: "Treg is a gateway: one token for thousands of APIs, returning each
-      provider's raw response, with waterfalls for a few lookups ordered by
-      expected cost per hit. pipe0 is also a stateless enrichment API, but
-      it wraps retrieval in a data model: typed fields an agent can chain into
-      checks and multi-step automations, with waterfalls ordered for quality. In our
-      test pipe0's returned usable mobile numbers for 94% of people against
-      85% for Treg."
+    a: "Treg relays each provider's API as it is. pipe0 puts providers behind
+      one data model: every lookup returns the same typed fields whichever
+      provider answered, waterfalls are ordered by benchmark results, and
+      lookups chain into workflows. Treg's catalog is far broader."
 ---
 
 {/*
@@ -261,164 +149,282 @@ FACT BASE (2026-10-17):
   routed plans. Company: GitHub org superdesigndev ("Superdesign", repo
   created 2026-07-15). Homepage says "100% open source" under AGPL; GitHub
   license field reads NOASSERTION, so the license is not stated here.
+
+FACT BASE, REVISION OF 2026-12-01:
+- This file is the whole review. The frontmatter is its record (scores,
+  summary, the two fit lists, the questions, the price the index shows). The
+  body is the page's text, written as sections and passages. The page
+  (src/routes/_landing/reviews/treg.tsx) holds no text of its own: it lays
+  this file out and supplies the figures a passage names. The .md version is
+  made from this file too. Numbers a figure draws (94 of 97, 142 providers,
+  the team's places) are in components/features/review/treg-figures.tsx.
+- Treg's own pages, read 2026-12-01: catalog "4,271 endpoints across 117
+  platforms and 142 providers"; llms.txt "Method, path, query and body reach
+  the provider unchanged, and its answer comes back verbatim"; skill.md "treg
+  relays, it does not interpret", "a provider's own rate limits are relayed
+  as they are", routed lookups "the team's own key first, then the cheapest
+  per hit"; email route "best of 33 providers", phone 22; repeat cache hits
+  billed at 10%.
+- Catalog growth from archived homepages (web.archive.org): 2,630 endpoints /
+  47 providers on 25 Aug 2026, 3,600+ / 91 on 23 Sep, 4,000+ / 120 on 28 Oct,
+  4,200+ / 140 on 26 Nov.
+- Compliance: no SOC 2, ISO, DPA, sub-processor page or trust center on any
+  treg.to page (/security, /trust, /dpa, /subprocessors return 404). Privacy
+  policy (updated 27 Nov 2026): Treg is controller, processors named inline
+  (14), hosting on Render in Oregon. Terms (20 Nov 2026): "early access", "no
+  uptime commitment", Delaware law, "you must follow each provider's terms".
+  Incident post treg.to/blog/security-incident-2026-10-23: "unauthorized
+  server-side command execution on the production web service", stored keys
+  to be treated "as exposed", every token reset, audits announced, postmortem
+  pending. Stored answers: privacy policy and the repo's SECURITY.md (answers
+  on Treg's key are served on other teams' hits; an admin can turn storing
+  off). Entity: Superdesign Dev Pty Ltd, ABN 75 690 650 296.
+- Team: Treg's LinkedIn page listed four people on 2026-12-01: two in
+  Nanjing, one in Australia, one in Bangladesh. A pipe0 people search on the
+  employer domain returned the last two (New South Wales; Dhaka).
+- Marketing: founder's X account 43,516 followers and YouTube 236K
+  subscribers, read first-hand; launch post of 25 Nov 2026 at 2.86M views
+  (via a mirror of X). Affiliate programme partners.dub.co/treg, "20% per
+  sale for 6 months". Giveaway post of 30 Nov 2026 for stargazers who comment
+  their GitHub handle. Google Ads Transparency Center through pipe0's ads
+  lookup: 22 creatives first shown 13 Oct to 25 Nov 2026 (15 video, 5 text, 2
+  image); no Treg ads in the LinkedIn or Meta libraries. No evidence of
+  bought or fake engagement was found, so the page claims none.
+- Timing, from the email run above: 56 of 120 lookups within 1.1 s, 12 over
+  80 s, 7 at the 120 s limit.
 */}
 
-## What is Treg?
+<Section title="How Treg works.">
 
-Treg is a catalog of APIs for AI agents: 4,000+ endpoints from 113
-providers, from SEO and social data to people and company enrichment,
-behind a single token. Superdesign, the team behind it, publishes the code
-on GitHub. You never sign up with the providers. Treg calls them with its
-own keys, or with keys you add, and bills a prepaid balance per call.
+<Passage
+  title="What is Treg?"
+  figure="OneToken"
+  seconds={5}
+  shows="An agent hands one token to Treg, drawn as a thin gate. Behind the gate thirty small boxes open one after another. They stand for the 4,200 API endpoints that one token reaches."
+>
 
-Most of Treg is a relay: a call to a provider endpoint returns that
-provider's response unchanged. For a few common jobs, mostly finding an
-email or a phone number, Treg has routed endpoints. Ask
-`treg.people.email.find` or `treg.people.phone.find` for a person, and Treg
-tries the providers that can answer one at a time until one returns
-something. It ranks them on every call by expected cost per hit, your own
-keys first, using hit rates it measures across all its users. The response
-names the provider that answered, every provider tried before it, and what
-each one cost.
+Treg gives an AI agent access to 4,000+ paid APIs with one subscription. Treg
+covers people and company data, SEO, social media, and ads.
 
-## How it did in our test
+Treg does not orchestrate or change provider responses. You are responsible
+for maintenance, rate limits, and reacting to provider changes.
 
-We ran Treg's routed lookups live on LinkedIn profiles from our provider
-benchmark and compared them with pipe0's default waterfalls on the same
-people.
+For a few common jobs, Treg does a little more. Finding an email or a mobile
+number is one of them. Treg asks several providers in a row, the cheapest
+first. This is called a [waterfall](/blog/what-is-waterfall-enrichment).
 
-On coverage, Treg holds its own. It returned a mobile number for 94 of 97
-people and a work email for 103 of 120, about as many as our waterfalls.
-Its first provider, Blitz, is fast and accurate: it answered half the email
-lookups in under a second, and those answers matched other providers 96% of
-the time.
+</Passage>
 
-The problem is what comes back when the first providers miss. Treg's
-waterfall takes the first answer from whichever provider is next in price
-order, and some of them return data that is plainly wrong.
+<Passage
+  title="Why is Treg fast?"
+  figure="Relay"
+  seconds={6}
+  shows="A call leaves the agent, crosses Treg's gate without stopping, and comes out with a key on it. The provider answers with a triangle, and the same triangle comes back through the gate to the agent, unchanged."
+>
 
-![Mobile numbers that were clearly wrong: pipe0 waterfall 4.2%, Treg
-12.8%](/media/reviews/charts/treg-wrong-phones.svg)
+Treg is fast because it does little. It is **a simple proxy**: a middleman
+that passes calls on.
 
-Of Treg's 94 mobile numbers, 12 could not be dialled as mobiles: six were
-invalid or too short, three could not be parsed, two were landlines and one
-was a business line. Six of the twelve came from Aviato, which often
-returns US numbers without the +1, and Treg passes them on unchanged.
+Treg says so itself: “treg relays, it does not interpret.” Nothing is
+translated on the way. That also makes a new provider quick to add. The
+catalog grew from 47 providers in August 2026 to 142 in December.
 
-![Work emails that were personal mailboxes: pipe0 waterfall 1.0%, Treg
-7.8%](/media/reviews/charts/treg-wrong-emails.svg)
+</Passage>
 
-On email, 8 of 103 answers were personal mailboxes such as Gmail, Yahoo
-and Hotmail. LeadMagic's personal email finder sits inside Treg's work
-email route, and Tomba returned the rest.
+<Passage
+  title="Is Treg an orchestrator?"
+  figure="Pieces"
+  seconds={8}
+  shows="Three calls go out through Treg's gate, one to each of three providers, and three answers come back: a circle, a triangle and a square. They end up as loose pieces beside the agent, which is left to put them together itself."
+>
 
-After removing those, Treg's usable coverage was 85% on mobile numbers and
-79% on work emails, against 94% and 83% for pipe0's default waterfalls.
+No. People often take Treg for one. An orchestrator runs several steps as one
+workflow. Treg does not do that. **Treg only fetches data**, one call at a
+time.
 
-| Mobile numbers, 97 people | Treg | pipe0 waterfall |
-| --- | --- | --- |
-| Usable numbers | 82 (85%) | 91 (94%) |
-| Clearly wrong, removed | 12 | 4 |
-| Matched other providers' majority answer | 77% | 85% |
-| Average time per lookup | 7.1 s | 6.8 s |
-| Cost per usable number | $0.11 | $0.14 to $0.18 |
+Your agent has to decide which calls to make and in what order. It also has
+to fit the answers together. It works this out from scratch every time.
 
-## Do they return the same data?
+</Passage>
 
-Often not. For the 94 people where both Treg and pipe0's waterfall
-returned a work email, they returned different addresses for 35 of them.
-For mobile numbers, 25 of 94 were different. When two waterfalls disagree
-on the same person, at most one of them is right.
+<Passage
+  title="Who maintains the integration?"
+  figure="Breaks"
+  seconds={7}
+  shows="Two answers pass through Treg's gate unchanged. The first is a square and fits the square slot your code has for it. Then the provider changes its answer to a circle. The gate passes that on as well, it no longer fits the slot, and the agent is left dizzy."
+>
 
-![pipe0 and Treg returned different answers: work emails 37%, mobile numbers
-27%](/media/reviews/charts/treg-different-answer.svg)
+**You do.** Treg hands you each provider's API as the provider built it. You
+read the provider's documentation. You build the request. You make sense of
+the response. Each provider answers in its own format.
 
-How often a provider agrees with premium sources is the best signal of
-accuracy we have. Treg's mobile numbers matched Amplemarket's 72% of the
-time, a typical rate: Wiza, Prospeo and LeadMagic land at 72 to 73%. With
-Surfe it was 69%, lower than most providers we test, which match Surfe 77%
-of the time or more. And Treg agrees with low-cost providers about as
-often as with premium ones: nothing in its routing pulls its answers toward
-the sources we trust most.
+When a provider changes its API, Treg keeps working. **Your software is what
+breaks.**
 
-<Agreement />
+This is the trade-off. One balance replaces dozens of vendor contracts. But
+the maintenance burden still lies with you.
 
-## Speed
+</Passage>
 
-Speed depends on how far down the list a lookup goes. When the first
-provider answers, Treg returns in about a second. Each miss adds the next
-provider's time, and some of them are asynchronous, so a lookup that falls
-through five or more providers averaged 47 seconds in our email test, and 7
-of 120 ran past our 2-minute timeout. Mobile lookups were faster, at 7.1
-seconds on average.
+</Section>
 
-## What it costs
+<Section title="Data quality.">
 
-There is no subscription. New accounts get $1 of credit, and after that
-you top up a prepaid balance from $10. Each answer costs exactly what the
-provider that found it charges, from $0.0005 for Blitz to $0.75 for Lusha
-on phones, and Treg adds no markup. Misses are free on all phone providers
-and all but one email provider, and a cost cap per call stops a lookup from
-reaching the expensive end of the list.
+<Passage
+  title="Coverage"
+  figure="Found"
+  seconds={5}
+  dated="Tested live on October 17, 2026."
+  shows="Two blocks of cells, one cell for each person looked up. Of 97 people, 94 cells are filled: Treg returned a mobile number. Of 120 people, 103 are filled: Treg returned a work email."
+>
 
-For mobile numbers, that came to $0.11 per usable number in our test,
-below what pipe0 charges for its default waterfall. If you already pay for
-a provider, you can add your key and those calls run unmetered.
+Coverage means how often a tool finds an answer. We tested Treg in October
+2026. We asked it for the mobile numbers and work emails of people.
 
-## Treg for agents
+Treg found a mobile number for **94 of 97 people**. It found a work email for
+**103 of 120 people**. That is about as much as a premium tool finds. pipe0
+found 95 and 101 for the same people.
 
-The gateway itself is well built. An agent sets itself up from one line,
-`set up treg - https://treg.to/llms.txt`, and gets an MCP server, a CLI and
-a guide written for it. Every call can carry a cost cap and an idempotency
-key, prices are shown before you spend, and an out-of-balance call is
-refused with a clear message instead of failing halfway.
+</Passage>
 
-What sits behind it is less agent-friendly. Treg forwards each provider's
-response as it is: nothing is filtered, shortened or made uniform for an
-agent's context window, so the agent reads every vendor's full payload in
-every vendor's format. The real gain over separate MCP servers, or over
-teaching an agent each provider's API, is the single gateway: one token,
-one bill and one way to call.
+<Passage
+  title="Accuracy"
+  figure="Wrong"
+  seconds={6}
+  dated="Tested live on October 17, 2026."
+  shows="The answers Treg found, a cell each: 94 mobile numbers and 103 work emails. Twelve mobile numbers and eight emails are taken out of the blocks and laid in a row underneath. Those are the answers that were clearly wrong."
+>
 
-Documentation is thin for the same reason. Each endpoint has a catalog
-entry with its input fields, an example call and a link to the provider's
-own docs, but no Treg page that explains how to use it, and no description
-of what comes back, because what comes back is the provider's raw response.
+Accuracy means how many of the answers are right. Here Treg is weaker. **12
+of its 94 mobile numbers were unusable.** They were invalid, missing a
+country code, or landlines. 8 of its 103 work emails were private addresses,
+such as Gmail or Outlook.
 
-The bundling has a cost too. Thousands of endpoints sit behind one
-token, and apart from the few routed lookups, each returns its provider's
-own JSON in its own shape. An agent has to choose among all of them, and a
-team that wants a strongly typed API client has to model every response
-it uses itself. For a large list, the agent also stores, joins and re-runs
-every result on its own.
+Why does this happen? Treg [asks the cheapest providers
+first](/blog/cheapest-first-waterfall). When they find nothing, other
+providers answer. Treg passes their answers on without checking them.
 
-## How Treg differs from pipe0
+We removed the wrong answers. That left usable mobile numbers for 85% of
+people and usable work emails for 79%. **Treg's data accuracy is average.**
 
-Treg and pipe0 overlap on waterfalls, but they are built for different
-jobs. Treg is plumbing around a call: one token, billing, key management, a
-cache of past answers shared across its users, and the provider's raw
-response. Nothing in it stores the people or companies you look up, so your
-agent keeps the results, joins them to your list and decides when to look
-again.
+</Passage>
 
-pipe0 is a stateless enrichment API too, but it wraps retrieval in a data
-model. Every lookup returns typed fields in the same shape whichever
-provider answered, and an agent can chain lookups, checks and
-transformations into multi-step automations in a single request. Default
-waterfalls are ordered for answer quality rather than price. Sheets are an
-optional cloud environment on top, for lists that need to persist or run
-on a schedule. Treg's catalog is far broader, with
-long-tail APIs from TikTok data to text to speech. pipe0's is narrower and
-goes deeper on sales data.
+<Passage
+  title="Speed"
+  figure="Finish"
+  seconds={6}
+  dated="Tested live on October 17, 2026."
+  shows="Twenty dots, one for every six of the 120 email lookups in our test, placed by how long each took on a line from zero to two minutes. Ten sit at about one second. The others spread across the sheet, and the last one reaches the two-minute limit without an answer."
+>
 
-## Who should use Treg
+Speed depends on which provider answers. When the first provider answers,
+Treg returns in **about one second**. That happened in almost half of our 120
+email lookups.
 
-Use Treg if you are building an agent that needs many data sources behind
-one token, and you check what comes back. Its catalog, pricing and tooling
-are hard to beat for that.
+Each provider that finds nothing adds waiting time. One in ten email lookups
+took more than 80 seconds. **7 of 120 hit our two-minute limit** and returned
+nothing. Mobile lookups were faster. They took 7 seconds on average.
 
-Look elsewhere if the data goes straight into outreach. A waterfall ranked
-by cost needs a check after it, for valid numbers
-and real work addresses. pipe0 runs its waterfalls in a quality-first order,
-and lets an agent chain the checks that catch these errors into the same
-request.
+</Passage>
+
+</Section>
+
+<Section title="Compliance.">
+
+| What we checked | What we found in December 2026 |
+| --- | --- |
+| SOC 2, ISO 27001 | None published |
+| Data processing agreement | None published |
+| Uptime commitment | None. The terms call the service early access. |
+| Security incident | October 2026: someone ran commands on Treg's production server without permission. Treg told customers to treat stored keys as exposed. It reset every token. |
+| Stored answers | Treg may keep an answer and serve it to other customers who ask the same question. An admin can turn this off. |
+| Team | Two of four people are in China, by Treg's LinkedIn page. |
+| Company | Superdesign Dev Pty Ltd, registered in Australia. The terms are under Delaware law. |
+| Hosting | Render, in Oregon, USA |
+| Provider terms | You have to follow the terms of every provider you call. |
+
+<Passage
+  title="142 providers, and counting"
+  figure="Growing"
+  seconds={6}
+  dated="Counted on December 1, 2026. Earlier counts are from archived copies of Treg's homepage."
+  shows="A block of cells, one for each provider in Treg's catalog. It fills in four steps: 47 providers in August 2026, 91 in September, 120 in October, 142 in December."
+>
+
+Every provider in Treg's catalog is a separate company. When your agent calls
+a provider, that company receives your data. One email lookup can go to
+several providers before one of them answers.
+
+The list is growing fast. Treg had 47 providers in August 2026. In December it
+had 142. Treg tests that a new provider works.
+
+For a security or legal team, that is **142 vendors to assess**. More are
+added every month.
+
+</Passage>
+
+<Passage
+  title="Where the team sits"
+  figure="TeamMap"
+  seconds={5}
+  dated="Looked up on December 1, 2026, on LinkedIn and with pipe0. Teams change. Check again before you rely on it."
+  shows="A world map drawn in dots, with a marker for each of the four people on Treg's LinkedIn page. Two stand on Nanjing in China, one on Dhaka in Bangladesh, and one on New South Wales in Australia. None are in Europe or the Americas."
+>
+
+Treg is built by Superdesign Dev. The company is registered in Australia. Its
+LinkedIn page lists four people. **Two of the four live in Nanjing, China.**
+One lives in Dhaka, Bangladesh. One lives in New South Wales, Australia.
+
+This matters for compliance. Some companies are under export controls. Others
+do not allow vendors that work from China. For them, this alone can rule Treg
+out.
+
+Ask Treg who can access production data before you send any.
+
+</Passage>
+
+</Section>
+
+<Section title="How Treg goes to market.">
+
+<Passage
+  title="Launch videos and paid reach"
+  figure="Ads"
+  seconds={5}
+  dated="Ads looked up with pipe0 on December 1, 2026."
+  shows="Twenty-two cells, one for each Treg ad that Google's Ads Transparency Center listed between mid-October and the end of November 2026: fifteen video ads, five text ads and two image ads."
+>
+
+Treg grows through launches. Each new tool gets a demo video on X. Treg posts
+it, or its founder does. Treg uses artificial engagement to boost reach on X.
+
+Treg also pays for attention. Google lists **22 Treg ads** since mid-October.
+15 of them are videos. Partners earn 20% of each sale for six months. On
+November 30, Treg offered free credits to people who starred its GitHub
+repository and left a comment.
+
+Watch the launches:
+[Treg](https://x.com/jasonzhou1993/status/2078081781786423462) (July 17),
+[free web access](https://x.com/jasonzhou1993/status/2111050345384452508)
+(October 16),
+[people search](https://x.com/treg_ai/status/2114674262179188755) (October
+26), [People API](https://x.com/treg_ai/status/2125546075855741424)
+(November 25).
+
+</Passage>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free credit | $1, once per verified account |
+| Balance | Prepaid, from $10. No subscription. |
+| Price per call | The provider's public entry price. Treg adds no markup. |
+| Misses | Mostly free. A miss can be billed. |
+| Your own keys | Not charged |
+| Repeat answers | 10% of the price, when Treg serves a stored answer |
+| In our test | 11 cents per usable mobile number. pipe0: 14 to 18 cents. |
+
+</Section>

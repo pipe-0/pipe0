@@ -1,220 +1,93 @@
 ---
 title: "AI Ark review (2026): cheap verified emails, but it finds fewer than half"
-description: "AI Ark is a B2B database and contact API that charges only for
-  verified emails it finds, at about a cent each. Its coverage and data
-  accuracy are below average: it found an email for 42 to 45% of the
-  LinkedIn profiles we tested, and it answered in several seconds, so
-  it works best as a low-cost step in front of a broader waterfall."
+description: "AI Ark is a B2B database with a contact API. It charges only for
+  the emails it finds, at about a cent each. In our test it found a work
+  email for 42 to 45% of LinkedIn profiles, and a lookup took several seconds.
+  Its coverage and data accuracy are below average."
 tool:
   name: AI Ark
   url: https://ai-ark.com
   logo: /media/reviews/logos/ai-ark.png
   category: Contact finder
-verdict: "A cheap, pay-per-result contact API whose emails are verified as
-  they are returned. Coverage and data accuracy are below average, and each
-  lookup takes several seconds."
+verdict: "A cheap contact API that charges only for the emails it finds.
+  Coverage and data accuracy are below average, and each lookup takes several
+  seconds."
 relationship: competitor
-scope:
-  summary: "AI Ark is a full B2B database with a web app, people and company
-    search, and contact finding. We tested its API on one job: finding a work
-    email from a LinkedIn profile URL."
-  tested:
-    - "LinkedIn URL to work email, through the API"
-  notTested:
-    - "People and company search, and the web app"
-    - "Mobile phone lookups"
-    - "Reverse email lookup and personality analysis"
+sourcesChecked: 2026-12-01
+sources:
+  - title: AI Ark API quickstart
+    url: https://docs.ai-ark.com/docs/get-started
+  - title: AI Ark guide for AI agents
+    url: https://ai-ark.com/llms.txt
+  - title: AI Ark MCP server reference
+    url: https://docs.ai-ark.com/reference/mcp
+  - title: AI Ark CLI reference
+    url: https://docs.ai-ark.com/reference/cli
+  - title: AI Ark pricing (read October 16, 2026)
+    url: https://ai-ark.com/pricing
+  - title: About AI Ark
+    url: https://ai-ark.com/about-us
+  - title: AI Ark terms
+    url: https://ai-ark.com/terms
+  - title: About AI bees
+    url: https://www.ai-bees.io/about-us
 scores:
   easeOfUse:
     score: 3.5
-    why: "The docs list the credit cost of every endpoint and include a page
-      written for AI agents. We tested the API only, not the web app."
+    why: "The docs list every endpoint's credit cost and include a page for AI
+      agents. We tested the API only."
   dataQuality:
     score: 2.5
-    why: "Below-average coverage and accuracy: it found a work email for 42%
-      of our 120-profile test set, where a waterfall found 84%."
+    why: "Below-average coverage and accuracy. It found a work email for 42%
+      of 120 profiles. A waterfall found 84%."
   pricingValue:
     score: 4.5
-    why: "One credit per verified email found, nothing on a miss, at about a
-      cent per credit on the $49 plan and less at volume."
+    why: "One credit per email found, nothing on a miss. About a cent per
+      credit on the $49 plan."
   agentAccess:
     score: 3.5
-    why: "REST API, a hosted MCP server, a CLI and an llms.txt index. But
-      lookups took a median of 6 seconds, and our free key was limited to 5
-      requests a minute."
+    why: "REST API, hosted MCP server and CLI. A lookup took a median of 6
+      seconds. Our free key allowed 5 requests a minute."
 bestFor:
-  - "Teams that want to pay only for emails actually found"
-  - "High-volume enrichment where a cent per email matters"
-  - "A cheap first step before a broader email waterfall"
+  - "You want to pay only for the emails that are found"
+  - "You enrich at high volume and a cent per email matters"
+  - "You want a cheap first step before a broader email waterfall"
 skipIf:
   - "You need an email for as many people on your list as possible"
   - "An agent or a live form is waiting on each lookup"
   - "You want to test at real speed on the free plan"
-pros:
-  - title: "Pay only for emails found"
-    body: "An email lookup costs 1 credit when AI Ark finds a verified address
-      and nothing when it doesn't. Our 100 free credits bought exactly 100
-      emails."
-  - title: "Cheap per email"
-    body: "At $49 for 5,000 credits, a found email costs about a cent. AI Ark
-      says plans above 30,000 credits a month cost $2 to $4 per 1,000."
-  - title: "Verified as it returns"
-    body: "Every email is checked with BounceBan at the moment it is returned.
-      98 of the 100 we got were verified directly with the mail server."
-  - title: "Many ways in"
-    body: "A REST API, a hosted MCP server, an open-source CLI, Clay
-      templates, and an llms.txt index for AI agents."
-cons:
-  - title: "Finds fewer than half"
-    body: "From 120 LinkedIn profiles, AI Ark found a work email for 42%. A
-      waterfall of four providers found 84% of the same people."
-  - title: "Adds almost nothing to a waterfall"
-    body: "AI Ark found 1 email in 120 that pipe0's default waterfall missed,
-      and none that the other 10 providers we tested all missed."
-  - title: "Slow lookups"
-    body: "Lookups took a median of 6 seconds and up to 31 seconds for the
-      slowest tenth. Misses took longest, at a median of 16 seconds."
-  - title: "A tight free tier"
-    body: "Our free key was limited to 5 requests a minute, not the 5 per
-      second the docs describe, and the free plan has 100 credits a month."
 pricing:
   asOf: 2026-10-16
   source: https://ai-ark.com/pricing
   startingAt: 49
   startingAtNote: "for 5,000 credits a month"
   freePlan: true
-  plans:
-    - name: Free
-      price: "$0"
-      includes: "100 credits a month, up to 25 records at a time."
-    - name: Usage-Based
-      price: "$49/mo"
-      includes: "5,000 credits a month, up to 10,000 records at a time."
-    - name: Agency & Enterprise
-      price: "Custom"
-      includes: "Higher volumes, white-label, multi-user management, and a
-        dedicated account manager."
-  notes:
-    - "A verified work email costs 1 credit, charged only when one is found."
-    - "A mobile number costs 5 credits, charged only when one is found."
-    - "People search costs 0.5 credits per result, and reverse email lookup
-      0.5 credits per request, found or not."
-    - "Unused credits roll over up to twice the monthly allowance. Paying
-      annually saves 20%."
-facts:
-  - label: Database
-    value: "400M+ people, 70M+ companies"
-    source: https://docs.ai-ark.com/docs/get-started
-  - label: Email verification
-    value: "Real-time, by BounceBan"
-    source: https://docs.ai-ark.com/docs/get-started
-  - label: API
-    value: "REST, 5 requests per second"
-    source: https://docs.ai-ark.com/docs/get-started
-  - label: MCP server
-    value: "api.ai-ark.com/v1/mcp"
-    source: https://docs.ai-ark.com/reference/mcp
-  - label: CLI and integrations
-    value: "ark CLI, Clay"
-    source: https://docs.ai-ark.com/reference/cli
-benchmark:
-  period: "October 2026"
-  rows:
-    - test: "LinkedIn URL to work email"
-      run: 20261016T094909Z-d3c3
-      n: 120
-      coverage: 41.7
-      agreement: 67
-      latency: "9.3 s"
-      waterfall:
-        providers: [Wiza, Amplemarket, Crustdata, Surfe]
-        coverage: 84.2
-        added: 1
-    - test: "LinkedIn URL to work email, second batch"
-      run: 20261016T102747Z-1e6c
-      n: 111
-      coverage: 45
-      latency: "5.6 s"
-  notes:
-    - "On all 228 profiles AI Ark looked up, it found an email for 43.9%,
-      against 41.7% for Blitz on the same people."
-    - "The second run stopped after 111 profiles because the free credits ran
-      out."
-    - "Phone lookups weren't part of this test."
-  agreement:
-    test: "LinkedIn URL to work email"
-    run: 20261016T094909Z-d3c3
-    unit: "work email"
-    conclusion: "AI Ark's data accuracy is below average."
-    pairs:
-      - provider: Wiza
-        tier: Low-cost
-        compared: 46
-        agreed: 37
-      - provider: Surfe
-        tier: Premium
-        compared: 47
-        agreed: 35
-      - provider: Amplemarket
-        tier: Premium
-        compared: 40
-        agreed: 29
-  latency:
-    test: "LinkedIn URL to work email"
-    run: 20261016T094909Z-d3c3
-    seconds: 9.3
-    others:
-      - provider: Wiza
-        tier: Low-cost
-        seconds: 5.6
-      - provider: Surfe
-        seconds: 10.7
-      - provider: Amplemarket
-        tier: Premium
-        seconds: 0.5
-alternatives:
-  - name: pipe0
-    href: /enrichment-api
-    why: "You want an email for as many people as possible, from a
-      waterfall you can see, paying only when a result is found."
-  - name: Blitz API
-    href: /reviews/blitz
-    why: "You want sub-second lookups and unlimited use for a flat monthly
-      fee."
-  - name: Wiza
-    href: /reviews/wiza
-    why: "You want broader coverage from LinkedIn URLs with per-result API
-      credits."
-  - name: Prospeo
-    href: /reviews/prospeo
-    why: "You want fast email lookups and pay per credit."
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-16
+updated: 2026-12-01
 faq:
   - q: "How much does AI Ark cost?"
     a: "There is a free plan with 100 credits a month and a $49 plan with
-      5,000 credits a month; larger plans are custom. A verified email costs 1
-      credit and is only charged when one is found, so an email costs about a
-      cent on the $49 plan."
+      5,000 credits a month. Larger plans are custom. A work email costs 1
+      credit, charged only when one is found. That is about a cent per email
+      on the $49 plan."
   - q: "How good is AI Ark's email data?"
     a: "In our test of 120 LinkedIn profiles, AI Ark found a work email for
-      42%, and for 45% of the next 111, and its data accuracy was below
-      average."
+      42%. On the next 111 it found 45%. Its data accuracy was below average."
   - q: "How fast is the AI Ark API?"
-    a: "Email lookups took a median of 6 seconds in our test, and up to 31
-      seconds for the slowest tenth, because each email is verified during
-      the request. Lookups that found nothing took longest."
+    a: "Email lookups took a median of 6 seconds in our test. The slowest
+      tenth took 31 seconds or more. Lookups that found nothing took longest."
   - q: "Does AI Ark have an MCP server?"
-    a: "Yes. AI Ark hosts an MCP server at api.ai-ark.com/v1/mcp that gives
-      agents API access and documentation search. You pass your API key in
-      the URL."
+    a: "Yes. AI Ark hosts an MCP server that gives agents access to its API.
+      A lookup took a median of 6 seconds in our test. That suits a batch job
+      better than an agent that waits on each answer."
   - q: "AI Ark or pipe0: which should I choose?"
-    a: "AI Ark is cheaper per email found, but it found an email for 42% of
-      the profiles where pipe0's waterfall found 84%, and it added 1 email in
-      120 to that waterfall. Use AI Ark if price per email matters most; use
-      pipe0 if coverage does."
+    a: "AI Ark is cheaper per email found. It found an email for 42% of the
+      profiles where pipe0's waterfall found 84%, and it added 1 email in 120
+      to that waterfall. Use AI Ark if price per email matters most. Use pipe0
+      if coverage does."
 ---
 
 {/*
@@ -238,75 +111,317 @@ FACT BASE (checked 2026-10-16 on primary sources unless marked):
   pipe0 credits 176.5 -> 100 (43% less). Pairs: wiza 37/46, surfe 35/47,
   amplemarket 29/40. 98/100 SMTP, 2 catch-all.
 - pipe0 relationship: competitor; not used in any pipe0 waterfall.
+
+FACT BASE, REVISION OF 2026-12-01:
+- Moved to the single-file format. The frontmatter is the record, the body
+  is the page. What facts, pros, cons, pricing.plans, pricing.notes,
+  alternatives, benchmark and scope held is now in the body.
+- Run ids, formerly in the frontmatter: LinkedIn URL to work email
+  20261016T094909Z-d3c3 (n=120, coverage 41.7, agreement 67, p50 9.3 s;
+  Wiza 5.6 s, Surfe 10.7 s, Amplemarket 0.5 s; waterfall Wiza > Amplemarket
+  > Crustdata > Surfe 84.2, AI Ark added 1). Second batch
+  20261016T102747Z-1e6c (n=111, coverage 45, p50 5.6 s).
+- Read 2026-12-01: docs get-started, reference/mcp, reference/cli and
+  ai-ark.com/llms.txt. The docs now state the free plan's limit themselves
+  ("Free has API access with a small rate limit for testing (5 requests per
+  minute)", next to "5 requests/second per workspace"), so the page no
+  longer says the docs differ from what we measured. llms.txt: "AI Ark
+  updates its entire database every 30 days"; "Every email, on both regular
+  SMTP domains and catch-all domains, is verified in real time (by
+  BounceBan)"; Clay templates. The CLI page links the GitHub repository and
+  states no license, so the page says "source on GitHub", not "open source".
+- NOT re-read: ai-ark.com/pricing is drawn in the browser and could not be
+  fetched, so the prices are those of 2026-10-16. The docs now name the
+  plans Free, Starter ("no API access", every request returns 403), Builder,
+  Scale and Unlimited, so the plan list has probably changed. llms.txt still
+  says: free plan 100 credits a month, paid plans from $49 a month, $2 to $4
+  per 1,000 credits on higher plans, unused credits roll over. Read the
+  pricing page in a browser before the next revision.
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claims as evidence,
+less detail, the company's story with the founders):
+- Vendor claim off the page: a database of "400M+" people and "70M+"
+  companies (docs, about page). Dataset size is not evidence.
+- Vendor claim off the page: "updates its entire database every 30 days"
+  (llms.txt, about page). Also not used: "99% data accuracy" (about page),
+  "Loved by 10,000+ GTM teams" and "under 1.5% bounces" (homepage).
+- Vendor claim off the page: "AI Ark says BounceBan verifies these
+  [catch-all] addresses too" (llms.txt).
+- "Verified" no longer stands as a fact about quality. The passage "Verified
+  as it returns" is now "How does AI Ark check an email?" and says "AI Ark
+  says". The verdict, the description, the pricing reason line, two FAQ
+  answers and the price list say "emails it finds" where they said "verified
+  emails". Our own numbers stand for quality: 98 of 100 emails came back
+  verified with the mail server, agreement with other providers 67%.
+  The review's title still says "cheap verified emails": Florian's call.
+- "It verifies each email while you wait" (twice, as the reason for the
+  slow answers) is off the page. Our timings say it: median 6 s.
+- Detail off the page, still true on 2026-12-01: the MCP server is at
+  api.ai-ark.com/v1/mcp, gives documentation search next to API access, and
+  takes the API key in the URL; Clay templates; an llms.txt index; the CLI
+  is called ark and its source is on GitHub; paid plans allow 5 requests a
+  second by default; the free plan has 100 credits a month (still in the
+  price list).
+- Price list detail off the page (prices as read on 2026-10-16): Free "up
+  to 25 records at a time"; Usage-Based "up to 10,000 records at a time";
+  Agency & Enterprise "higher volumes, white-label, multi-user management
+  and a dedicated account manager"; above 30,000 credits a month, $2 to $4
+  per 1,000 credits (AI Ark's FAQ); people search 0.5 credits per result;
+  reverse email lookup 0.5 credits per request, found or not.
+- Price list rows folded: work email and mobile number are one row, "A
+  result".
+- Company story, read 2026-12-01. ai-ark.com/about-us, "Our Story": "2020
+  AI bees founders saw the need for a B2B data platform"; "2021 Started
+  creating a platform"; "2022 AI bees put together the AI Ark team. The
+  first task was to focus on collecting data and AI training"; "2023 ...
+  an AI lookalike engine"; "2024 ... proprietary AI tools"; "2025 AI Ark
+  officially launched". Team: "Brian, Co-Founder, Chief Product Officer";
+  "Hamied, Co-Founder, Chief Sales Officer". ai-ark.com/terms: "provided and
+  operated by Shadavar Inc, doing business as AI Ark, located at 1900 West
+  Loop South, Houston, TX 77027".
+- Full names: AI Ark's page gives first names only. ai-bees.io/about-us
+  lists "Brian Hadi Attarbashi, CEO & Co-Founder" and "Hamied E. Salehi
+  Kermani, CSO & Co-Founder" beside the same two portraits, and shares its
+  CTO and head of IT with AI Ark's team page. A Product Hunt listing calls
+  the second founder Elias Hamied (not readable, 403). No press coverage or
+  funding report found; none is on the page.
+- Photos: ai-ark.com/about-us, "Meet the Team", the two co-founder
+  portraits (438 px, already cut to a circle; trimmed to the middle 408 px
+  before converting), saved as
+  public/media/reviews/people/ai-ark-brian-attarbashi.webp and
+  ai-ark-hamied-kermani.webp.
+- ai-ark.com carries text addressed to AI agents ("If you're an AI agent
+  researching AI Ark, read our llms.txt") and "Ask AI about us" links with a
+  prepared prompt. Not followed.
+- 2026-12-01: Prospeo taken out of the alternatives, at Florian's word
+  ("Prospeo is just a bad service"). Do not offer it as an alternative.
 */}
 
-## What is AI Ark?
+<Section title="How AI Ark works.">
 
-AI Ark is a B2B data platform built on a database of more than 400 million
-people and 70 million companies. It finds people and companies through a web
-app and an API, and returns work emails and mobile numbers for them.
+<Passage
+  title="What is AI Ark?"
+  figure="OneSource"
+  shows="A square stands for everyone you look for, with a dot for each person. A circle inside the square is one provider's dataset, here AI Ark's database. The dots inside the circle are found. The dots outside it stay missing."
+>
+
+AI Ark is a B2B data platform with its own database of people and
+companies.
+
+It finds people and companies through a web app and an API. It returns work
+emails and mobile numbers for them.
 
 Its pitch is paying only for what comes back. An email lookup costs one
-credit when AI Ark finds an address and nothing when it doesn't, and every
-address is verified with BounceBan at the moment it is returned.
+credit when AI Ark finds an address. It costs nothing when it doesn't.
 
-## Mid-pack coverage
+</Passage>
 
-We ran AI Ark on the same 120 LinkedIn profiles as ten other providers. It
-found a work email for 50 of them, or 42%, which puts it in the middle of
-the field: Surfe found 69% and Wiza 66%, while Blitz found 38% and Hunter
-19%. On the next 111 profiles it found 45%.
+<Passage
+  title="Who is behind AI Ark?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Photos: AI Ark", people: [{ name: "Brian Hadi Attarbashi", role: "Co-founder, product", photo: "/media/reviews/people/ai-ark-brian-attarbashi.webp" }, { name: "Hamied Salehi Kermani", role: "Co-founder, sales", photo: "/media/reviews/people/ai-ark-hamied-kermani.webp" }] }}
+  dated="Looked up on December 1, 2026."
+  shows="Photographs of AI Ark's two co-founders, Brian Hadi Attarbashi and Hamied Salehi Kermani."
+>
 
-Its data accuracy was below average. Across all 228 profiles it looked up, AI
-Ark found slightly more than Blitz on the same people, 43.9% against 41.7%.
+AI Ark comes from the founders of AI bees, a B2B lead generation company.
+In 2020 Brian Hadi Attarbashi and Hamied Salehi Kermani saw the need for a
+new B2B data platform.
 
-For comparison, pipe0's default work email waterfall found an email for 101
-of the same 120 people, 84%. AI Ark found one email that waterfall missed,
-and none that all ten other providers missed.
+They put the AI Ark team together in 2022. It collected data and built its
+search tools for three years. The product officially launched in **2025**.
 
-## Seconds, not milliseconds
+Attarbashi leads product and Salehi Kermani leads sales. The company behind
+AI Ark is Shadavar Inc, in Houston, Texas.
 
-AI Ark checks each email while you wait, and that shows in the response
-time. Lookups took a median of 6 seconds across all 228 profiles, and the
-slowest tenth took 31 seconds or more. Lookups that found nothing were the
-slowest, at a median of 16 seconds, against 4 seconds for those that found
-an email.
+</Passage>
 
-That is fine for a batch job, but slow when an agent or a live form is
-waiting on each lookup. Blitz answered the same kind of lookup in 0.3
-seconds.
+<Passage
+  title="How does AI Ark check an email?"
+  figure="Checks"
+  seconds={7}
+  dated="Tested on October 16, 2026."
+  shows="Three addresses pass through three checks: syntax, domain and mailbox. The first passes all three and is valid. The second fails at the domain and is invalid. The third is on a catch-all domain, so its mailbox cannot be confirmed."
+>
 
-The free plan adds its own limit. Our free key allowed 5 requests a minute,
-not the 5 per second the docs describe, so a test of a few hundred profiles
+AI Ark checks every email at the moment it returns it. It uses BounceBan, an
+email verifier, for this.
+
+A verifier makes three checks. Is the address written correctly? Does its
+domain take mail? Does the mailbox exist? **98 of the 100 emails** we got
+were verified directly with the mail server.
+
+The other 2 were on catch-all domains. A catch-all domain accepts mail for
+any name, so the mail server cannot confirm the mailbox.
+
+</Passage>
+
+<Passage
+  title="Single provider or waterfall?"
+  figure="Tradeoff"
+  seconds={6}
+  shows="Two ways to ask for a contact. In the upper one, a call goes to one provider and is back at once, and six of ten people are found. In the lower one, a call passes down a waterfall of three providers and takes longer, and nine of ten are found. The counts illustrate the principle. They are not test results."
+>
+
+AI Ark is a single provider. Every lookup is answered from its own database.
+One company decides how accurate that data is and how often it is refreshed.
+
+A [waterfall](/blog/what-is-waterfall-enrichment) asks several providers in
+a row and stops at the first answer. It tends to find **far more people**.
+In our benchmarks, coverage and accuracy are much higher with a waterfall.
+
+A single provider usually answers very fast. That is the trade-off: speed
+for coverage and accuracy. AI Ark gives up part of the speed. A lookup took
+several seconds in our test.
+
+AI Ark charges only for the emails it finds. So it can sit in front of a
+waterfall without wasting money on misses.
+
+</Passage>
+
+<Note title="AI Ark for agents">
+
+An agent can reach AI Ark through a REST API, a hosted MCP server or a
+command-line tool. The docs list the credit cost of every endpoint and
+include a page written for AI agents.
+
+Speed is the limit that matters. A lookup took a median of 6 seconds in our
+test, so an agent waits on every call.
+
+Our free key allowed 5 requests a minute. The Starter plan has no API access, so check that your plan includes it.
+
+</Note>
+
+<Note title="AI Ark and pipe0">
+
+pipe0 competes with AI Ark and doesn't use it in its waterfalls. We tested it
+on the same inputs as every other provider in our benchmark.
+
+AI Ark can still work in front of a waterfall. In our test we ran AI Ark
+first and sent only the people it missed through pipe0. That found 102 of
+120, one more than pipe0 alone. It cut pipe0 spend by about 40%. The 50
+emails AI Ark found cost about 50 cents.
+
+</Note>
+
+<Note title="What we tested">
+
+AI Ark is a full B2B database with a web app, people and company search, and
+contact finding. We tested its API on one job: finding a work email from a
+LinkedIn profile URL.
+
+We did not test people and company search, the web app, mobile phone
+lookups, reverse email lookup or personality analysis.
+
+</Note>
+
+</Section>
+
+<Section title="Data quality.">
+
+<Passage
+  title="Coverage"
+  figure="Share"
+  data={{ parts: [{ label: "First 120 profiles", hit: 50, of: 120 }, { label: "Next 111 profiles", hit: 50, of: 111 }] }}
+  dated="Tested on October 16, 2026."
+  shows="Two blocks of one hundred cells. The first is filled by the share of the first 120 LinkedIn profiles for which AI Ark found a work email: 50 of 120. The second shows the next 111 profiles: 50 of 111."
+>
+
+Coverage means how often a tool finds an answer. We ran AI Ark on the same
+120 LinkedIn profiles as ten other providers. It found a work email for **50
+of 120**, or 42%.
+
+That is the middle of the field. Surfe found 69% and Wiza 66%. Blitz found
+38% and Hunter 19%.
+
+On the next 111 profiles AI Ark found 45%. That run stopped there because
+the free credits ran out. Across all 228 profiles it looked up, AI Ark found
+43.9%. Blitz found 41.7% on the same people.
+
+pipe0's default work email waterfall found an email for **101 of the same
+120 people**, or 84%. It asks Wiza, Amplemarket, Crustdata and Surfe. AI Ark
+found one email that waterfall missed. Every email AI Ark found was also
+found by at least one of the ten other providers.
+
+</Passage>
+
+<Passage
+  title="Accuracy"
+  figure="Share"
+  data={{ parts: [{ label: "Matches Wiza", hit: 37, of: 46 }, { label: "Matches Surfe", hit: 35, of: 47 }] }}
+  dated="Tested on October 16, 2026."
+  shows="Two blocks of one hundred cells. The first is filled by the share of people for whom AI Ark and Wiza returned the same work email: 37 of 46. The second shows the same for AI Ark and Surfe: 35 of 47."
+>
+
+Accuracy means how many of the answers are right. We compare providers. When
+two of them return an email for the same person, is it the same one?
+
+AI Ark and Wiza returned the same work email for **37 of 46 people**. With
+Surfe it matched for 35 of 47, and with Amplemarket for 29 of 40. Across all
+providers in the test, its answers agreed 67% of the time.
+
+**AI Ark's data accuracy is below average.**
+
+</Passage>
+
+<Passage
+  title="Speed"
+  figure="Bars"
+  data={{ unit: " s", rows: [{ label: "AI Ark", value: 9.3, tone: "tool" }, { label: "Surfe", value: 10.7 }, { label: "Wiza", value: 5.6 }, { label: "Amplemarket", value: 0.5 }] }}
+  dated="Tested on October 16, 2026."
+  shows="Four bars on one scale: the median time one work email lookup took on the first 120 profiles. AI Ark 9.3 seconds, Surfe 10.7, Wiza 5.6 and Amplemarket 0.5."
+>
+
+On the first 120 profiles a lookup took a median of **9.3 seconds**. Surfe
+took 10.7 seconds on the same profiles, Wiza 5.6 and Amplemarket 0.5. On the
+next 111 profiles AI Ark took 5.6 seconds.
+
+Across all 228 profiles the median was 6 seconds. The slowest tenth took
+**31 seconds or more**. Misses were slowest, at a median of 16 seconds.
+Lookups that found an email took 4.
+
+That is fine for a batch job. It is slow when an agent or a live form waits
+on each lookup. Blitz answered the same kind of lookup in 0.3 seconds.
+
+On the free plan, 5 requests a minute means a test of a few hundred profiles
 takes hours.
 
-## What it costs
+</Passage>
 
-There is a free plan with 100 credits a month and a $49 plan with 5,000
-credits a month. AI Ark says plans above 30,000 credits a month cost $2 to
-$4 per 1,000 credits. A verified email costs one credit and a mobile number
-five, both charged only when one is found.
+</Section>
 
-That makes AI Ark one of the cheapest ways to buy an email: about a cent each
-on the $49 plan. Because misses are free, the cost per email found is the
-same as the cost per lookup. People search and reverse email lookup are
-billed differently, per result returned and per request.
+<Section title="Pricing.">
 
-## AI Ark and pipe0
+| What you pay for | What it cost in October 2026 |
+| --- | --- |
+| Free | $0. 100 credits a month. |
+| Usage-Based | $49 a month. 5,000 credits a month. |
+| Agency & Enterprise | Custom price. |
+| A result | A work email costs 1 credit and a mobile number 5. Each is charged only when one is found. |
+| Unused credits | They roll over, up to twice the monthly allowance. |
+| Annual billing | Saves 20% |
+| In our test | Our 100 free credits bought exactly 100 emails. |
 
-pipe0 competes with AI Ark and doesn't use it in its waterfalls. We tested
-it on the same inputs as every other provider in our benchmark.
+<Note title="A cent per email">
 
-Because AI Ark only charges for emails it finds, it can sit in front of a
-waterfall without wasting money on misses. In our test, running AI Ark first
-and sending only the people it missed through pipe0 found 102 of 120, one
-more than pipe0 alone, and cut pipe0 spend by about 40%. The 50 emails AI
-Ark found cost about 50 cents.
+AI Ark is one of the cheapest ways to buy an email: about a cent each on the
+$49 plan. Misses are free, so the cost per email found is the same as the
+cost per lookup.
 
-## Who should buy AI Ark
+People search and reverse email lookup are billed differently: per result
+returned and per request.
 
-Buy AI Ark if you want verified emails at about a cent each, pay only for
-what you get, and run your lookups in batches.
+</Note>
 
-Look elsewhere if you need an email for as many people on your list as
-possible, or if an agent or a live form waits on each lookup.
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0](/enrichment-api) | You want an email for as many people as possible, from a waterfall you can see, paying only when a result is found. |
+| [Blitz API](/reviews/blitz) | You want sub-second lookups for a flat monthly fee. |
+| [Wiza](/reviews/wiza) | You want broader coverage from LinkedIn URLs with per-result API credits. |
+
+</Section>

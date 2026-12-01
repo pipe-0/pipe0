@@ -25,6 +25,7 @@ import { Band, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
+import { Term } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
@@ -234,8 +235,8 @@ function LandbasePage() {
               Which providers, and in what order, is not yours to choose.
             </Said>
             <Said by="pipe0">
-              Every provider in a waterfall is named. You choose which ones run
-              and in what order.
+              Every provider in a <Term is="waterfall">waterfall</Term> is
+              named. You choose which ones run and in what order.
             </Said>
           </Limitation>
 

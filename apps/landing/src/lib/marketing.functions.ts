@@ -1,5 +1,5 @@
 import { createIsomorphicFn } from "@tanstack/react-start";
-import type { catalogDocPaths, providerTiles } from "./marketing.server";
+import type { catalogCounts, catalogDocPaths, providerTiles } from "./marketing.server";
 import { readData } from "./static-data";
 
 // @pipe0/base weighs about 2 MB. Marketing pages read one or two facts from
@@ -14,3 +14,7 @@ export const getCatalogDocPaths = createIsomorphicFn()
   .client(() =>
     readData<ReturnType<typeof catalogDocPaths>>("catalog-doc-paths"),
   );
+
+export const getCatalogCounts = createIsomorphicFn()
+  .server(async () => (await import("./marketing.server")).catalogCounts())
+  .client(() => readData<ReturnType<typeof catalogCounts>>("catalog-counts"));

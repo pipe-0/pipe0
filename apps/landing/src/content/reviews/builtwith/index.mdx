@@ -1,8 +1,9 @@
 ---
 title: "BuiltWith review (2026): the most complete tech-stack data, if you filter it"
-description: "BuiltWith found a technology in three out of four prospecting
-  categories on 20 websites, with the cleanest live data of the tools we
-  tested, from about $0.01 per lookup. It also keeps technologies a site
+description: "BuiltWith crawls the web and records what technology each
+  website is built with. On 20 websites it found a technology in three out of
+  four prospecting categories, with the cleanest live data of the tools we
+  tested. A lookup costs from about $0.01. It also keeps technologies a site
   dropped years ago, so ask for live data only."
 tool:
   name: BuiltWith
@@ -10,167 +11,86 @@ tool:
   logo: /media/reviews/logos/builtwith.png
   category: Technographics
 verdict: "The best tech-stack data we tested: CRM, payments, email and
-  pixels on most websites, from about $0.01 per lookup. Filter to live
-  technologies, or it lists tools a site dropped years ago."
+  pixels on most websites, from about $0.01 per lookup. Ask for live
+  technologies, or you get tools dropped years ago."
 relationship: supplier
 disclosure: "pipe0 buys from BuiltWith and offers its Domain API as pipe0's
   tech stack pipe. The scores come from our own benchmark, not from that
   relationship."
-scope:
-  summary: "BuiltWith sells lead lists, market reports and an API built on
-    its crawl of the web. We reviewed the Domain API for one job: finding
-    the technologies a company uses, for qualifying and personalising
-    outreach."
-  tested:
-    - "Tech-stack lookups on 10 SaaS and 10 e-commerce websites"
-    - "Coverage of CRM, payments, email, reviews, analytics and ad pixels"
-    - "Stale and non-technology entries in the response"
-    - "Cost and coverage against DataForSEO and Amplemarket"
-  notTested:
-    - "Lead lists and market reports in the BuiltWith web app"
-    - "Relationships, trends, company-to-URL and other APIs"
+sourcesChecked: 2026-12-01
+sources:
+  - title: BuiltWith plans
+    url: https://builtwith.com/plans
+  - title: BuiltWith plans and pricing explained
+    url: https://kb.builtwith.com/general-questions/plans-and-pricing-explained/
+  - title: BuiltWith Domain API
+    url: https://api.builtwith.com/domain-api
+  - title: BuiltWith API guide for agents
+    url: https://api.builtwith.com/llms.txt
+  - title: BuiltWith FAQ
+    url: https://builtwith.com/faq
+  - title: About BuiltWith
+    url: https://builtwith.com/about
+  - title: "BuiltWith blog: 10 years of BuiltWith (2017)"
+    url: https://blog.builtwith.com/2017/07/17/10-years-of-builtwith
 scores:
   easeOfUse:
     score: 3.5
-    why: "One GET request per domain with JSON back. Flag names mislead:
-      NOLIVE has nothing to do with live technologies, LIVEONLY does, and
-      the raw response mixes tools with rankings and server locations."
+    why: "One GET request per domain, JSON back. Flag names mislead, and the
+      raw response needs filtering."
   dataQuality:
     score: 4
-    why: "The widest coverage we measured: 83% of SaaS and 76% of
-      e-commerce categories. By default it keeps technologies it last saw
-      years ago, and it can't see custom-built shop platforms."
+    why: "The widest coverage we measured: 83% of SaaS and 76% of e-commerce
+      categories. Old entries by default."
   pricingValue:
     score: 4
     why: "One credit per lookup: $0.0495 pay as you go, about $0.01 on the
-      $995 Team plan with 100,000 credits a month. DataForSEO costs $0.012
-      but found a technology in one in seven categories."
+      $995 Team plan."
   agentAccess:
     score: 4
-    why: "A REST API with an llms.txt, a free account endpoint and pay-per-
-      use credits for agents. At most 8 requests at once and 10 per
-      second."
+    why: "A REST API with pay-per-use credits for agents. Up to 10 requests
+      a second."
 bestFor:
-  - "Qualifying accounts on the CRM, shop platform or payment tools they use"
-  - "Personalising outreach with a company's marketing and analytics stack"
-  - "E-commerce prospecting: platform, BNPL, email and review apps"
+  - "You qualify accounts on the CRM, shop platform or payment tools they use"
+  - "You personalize outreach with a company's marketing and analytics stack"
+  - "You prospect e-commerce by platform, BNPL, email and review apps"
 skipIf:
   - "You need back-office software a website doesn't show"
   - "Your targets build their shop or app on a custom platform"
   - "You only need the website framework, which DataForSEO finds for less"
-pros:
-  - title: "Coverage"
-    body: "It found a CRM, payment, email, review or pixel tool in 76 to 83%
-      of the categories we checked on 20 websites, against 13 to 14% for
-      DataForSEO."
-  - title: "Live data on request"
-    body: "Each technology carries first- and last-detected dates, and
-      LIVEONLY returns only what BuiltWith saw since its latest full crawl."
-  - title: "E-commerce depth"
-    body: "Shop platform, BNPL, email and SMS, reviews and subscription apps:
-      Klarna, Afterpay, Attentive, Klaviyo and Yotpo on the stores we tested."
-  - title: "Simple credit pricing"
-    body: "One credit per lookup on any API version, with a free endpoint to
-      check the balance."
-cons:
-  - title: "It never forgets"
-    body: "Without LIVEONLY it still listed Magento for two Shopify stores,
-      last seen there in 2019 and 2020. Only 15 to 45% of all-time entries
-      were seen in the last 90 days."
-  - title: "Noise in the response"
-    body: "Popularity rankings, CDN edge locations, server countries,
-      currencies and copyright years arrive as technologies and need
-      filtering."
-  - title: "Blind to custom platforms"
-    body: "Stores on in-house or unrecognised platforms show no current shop
-      platform at all."
-  - title: "Confidence score misleads"
-    body: "Removed technologies keep a score of 1, and one gambling flag on
-      a site set every non-infrastructure score to 0."
 pricing:
-  asOf: 2026-10-17
+  asOf: 2026-12-01
   source: https://builtwith.com/plans
   startingAt: 295
   startingAtPeriod: month
   startingAtNote: "Basic plan for lists; API credits are bought separately"
   freePlan: true
-  plans:
-    - name: Free
-      price: "$0"
-      includes: "Individual site lookups on builtwith.com."
-    - name: Basic
-      price: "$295/month"
-      includes: "Lead lists for two technologies."
-    - name: Pro
-      price: "$495/month"
-      includes: "Lead lists for unlimited technologies."
-    - name: Team
-      price: "$995/month"
-      includes: "Unlimited accounts and 100,000 API credits per month."
-    - name: API credits
-      price: "$0.0495 per lookup"
-      includes: "Pay as you go below 2,000 credits; larger packs cost less
-        per credit."
-  notes:
-    - "One Domain API lookup uses one credit; failed lookups use none."
-    - "The Trust flag uses an additional credit per lookup."
-facts:
-  - label: What it returns
-    value: "Technologies per domain, with first and last detection"
-    source: https://api.builtwith.com/domain-api
-  - label: Live definition
-    value: "Detected after the latest full crawl"
-    source: https://api.builtwith.com/domain-api
-  - label: Current API version
-    value: "Domain API v26"
-    source: https://api.builtwith.com/domain-api
-  - label: Rate limits
-    value: "8 requests at once, 10 per second"
-    source: https://api.builtwith.com/domain-api
-  - label: Agent docs
-    value: "llms.txt with pay-per-use credits"
-    source: https://api.builtwith.com/llms.txt
-  - label: Company
-    value: "BuiltWith Pty Ltd, Sydney"
-    source: https://builtwith.com/plans
-alternatives:
-  - name: pipe0 tech stack pipe
-    href: /docs/pipe-catalog/company:techstack:builtwith/2
-    why: "You want BuiltWith's data filtered to live technologies, without
-      the noise, in a sheet or through an agent."
-  - name: DataForSEO
-    href: /reviews/dataforseo
-    why: "You only need the website framework and want the lowest price
-      per lookup."
-  - name: Crustdata
-    href: /reviews/crustdata
-    why: "You want to find companies by technology in a company search, not
-      look up one domain at a time."
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-17
+updated: 2026-12-01
 faq:
   - q: "How much does the BuiltWith API cost?"
     a: "One credit per Domain API lookup. Credits cost $0.0495 each below
-      2,000 and less in larger packs. The Team plan at $995 per month
-      includes 100,000 credits, about $0.01 per lookup."
+      2,000 and less in larger packs. The Team plan costs $995 per month and
+      includes 100,000 credits. That is about $0.01 per lookup."
   - q: "Is BuiltWith data accurate?"
     a: "Its live data named one shop platform for each store where it found
-      one, with no contradictions, but by default it also returns
-      technologies it last saw years ago. Ask for live technologies only
-      (LIVEONLY) before you filter on a tool."
+      one, with no contradictions. By default it also returns technologies
+      it last saw years ago. Ask for live technologies only (LIVEONLY)
+      before you filter on a tool."
   - q: "What does BuiltWith's NOLIVE flag do?"
     a: "It skips an on-the-fly crawl of domains BuiltWith hasn't indexed. It
-      doesn't remove dead technologies; LIVEONLY does that."
+      doesn't remove dead technologies. LIVEONLY does that."
   - q: "Is BuiltWith better than DataForSEO for tech-stack data?"
     a: "Yes, in our October 2026 test. BuiltWith found a technology in 76 to
-      83% of prospecting categories on 20 websites, DataForSEO in 13 to 14%.
-      DataForSEO costs $0.012 per lookup; BuiltWith $0.0495 pay as you go,
-      or about $0.01 on its Team plan."
+      83% of prospecting categories on 20 websites. DataForSEO found one in
+      13 to 14%. DataForSEO costs $0.012 per lookup. BuiltWith costs $0.0495
+      pay as you go, or about $0.01 on its Team plan."
   - q: "Can I use BuiltWith in pipe0?"
-    a: "Yes. pipe0's tech stack pipe calls BuiltWith's Domain API, returns
-      only technologies currently in use by default, and drops entries that
+    a: "Yes. pipe0's tech stack pipe calls BuiltWith's Domain API. By default
+      it returns only technologies currently in use and drops entries that
       aren't tools. It costs 2 pipe0 credits per company."
 ---
 
@@ -207,63 +127,292 @@ techbench):
 - Median technologies per company after pipe0's cleanup (live + noise rules):
   BuiltWith 105 (SaaS) / 120 (stores); Amplemarket as returned, undated and
   uncleaned, 161 / 117 (personio.de no match counted as 0); DataForSEO 8 / 6.
+
+FACT BASE, REVISION OF 2026-12-01:
+- Moved to the single-file format: the frontmatter is the record, the body
+  is the page (sections, passages, notes, two-column tables). No benchmark
+  number changed. What facts, pros, cons, plans, notes, alternatives and
+  scope held is now in the body. The three-tool table is now a two-column
+  table with one row per tool.
+- Figures draw numbers from the runs above: 66 of 80 and 68 of 90 category
+  checks (83% and 76%), 15% and 45% seen in the last 90 days, and the two
+  stores before and after pipe0's filter (502 -> 124, 424 -> 120; the page
+  calls them store A and store B). The price bars show cents per lookup:
+  $0.0495 = 4.95, $0.012 = 1.2, about $0.01 = 1.
+- BuiltWith's own pages, read 2026-12-01. FAQ: "We look at the publicly
+  visible code of a website to work out which technologies it uses", "We
+  index the Internet in the same way that Google does", "Top traffic and
+  premium websites are updated most often and all other active websites are
+  updated monthly". Domain API: v26, "LIVEONLY: Only return technologies
+  considered to be live", "TRUST: uses additional API Credit", "Maximum 8
+  concurrent requests - with maximum of 10 requests per second",
+  FirstDetected and LastDetected per technology. llms.txt: "Up to 1,999
+  credits use the normal entry rate ($0.0495 each)", WhoAmI and Usage
+  endpoints use no credits, "Hosted MCP endpoint:
+  https://api.builtwith.com/mcp". Plans: Basic $295 (2 technologies), Pro
+  $495 (unlimited technologies), Team $995; footer "BuiltWith Pty Ltd",
+  Sydney. Knowledge base: Team has 100,000 API credits per month. Prices
+  match the 2026-10-17 reading.
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claim as evidence,
+less detail, the company's story with the founders):
+- Off the page as BuiltWith's own claim, not evidence: "Top traffic and
+  premium websites are updated most often and all other active websites are
+  updated monthly" (the "Crawl" row). Our October 2026 benchmark is the
+  evidence for quality. No benchmark number and no score was changed.
+- Taken off the page as detail, still true on 2026-12-01:
+  - The current API version is Domain API v26.
+  - Rate limits: 8 requests at once, 10 per second (10 a second stays).
+  - Agent access: an llms.txt and a free account endpoint (WhoAmI, Usage)
+    that shows the balance. The hosted MCP endpoint is at
+    api.builtwith.com/mcp.
+  - The TRUST flag uses one additional credit per lookup.
+  - "BuiltWith Pty Ltd, Sydney" (the "Company" row; Sydney is in the story).
+  - One lookup costs one credit "on any API version".
+  - From the note "What we tested": the sentence that repeated what
+    BuiltWith sells; "We looked for stale and non-technology entries in the
+    response"; the names of the APIs we did not score (relationships,
+    trends, company-to-URL).
+- The table "What we looked at / What BuiltWith offers" is gone. Its two
+  useful facts are in the note "BuiltWith for developers and agents".
+- Company story, read 2026-12-01:
+  - builtwith.com/about: "Founded in 2007", "We are in Sydney, Australia",
+    Andrew Rogers and Gary Brewer both listed as "Co-Founder".
+  - blog.builtwith.com/2017/07/17/10-years-of-builtwith, written by the
+    founder in the first person: the idea came "on Sunday afternoon of July
+    22nd, 2007" and he registered the domain that afternoon; "I had a
+    full-time job at the time so weekends and evenings was where any
+    development happened"; "I met Andrew Rogers over a coffee in 2012";
+    "We rented an office in Manly, Sydney"; "making the product from a side
+    project into a proper SaaS business"; full time since 2013; "BuiltWith
+    never had any funding or investments or grown beyond a team of 2" (as of
+    July 2017).
+  - Not used: revenue figures and "zero employees" from third-party
+    profiles, and reports that Andrew Rogers has since left.
+- Portraits: builtwith.com/about, img/us/gary-water.webp and
+  img/us/andrew-water.webp (720 px), beside each name. They are
+  watercolor-style portraits, not photographs, so the credit reads
+  "Portraits: BuiltWith". Saved as
+  public/media/reviews/people/builtwith-gary-brewer.webp and
+  builtwith-andrew-rogers.webp.
 */}
 
-## What is BuiltWith?
+<Section title="How BuiltWith works.">
 
-BuiltWith is an Australian company that crawls the web and records the
-technologies each website uses: shop platforms, CRMs, analytics, payment
-providers, ad pixels and hosting. It sells that data as lead lists, market
-reports and APIs.
+<Passage
+  title="What is BuiltWith?"
+  figure="Detect"
+  shows="A web page is read from top to bottom. Four marks in the page stand for the tools it was built with. Each one that is recognized is set down in a list beside the page."
+>
 
-Its Domain API takes a domain and returns every technology BuiltWith has
-detected on it, each with the date it was first and last seen.
+BuiltWith crawls the web and records the technologies each website uses:
+shop platforms, CRMs, analytics, payment providers, ad pixels and hosting.
 
-## How good is BuiltWith's tech-stack data?
+This kind of data is called technographics. It tells you what a website is
+built with. **BuiltWith reads the publicly visible code of a website** and
+recognizes the tools in it.
 
-The most complete we tested. On 10 SaaS companies and 10 online stores it
-found a technology in 83% and 76% of the prospecting categories we checked:
-CRM and marketing automation, payments, email, reviews, analytics and ad
-pixels. DataForSEO found one in 13 to 14%, mostly the website framework.
-Amplemarket came close on coverage but has no detection dates and listed
-conflicting shop platforms for three of the ten stores.
+It sells that data as lead lists, market reports and APIs.
+
+</Passage>
+
+<Passage
+  title="Who is behind BuiltWith?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Portraits: BuiltWith", people: [{ name: "Gary Brewer", role: "Co-founder", photo: "/media/reviews/people/builtwith-gary-brewer.webp" }, { name: "Andrew Rogers", role: "Co-founder", photo: "/media/reviews/people/builtwith-andrew-rogers.webp" }] }}
+  dated="Looked up on December 1, 2026."
+  shows="Portraits of BuiltWith's two co-founders, Gary Brewer and Andrew Rogers."
+>
+
+Gary Brewer had the idea on a Sunday afternoon in July 2007 and registered
+the domain the same day. For years BuiltWith was **a side project** next to
+his full-time job.
+
+Andrew Rogers joined after the two met in 2012. They rented an office in
+Sydney and turned the side project into a software business.
+
+BuiltWith is still based in Sydney. Ten years in, Brewer wrote that it had
+**never taken funding** and never grown beyond a team of two.
+
+</Passage>
+
+<Passage
+  title="What does a lookup return?"
+  figure="Query"
+  shows="A block of records stands for every technology BuiltWith has recorded. One condition, the domain you look up, marks a band of rows. A second, seen since the latest full crawl, marks a band of columns. The records inside both bands are the live technologies of that website."
+>
+
+The Domain API takes a domain. It returns every technology BuiltWith has
+detected on it. Each one carries the date it was first seen and the date it
+was last seen.
+
+That is a history, not a snapshot. Live means BuiltWith saw the technology
+since its latest full crawl. **The LIVEONLY flag returns only live
+technologies**.
+
+</Passage>
+
+<Note title="BuiltWith for developers and agents">
+
+An agent can look up any domain over the REST API. It pays per lookup, with
+credits it buys as it goes. BuiltWith also has a hosted MCP server.
+
+The API allows up to 10 requests a second.
+
+</Note>
+
+</Section>
+
+<Section title="Data quality.">
+
+<Note title="What we tested">
+
+We reviewed the Domain API for one job: finding the technologies a company
+uses, for qualifying and personalizing outreach.
+
+We ran tech-stack lookups on 10 SaaS and 10 e-commerce websites. We checked
+coverage of CRM, payments, email, reviews, analytics and ad pixels. We
+compared cost and coverage against DataForSEO and Amplemarket.
+
+We did not score lead lists, market reports, or BuiltWith's other APIs.
+
+</Note>
+
+<Passage
+  title="How good is BuiltWith's tech-stack data?"
+  figure="Share"
+  dated="Tested in October 2026."
+  data={{ parts: [{ label: "SaaS companies", hit: 66, of: 80 }, { label: "Online stores", hit: 68, of: 90 }] }}
+  shows="Two blocks of a hundred cells. In the first, 83 are filled: BuiltWith found a technology in 66 of 80 category checks on SaaS companies. In the second, 76 are filled: it found one in 68 of 90 checks on online stores."
+>
+
+The most complete we tested. We looked up 10 SaaS companies and 10 online
+stores. BuiltWith found a technology in **83% and 76% of the prospecting
+categories** we checked. Those were CRM and marketing automation, payments,
+email, reviews, analytics and ad pixels.
+
+DataForSEO found one in 13 to 14%, mostly the website framework.
+
+Amplemarket came close on coverage. But it has no detection dates, and it
+listed conflicting shop platforms for three of the ten stores. BuiltWith's
+live data named one shop platform for each store where it found one, with
+no contradictions.
+
+BuiltWith goes deep on e-commerce: shop platform, buy now pay later (BNPL),
+email and SMS, reviews and subscription apps. On the stores we tested it
+found Klarna, Afterpay, Attentive, Klaviyo and Yotpo.
+
+</Passage>
 
 <TechBenchmark highlight="builtwith" />
 
-## What should you watch out for?
+<Passage
+  title="What should you watch out for?"
+  figure="Share"
+  dated="Tested in October 2026."
+  data={{ parts: [{ label: "Lowest website", hit: 15, of: 100 }, { label: "Highest website", hit: 45, of: 100 }] }}
+  shows="Two blocks of a hundred cells, the share of a website's entries that BuiltWith saw in the last 90 days. On the website with the lowest share, 15 are filled. On the one with the highest, 45 are filled."
+>
 
-Old data. BuiltWith keeps every technology it has ever detected, so by
-default a Shopify store still shows the Magento it left years ago. Only 15
-to 45% of the entries were seen in the last 90 days. Ask for live
-technologies only, with the LIVEONLY flag, before you filter on a tool.
+Old data. BuiltWith keeps every technology it has ever detected. By
+default, a Shopify store still shows the Magento it left years ago. Two
+Shopify stores in our test still listed Magento, last seen there in 2019
+and 2020.
+
+**Only 15 to 45% of the entries were seen in the last 90 days**.
+
+Ask for live technologies only, with the LIVEONLY flag, before you filter
+on a tool.
+
+</Passage>
+
+<Passage
+  title="What else is in the response?"
+  figure="Bars"
+  dated="Tested in October 2026."
+  data={{ rows: [{ label: "Store A, all entries", value: 502, tone: "tool" }, { label: "Store A, live tools", value: 124, tone: "pipe0" }, { label: "Store B, all entries", value: 424, tone: "tool" }, { label: "Store B, live tools", value: 120, tone: "pipe0" }] }}
+  shows="Four bars for two online stores. BuiltWith returned 502 entries for the first store. 124 were left after pipe0 kept only live tools. It returned 424 for the second, and 120 were left."
+>
 
 Noise. Popularity rankings, CDN edge locations, server countries,
 currencies and copyright years come back as technologies. They aren't tools
 anyone chose, and they bury the ones that matter.
 
-## How much does BuiltWith cost?
+Two stores came back with 502 and 424 entries. After pipe0's filter for
+live tools, **124 and 120 remained**.
 
-Every Domain API lookup uses one credit, and failed lookups use none.
-Credits cost $0.0495 each pay as you go and less in larger packs; the Team
-plan, $995 per month with 100,000 credits, works out to about $0.01 per
-lookup. The list plans from $295 per month are for building lead lists in
+</Passage>
+
+| What we checked | What we found in October 2026 |
+| --- | --- |
+| Flag names | NOLIVE has nothing to do with live technologies. It skips an on-the-fly crawl of domains BuiltWith hasn't indexed. LIVEONLY is the flag that removes dead technologies. |
+| Confidence score | Removed technologies keep a score of 1. One gambling flag on a site set every non-infrastructure score to 0. |
+| Custom platforms | BuiltWith can't see custom-built shop platforms. Stores on in-house or unrecognized platforms show no current shop platform at all. |
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free | $0 for individual site lookups on builtwith.com |
+| Basic | $295 a month. Lead lists for two technologies. |
+| Pro | $495 a month. Lead lists for unlimited technologies. |
+| Team | $995 a month. Unlimited accounts and 100,000 API credits per month. |
+| API credits | $0.0495 per lookup, pay as you go below 2,000 credits. Larger packs cost less per credit. |
+| One lookup | One Domain API lookup uses one credit. Failed lookups use none. |
+
+<Passage
+  title="How much does a lookup cost?"
+  figure="Bars"
+  data={{ unit: "¢", rows: [{ label: "BuiltWith, pay as you go", value: 4.95, tone: "tool" }, { label: "DataForSEO", value: 1.2 }, { label: "BuiltWith, Team plan", value: 1, tone: "tool" }] }}
+  shows="Three bars, the price of one lookup in US cents: 4.95 for BuiltWith pay as you go, 1.2 for DataForSEO, and about 1 for BuiltWith on the Team plan."
+>
+
+Every Domain API lookup uses one credit. Credits cost $0.0495 each pay as
+you go, and less in larger packs.
+
+The Team plan costs $995 per month with 100,000 credits. That works out to
+**about $0.01 per lookup**.
+
+The list plans from $295 per month are for building lead lists in
 BuiltWith's app.
 
-| | BuiltWith | Amplemarket | DataForSEO |
-| --- | --- | --- | --- |
-| Technologies per company (median, SaaS / stores) | 105 / 120 | 161 / 117 | 8 / 6 |
-| List price | $0.0495 per lookup, about $0.01 on Team | Part of a subscription | $0.012 per lookup |
-| Price in pipe0 | 2 credits | 1.5 credits | Not offered |
+DataForSEO costs $0.012 per lookup. But it found a technology in one in
+seven categories.
 
-BuiltWith counts are live technologies after pipe0's cleanup; Amplemarket's
-are its list as returned, without dates, and include entries like "SQL".
+</Passage>
 
-## BuiltWith and pipe0
+| Tool | Technologies per company, list price and price in pipe0 |
+| --- | --- |
+| BuiltWith | A median of 105 technologies per SaaS company and 120 per store. $0.0495 per lookup, about $0.01 on Team. 2 credits in pipe0. |
+| Amplemarket | A median of 161 per SaaS company and 117 per store. Part of a subscription. 1.5 credits in pipe0. |
+| DataForSEO | A median of 8 per SaaS company and 6 per store. $0.012 per lookup. Not offered in pipe0. |
+| How we counted | BuiltWith counts are live technologies after pipe0's cleanup. Amplemarket's are its list as returned, without dates. They include entries like "SQL". |
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0 tech stack pipe](/docs/pipe-catalog/company:techstack:builtwith/2) | You want BuiltWith's data filtered to live technologies, without the noise, in a sheet or through an agent. |
+| [DataForSEO](/reviews/dataforseo) | You only need the website framework and want the lowest price per lookup. |
+| [Crustdata](/reviews/crustdata) | You want to find companies by technology in a company search, not look up one domain at a time. |
+
+<Note title="BuiltWith and pipe0">
 
 pipe0 buys from BuiltWith and offers its Domain API as the
-[tech stack pipe](/docs/pipe-catalog/company:techstack:builtwith/2). It
-asks BuiltWith for technologies currently in use by default and drops the
-entries that aren't tools, so a company comes back as about 120
-recognisable tools instead of 400 to 500 entries, grouped by type. You can
-widen it to the last 12 months or the full history, and run it on every row
-of a sheet or through an agent.
+[tech stack pipe](/docs/pipe-catalog/company:techstack:builtwith/2).
+
+By default the pipe asks BuiltWith for technologies currently in use. It
+drops the entries that aren't tools. So a company comes back as about 120
+recognizable tools instead of 400 to 500 entries, grouped by type.
+
+You can widen it to the last 12 months or the full history. You can run it
+on every row of a sheet or through an agent.
+
+</Note>
+
+</Section>

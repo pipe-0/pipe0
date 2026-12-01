@@ -13,7 +13,7 @@ faq:
     - q: "How do I set up waterfall enrichment in Claude Code?"
       a: "Add an MCP server that runs waterfalls server-side. Run `claude mcp add --transport http pipe0 https://api.pipe0.com/v1/mcp`, run /mcp to sign in, and ask Claude Code for the data you need. The agent picks the best waterfall to fulfill your request."
     - q: "Which MCP servers support waterfall enrichment?"
-      a: "Most enrichment MCP servers wrap a single provider. pipe0 and FullEnrich run waterfalls behind an official MCP server. Clay runs waterfalls inside Clay tables, and BetterContact has no official MCP server. Surfe, Prospeo, LeadMagic, Crustdata, and Apollo offer single-provider MCP servers."
+      a: "Most enrichment MCP servers wrap a single provider. pipe0 and FullEnrich run waterfalls behind an official MCP server. Clay runs waterfalls inside Clay tables, and BetterContact has no official MCP server. Surfe, LeadMagic, Crustdata, and Apollo offer single-provider MCP servers."
     - q: "Can I change the order of providers in the waterfall?"
       a: "Yes, with pipe0. Each waterfall pipe takes a providers list in its config, so you can tell the agent which providers to ask and in what order, or drop one entirely."
 draft: false
@@ -53,9 +53,8 @@ Single-provider MCP servers, useful as one step in a chain:
 
 - [Surfe](/reviews/surfe) has the highest coverage of any single provider
   above, with an official MCP server in beta.
-- [Prospeo](/reviews/prospeo), [LeadMagic](/reviews/leadmagic),
-  [Crustdata](/reviews/crustdata), and [Apollo](/reviews/apollo) all have
-  official MCP servers.
+- [LeadMagic](/reviews/leadmagic), [Crustdata](/reviews/crustdata), and
+  [Apollo](/reviews/apollo) all have official MCP servers.
 - [Wiza](/reviews/wiza) and [Hunter](/reviews/hunter) have no official MCP
   server, but both run inside pipe0's waterfalls.
 

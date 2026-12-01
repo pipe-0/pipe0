@@ -1,10 +1,9 @@
 ---
 title: "Exa review (2026): how well its AI agent builds lead lists"
-description: "Exa is a capable general-purpose list builder: describe a list
-  in plain language and its agent searches a large web index for a few
-  hundred accurate rows. It is usually the weaker choice when a filter-based
-  search fits the list, or when the full list is public on one page and can
-  be scraped. Its niche is narrow: lists no filter can describe."
+description: "Exa is a search engine built for AI. It keeps its own index of
+  the web, and its agent turns a prompt into a list of a few hundred accurate
+  rows. Use it for lists no filter can describe. When a filter or one public
+  page holds the list, those return more rows."
 tool:
   name: Exa
   url: https://exa.ai
@@ -17,170 +16,101 @@ relationship: supplier
 disclosure: "pipe0 buys from Exa and offers its Agent as a list-building
   search. The scores come from our own benchmark, not from that
   relationship."
-scope:
-  summary: "Exa is a search engine built for AI: web search, page contents,
-    answers, research agents and Websets. We reviewed it for one job:
-    building prospect lists for sales and marketing teams from a plain
-    language prompt."
-  tested:
-    - "Local business lists with the Agent API (ultra and medium effort)"
-    - "Local businesses through search's places results"
-    - "Online brands and trade-show exhibitors, scored against ground truth"
-  notTested:
-    - "Web search and contents for RAG and AI apps"
-    - "Websets, Exa's list product, which has its own paid plan"
+sourcesChecked: 2026-12-01
+sources:
+  - title: Exa pricing
+    url: https://exa.ai/pricing
+  - title: Exa Agent reference
+    url: https://exa.ai/docs/reference/agent
+  - title: Exa Agent Ultra
+    url: https://exa.ai/docs/agent/agent-ultra
+  - title: Exa places data
+    url: https://exa.ai/docs/search/data/sports-weather-places
+  - title: Exa data index
+    url: https://exa.ai/docs/search/data/overview
+  - title: Exa companies and people data
+    url: https://exa.ai/docs/search/data/companies-people
+  - title: Exa FAQs
+    url: https://exa.ai/docs/admin/faqs
+  - title: Exa billing and rate limits
+    url: https://exa.ai/docs/reference/rate-limits
+  - title: Exa MCP
+    url: https://exa.ai/docs/get-started/exa-mcp
+  - title: About Exa
+    url: https://exa.ai/about
+  - title: Exa on Y Combinator
+    url: https://www.ycombinator.com/companies/exa
+  - title: "Exa: renaming Metaphor to Exa (January 2024)"
+    url: https://exa.ai/blog/announcing-exa
+  - title: "Exa: Series C announcement (May 2026)"
+    url: https://exa.ai/blog/announcing-series-c
+  - title: "SiliconANGLE: Exa raises $250M at a $2.2B valuation (May 2026)"
+    url: https://siliconangle.com/2026/05/20/exa-labs-raises-250m-2-2b-valuation-ai-search-tools
 scores:
   easeOfUse:
     score: 4
-    why: "A prompt and an output schema in, a structured list out. Runs are
-      asynchronous and take two to six minutes, and search's 10-place cap
-      isn't in the docs."
+    why: "A prompt and an output schema in, a structured list out. Runs take
+      two to six minutes."
   dataQuality:
     score: 3.5
-    why: "Rows were mostly precise, 96% on exhibitors, but lists were short
-      (146 to 341 local businesses) and phone coverage swung from 97% to
-      8%."
+    why: "Precise rows, 96% on exhibitors. Lists were short, and phone
+      coverage swung from 97% to 8%."
   pricingValue:
     score: 3.5
-    why: "A medium run is $0.10 flat. Ultra is metered and cost us about
-      $1.10 per run, so short lists landed at $3 to $8 per 1,000 rows."
+    why: "Medium runs cost $0.10 flat. Ultra cost us about $1.10, or $3 to $8
+      per 1,000 rows."
   agentAccess:
     score: 4.5
-    why: "A hosted MCP server with an agent tool, Python and JavaScript
-      SDKs, spend and time caps per run, and up to 50 runs at once."
+    why: "An API and an MCP server with an agent tool. A run takes a
+      spending cap and a time cap."
 bestFor:
-  - "A few hundred accurate rows from a prose brief no filter can express"
-  - "Lists published on the web, like exhibitors or members, when a sample
-    is enough"
-  - "Agents that need list building behind one tool call"
+  - "You need a few hundred accurate rows from a prose brief no filter can
+    express"
+  - "Your list is published on the web, like exhibitors or members, and a
+    sample is enough"
+  - "Your agent needs list building behind one tool call"
 skipIf:
   - "You need thousands of local businesses per city"
   - "You need every entry of a directory, not a sample"
   - "A database filter can describe your list (industry, size, tech stack)"
   - "Your workflow can't wait two to six minutes for a result"
-pros:
-  - title: "Beat Parallel on every list"
-    body: "On four local lists, Exa's ultra agent returned 146 to 1,932 rows
-      in three to six minutes. Parallel's tasks returned 17 to 200 in eight
-      to fourteen."
-  - title: "Accurate rows from a prompt"
-    body: "Rows were real and on target: 96% of the trade-show exhibitors it
-      returned were on the official list, and every NYC row from a medium
-      run was inside the city."
-  - title: "Built for agents"
-    body: "A hosted MCP server, budget and time caps per run, and a
-      structured output schema make it a safe tool to hand an agent."
-  - title: "Cheap fixed runs"
-    body: "Medium effort costs $0.10 a run and returned 81 to 217 local
-      businesses in about two minutes, every NYC row inside the city."
-cons:
-  - title: "A few hundred rows per run"
-    body: "Unless it finds a registry to copy, a run stops at a few hundred
-      rows: 146 to 341 local businesses, or 212 of a show's 3,194
-      exhibitors. DataForSEO returned 826 to 3,959 local businesses."
-  - title: "Slow for interactive work"
-    body: "Agent runs took two to six minutes, and ultra's time limit can't
-      go below five minutes."
-  - title: "Uneven contact data"
-    body: "97% of Dallas HVAC rows had a phone number, but 8% of NYC
-      barbershops did, and 39% of Miami rows fell outside Miami-Dade."
-  - title: "Places search caps at 10"
-    body: "Search returns at most 10 places per call. Wider lists mean
-      splitting a city into ZIP codes yourself."
 pricing:
-  asOf: 2026-10-15
+  asOf: 2026-12-01
   source: https://exa.ai/pricing
   startingAt: 0
   startingAtNote: "pay as you go, with $10 in free credit each month"
   freePlan: true
-  plans:
-    - name: Free credit
-      price: "$10 a month"
-      includes: "Resets on the 1st of each month. No subscription or minimum
-        spend."
-    - name: Search
-      price: "$7 per 1,000 requests"
-      includes: "Fast and auto search with up to 10 results; deep search
-        $12, extra results $1 per 1,000."
-    - name: Agent, fixed effort
-      price: "$0.012 to $1.00 per run"
-      includes: "Minimal, low, medium ($0.10), high and xhigh effort, each
-        at a flat price."
-    - name: Agent, auto and ultra
-      price: "Metered"
-      includes: "$0.10 per compute unit plus $0.005 per search, capped by a
-        $1 to $100 budget per run."
-    - name: Websets
-      price: "Separate plan"
-      includes: "Exa's list product, billed apart from API credit."
-  notes:
-    - "Ultra runs default to a $20 spending cap and $5 for auto; we used
-      ultra with a $5 cap and a 10-minute limit."
-    - "Contact enrichment inside an Agent run costs $0.02 per email and
-      $0.07 per phone number."
-facts:
-  - label: Agent API
-    value: "Async runs from a prompt and output schema"
-    source: https://exa.ai/docs/reference/agent
-  - label: Run limits
-    value: "$1 to $100 per run"
-    source: https://exa.ai/docs/reference/agent
-  - label: Places
-    value: "Local business profiles, 10 per call"
-    source: https://exa.ai/docs/search/data/sports-weather-places
-  - label: Rate limits
-    value: "Search 10 requests per second; Agent 50 active runs"
-    source: https://exa.ai/docs/reference/rate-limits
-  - label: MCP server
-    value: "mcp.exa.ai/mcp"
-    source: https://exa.ai/docs/get-started/exa-mcp
-  - label: SDKs
-    value: "Python and JavaScript"
-    source: https://exa.ai/docs/get-started/exa-mcp
-alternatives:
-  - name: pipe0 list-building search
-    href: /docs/search-catalog/research:exa/1
-    why: "You want Exa's agent in a sheet or an MCP workflow, billed from
-      Exa's own cost, with enrichment on the rows it returns."
-  - name: DataForSEO
-    href: /reviews/dataforseo
-    why: "You need local businesses by category: thousands of rows per city
-      in seconds."
-  - name: Crustdata
-    href: /reviews/crustdata
-    why: "Filters can describe your companies, including the tech they use."
-  - name: Parallel
-    href: /reviews/parallel
-    why: "You need one researched answer per row rather than a new list."
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-15
+updated: 2026-12-01
 faq:
+  - q: "What is Exa?"
+    a: "Exa is a search engine built for AI. It keeps its own index of the
+      web, and you search it in plain language. Its Agent API turns a prompt
+      into a structured list."
   - q: "Can Exa build lead lists?"
     a: "Yes, lists of a few hundred rows. Exa's Agent API turns a prompt
       into a structured list. In our tests an ultra run returned 146 to 341
       local businesses per city in three to six minutes for about $1.10."
   - q: "Can Exa extract a full exhibitor list or directory?"
-    a: "No. On a trade show whose 3,194 exhibitors were public on one page,
-      Exa returned 212 of them, 96% correct. To get every entry, use a tool
-      that reads the directory page itself."
+    a: "No. A trade show had 3,194 exhibitors public on one page. Exa
+      returned 212 of them, 96% correct. To get every entry, use a tool that
+      reads the directory page itself."
   - q: "How much does an Exa Agent run cost?"
-    a: "Fixed efforts cost $0.012 to $1.00 per run; medium is $0.10. Auto
+    a: "Fixed efforts cost $0.012 to $1.00 per run. Medium is $0.10. Auto
       and ultra are metered at $0.10 per compute unit plus $0.005 per
       search, within a budget you set between $1 and $100. Our ultra runs
       cost $1.09 to $1.46."
-  - q: "How many places does Exa search return?"
-    a: "In our tests, 10 places per search call, whatever numResults was
-      set to. Exa recommends the Agent for longer lists."
   - q: "Exa or Parallel for building lists?"
     a: "Exa. On four local business lists Exa's ultra agent returned more
-      rows than Parallel's Task API every time, in three to six minutes
-      against eight to fourteen."
+      rows than Parallel's Task API every time. Exa took three to six
+      minutes. Parallel took eight to fourteen."
   - q: "Exa or DataForSEO for local businesses?"
     a: "DataForSEO. It returned two to six times Exa's rows in seconds, at
-      $0.37 per 1,000. Exa found some businesses DataForSEO missed, so for
-      a complete territory you can merge both."
+      $0.37 per 1,000. Exa found some businesses DataForSEO missed. For a
+      complete territory you can merge both."
 ---
 
 {/*
@@ -208,100 +138,375 @@ duo 0861a58c):
   inspected, so "Exa merges scattered sources" is unverified; scattered
   lists are untested.
 - Pricing from exa.ai/pricing and docs/reference/agent, read 2026-10-15.
+
+FACT BASE, REVISION OF 2026-12-01:
+- Moved to the single-file format: the frontmatter is the record, the body
+  is the page (sections, passages, notes, two-column tables). No benchmark
+  number changed. What facts, pros, cons, plans, notes, alternatives and
+  scope held is now in the body.
+- Figures draw numbers from the runs above: rows per city at ultra (1,932 /
+  341 / 170 / 146), seconds per run in Dallas and New York (medium 105 and
+  125, ultra 173 and 325), Expo West 212 real of 220 returned and 212 of
+  3,194 official. The old page said "returned 212, and 96% of them were
+  real"; the run returned 220 rows, 212 of them real.
+- Exa's own pages, read 2026-12-01. FAQs: "It combines an independent
+  search index with content extraction and agentic research APIs", "Exa
+  operates ExaSearchBot to discover and refresh pages on the public web",
+  "The index changes continuously as pages are discovered, refreshed, or
+  removed", "It can search by meaning". Data index: nine categories (News,
+  Code and Docs, Companies and People, Financial Markets, Research
+  Publications, Legal and Public Records, Sports, Weather and Places,
+  Cybersecurity), "coverage refreshed continuously". Places: "Local business
+  profiles, with addresses, hours, amenities, and reviews"; the page states
+  no number of places per call. Agent Ultra: maxDurationSeconds 300 to
+  10,800, maxCostDollars default $20. Rate limits: 10 QPS on the free
+  Starter plan, 50 Agent runs in progress. MCP: mcp.exa.ai/mcp with
+  agent_run; SDKs exa-py and exa-js. Prices on exa.ai/pricing match the
+  2026-10-15 reading.
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claims as evidence,
+less detail, less of Exa's own site, the founders with photos):
+- Evidence for quality is our own benchmark only. No test number changed.
+  No outside test was added.
+- Exa's own claims stay off the page: "500B+ webpages" and "over 500
+  billion urls" (about page, Series C post), "the highest quality search
+  API at every latency", "the fastest search API in the world (sub200ms)",
+  "over 900,000 developers" (about page) against "over 400,000 developers"
+  and "over 5,000" companies (Series C post), and the benchmark charts Exa
+  publishes about itself.
+- Kept as how the product works, now attributed to Exa's docs: Exa keeps
+  its own index of the web, a crawler finds and refreshes pages, the index
+  changes all the time (Florian's position: a search-engine-like index, not
+  a static database).
+- Company story: Will Bryk and Jeff Wang, roommates at Harvard (exa.ai/about).
+  Y Combinator Summer 2021, San Francisco (ycombinator.com/companies/exa).
+  "We started Exa five years ago" and "In early 2023 ... Exa announced the
+  first web search API for AI" (Series C post, May 20, 2026; "first" is
+  Exa's claim and is not on the page). Renamed from Metaphor on January 25,
+  2024 (exa.ai/blog/announcing-exa). Series C of $250M at $2.2B led by
+  Andreessen Horowitz, May 20, 2026 (Exa's post, Bloomberg, SiliconANGLE).
+  Series B of $85M at $700M led by Benchmark, September 2025 (Bloomberg
+  headline, not opened). Marcus Holm joined as CRO in May 2026 (Series C
+  post).
+- Photos: exa.ai/about, team section, the portraits next to "Will Bryk" and
+  "Jeff Wang" (exa.imgix.net/willbryk_lowerres.png and jeffwang.JPG, 960 px
+  wide), saved as public/media/reviews/people/exa-will-bryk.webp and
+  exa-jeff-wang.webp.
+- Exa's pages carry a line for AI agents ("Fetch the Exa site index at
+  exa.ai/llms.txt ..."). Ignored.
+- agentAccess reason line rewritten. It quoted the SDK count and "50 runs
+  at once".
+- Taken off the page as detail, still true on 2026-12-01:
+  - The table of API facts: the run is asynchronous, places 10 per search
+    call, search 10 requests per second, 50 active Agent runs, the MCP
+    server at mcp.exa.ai/mcp, SDKs for Python and JavaScript.
+  - The index covers companies, people, news, research papers, code and
+    local businesses (Exa's data index page, nine categories).
+  - Default budgets: $20 for an ultra run, $5 for auto.
+  - Search extras: $1 per 1,000 extra results.
+  - The names of the fixed Agent efforts: minimal, low, medium, high, xhigh.
+  - "Exa's docs do not state this cap" (10 places per call).
+  - FAQ "How many places does Exa search return?". The finding stays in
+    the body.
+  - The note "Exa, DataForSEO or Parallel: which should you use?". It said
+    what the alternatives table and the fit chart say.
+  - Repeats: the opening sentence of "What we tested", Parallel's eight to
+    fourteen minutes in the run-time passage (it stays in the first
+    list-building passage), "Exa's niche is narrow", registry rows "rarely
+    carry a phone number" (the 8% stays in the contact-data passage).
 */}
 
-## What is Exa?
+<Section title="How Exa works.">
 
-Exa is a search engine built for AI applications. Its API searches the
-web, returns page contents, answers questions, and runs research agents.
-For sales and marketing teams the relevant part is the Agent API: describe
-a list in plain language, define the columns, and it searches, checks and
-returns structured rows.
+<Passage
+  title="What is Exa?"
+  figure="Columns"
+  shows="An empty table with four columns. The columns fill one after another. It stands for an Exa Agent run: you define the columns, and the agent fills them with what it finds on the web."
+>
 
-## Can Exa build lead lists?
+Exa is a search engine built for AI applications. Its API searches the web,
+returns page contents, answers questions, and runs research agents.
 
-Yes, lists of a few hundred rows. An Agent run returned 146 to 341 local
-businesses per city in our tests, and the rows were accurate. It beat
-Parallel's research tasks on every list. Purpose-built data beat it on
-volume: DataForSEO's business listings returned two to six times as many
-local businesses, in seconds.
+Sales and marketing teams mostly use the Agent API. You describe a list in
+plain language and define the columns. **The agent searches, checks, and
+returns structured rows**.
+
+</Passage>
+
+<Passage
+  title="Who is behind Exa?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Photos: Exa", people: [{ name: "Will Bryk", role: "Co-founder, CEO", photo: "/media/reviews/people/exa-will-bryk.webp" }, { name: "Jeff Wang", role: "Co-founder", photo: "/media/reviews/people/exa-jeff-wang.webp" }] }}
+  dated="Looked up on December 1, 2026."
+  shows="Photographs of Exa's two founders, Will Bryk and Jeff Wang."
+>
+
+Will Bryk and Jeff Wang started the company in 2021. They had been roommates
+at Harvard. It was called Metaphor then, and it went through Y Combinator
+that summer.
+
+In 2023 the company began selling its search engine as an API for AI
+products. It took the name Exa in January 2024.
+
+Investors valued Exa at **$2.2 billion** in May 2026. It is based in San
+Francisco. Will Bryk is CEO.
+
+</Passage>
+
+<Passage
+  title="How is Exa different from a database?"
+  figure="Index"
+  shows="Scattered dots stand for pages on the web. They are filed into a block, Exa's search index. A question then picks out the few pages that match."
+>
+
+A database is a fixed set of records. You filter it by the fields it has.
+
+Exa works like a search engine. **It keeps its own index of the web**. A
+crawler finds pages and refreshes them, so the index changes all the time.
+
+You search the index by meaning, in plain language. That makes Exa useful
+for list building and
+[data enrichment](/blog/what-is-data-enrichment) when no database has a
+filter for what you need.
+
+</Passage>
+
+<Note title="Exa for developers and agents">
+
+Exa has an API and an MCP server. An agent sends a prompt and an output
+schema. It gets structured rows back when the run is done.
+
+A run takes a spending cap and a time cap. With the output schema, they make
+the Agent a safe tool to hand an AI agent.
+
+</Note>
+
+</Section>
+
+<Section title="List building.">
+
+<Note title="What we tested">
+
+We reviewed Exa for one job: building prospect lists for sales and marketing
+teams from a plain-language prompt.
+
+We tested local business lists with the Agent API, at ultra and medium
+effort. We tested local businesses through search's places results. We
+scored online brands and trade-show exhibitors against ground truth.
+
+We did not score web search and page contents for RAG and other AI apps. We
+did not score Websets, Exa's list product, which has its own paid plan. We
+did not test lists that no single page holds, such as companies mentioned
+across many news articles.
+
+</Note>
+
+<Passage
+  title="Can Exa build lead lists?"
+  figure="Bars"
+  dated="Tested in October 2026."
+  data={{ unit: " rows", rows: [{ label: "New York barbershops", value: 1932, tone: "tool" }, { label: "Dallas HVAC contractors", value: 341, tone: "tool" }, { label: "Miami property managers", value: 170, tone: "tool" }, { label: "Chicago event venues", value: 146, tone: "tool" }] }}
+  shows="Four bars, one for each list Exa's agent built at ultra effort: 1,932 New York barbershops, 341 Dallas HVAC contractors, 170 Miami property managers and 146 Chicago event venues. The New York bar is far longer because the agent copied a public registry."
+>
+
+Yes, lists of a few hundred rows. We asked Exa's agent for local businesses
+in four cities. An ultra run returned **146 to 341 local businesses per
+city**, in three to six minutes. The rows were accurate.
+
+A medium run is cheaper and shorter. It returned 81 to 217 local businesses
+in about two minutes.
+
+Exa beat Parallel's research tasks on every list. Parallel returned 17 to
+200 rows in eight to fourteen minutes. Purpose-built data beat Exa on
+volume. DataForSEO's business listings returned 826 to 3,959 local
+businesses, two to six times as many, in seconds.
+
+</Passage>
 
 <ListBenchmark chart="rows" highlight="exa" />
 
-A run can return far more when the list already exists in one public
-source. Asked for New York City barbershops, Exa found the state licence
-registry and returned 1,932 rows, 1,715 of them licensed shops. Registry
-rows carry legal entity names ("CUTTING POINT CORP") and rarely a phone
-number: 8% had one, against 80% in DataForSEO's list.
+<Passage
+  title="What if the list already exists somewhere?"
+  figure="Share"
+  dated="Tested in October 2026."
+  data={{ parts: [{ label: "Rows that are licensed shops", hit: 1715, of: 1932 }] }}
+  shows="A block of a hundred cells, one for each percent of the 1,932 New York barbershops Exa returned. Most are filled: 1,715 of the rows were licensed shops."
+>
+
+Then a run can return far more. We asked for New York City barbershops. Exa
+found the state license registry and returned **1,932 rows**. 1,715 of them
+were licensed shops.
+
+Registry rows carry legal entity names, such as "CUTTING POINT CORP".
+
+Unless Exa finds a registry to copy, a run stops at a few hundred rows.
+
+</Passage>
 
 <ListBenchmark chart="nyc" highlight="exa" />
 
-## How long does an Exa Agent run take, and what does it cost?
+<Passage
+  title="How complete is the contact data?"
+  figure="Share"
+  dated="Tested in October 2026."
+  data={{ parts: [{ label: "Dallas rows with a phone", hit: 97, of: 100 }, { label: "New York rows with a phone", hit: 8, of: 100 }] }}
+  shows="Two blocks of a hundred cells. In the first, 97 are filled: 97% of the Dallas HVAC rows had a phone number. In the second, 8 are filled: 8% of the New York barbershop rows had one."
+>
 
-An ultra run takes three to six minutes and costs about $1 to $1.50; a
-medium run takes about two minutes for a flat $0.10. Both are slower than
-a database query and faster than Parallel's research tasks, which took
-eight to fourteen minutes. Ultra's time limit can't be set below five
-minutes, so it doesn't suit a step that must answer quickly.
+It is uneven. **97% of Dallas HVAC rows had a phone number**. Among the New
+York registry rows, 8% had one. DataForSEO's New York list had one for 80%.
+
+Location was uneven too. Every New York row from a medium run was inside
+the city. 39% of Miami rows fell outside Miami-Dade.
+
+</Passage>
+
+<Passage
+  title="How long does an Agent run take?"
+  figure="Bars"
+  dated="Tested in October 2026."
+  data={{ unit: " s", rows: [{ label: "Dallas, medium effort", value: 105, tone: "tool" }, { label: "Dallas, ultra effort", value: 173, tone: "tool" }, { label: "New York, medium effort", value: 125, tone: "tool" }, { label: "New York, ultra effort", value: 325, tone: "tool" }] }}
+  shows="Four bars, the time one Agent run took in seconds. Dallas HVAC contractors: 105 at medium effort and 173 at ultra. New York barbershops: 125 at medium and 325 at ultra."
+>
+
+An ultra run takes **three to six minutes**. A medium run takes about two
+minutes.
+
+Both are slower than a database query. Both are faster than Parallel's
+research tasks.
+
+Ultra's time limit can't be set below five minutes. So it doesn't suit a
+step that must answer quickly.
+
+</Passage>
 
 <ListBenchmark chart="time" highlight="exa" />
 
-Because you pay per run, the cost per row depends on how many rows the run
-finds: $0.46 to $1.23 per 1,000 rows for medium and $0.76 to $7.53 for
-ultra, against $0.37 for DataForSEO.
+<Passage
+  title="When does a database filter beat Exa?"
+  figure="Query"
+  dated="Tested in October 2026."
+  shows="A block of records stands for a company database. A question with two conditions marks a band of rows and a band of columns. The records inside both bands are the answer. A filter search works this way."
+>
 
-<ListBenchmark chart="cost" highlight="exa" />
+Whenever a filter can describe the list.
 
-## When does a database filter beat Exa?
+Online-only brands look like Exa's territory. They have no storefront to
+find on a map. But a company database with a technology filter found
+**three times as many verified Shopify brands**, in seconds. It already
+held 25 of the 26 brands Exa found.
 
-Whenever a filter can describe the list. Online-only brands look like
-Exa's territory, since they have no storefront to find on a map. But a
-company database with a technology filter found three times as many
-verified Shopify brands in seconds, and already held 25 of the 26 Exa
-found.
+The same holds for local businesses with a clear category. Use Exa for what
+a filter can't express. Then check whether the database had it first.
+
+</Passage>
 
 <ListBenchmark chart="shopify" />
 
-The same holds for local businesses with a clear category. Use Exa for
-what a filter can't express, then check whether the database had it first.
+<Passage
+  title="Can Exa get every exhibitor from a public list?"
+  figure="Share"
+  dated="Tested in October 2026."
+  data={{ parts: [{ label: "Rows that were real", hit: 212, of: 220 }, { label: "Of the official list", hit: 212, of: 3194 }] }}
+  shows="Two blocks of a hundred cells. In the first, 96 are filled: 212 of the 220 rows Exa returned were real exhibitors. In the second, only a few are filled: those 212 are a small part of the 3,194 exhibitors on the official list."
+>
 
-## Can Exa get every exhibitor or member from a public list?
+No. It returns an accurate sample of a few hundred, not the whole list.
 
-No. It returns an accurate sample of a few hundred, not the whole list. On
-a trade show whose 3,194 exhibitors are public on one page, Exa returned
-212, and 96% of them were real. A research agent that can read the
-directory page directly returned the full list, but only when it found
-that page; a typical run returned fewer rows than Exa.
+We tried a trade show whose 3,194 exhibitors are public on one page. Exa
+returned 220 rows. **212 were real exhibitors, which is 96%**.
+
+A research agent that reads the directory page itself returned the full
+list. It did so only when it found that page. A typical run returned fewer
+rows than Exa.
+
+So Exa is the dependable choice when a few hundred correct rows are enough.
+When you need every entry, point a scraper or a list-reading agent at the
+directory page.
+
+</Passage>
 
 <ListBenchmark chart="exhibitors" />
 
-So Exa is the dependable choice when a few hundred correct rows are
-enough. When you need every entry, point a scraper or a list-reading agent
-at the directory page. We haven't yet tested lists that no single page
-holds, such as companies mentioned across many news articles.
+<Passage
+  title="Can Exa's search return local businesses?"
+  figure="Share"
+  dated="Tested in October 2026."
+  data={{ parts: [{ label: "Places inside the city", hit: 591, of: 602 }] }}
+  shows="A block of a hundred cells, one for each percent of the 602 New York barbershops Exa's search returned. Nearly all are filled: 591 of the 602 places were inside the city."
+>
 
-## Can Exa's search return local businesses?
+Yes, 10 at a time. Exa's search returns places with address, phone, rating
+and opening hours. They were precise: **591 of 602 New York barbershops
+were inside the city**.
 
-Yes, 10 at a time. Exa's search returns places with address, phone,
-rating and opening hours, and they were precise: 591 of 602 NYC
-barbershops were inside the city. Each call returns at most 10 places, so
-a city-wide list means splitting the city into ZIP codes yourself. Across
-178 NYC ZIP codes that gave 602 unique barbershops in 20 seconds for
-$1.25, about 15% of what DataForSEO returned.
+Each call returned at most 10 places, whatever numResults was set to. A
+city-wide list means splitting the city into ZIP codes yourself. Exa
+recommends the Agent for longer lists.
 
-## Exa and pipe0
+Across 178 New York ZIP codes, search gave 602 unique barbershops in 20
+seconds for $1.25. That is about 15% of what DataForSEO returned.
 
-pipe0 offers Exa's ultra agent as a list-building search, with a $5
-spending cap and a 10-minute limit per run, billed from Exa's own reported
-cost. Its agent sends local businesses to DataForSEO and filterable
-companies to the company databases, and uses Exa for briefs no filter can
-express.
+</Passage>
 
-## Exa, DataForSEO or Parallel: which should you use?
+</Section>
 
-Use DataForSEO for local businesses by category, a company database for
-anything a filter can describe, and Parallel for researching rows you
-already have. Use Exa when the list needs a prose brief and a few hundred
-accurate rows are enough.
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free credit | $10 a month. It resets on the 1st of each month. No subscription or minimum spend. |
+| Search | $7 per 1,000 requests for fast and auto search with up to 10 results. Deep search costs $12. |
+| Agent, fixed effort | $0.012 to $1.00 per run, each at a flat price. A medium run costs $0.10. |
+| Agent, auto and ultra | Metered: $0.10 per compute unit plus $0.005 per search. A budget of $1 to $100 caps each run. |
+| Contact enrichment | $0.02 per email and $0.07 per phone number, inside an Agent run |
+| Websets | A separate plan. Websets is Exa's list product and is billed apart from API credit. |
+| In our test | Ultra runs cost $1.09 to $1.46. We set a $5 cap and a 10-minute limit. |
+
+<Passage
+  title="What do 1,000 rows cost?"
+  figure="Bars"
+  dated="Tested in October 2026."
+  data={{ unit: " USD", rows: [{ label: "DataForSEO", value: 0.37 }, { label: "Exa medium, cheapest list", value: 0.46, tone: "tool" }, { label: "Exa medium, costliest list", value: 1.23, tone: "tool" }, { label: "Exa ultra, costliest list", value: 7.53, tone: "tool" }] }}
+  shows="Four bars, the cost of 1,000 rows in US dollars: 0.37 for DataForSEO, 0.46 to 1.23 for an Exa medium run, and up to 7.53 for an Exa ultra run."
+>
+
+You pay per run. So the cost per row depends on how many rows the run
+finds.
+
+A medium run costs a flat $0.10. That came to $0.46 to $1.23 per 1,000
+rows.
+
+An ultra run cost us about $1 to $1.50. That came to **$0.76 to $7.53 per
+1,000 rows**. DataForSEO cost $0.37.
+
+</Passage>
+
+<ListBenchmark chart="cost" highlight="exa" />
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0 list-building search](/docs/search-catalog/research:exa/1) | You want Exa's agent in a sheet or an MCP workflow, billed from Exa's own cost, with enrichment on the rows it returns. |
+| [DataForSEO](/reviews/dataforseo) | You need local businesses by category: thousands of rows per city in seconds. |
+| [Crustdata](/reviews/crustdata) | Filters can describe your companies, including the tech they use. |
+| [Parallel](/reviews/parallel) | You need one researched answer per row rather than a new list. |
 
 <ListBenchmark chart="fit" highlight="exa" />
+
+<Note title="Exa and pipe0">
+
+pipe0 offers Exa's ultra agent as a list-building search. Each run has a $5
+spending cap and a 10-minute limit. It is billed from Exa's own reported
+cost.
+
+pipe0's agent sends local businesses to DataForSEO and filterable companies
+to the company databases. It uses Exa for briefs no filter can express.
+
+</Note>
+
+</Section>

@@ -12,7 +12,7 @@ import {
 /**
  * Technology lookups compared, for review MDX: `<TechBenchmark highlight="builtwith" />`. One
  * chart: per vertical, the share of prospecting categories in which each tool found a
- * technology. The reviewed tool comes first in indigo, the others in amber.
+ * technology. The reviewed tool comes first, in ink; the others are hatched.
  */
 export function TechBenchmark({ highlight }: { highlight?: TechTool }) {
   const ordered = highlight
@@ -22,7 +22,8 @@ export function TechBenchmark({ highlight }: { highlight?: TechTool }) {
     <Frame
       title="Tech-stack categories found on the same 20 websites"
       period={TECH_BENCHMARK_PERIOD}
-      caption={`A category counts when the tool found at least one technology in it, e.g. a CRM, a payment provider or an email tool. BuiltWith counted only technologies it marks live; Amplemarket has no detection dates and listed conflicting shop platforms for ${TECH_LOOKUPS.tools.amplemarket.conflictingPlatforms} of ${TECH_LOOKUPS.stores} stores. DataForSEO couldn't look up ${TECH_LOOKUPS.tools.dataforseo.empty} websites that redirect.`}
+      caption="A category counts when the tool found at least one technology in it: a CRM, a payment provider, an email tool."
+      note={`BuiltWith counted only technologies it marks live. Amplemarket has no detection dates and listed conflicting shop platforms for ${TECH_LOOKUPS.tools.amplemarket.conflictingPlatforms} of ${TECH_LOOKUPS.stores} stores. DataForSEO couldn't look up ${TECH_LOOKUPS.tools.dataforseo.empty} websites that redirect.`}
     >
       <Cells>
         {TECH_VERTICALS.map((v) => (
@@ -35,7 +36,6 @@ export function TechBenchmark({ highlight }: { highlight?: TechTool }) {
                   key={t}
                   label={TECH_TOOL_NAMES[t]}
                   strong={t === highlight}
-                  wide
                   value={`${share}%`}
                   title={`${TECH_TOOL_NAMES[t]} found a technology in ${v.found[t]} of ${v.checks} category checks`}
                 >

@@ -33,6 +33,7 @@ import { Band, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
+import { Term } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
@@ -222,7 +223,7 @@ function ApolloPage() {
               Every search runs on Apollo&apos;s own database. Searching it is
               free, which is great (ours is not). It also means whoever that
               database misses stays missing. Apollo&apos;s own data also comes
-              first in every enrichment waterfall.
+              first in every enrichment <Term is="waterfall">waterfall</Term>.
             </Said>
             <Said by="pipe0">
               You get a catalog of searches from providers like Amplemarket,

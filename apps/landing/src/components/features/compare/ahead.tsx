@@ -44,8 +44,8 @@ export function Ahead({
 
 /* A colour as light, body and shade. An icon is painted in three: `a` is
    the tool's own colour, `b` and `c` go with it. */
-type Shade = readonly [light: string, body: string, shade: string];
-type Paint = "a" | "b" | "c";
+export type Shade = readonly [light: string, body: string, shade: string];
+export type Paint = "a" | "b" | "c";
 
 const ink: Shade = ["#666d82", "#2b3142", "#141824"];
 const grey: Shade = ["#f4f5f9", "#d3d7e2", "#a7adc0"];
@@ -68,7 +68,9 @@ const palettes: Record<Competitor, Record<Paint, Shade>> = {
   },
 };
 
-const Palette = createContext(palettes.Clay);
+/** The three colours the icons under it are painted in. A comparison
+ *  page sets the other tool's; a review sets ours (review/art.tsx). */
+export const Palette = createContext<Record<Paint, Shade>>(palettes.Clay);
 
 /* ---- The icons ------------------------------------------------------- */
 
@@ -76,7 +78,7 @@ const Palette = createContext(palettes.Clay);
  * An icon's canvas, 48 units square: the three colours as soft gradients,
  * lit from the top left, and the shadow the object stands on.
  */
-function Icon({
+export function Icon({
   children,
 }: {
   children: (paint: (colour: Paint) => string) => ReactNode;
@@ -112,7 +114,7 @@ function Icon({
 }
 
 /** The soft highlight every object has. */
-function Gloss({
+export function Gloss({
   x,
   y,
   size = 5,

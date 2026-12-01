@@ -1,186 +1,111 @@
 ---
 title: "DataForSEO review (2026): the fastest way to build local business lists"
-description: "DataForSEO is the best way we found to build local business
-  lists: thousands of businesses per city in seconds, about $0.37 per 1,000
-  rows, most with a phone number. Its limit is scope: it only knows
-  businesses with a map listing, and it filters by category, not by
-  meaning."
+description: "DataForSEO sells data from the web through APIs. Its business
+  listings are the best way we found to build local business lists: thousands
+  of businesses per city in seconds, at about $0.37 per 1,000 rows. Most rows
+  have a phone number. It only knows businesses with a map listing, and it
+  filters by category, not by meaning."
 tool:
   name: DataForSEO
   url: https://dataforseo.com
   logo: /media/reviews/logos/dataforseo.png
   category: List building
-verdict: "The best tool we tested for local business lists: two to six
-  times the rows of the next best tool, in seconds, at $0.37 per 1,000. It
-  only knows businesses with a map listing."
+verdict: "The best tool we tested for local business lists: two to six times
+  the next best tool's rows, in seconds, at $0.37 per 1,000. Only businesses
+  with a map listing."
 relationship: supplier
 disclosure: "pipe0 buys from DataForSEO and offers its business listings as
   pipe0's local business search. The scores come from our own benchmark, not
   from that relationship."
-scope:
-  summary: "DataForSEO sells a large catalog of SEO and marketing data APIs.
-    We reviewed Business Listings Search for building lists of local
-    businesses, and Domain Technologies for looking up a company's tech
-    stack."
-  tested:
-    - "Listing local businesses by category and city, on four scenarios"
-    - "Phone, website and freshness of every row returned"
-    - "Speed and cost against Exa, Parallel, Crustdata and Amplemarket"
-    - "Tech-stack lookups on 20 websites against BuiltWith"
-  notTested:
-    - "Search result, keyword, backlink and other SEO APIs"
-    - "Business info and review endpoints for a single listing"
+sourcesChecked: 2026-12-01
+sources:
+  - title: DataForSEO Business Listings pricing
+    url: https://dataforseo.com/pricing/business-data/business-listings
+  - title: DataForSEO pricing
+    url: https://dataforseo.com/pricing
+  - title: DataForSEO pricing update, July 2026
+    url: https://dataforseo.com/update/pricing-update-in-dataforseo-apis
+  - title: DataForSEO Business Listings product page
+    url: https://dataforseo.com/apis/business-data-api/business-listings-api
+  - title: Business Listings Search API
+    url: https://docs.dataforseo.com/v3/business_data/business_listings/search/live/
+  - title: Business Listings categories
+    url: https://docs.dataforseo.com/v3/business_data/business_listings/categories/
+  - title: Domain Technologies API
+    url: https://docs.dataforseo.com/v3/domain_analytics/technologies/domain_technologies/live/
+  - title: Domain Analytics Technologies API overview
+    url: https://docs.dataforseo.com/v3/domain_analytics/technologies/overview/
+  - title: DataForSEO MCP server guide
+    url: https://dataforseo.com/help-center/setting-up-the-official-dataforseo-mcp-server-simple-guide
+  - title: DataForSEO terms of service
+    url: https://dataforseo.com/terms-of-service
+  - title: About DataForSEO
+    url: https://dataforseo.com/about-us
+  - title: "Entrepreneur: Nick Chernets, founder and CEO of DataForSEO"
+    url: https://www.entrepreneur.com/author/nick-chernets
 scores:
   easeOfUse:
     score: 3.5
     why: "One live endpoint that answers in about a second. You work in
-      category ids and a latitude, longitude and radius string, and errors
-      arrive inside an HTTP 200."
+      category ids and coordinates."
   dataQuality:
     score: 4.5
-    why: "The biggest list in every scenario, 80 to 96% of rows with a phone,
-      and 94 to 98% of records updated this year. Permanently closed
-      listings are flagged, not hidden."
+    why: "The biggest list in every scenario. 80 to 96% of rows had a phone
+      number."
   pricingValue:
     score: 5
-    why: "$0.012 per request plus $0.00036 per business: about $0.37 per
-      1,000 rows, the cheapest per useful row we measured. Prepaid credit
-      doesn't expire."
+    why: "About $0.37 per 1,000 rows, the cheapest per useful row we
+      measured. Credit doesn't expire."
   agentAccess:
     score: 4
-    why: "A synchronous REST API, a free category list, cursor paging with
-      no depth limit, and an official MCP server. At most eight filters per
-      request."
+    why: "A live API that answers in one request, a free category list, and
+      an MCP server."
 bestFor:
-  - "Lists of storefronts, trades, clinics, venues and restaurants by city"
-  - "Outreach that needs a phone number and opening hours per location"
-  - "Large lists: thousands of rows per city, paged in seconds"
+  - "You need lists of storefronts, trades, clinics, venues and restaurants by
+    city"
+  - "Your outreach needs a phone number and opening hours per location"
+  - "You need large lists: thousands of rows per city, paged in seconds"
 skipIf:
   - "Your targets have no map listing, such as online-only brands"
   - "You need firmographics: headcount, revenue, funding or tech stack"
   - "Nobody on your team can call an API"
-pros:
-  - title: "Volume"
-    body: "3,959 New York City barbershops in 15 seconds, against 1,932 from
-      the next best tool, which took five and a half minutes."
-  - title: "Contact-ready rows"
-    body: "80 to 96% of rows had a phone number. Every row carries the
-      address, coordinates, rating, review count, opening hours and whether
-      the owner claimed the listing."
-  - title: "Predictable price"
-    body: "You pay per request and per business returned, so the cost of a
-      list is known before you run it: $0.37 for a full page of 1,000."
-  - title: "Fresh and honest about closures"
-    body: "94% of NYC records and 98% of Dallas records were updated in
-      2026, and 8% of NYC rows were marked permanently closed, so you can
-      filter them out."
-cons:
-  - title: "Only businesses with a listing"
-    body: "Companies without a storefront, like online brands or software
-      firms, aren't in the data at all."
-  - title: "Categories, not prompts"
-    body: "You pick from about 5,300 category ids. An ask like 'venues that
-      host 100+ guests' needs a second filtering step."
-  - title: "Developer-first"
-    body: "No app for sales teams. You call the API, through their MCP
-      server, or through a tool built on top of it."
-  - title: "Little tech-stack data"
-    body: "Its technology lookup found a CRM, payment or email tool in about
-      one in seven categories on 20 websites. BuiltWith did in three out of
-      four."
-  - title: "Thin on firmographics"
-    body: "No headcount, revenue or ownership data. Pair it with a company
-      database or enrichment if you need them."
 pricing:
-  asOf: 2026-10-15
+  asOf: 2026-12-01
   source: https://dataforseo.com/pricing/business-data/business-listings
   startingAt: 50
   startingAtPeriod: one-time
   startingAtNote: "minimum prepaid top-up, pay as you go"
   freePlan: false
-  plans:
-    - name: Trial
-      price: "$0"
-      includes: "$1 in trial credit."
-    - name: Pay as you go
-      price: "$50 minimum top-up"
-      includes: "Prepaid credit for every DataForSEO API. No subscription,
-        and the credit doesn't expire."
-    - name: Business Listings Search
-      price: "$0.012 per request"
-      includes: "Plus $0.00036 per business returned, so a full page of
-        1,000 businesses costs about $0.37."
-  notes:
-    - "The category list is free to call."
-    - "DataForSEO raised Business Listings prices by 20% on July 1, 2026.
-      The older product page still shows the previous rates."
-facts:
-  - label: What it searches
-    value: "Business listings by category and location"
-    source: https://docs.dataforseo.com/v3/business_data/business_listings/search/live/
-  - label: Categories
-    value: "About 5,300, free to download"
-    source: https://docs.dataforseo.com/v3/business_data/business_listings/categories/
-  - label: Page size and paging
-    value: "1,000 per request, unlimited paging"
-    source: https://docs.dataforseo.com/v3/business_data/business_listings/search/live/
-  - label: Rate limits
-    value: "2,000 calls per minute, 30 at the same time"
-    source: https://docs.dataforseo.com/v3/business_data/business_listings/search/live/
-  - label: MCP server
-    value: "mcp.dataforseo.com/mcp, open source"
-    source: https://dataforseo.com/help-center/setting-up-the-official-dataforseo-mcp-server-simple-guide
-  - label: Company
-    value: "DataForSEO OÜ, Estonia"
-    source: https://dataforseo.com/terms-of-service
-alternatives:
-  - name: pipe0 local business search
-    href: /docs/search-catalog/places:dataforseo/1
-    why: "You want DataForSEO's listings in a sheet or through an agent,
-      with enrichment pipes for emails and contacts on the same rows."
-  - name: Exa
-    href: /reviews/exa
-    why: "The list is defined somewhere on the web, like a show's
-      exhibitors, rather than by a business category."
-  - name: Crustdata
-    href: /reviews/crustdata
-    why: "Your targets are companies you describe with firmographics or a
-      tech stack, not storefronts."
-  - name: Parallel
-    href: /reviews/parallel
-    why: "You need one researched answer per business, not a bigger list."
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-15
+updated: 2026-12-01
 faq:
   - q: "What is DataForSEO Business Listings?"
     a: "An API that searches a database of local business listings by
-      category, location and radius. Each result includes the name, address,
+      category, location and radius. Each result has the name, address,
       coordinates, phone, website, rating, review count and opening hours."
   - q: "How much does DataForSEO Business Listings cost?"
-    a: "$0.012 per request plus $0.00036 per business returned, so 1,000
+    a: "$0.012 per request plus $0.00036 per business returned. So 1,000
       businesses cost about $0.37. Accounts are prepaid, with a $50 minimum
       top-up and a $1 trial credit."
   - q: "What is the best API for building local business lists?"
     a: "In our October 2026 benchmark, DataForSEO returned the most
-      businesses in all four scenarios, 826 to 3,959 per city, in 2 to 15
-      seconds. Exa's research agent returned 146 to 1,932 in 3 to 6 minutes,
-      and LinkedIn-based company databases found 26 barbershops in New York
+      businesses in all four scenarios: 826 to 3,959 per city, in 2 to 15
+      seconds. Exa's research agent returned 146 to 1,932 in 3 to 6 minutes.
+      LinkedIn-based company databases found 26 barbershops in New York
       City."
   - q: "Is DataForSEO data up to date?"
     a: "In our test, 94% of New York City records and 98% of Dallas records
-      had been updated in 2026. Permanently closed businesses are flagged, 8%
-      of the NYC barbershops, and can be excluded with one filter."
+      had been updated in 2026. Permanently closed businesses are flagged.
+      They were 8% of the NYC barbershops. One filter excludes them."
   - q: "Can DataForSEO find a company's tech stack?"
-    a: "Only partly. On 20 SaaS and e-commerce websites in October 2026, its
-      Domain Technologies API found a technology in 13 to 14% of the
-      categories we checked, such as CRM, payments or email, against 76 to
-      83% for BuiltWith. It costs $0.012 per lookup; BuiltWith costs $0.0495
-      pay as you go, or about $0.01 on its Team plan."
-  - q: "Does DataForSEO have an MCP server?"
-    a: "Yes. DataForSEO publishes an official MCP server, hosted at
-      mcp.dataforseo.com/mcp and available as open source."
+    a: "Only partly. We looked up 20 SaaS and e-commerce websites in October
+      2026. Its Domain Technologies API found a technology in 13 to 14% of
+      the categories we checked, such as CRM, payments or email. BuiltWith
+      found one in 76 to 83%. DataForSEO costs $0.012 per lookup. BuiltWith
+      costs $0.0495 pay as you go, or about $0.01 on its Team plan."
 ---
 
 {/*
@@ -220,103 +145,371 @@ FACT BASE (pipe0 benchmark, 2026-10-09 to 2026-10-14; duo session 0861a58c):
   match; conflicting shop platforms on 3 of 10 stores (bergfreunde.de
   Magento+OXID+WooCommerce, cotopaxi.com Magento+Shopify+WooCommerce,
   hessnatur.com Magento+SAP Commerce); no detection dates.
+
+FACT BASE, REVISION OF 2026-12-01:
+- Moved to the single-file format: the frontmatter is the record, the body
+  is the page (sections, passages, notes, two-column tables). No benchmark
+  number changed. What facts, pros, cons, plans, notes, alternatives and
+  scope held is now in the body.
+- Figures draw numbers from the runs above: NYC 3,959 against Exa 1,932 and
+  26 in a company database; 1,459 of 1,952 licensed shops and 8% closed;
+  94% and 98% updated in 2026; seconds and dollars per list (15 s / $1.47,
+  3 s / $0.37, 2 s / $0.31, 2 s / $0.37); overlap 42% and 85%; technology
+  checks 10 of 80 against BuiltWith's 66 of 80.
+- Licence match reworded. The old page said "three out of four of its NYC
+  barbershops matched a shop on the state licence list". The run shows
+  1,459 of its 3,959 rows matching a licensed shop, which is three out of
+  four of the 1,952 licensed shops. The page now says the latter.
+- DataForSEO's own pages, read 2026-12-01. Business Listings Search docs:
+  "provides results containing information about business entities listed
+  on Google Maps in the specified categories", limit 1,000, 8 filters
+  maximum, offset recommended up to 10,000 results and offset_token beyond,
+  "up to 10000 API calls per minute" and 30 simultaneous (the 2026-10-15
+  reading was 2,000 per minute; the page now uses the vendor's figure).
+  Categories endpoint: "Your account will not be charged for using this
+  API". Pricing: "$50 minimum top-up", "Balance never expires", "$1 trial
+  credit"; Business Listings "$0.012 + $0.00036", a full 1,000-item
+  response $0.372. The product page
+  dataforseo.com/apis/business-data-api/business-listings-api still shows
+  $0.01 per request and $0.0003 per row. Terms: DataForSEO OU, company
+  14502291, Republic of Estonia. MCP guide: mcp.dataforseo.com/mcp, source
+  at github.com/dataforseo/mcp-server-typescript.
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claims as evidence,
+less detail, less of DataForSEO's own site, the founder with a photo):
+- Evidence for quality is our own benchmark only. No test number changed.
+  No outside test was added.
+- DataForSEO's own claims stay off the page: "over 30,000 customers",
+  "the industry's most trusted data provider", the index counters on its
+  about page, "the first ISO-certified data provider for the martech
+  industry".
+- Removed as the vendor's figure: "10,000 calls per minute, 30 at the same
+  time" (Business Listings docs).
+- Company story, from dataforseo.com/about-us: "Our journey began in 2011
+  when we developed in-house software for our friend's SEO agency", "In
+  2016, we pivoted and launched our first API", "In 2022 ... The majority of
+  our team members relocated to the Western part of Ukraine, and later to
+  Kyiv", "DataForSEO is based in Ukraine". The about page lists Nick
+  Chernets as Chief Executive Officer. Entrepreneur's author page and a
+  WebsitePlanet interview call him founder and CEO. Legal entity DataForSEO
+  OU, Estonia (terms). No funding round found in the press. The about page
+  also says the company gives 50% of its profits to Ukrainian soldiers'
+  equipment; not on the page.
+- "DataForSEO is an Estonian data company" now reads "a data company". The
+  story passage says it is registered in Estonia with its team in Ukraine.
+- Photo: dataforseo.com/about-us, team section, the portrait next to "Nick
+  Chernets, Chief Executive Officer"
+  (dataforseo.com/wp-content/uploads/2022/10/Nick_Chernets.png, 200 px, the
+  largest the page offers), saved as
+  public/media/reviews/people/dataforseo-nick-chernets.webp.
+- agentAccess reason line rewritten. It quoted cursor paging and the
+  "official" MCP server.
+- CHECK, not changed: the tech-stack passage says a median of "6 to 8"
+  technologies per company and "more than 100" for BuiltWith. The run notes
+  above say 9 (SaaS) and 6 (e-commerce), and 246 and 219.
+- Taken off the page as detail, still true on 2026-12-01:
+  - The table of API facts: about 5,300 categories free to download (stays
+    in the listings passage and the developer note), cursor paging with no
+    depth limit, at most eight filters per request, 10,000 calls per minute
+    and 30 at the same time, a failed task comes back inside an HTTP 200
+    with its own status code, the MCP server at mcp.dataforseo.com/mcp
+    (official, open source), DataForSEO OU, Estonia.
+  - The passage "How does the technology lookup work?": Domain Technologies
+    takes a domain and returns the technologies used on that website; this
+    data is called technographics. The first passage and the tech-stack
+    test say what the lookup does.
+  - Pricing row "Category list: free to call".
+  - FAQ "Does DataForSEO have an MCP server?".
+  - The note "DataForSEO, Exa or a company database: which should you
+    use?". It said what the alternatives table and the fit chart say.
+  - Repeats: the opening sentence of "What we tested".
+- Moved: "DataForSEO is built for developers ..." went from "What can't
+  DataForSEO do?" into the note "DataForSEO for developers and agents".
 */}
 
-## What is DataForSEO?
+<Section title="How DataForSEO works.">
 
-DataForSEO is an Estonian data company that sells SEO and marketing data
-through APIs: search results, keywords, backlinks and business data.
+<Passage
+  title="What is DataForSEO?"
+  figure="Index"
+  shows="Scattered dots stand for pages on the web. They are filed into a block, a database. A question then picks out the records that match. DataForSEO sells access to web data it has collected this way."
+>
+
+DataForSEO is a data company. It sells **SEO and marketing data from the
+web**, through APIs: search results, keywords, backlinks and business data.
 Agencies and software companies build products on top of it.
 
-Its Business Listings Search API is a database of local businesses with a
-map listing. Give it a category, a location and a radius, and it returns
-the matching businesses, up to 1,000 per request, each with an address,
-phone number, website, rating and opening hours.
+We reviewed two of its APIs. Business Listings Search finds local
+businesses. Domain Technologies looks up the technology a website uses.
 
-## What is the best API for local business lists?
+</Passage>
 
-DataForSEO, in our benchmark. On four lists (New York City barbershops,
-Dallas–Fort Worth HVAC contractors, Chicago event venues and Miami
-property managers) it returned the most businesses every time, two to six
-times the next best tool, in seconds. Prompt-based agents from Exa and
-Parallel returned hundreds at best, and company databases built from
-LinkedIn pages barely list storefront businesses: 26 barbershops in all of
-New York City.
+<Passage
+  title="Who is behind DataForSEO?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Photo: DataForSEO", people: [{ name: "Nick Chernets", role: "Founder, CEO", photo: "/media/reviews/people/dataforseo-nick-chernets.webp" }] }}
+  dated="Looked up on December 1, 2026."
+  shows="A photograph of Nick Chernets, DataForSEO's founder and CEO."
+>
+
+DataForSEO began in 2011 as software for a friend's SEO agency. Nick
+Chernets is its founder and CEO.
+
+In 2016 the team changed course and launched **its first API**. Selling web
+data through APIs has been the business since.
+
+The company is registered in Estonia, and its team is based in Ukraine. When
+Russia invaded in 2022, most of the team moved to western Ukraine and later
+to Kyiv.
+
+</Passage>
+
+<Passage
+  title="How does a listings search work?"
+  figure="Query"
+  shows="A block of records stands for DataForSEO's business listings. One condition, the category, marks a band of rows. A second, the location, marks a band of columns. The records inside both bands are the answer."
+>
+
+Business Listings Search is a database of local businesses listed on Google
+Maps. You give it a category, a location and a radius. It returns the
+matching businesses, **up to 1,000 per request**.
+
+Each business comes with an address, phone number, website, rating and
+opening hours.
+
+It is a filter, not a prompt. You pick from about 5,300 category ids, such
+as `barber_shop`. The location is a latitude, longitude and radius string.
+
+</Passage>
+
+<Note title="DataForSEO for developers and agents">
+
+DataForSEO is built for developers. You use it through the API, its MCP
+server, or a tool built on top of it.
+
+The free category list and the MCP server make it easier to use from an
+agent than by hand.
+
+</Note>
+
+</Section>
+
+<Section title="Data quality.">
+
+<Note title="What we tested">
+
+We reviewed Business Listings Search for building lists of local businesses,
+and Domain Technologies for looking up a company's tech stack.
+
+We listed local businesses by category and city, on four scenarios. We
+checked the phone, website and freshness of every row returned. We compared
+speed and cost against Exa, Parallel, Crustdata and Amplemarket. We ran
+tech-stack lookups on 20 websites against BuiltWith.
+
+We did not score the search result, keyword, backlink and other SEO APIs.
+We did not score the business info and review endpoints for a single
+listing.
+
+</Note>
+
+<Passage
+  title="What is the best API for local business lists?"
+  figure="Bars"
+  dated="Tested in October 2026."
+  data={{ unit: " rows", rows: [{ label: "DataForSEO", value: 3959, tone: "tool" }, { label: "Exa's agent", value: 1932 }, { label: "Company databases", value: 26 }] }}
+  shows="Three bars, the New York City barbershops each tool returned: 3,959 from DataForSEO, 1,932 from Exa's agent, and 26 from company databases."
+>
+
+DataForSEO, in our benchmark. We built four lists: New York City
+barbershops, Dallas-Fort Worth HVAC contractors, Chicago event venues and
+Miami property managers.
+
+DataForSEO returned the most businesses every time: 826 to 3,959 per city,
+in 2 to 15 seconds. That was **two to six times the next best tool**.
+
+In New York it returned 3,959 barbershops in 15 seconds. The next best tool
+returned 1,932 and took five and a half minutes.
+
+Prompt-based agents from Exa and Parallel returned hundreds at best. Company
+databases built from LinkedIn pages barely list storefront businesses. They
+held 26 barbershops in all of New York City.
+
+</Passage>
 
 <ListBenchmark chart="rows" highlight="dataforseo" />
 
-## Is DataForSEO business data accurate?
+<Passage
+  title="Is DataForSEO business data accurate?"
+  figure="Share"
+  dated="Tested in October 2026."
+  data={{ parts: [{ label: "Licensed shops it found", hit: 1459, of: 1952 }, { label: "Rows marked closed", hit: 8, of: 100 }] }}
+  shows="Two blocks of a hundred cells. In the first, three quarters are filled: 1,459 rows matched one of the 1,952 licensed barbershops in New York City. In the second, 8 are filled: 8% of the rows were marked permanently closed."
+>
 
-Mostly, and it says when it isn't. Three out of four of its NYC
-barbershops matched a shop on the state licence list by address, and every
-row was inside a New York City ZIP code. Most of the rest are unlicensed
-shops and salons that also cut hair. 8% were listings marked permanently
-closed, which one filter removes.
+Mostly, and it says when it isn't.
+
+We checked its New York barbershops against the state license list. 1,459
+rows matched a licensed shop by address. The list has 1,952 shops. So
+DataForSEO found about **three out of four licensed shops**. Every row was
+inside a New York City ZIP code.
+
+Most of its other rows are unlicensed shops and salons that also cut hair.
+8% were listings marked permanently closed. One filter removes them.
+
+</Passage>
 
 <ListBenchmark chart="nyc" highlight="dataforseo" />
 
-Records were fresh: 94% of NYC records and 98% of Dallas records had been
-updated in 2026. Most rows are ready for outreach.
+<Passage
+  title="Are the rows ready for outreach?"
+  figure="Share"
+  dated="Tested in October 2026."
+  data={{ parts: [{ label: "New York, updated in 2026", hit: 94, of: 100 }, { label: "Dallas, updated in 2026", hit: 98, of: 100 }] }}
+  shows="Two blocks of a hundred cells. In the first, 94 are filled: 94% of the New York records had been updated in 2026. In the second, 98 are filled: 98% of the Dallas records had been."
+>
+
+Most are. **80 to 96% of rows had a phone number**. Every row carries the
+address, coordinates, rating, review count, opening hours and whether the
+owner claimed the listing.
+
+Records were fresh. 94% of New York records and 98% of Dallas records had
+been updated in 2026.
+
+</Passage>
 
 <ListBenchmark chart="fill" />
 
-## How fast is DataForSEO, and what does it cost?
+<Passage
+  title="How fast is DataForSEO?"
+  figure="Bars"
+  dated="Tested in October 2026."
+  data={{ unit: " s", rows: [{ label: "New York, 3,959 rows", value: 15, tone: "tool" }, { label: "Dallas, first 1,000 rows", value: 3, tone: "tool" }, { label: "Chicago, 826 rows", value: 2, tone: "tool" }, { label: "Miami, first 1,000 rows", value: 2, tone: "tool" }] }}
+  shows="Four bars, the seconds each list took: 15 for 3,959 New York barbershops, 3 for the first 1,000 Dallas HVAC contractors, 2 for 826 Chicago event venues, and 2 for the first 1,000 Miami property managers."
+>
 
-A page of 1,000 businesses comes back in one to three seconds and costs
-about $0.37. The price is $0.012 per request plus $0.00036 per business,
-so you know what a list costs before you run it. Research agents take two
-to fourteen minutes per list and bill per run, which puts a short list at
-several dollars per 1,000 rows.
+A page of 1,000 businesses comes back in **one to three seconds**. The
+endpoint is live: one request, one answer.
+
+Research agents take two to fourteen minutes per list.
+
+</Passage>
 
 <ListBenchmark chart="time" highlight="dataforseo" />
 
-<ListBenchmark chart="cost" highlight="dataforseo" />
-
-## Does DataForSEO find every business?
+<Passage
+  title="Does DataForSEO find every business?"
+  figure="Share"
+  dated="Tested in October 2026."
+  data={{ parts: [{ label: "Least overlap", hit: 42, of: 100 }, { label: "Most overlap", hit: 85, of: 100 }] }}
+  shows="Two blocks of a hundred cells, the share of Exa's rows that DataForSEO also had. In the list with the least overlap, 42 are filled. In the list with the most, 85 are filled."
+>
 
 No source does. Between 42% and 85% of the businesses Exa's agent found
-were also in DataForSEO's list; the rest were real misses or businesses
-just outside the radius or category. For a complete territory, run a
-second source and merge on the address.
+were also in DataForSEO's list. The rest were real misses, or businesses
+just outside the radius or category.
+
+For a complete territory, run a second source and merge on the address.
+
+</Passage>
 
 <ListBenchmark chart="overlap" />
 
-## What can't DataForSEO do?
+<Passage
+  title="What can't DataForSEO do?"
+  figure="OneSource"
+  shows="A square holds a dot for every company you might look for. A circle inside it stands for the businesses with a map listing. The dots inside the circle are found. The dots outside it stay missing, however often you ask."
+>
 
-It only knows businesses with a map listing, so online-only companies are
-missing entirely. It filters by category, not meaning: "venues that host
-corporate events for 100 or more guests" is a category search followed by
-a qualifying step on the description, services and attributes each
-listing carries. And it has no headcount, revenue or ownership data.
+It only knows businesses with a map listing. Companies without a
+storefront, like online brands or software firms, aren't in the data at
+all.
 
-It is also built for developers. Categories are ids such as
-`barber_shop`, the location is a latitude, longitude and radius string,
-and a failed task comes back inside an HTTP 200 with its own status code.
-The free category list and the official MCP server make it easier to use
-from an agent than by hand.
+**It filters by category, not by meaning**. "Venues that host corporate
+events for 100 or more guests" is a category search, followed by a
+qualifying step. That step reads the description, services and attributes
+each listing carries.
 
-## Can DataForSEO tell you a company's tech stack?
+A listing has no headcount, revenue or ownership data. Pair it with a
+company database or enrichment if you need them.
 
-Not well. Its Domain Technologies API is cheap at $0.012 per lookup, but
-it mostly sees the website framework: a median of 6 to 8 technologies per
-company, against more than 100 for BuiltWith. On 20
-SaaS and e-commerce websites it found a CRM, payment provider, email tool
-or similar in about one in seven categories we checked. BuiltWith did in
-three out of four. For tech-stack data, use BuiltWith.
+</Passage>
+
+<Passage
+  title="Can DataForSEO tell you a company's tech stack?"
+  figure="Share"
+  dated="Tested in October 2026."
+  data={{ parts: [{ label: "DataForSEO, SaaS sites", hit: 10, of: 80 }, { label: "BuiltWith, SaaS sites", hit: 66, of: 80 }] }}
+  shows="Two blocks of a hundred cells, for the 10 SaaS websites we looked up. In the first, 13 are filled: DataForSEO found a technology in 10 of 80 category checks. In the second, 83 are filled: BuiltWith found one in 66 of 80."
+>
+
+Not well. Its Domain Technologies API is cheap at $0.012 per lookup. But it
+mostly sees the website framework. It returned a median of 6 to 8
+technologies per company. BuiltWith returned more than 100.
+
+We looked up 20 SaaS and e-commerce websites. DataForSEO found a CRM,
+payment provider, email tool or similar in **about one in seven
+categories** we checked. BuiltWith did in three out of four.
+
+For tech-stack data, use [BuiltWith](/reviews/builtwith). We compare the
+two in [BuiltWith vs DataForSEO](/blog/builtwith-vs-dataforseo).
+
+</Passage>
 
 <TechBenchmark highlight="dataforseo" />
 
-## DataForSEO and pipe0
+</Section>
 
-pipe0 buys from DataForSEO and offers Business Listings as its local
-business search, with category and city autocomplete done for you. Rows
-land in a sheet, where enrichment pipes add emails and decision makers.
+<Section title="Pricing.">
 
-## DataForSEO, Exa or a company database: which should you use?
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Trial | $1 in trial credit |
+| Pay as you go | A $50 minimum top-up. The prepaid credit works for every DataForSEO API. No subscription. The credit doesn't expire. |
+| Business Listings Search | $0.012 per request plus $0.00036 per business returned. A full page of 1,000 businesses costs about $0.37. |
+| Domain Technologies | $0.012 per lookup |
+| Price change | DataForSEO raised Business Listings prices by 20% on July 1, 2026. The older product page still shows the previous rates. |
 
-Use DataForSEO when your targets are storefronts, trades, clinics,
-restaurants or venues and you need thousands of them with phone numbers.
-Use a company database when filters such as headcount or tech stack
-describe the list, and Exa when only a prose brief does.
+<Passage
+  title="What does a list cost?"
+  figure="Bars"
+  dated="Tested in October 2026."
+  data={{ unit: " USD", rows: [{ label: "New York, 3,959 rows", value: 1.47, tone: "tool" }, { label: "Dallas, first 1,000 rows", value: 0.37, tone: "tool" }, { label: "Miami, first 1,000 rows", value: 0.37, tone: "tool" }, { label: "Chicago, 826 rows", value: 0.31, tone: "tool" }] }}
+  shows="Four bars, what each list cost in US dollars: 1.47 for 3,959 New York barbershops, 0.37 for the first 1,000 Dallas HVAC contractors, 0.37 for the first 1,000 Miami property managers, and 0.31 for 826 Chicago event venues."
+>
+
+You pay per request and per business returned. So you know what a list
+costs before you run it. A full page of 1,000 businesses costs **about
+$0.37**. That was the cheapest per useful row we measured.
+
+Research agents bill per run. That puts a short list at several dollars per
+1,000 rows.
+
+</Passage>
+
+<ListBenchmark chart="cost" highlight="dataforseo" />
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0 local business search](/docs/search-catalog/places:dataforseo/1) | You want DataForSEO's listings in a sheet or through an agent, with enrichment pipes for emails and contacts on the same rows. |
+| [Exa](/reviews/exa) | The list is defined somewhere on the web, like a show's exhibitors, rather than by a business category. |
+| [Crustdata](/reviews/crustdata) | Your targets are companies you describe with firmographics or a tech stack, not storefronts. |
+| [Parallel](/reviews/parallel) | You need one researched answer per business, not a bigger list. |
 
 <ListBenchmark chart="fit" highlight="dataforseo" />
+
+<Note title="DataForSEO and pipe0">
+
+pipe0 buys from DataForSEO and offers Business Listings as its local
+business search. Category and city autocomplete are done for you.
+
+Rows land in a sheet. There, enrichment pipes add emails and decision
+makers.
+
+</Note>
+
+</Section>

@@ -1,371 +1,129 @@
-import { seo } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AgentGlyph } from "@/components/landing/agent-glyph";
-import { Scene } from "@/components/landing/landing-story";
-import { LandingEconomics } from "@/components/landing/landing-economics";
-import { CodeSample } from "@/components/code-sample";
+import { Questions } from "@/components/features/compare/questions";
+import {
+  Cloud,
+  Contract,
+  Models,
+  Overflows,
+  ProxyTool,
+  TableTool,
+} from "@/components/features/mcp-page/figures";
+import { InlineTable } from "@/components/features/mcp-page/inline-table";
 import { CopyCommand } from "@/components/copy-command";
 import {
   Band,
-  ButtonLink,
+  Break,
+  breakFrame,
+  BreakHead,
   Cell,
   Cells,
   SectionHead,
-  barSkin,
+  type,
 } from "@/components/grid";
-import { CloseBand, PageHero } from "@/components/landing-shell";
-import { jsonLd, softwareApplicationJsonLd } from "@/components/seo/json-ld";
-import type { ReactNode } from "react";
+import { Image } from "@/components/image";
+import { AgentFilm } from "@/components/landing/agent-film";
+import { Tile, tiles } from "@/components/landing/figure-tile";
+import {
+  filmCell,
+  filmCellText,
+  FilmHero,
+  FilmRow,
+  FilmSky,
+  InlineScene,
+} from "@/components/landing/film-hero";
+import type { Faq } from "@/components/landing/landing-faq";
+import { LandingValue } from "@/components/landing/landing-value";
+import { CloseBand } from "@/components/landing-shell";
+import {
+  faqJsonLd,
+  jsonLd,
+  softwareApplicationJsonLd,
+} from "@/components/seo/json-ld";
+import { seo } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 /**
- * Product page: pipe0 for coding agents (Claude Code, Cursor, Codex).
+ * Product page: pipe0 for agents, over MCP. Any agent, not only coding
+ * agents.
  *
- * Positioning (pipe0-positioning skill, frame 2 — agent tool gateways):
- * the same stateless, agent-first workflow those tools offer, plus
- * coverage from a curated waterfall and a stateful home when the list
- * needs one. Their story ends with data; ours doesn't — said here as what
- * pipe0 does, never as a jab.
+ * Opens like the homepage: the claim, the server URL to copy, the film on
+ * the sky, who it works in. Then one point per section, each told as a
+ * problem and an answer, so a reader always knows whose side they are on:
  *
- * Buyer (memory: gtm-buyer-psychology): developers and GTM engineers who
- * want a self-serve install, docs before signup, per-result prices, and an
- * MCP server that behaves like the API. Hence the install command in the
- * hero and the validation section.
+ * 1. Why today's agentic tools are slow. Why pipe0 is fast.
+ * 2. Why agentic tools break on larger lists. Why pipe0 doesn't.
+ * 3. Local agents where they shine, the cloud for everything else.
+ * 4. The UI inside the conversation: a picture, and nothing to read.
+ * 5. Data quality and cost, shared with the homepage (landing-value.tsx).
  *
- * Facts: MCP URL, OAuth sign-in, tool names and confirmation behaviour
- * from docs/sdks/mcp.mdx. Benchmark: evidence.md section B (20 records,
- * one run each, by hand through each tool's agent interface, Sept 2026).
+ * The problems are told as kinds of tool, never as brands; the brands and
+ * their measurements are on the compare pages.
+ *
+ * Facts: server URL and client steps from docs/sdks/mcp.mdx. Which clients
+ * show the table: closed/apps/core mcp.ui.ts and the MCP extension support
+ * matrix (modelcontextprotocol.io/extensions/client-matrix, read
+ * 2026-12-01). "9–30x" is Florian's figure from his own testing
+ * (2026-12-01).
  */
 
+const path = "/mcp";
 const description =
-  "Give Claude Code, Cursor, and Codex 100+ searches and enrichments across 50+ providers through one MCP server. Curated waterfalls bill only on a hit, and lists that outgrow the chat land in a sheet your team can open.";
+  "The fastest way for AI agents to work with GTM data. One MCP server for Claude, ChatGPT, Cursor, and Codex: 100+ searches and enrichments across 50+ providers, a table inside the conversation, and sheets that hold 2M records.";
 
 const MCP_URL = "https://api.pipe0.com/v1/mcp";
-const INSTALL = `claude mcp add --transport http pipe0 ${MCP_URL}`;
 
-/* ---- A session, as the agent runs it --------------------------------- */
+/* ---- Where it works ---------------------------------------------------- */
 
-type Step = { tool: string; arg: string; result: string };
+/* Each is a link to its own few setup steps in the docs. */
+const media = "/media/website/logos";
+const agents: { name: string; logo: string; setup: string }[] = [
+  { name: "Claude", logo: "agent-claude.svg", setup: "claude-and-cowork" },
+  { name: "ChatGPT", logo: "agent-openai.svg", setup: "chatgpt-and-codex" },
+  { name: "Claude Code", logo: "agent-claude.svg", setup: "claude-code" },
+  { name: "Codex", logo: "agent-openai.svg", setup: "chatgpt-and-codex" },
+  { name: "Cursor", logo: "agent-cursor.svg", setup: "cursor" },
+];
 
-const session: Step[] = [
+/* ---- Questions ---------------------------------------------------------- */
+
+const faqs: Faq[] = [
   {
-    tool: "run_search_oneshot",
-    arg: "people:profiles:crustdata@3",
-    result: "25 people",
+    q: "Which agents does pipe0 work with?",
+    a: "Any agent that speaks MCP: Claude, ChatGPT, Cowork, Claude Code, Codex, Cursor, and agents you build yourself. You connect the same server URL everywhere and sign in once.",
+    link: { href: "/docs/sdks/mcp", label: "Setup for every client" },
   },
   {
-    tool: "run_pipes_oneshot",
-    arg: "person:workemail:waterfall@1",
-    result: "23 work emails found · 2 misses, not billed",
+    q: "Where does the table show up?",
+    a: "In clients that support MCP Apps, which include Claude, ChatGPT, Cursor, and VS Code. Terminal agents get the same records as text, and every agent can move them into a sheet.",
   },
   {
-    tool: "create_sheet",
-    arg: "Berlin fintech RevOps",
-    result: "sheet created",
+    q: "Why is pipe0 faster than other tools for agents?",
+    a: "Most tools hand an agent single calls or a workflow stored on a server, so the agent goes back and forth. pipe0 hands it a contract that fits in its context. The agent declares the searches and enrichments it wants, and pipe0 runs them together.",
   },
   {
-    tool: "run_effects",
-    arg: "rows:add:run@1",
-    result: "25 rows written",
+    q: "How large can a list get?",
+    a: "Small lists stay in the conversation. Larger ones move into a pipe0 sheet, which holds up to 2M records. Your agent keeps working on it, and your team can open it.",
+  },
+  {
+    q: "Do I need an API key or provider accounts?",
+    a: "No. You sign in with pipe0 in the browser, and all 50+ providers come with your account. Clients that cannot sign in that way can use an MCP token.",
+  },
+  {
+    q: "What does it cost?",
+    a: "MCP calls are billed like API calls, with no fee of their own. A waterfall bills the provider that found the answer, and a miss costs nothing. The first 20 credits are free.",
+    link: { href: "/pricing", label: "See pricing" },
   },
 ];
 
-function SessionCard() {
-  return (
-    <div className="w-full min-w-0 overflow-hidden rounded-[12px] border border-[#1c2333]/10 bg-white shadow-[0_1px_2px_rgba(14,17,23,0.04),0_8px_24px_rgba(28,35,80,0.06)]">
-      <div className="flex items-center justify-between border-b border-[#1c2333]/8 bg-[#f7f9fc] px-4 py-2.5 font-mono text-[11.5px] text-[#5b6478]">
-        <span>claude · ~/gtm</span>
-        <span>pipe0 connected</span>
-      </div>
-      <div className="space-y-5 px-5 py-5 sm:px-6 sm:py-6">
-        {/* The ask, in the person's words. */}
-        <p className="text-[15px] leading-relaxed text-foreground">
-          <span className="mr-2 font-mono text-[13px] text-muted-foreground">
-            &gt;
-          </span>
-          Find heads of RevOps at Series B fintechs in Berlin, get their work
-          emails, and put them somewhere my team can see.
-        </p>
-        {/* What the agent did, one tool call per line. */}
-        <ol className="space-y-2.5 border-l border-[var(--rule-strong)] pl-4">
-          {session.map((s) => (
-            <li
-              key={s.tool + s.arg}
-              className="font-mono text-[11.5px] leading-[1.6] sm:text-[12.5px]"
-            >
-              <span className="text-[#2c37a4]">{s.tool}</span>{" "}
-              <span className="text-[#5b6478]">{s.arg}</span>
-              <span className="block text-emerald-700">→ {s.result}</span>
-            </li>
-          ))}
-        </ol>
-        {/* The answer: short, with a place to look. */}
-        <p className="text-[15px] leading-relaxed text-foreground">
-          Done. 23 of 25 have a work email. They&apos;re in{" "}
-          <span className="font-medium text-primary underline decoration-primary/30 underline-offset-4">
-            Berlin fintech RevOps
-          </span>
-          , ready for your team.
-        </p>
-      </div>
-    </div>
-  );
-}
-
-/* ---- Measured against other agent tools ------------------------------ */
-
-const tested = [
-  { name: "pipe0", found: 18, cost: "14¢", time: "17 s", ours: true },
-  { name: "Landbase", found: 13, cost: "43¢", time: "62 s" },
-  { name: "Deepline", found: 12, cost: "41¢", time: "145 s" },
-];
-
-function AgentBenchmark() {
-  return (
-    <figure className="border-t border-[var(--rule)] px-6 py-12 sm:px-10 sm:py-14 lg:px-12">
-      <figcaption className="sr-only">
-        Mobile numbers found from 20 records through each tool&apos;s agent:
-        pipe0 18 of 20 at 14 cents per mobile in 17 seconds per phone, Landbase
-        13 of 20 at 43 cents in 62 seconds, Deepline 12 of 20 at 41 cents in
-        about 145 seconds.
-      </figcaption>
-      {/* Column heads, desktop only; phones label the numbers inline. */}
-      <div className="hidden grid-cols-[9rem_minmax(0,1fr)_7rem_7rem] gap-8 pb-5 text-[14px] text-muted-foreground lg:grid">
-        <span />
-        <span>Mobile numbers found, of 20</span>
-        <span className="text-right">Cost per mobile</span>
-        <span className="text-right">Time per phone</span>
-      </div>
-      <div className="space-y-7 lg:space-y-5">
-        {tested.map((t) => (
-          <div
-            key={t.name}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2.5 lg:grid-cols-[9rem_minmax(0,1fr)_7rem_7rem] lg:gap-8"
-          >
-            <span
-              className={
-                t.ours
-                  ? "text-[17px] font-medium text-foreground"
-                  : "text-[17px] text-muted-foreground"
-              }
-            >
-              {t.name}
-            </span>
-            {/* Phones: cost and time beside the name. */}
-            <span className="text-right text-[14px] text-muted-foreground lg:hidden">
-              {t.cost} · {t.time}
-            </span>
-            <div className="col-span-2 flex items-center gap-4 lg:col-span-1">
-              <div className="relative h-10 flex-1 rounded-[3px] border border-[var(--rule)] bg-[var(--well)] sm:h-12">
-                <span
-                  className="absolute inset-y-0 left-0 rounded-[3px]"
-                  style={{
-                    width: `${(t.found / 20) * 100}%`,
-                    ...(t.ours ? barSkin.win : barSkin.lose),
-                  }}
-                />
-              </div>
-              <span
-                className={
-                  t.ours
-                    ? "w-[4ch] text-right text-[clamp(20px,1.9vw,26px)] font-medium leading-none tracking-[-0.04em] text-primary"
-                    : "w-[4ch] text-right text-[clamp(20px,1.9vw,26px)] font-medium leading-none tracking-[-0.04em] text-[var(--mark-text)]"
-                }
-              >
-                {t.found}
-              </span>
-            </div>
-            <span
-              className={
-                t.ours
-                  ? "hidden text-right text-[17px] font-medium text-foreground lg:block"
-                  : "hidden text-right text-[17px] text-muted-foreground lg:block"
-              }
-            >
-              {t.cost}
-            </span>
-            <span
-              className={
-                t.ours
-                  ? "hidden text-right text-[17px] font-medium text-foreground lg:block"
-                  : "hidden text-right text-[17px] text-muted-foreground lg:block"
-              }
-            >
-              {t.time}
-            </span>
-          </div>
-        ))}
-      </div>
-    </figure>
-  );
-}
-
-/* ---- Stateless and stateful ------------------------------------------ */
-
-const recordsCode = `// records, back in the call
-{ name: "Lena Brandt",
-  company_domain: "heliolabs.io",
-  work_email: "lena@heliolabs.io" }
-{ name: "Jonas Weber",
-  company_domain: "payfold.de",
-  work_email: "jonas@payfold.de" }`;
-
-function RecordsCard() {
-  return (
-    <pre className="overflow-x-auto rounded-[10px] border border-[var(--rule)] bg-white px-4 py-4 font-mono text-[11.5px] leading-[1.7] text-[#2b3350] sm:text-[12.5px]">
-      <CodeSample code={recordsCode} />
-    </pre>
-  );
-}
-
-const sheetRows = [
-  ["Lena Brandt", "heliolabs.io", "lena@heliolabs.io"],
-  ["Jonas Weber", "payfold.de", "jonas@payfold.de"],
-  ["Mira Koch", "clearsum.com", "mira@clearsum.com"],
-  ["Tim Ahrens", "ledgerly.io", "—"],
-];
-
-function SheetCard() {
-  return (
-    <div className="overflow-hidden rounded-[10px] border border-[var(--rule)] bg-white">
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--rule)] bg-[#f7f9fc] px-4 py-2.5">
-        <span className="truncate text-[13px] font-medium text-foreground">
-          Berlin fintech RevOps
-        </span>
-        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-0.5 text-[12px] font-medium text-primary">
-          Every Monday 9:00
-        </span>
-      </div>
-      <table className="w-full text-left text-[12.5px] sm:text-[13px]">
-        <thead className="text-muted-foreground">
-          <tr className="border-b border-[var(--rule)]">
-            <th className="px-4 py-2 font-normal">Name</th>
-            <th className="hidden px-4 py-2 font-normal sm:table-cell">
-              Domain
-            </th>
-            <th className="px-4 py-2 font-normal">Work email</th>
-          </tr>
-        </thead>
-        <tbody>
-          {sheetRows.map((r) => (
-            <tr
-              key={r[0]}
-              className="border-b border-[var(--rule)] last:border-b-0"
-            >
-              <td className="px-4 py-2 text-foreground">{r[0]}</td>
-              <td className="hidden px-4 py-2 text-muted-foreground sm:table-cell">
-                {r[1]}
-              </td>
-              <td
-                className={
-                  r[2] === "—"
-                    ? "px-4 py-2 text-muted-foreground"
-                    : "px-4 py-2 text-foreground"
-                }
-              >
-                {r[2]}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-/* ---- Built for an agent to get right ---------------------------------- */
-
-const guardrails = [
-  {
-    title: "Schemas before calls",
-    body: "The agent reads every search and pipe's inputs and outputs before it runs anything, so it builds the payload instead of guessing it.",
-  },
-  {
-    title: "Checked before billed",
-    body: "Every run is validated first. A wrong key or an unknown filter value comes back as a named error with the closest real value, and nothing is billed.",
-  },
-  {
-    title: "Asks before it spends",
-    body: "Tools that spend credits or change data confirm on the first call. The same engine, prices, and limits as the API.",
-  },
-];
-
-function ValidationCard() {
-  return (
-    <div className="w-full min-w-0 overflow-hidden rounded-[12px] border border-[#1c2333]/10 bg-white shadow-[0_1px_2px_rgba(14,17,23,0.04),0_8px_24px_rgba(28,35,80,0.06)]">
-      <div className="border-b border-[#1c2333]/8 bg-[#f7f9fc] px-4 py-2.5 font-mono text-[11.5px] text-[#5b6478]">
-        run_search_oneshot
-      </div>
-      <div className="space-y-3 px-5 py-5 font-mono text-[11.5px] leading-[1.7] sm:text-[12.5px]">
-        <p className="text-[#5b6478]">
-          filters.locations:{" "}
-          <span className="text-foreground">&quot;Berlin, DE&quot;</span>
-        </p>
-        <p className="flex items-start gap-2 text-[#b4541a]">
-          <span aria-hidden>✕</span>
-          <span>Not a known value. Nothing ran, nothing billed.</span>
-        </p>
-        <p className="text-[#5b6478]">
-          closest:{" "}
-          <span className="text-emerald-700">&quot;Berlin, Germany&quot;</span>
-        </p>
-        <p className="border-t border-[var(--rule)] pt-3 text-[#5b6478]">
-          <span className="text-[#2c37a4]">retry</span> → 25 people
-        </p>
-      </div>
-    </div>
-  );
-}
-
-/* ---- Install ---------------------------------------------------------- */
-
-const clients: { name: string; how: ReactNode }[] = [
-  {
-    name: "Claude Code",
-    how: (
-      <>
-        <code className="break-all font-mono text-[12.5px] text-foreground">
-          {INSTALL}
-        </code>
-        <span className="mt-1.5 block">
-          Then run <code className="font-mono text-[12.5px]">/mcp</code> and
-          choose Authenticate.
-        </span>
-      </>
-    ),
-  },
-  {
-    name: "Cursor",
-    how: (
-      <>
-        Add the URL under{" "}
-        <code className="font-mono text-[12.5px]">mcpServers</code> in{" "}
-        <code className="font-mono text-[12.5px]">.cursor/mcp.json</code>, then
-        sign in from Settings, MCP.
-      </>
-    ),
-  },
-  {
-    name: "Claude and ChatGPT",
-    how: <>Add a custom connector with the server URL and connect.</>,
-  },
-  {
-    name: "Codex and other clients",
-    how: (
-      <>Any client with streamable HTTP and OAuth connects with the same URL.</>
-    ),
-  },
-];
-
-/* ---- Page ------------------------------------------------------------- */
+/* ---- Page --------------------------------------------------------------- */
 
 export const Route = createFileRoute("/_landing/mcp")({
   head: () => ({
-    ...seo({
-      title: "Enrichment MCP server for coding agents",
-      description,
-      path: "/mcp",
-    }),
-    scripts: [jsonLd(softwareApplicationJsonLd({ description }))],
+    ...seo({ title: "GTM MCP server for AI agents", description, path }),
+    scripts: [
+      jsonLd(softwareApplicationJsonLd({ description })),
+      jsonLd(faqJsonLd(faqs.map((f) => ({ q: f.q, a: f.a })))),
+    ],
   }),
   component: McpPage,
 });
@@ -373,188 +131,161 @@ export const Route = createFileRoute("/_landing/mcp")({
 function McpPage() {
   return (
     <>
-      <PageHero
-        kicker={
+      {/* ===== Hero: the claim, and the one thing to copy. The agents, all
+              plugged into one hub, stand in the line of type. ===== */}
+      <FilmHero
+        title={
           <>
-            {/* The agent glyph (app/agent-glyph.tsx) changes from one kind
-                of agent into the next. The names stay in the heading as
-                visually hidden text, so search engines and screen readers
-                read the full line. */}
-            GTM data for
-            <span className="sr-only">
-              {" "}
-              Claude Code, Cursor, and Codex.
-            </span>{" "}
-            <AgentGlyph className="align-[-0.12em]" />
+            The fastest way for{" "}
+            <span className="whitespace-nowrap">
+              agents <InlineScene name="mcp" />
+            </span>
+            <br className="max-sm:hidden" /> to work with GTM data.
           </>
         }
-        title="Ask your agent for a list. Get a list."
-        lede="One MCP server gives your agent 100+ searches and enrichments across 50+ providers. Waterfalls bill only when they find something, and when a list outgrows the chat, it lands in a sheet your team can open."
-        actions={
-          <div className="flex w-full min-w-0 flex-col items-center gap-4">
-            <CopyCommand command={INSTALL} />
-            <div className="flex flex-wrap justify-center gap-3">
-              <ButtonLink to="/docs/$" params={{ _splat: "sdks/mcp" }}>
-                Set up in two minutes
-              </ButtonLink>
-              <ButtonLink to="/docs/pipe-catalog" tone="secondary">
-                Browse the tools
-              </ButtonLink>
-            </div>
-          </div>
-        }
-      />
-
-      {/* ===== A session: what the agent actually does ===== */}
-      <Band>
-        <SectionHead
-          title="One prompt, start to finish."
-          lede="Your agent finds the right search, runs the waterfall, and writes the result where your team can see it. No scraping, no keys to juggle."
+      >
+        <CopyCommand
+          command={MCP_URL}
+          prompt={false}
+          label="Copy URL"
+          className="mt-8 max-w-[430px]"
         />
-        <Cells className="border-t border-[var(--rule)] lg:grid-cols-12">
-          <Cell className="px-6 py-10 sm:px-10 lg:col-span-7 lg:px-12">
-            <SessionCard />
-          </Cell>
-          <Cell className="flex items-center justify-center p-6 sm:p-10 lg:col-span-5 lg:p-8">
-            <Scene
-              name="mcp"
-              alt="Three agents, each plugged into one hub by its own cable"
-              className="w-full max-w-[460px]"
-            />
-          </Cell>
-        </Cells>
-      </Band>
+      </FilmHero>
 
-      {/* ===== Measured against other agent tools ===== */}
-      <Band>
-        <SectionHead
-          title="More found, through the agent."
-          lede="Same 20 people, asked through each tool's own agent interface. Count the numbers, then check the bill."
-        />
-        <AgentBenchmark />
-        <p className="border-t border-[var(--rule)] px-6 py-5 text-[13.5px] leading-relaxed text-muted-foreground sm:px-10 lg:px-12">
-          20 records, one run each, September 2026. Test it on your own list.{" "}
+      <FilmSky>
+        <AgentFilm />
+      </FilmSky>
+
+      <FilmRow label="Works in every agent that speaks MCP">
+        {agents.map((agent) => (
           <Link
-            to="/blog/$slug"
-            params={{ slug: "deepline-alternatives" }}
-            className="font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+            key={agent.name}
+            to="/docs/$"
+            params={{ _splat: "sdks/mcp" }}
+            hash={agent.setup}
+            className={filmCell}
           >
-            Method and data
-          </Link>
-        </p>
-      </Band>
-
-      {/* ===== Stateless, then stateful ===== */}
-      <Band>
-        <SectionHead
-          title="When the list outgrows the chat, it gets a sheet."
-          lede="Data comes back in the call while that's enough. When a list needs a schedule, a webhook, or a teammate's eyes, the agent writes it to a sheet. Same records, nothing rebuilt."
-        />
-        <Cells className="border-t border-[var(--rule)] lg:grid-cols-2">
-          <Cell className="px-6 py-10 sm:px-10 lg:px-12">
-            <h3 className="text-[18px] font-medium tracking-[-0.015em] text-foreground">
-              In the call
-            </h3>
-            <p className="mt-2 max-w-[46ch] text-[15.5px] leading-relaxed text-muted-foreground">
-              Records come straight back to your agent, ready for its next step.
-            </p>
-            <div className="mt-7">
-              <RecordsCard />
-            </div>
-          </Cell>
-          <Cell className="px-6 py-10 sm:px-10 lg:px-12">
-            <h3 className="text-[18px] font-medium tracking-[-0.015em] text-foreground">
-              In a sheet
-            </h3>
-            <p className="mt-2 max-w-[46ch] text-[15.5px] leading-relaxed text-muted-foreground">
-              Up to 2M rows, on a schedule, open to your team and to the agent.
-            </p>
-            <div className="mt-7">
-              <SheetCard />
-            </div>
-          </Cell>
-        </Cells>
-      </Band>
-
-      {/* ===== Built for an agent to get right ===== */}
-      <Band>
-        <SectionHead
-          title="Built for an agent to get right."
-          lede="Typed blocks that never shift under it, and errors it can read and fix on its own."
-        />
-        <Cells className="border-t border-[var(--rule)] lg:grid-cols-12">
-          <Cell className="lg:col-span-7">
-            {guardrails.map((g, i) => (
-              <div
-                key={g.title}
-                className={
-                  i
-                    ? "border-t border-[var(--rule)] px-6 py-8 sm:px-10 lg:px-12"
-                    : "px-6 py-8 sm:px-10 lg:px-12"
-                }
-              >
-                <h3 className="text-[18px] font-medium tracking-[-0.015em] text-foreground">
-                  {g.title}
-                </h3>
-                <p className="mt-2 max-w-[56ch] text-[15.5px] leading-relaxed text-muted-foreground">
-                  {g.body}
-                </p>
-              </div>
-            ))}
-          </Cell>
-          <Cell className="flex items-center px-6 py-10 sm:px-10 lg:col-span-5 lg:px-12">
-            <ValidationCard />
-          </Cell>
-        </Cells>
-      </Band>
-
-      {/* ===== Install ===== */}
-      <Band>
-        <SectionHead
-          title="Connect in one command."
-          lede="Sign in with pipe0 in the browser. No API key to paste, no provider accounts to open."
-        />
-        <div className="border-t border-[var(--rule)]">
-          {clients.map((c, i) => (
-            <div
-              key={c.name}
-              className={
-                (i ? "border-t border-[var(--rule)] " : "") +
-                "grid gap-2 px-6 py-6 sm:px-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-baseline lg:gap-10 lg:px-12"
-              }
-            >
-              <span className="text-[16px] font-medium text-foreground">
-                {c.name}
-              </span>
-              <div className="min-w-0 text-[15px] leading-relaxed text-muted-foreground">
-                {c.how}
-              </div>
-            </div>
-          ))}
-          <div className="grid gap-2 border-t border-[var(--rule)] bg-[var(--well)] px-6 py-5 sm:px-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-baseline lg:gap-10 lg:px-12">
-            <span className="text-[14px] text-muted-foreground">
-              Server URL
+            <span className={filmCellText}>
+              <Image
+                src={`${media}/${agent.logo}`}
+                alt=""
+                width={22}
+                height={22}
+                className="size-[22px]"
+              />
+              {agent.name}
             </span>
-            <code className="break-all font-mono text-[13px] text-foreground">
-              {MCP_URL}
-            </code>
+          </Link>
+        ))}
+      </FilmRow>
+
+      {/* ===== Why they are slow ===== */}
+      <Band>
+        <SectionHead boxed title="Why today's agentic tools are slow." />
+        <Cells className={tiles}>
+          <Tile figure={<TableTool />} title="Table-based tools">
+            The work lives in a table or a workflow on a server, outside the
+            agent&apos;s context. The agent reads it, changes it, and reads it
+            again to check.
+          </Tile>
+          <Tile figure={<ProxyTool />} title="Proxy-based tools">
+            A proxy forwards single calls. The agent reads every answer and
+            works out how it fits the next one. It invents the workflow from
+            scratch, every time.
+          </Tile>
+        </Cells>
+      </Band>
+
+      {/* ===== Why pipe0 is fast ===== */}
+      <Band>
+        <div className="lg:grid lg:grid-cols-2">
+          <div className="flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-12">
+            <h2 className={type.title}>Why pipe0 is 9–30x faster.</h2>
+            <div
+              className={cn("mt-5 max-w-[44ch] space-y-4 text-pretty", type.lede)}
+            >
+              <p>
+                pipe0 never needs to look at the data. It works off a
+                definition, and the server guranees the shape of the data.
+              </p>
+              <p>
+                So the agent works with a slim contract and applies its changes
+                there. The platform does the rest.
+              </p>
+            </div>
           </div>
+          <Contract className="max-lg:border-t lg:border-l border-[var(--rule)]" />
         </div>
       </Band>
 
-      {/* ===== Pricing ===== */}
+      {/* ===== Larger lists ===== */}
       <Band>
         <SectionHead
-          title="Pay per result. Misses are free."
-          lede="MCP calls are billed like API calls. No subscription required, no second meter for your agent."
+          boxed
+          title="Agentic tools break when lists grow. pipe0 doesn't."
         />
-        <LandingEconomics />
+        <Cells className={tiles}>
+          <Tile figure={<Overflows />} title="Other tools overflow the context">
+            Every row is loaded into the agent&apos;s context. Large lists don&apos;t fit. The agent offloads to files. Eventually things break.
+          </Tile>
+          <Tile figure={<Models />} title="pipe0 teaches agents how to work with lists">
+            The agent works with any list. When things grow massive, move data to the cloud with one command.
+          </Tile>
+        </Cells>
       </Band>
 
-      <CloseBand
-        title="Give your agent the data."
-        lede="Connect the MCP server, sign in once, and ask for your first list. New accounts get free credits."
-      />
+      {/* ===== The cloud ===== */}
+      <Band>
+        <SectionHead
+          boxed
+          title="Local agents where they shine. The cloud for everything else."
+          lede="Data moves between the two effortlessly. It makes sense the moment you try it."
+        />
+        <div className="border-t border-[var(--rule)] max-sm:mb-4">
+          <Cloud />
+        </div>
+        <Cells className={tiles}>
+          <Cell className="px-6 pb-10 pt-8 sm:px-10 lg:px-12 lg:pb-12 lg:pt-9">
+            <h3 className={type.heading}>In your agent</h3>
+            <p className={cn("mt-3 max-w-[50ch] text-pretty", type.body)}>
+              Ask a question, research an account, build a list. The answer is
+              right there.
+            </p>
+          </Cell>
+          <Cell className="px-6 pb-10 pt-8 sm:px-10 lg:px-12 lg:pb-12 lg:pt-9">
+            <h3 className={type.heading}>In the cloud</h3>
+            <p className={cn("mt-3 max-w-[50ch] text-pretty", type.body)}>
+              For work that outgrows the context, or needs webhooks, signals,
+              and schedules. Up to 2M records, at no extra cost.
+            </p>
+          </Cell>
+        </Cells>
+      </Band>
+
+      {/* ===== The UI: a picture and nothing to read. The page's one break
+              from the grid: a card on the muted ground. ===== */}
+      <Break into="well">
+        <BreakHead title="A beautiful UI, right inside your agent." />
+        <div className={breakFrame}>
+          <InlineTable className="mx-auto max-w-[1040px]" />
+        </div>
+        {/* Room for the ground to settle under the card. */}
+        <div aria-hidden className="h-24 sm:h-44" />
+      </Break>
+
+      {/* ===== Data quality and cost ===== */}
+      <Band tone="muted">
+        <SectionHead title="More numbers found, at a lower price." />
+        <LandingValue />
+      </Band>
+
+      {/* ===== Questions ===== */}
+      <Band>
+        <SectionHead title="Common questions." />
+        <Questions items={faqs} />
+      </Band>
+
+      <CloseBand title="Ask your agent for a list." />
     </>
   );
 }

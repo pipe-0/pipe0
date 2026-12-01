@@ -1,208 +1,87 @@
 ---
 title: "Prospeo review (2026): fast, cheap, and right when it answers"
-description: "Prospeo is one of the fastest contact APIs we tested: answers in
-  0.2 seconds that agree with premium sources, at about 2 cents an email. It
-  finds fewer people than the leaders, so it is the weaker choice as a single
-  source. Use it as the first, cheapest step of a waterfall, or where someone
-  is waiting on the answer."
+description: "Prospeo is one of the fastest contact APIs we tested. It answers
+  in 0.2 seconds, and its answers agree with premium sources. An email costs
+  about 2 cents. It finds fewer people than the leaders, so it works best as
+  the first step of a waterfall."
 tool:
   name: Prospeo
   url: https://prospeo.io
   logo: /media/reviews/logos/prospeo.png
   category: Contact finder
-verdict: "One of the fastest contact APIs we tested: answers in 0.2
-  seconds that agree with premium sources, at about 2 cents an email, with
-  an MCP server on every plan. Coverage trails the leaders."
+verdict: "One of the fastest contact APIs we tested: answers in 0.2 seconds
+  that agree with premium sources, at about 2 cents an email. Coverage trails
+  the leaders."
 relationship: supplier
+sourcesChecked: 2026-12-01
+sources:
+  - title: Prospeo homepage
+    url: https://prospeo.io
+  - title: Prospeo pricing
+    url: https://prospeo.io/pricing
+  - title: Prospeo company information
+    url: https://prospeo.io/llm-info
+  - title: Prospeo terms of service
+    url: https://prospeo.io/terms-of-service
+  - title: Prospeo API docs
+    url: https://prospeo.io/api-docs
+  - title: Prospeo MCP server
+    url: https://prospeo.io/api-docs/mcp
 scores:
   easeOfUse:
     score: 4
-    why: "A search with 30+ filters, a Chrome extension that works on any
-      site, CSV enrichment, and a free plan with 100 credits a month."
+    why: "Search with filters, a Chrome extension, CSV enrichment, and a free
+      plan."
   dataQuality:
     score: 3.5
-    why: "Its mobile numbers matched Surfe on 47 of 48 people and its emails
-      agreed with others 71% of the time. It finds fewer people than the
-      leaders."
+    why: "Its mobile numbers matched Surfe on 47 of 48 people. It finds fewer
+      people than the leaders."
   pricingValue:
     score: 4.5
-    why: "About 2 cents per email on the $99 plan, misses free, and
-      re-enriching the same person within 90 days free."
+    why: "About 2 cents an email on the $99 plan. Misses and repeat lookups
+      are free."
   agentAccess:
     score: 4.5
-    why: "A synchronous API that answers in about 0.2 seconds, bulk calls of
-      50, and a hosted MCP server included on every plan."
+    why: "A synchronous API that answers in 0.2 seconds, and an MCP server on
+      every plan."
 bestFor:
-  - "The first, cheapest slot in an email or phone waterfall"
-  - "Live enrichment where a person or an agent is waiting"
-  - "Teams that want search and enrichment in one cheap tool"
+  - "You need the first, cheapest slot in an email or phone waterfall"
+  - "A person or an agent is waiting on each lookup"
+  - "You want search and enrichment in one cheap tool"
 skipIf:
   - "You need the highest coverage from a single provider"
   - "You need personal email addresses"
   - "You need higher API limits without the $249 plan"
-pros:
-  - title: "Fast"
-    body: "Prospeo answered work email lookups in a median of 0.2 seconds in
-      our test, against 3.6 seconds for Amplemarket and 14.8 for Surfe."
-  - title: "Agrees with premium sources"
-    body: "When Prospeo and Surfe both found a mobile number, they matched
-      47 times out of 48. On reverse email lookups its profiles agreed with
-      other providers 90% of the time."
-  - title: "Low prices, free misses"
-    body: "An email costs 1 credit, about 2 cents on the Growth plan, and a
-      mobile 10. Nothing is charged when nothing is found."
-  - title: "MCP on every plan"
-    body: "A hosted MCP server with OAuth, plus a local npm package, at the
-      same credit prices as the API."
-cons:
-  - title: "Lower coverage than the leaders"
-    body: "From LinkedIn profiles it found 46% of work emails and 33% of
-      mobile numbers in our test, behind the top providers."
-  - title: "Work email only"
-    body: "Prospeo sells work emails and mobiles. It has no personal email
-      product."
-  - title: "Per-user plans"
-    body: "Plans and credits are per user, and API rate limits are low until
-      the $249 Pro plan."
 pricing:
-  asOf: 2026-10-08
+  asOf: 2026-12-01
   source: https://prospeo.io/pricing
   startingAt: 49
   startingAtNote: "per user for Starter, billed monthly ($37 annual)"
   freePlan: true
-  plans:
-    - name: Free
-      price: "$0"
-      includes: "100 credits a month, no API."
-    - name: Starter
-      price: "$49/mo, $37 annual"
-      includes: "2,000 credits a month, API access."
-    - name: Growth
-      price: "$99/mo, $74 annual"
-      includes: "5,000 credits a month."
-    - name: Pro
-      price: "$249/mo, $187 annual"
-      includes: "15,000 credits a month, much higher API limits."
-  notes:
-    - "A verified email costs 1 credit, a mobile 10 (with the email
-      included), and a page of 25 search results 1."
-    - "Misses are free, and re-enriching the same record within 90 days is
-      free."
-    - "Top-ups start at 1,000 credits for $10."
-facts:
-  - label: Founded
-    value: "2023, Toronto"
-    source: https://prospeo.io/llm-info
-  - label: Customers
-    value: "15,000+ companies"
-    source: https://prospeo.io
-  - label: Database
-    value: "300M+ profiles"
-    source: https://prospeo.io/our-data
-  - label: API
-    value: "Synchronous, bulk calls of 50"
-    source: https://prospeo.io/api-docs
-  - label: MCP server
-    value: "mcp.prospeo.io"
-    source: https://prospeo.io/api-docs/mcp
-  - label: Integrations
-    value: "Salesforce, HubSpot, Clay, Zapier, n8n, Instantly"
-    source: https://prospeo.io/integrations
-benchmark:
-  period: "August 2026"
-  rows:
-    - test: "LinkedIn URL to work email"
-      run: 20260814T095606Z-9ef2
-      n: 120
-      coverage: 45.8
-      agreement: 71
-      latency: "0.2 s"
-      waterfall:
-        providers: [Wiza, Amplemarket, Crustdata, Surfe]
-        coverage: 84.2
-        added: 0
-    - test: "Email to LinkedIn URL"
-      dataset: signups
-      run: 20260804T165645Z-0041
-      n: 150
-      coverage: 21.3
-      agreement: 90
-      latency: "0.1 s"
-    - test: "LinkedIn URL to mobile"
-      run: 20260804T202803Z-237d
-      n: 150
-      coverage: 32.7
-      agreement: 72
-      latency: "0.2 s"
-      waterfall:
-        providers: [Wiza, Surfe, Crustdata]
-        coverage: 96.7
-        added: 0
-  notes:
-    - "On email to LinkedIn, only one provider in that run found more:
-      Fiber AI at 38%."
-  agreement:
-    test: "LinkedIn URL to mobile"
-    run: 20260804T202803Z-237d
-    unit: "mobile number"
-    conclusion: "Prospeo's data accuracy is above average."
-    pairs:
-      - provider: LeadMagic
-        tier: Low-cost
-        compared: 17
-        agreed: 15
-      - provider: Surfe
-        tier: Premium
-        compared: 48
-        agreed: 47
-  latency:
-    test: "LinkedIn URL to work email"
-    run: 20260814T095606Z-9ef2
-    seconds: 0.2
-    others:
-      - provider: Amplemarket
-        tier: Premium
-        seconds: 3.6
-      - provider: Surfe
-        seconds: 14.8
-alternatives:
-  - name: pipe0
-    href: /enrichment-api
-    why: "You want Prospeo as a fast first step, with higher-coverage
-      providers behind it, billed per result."
-  - name: Wiza
-    href: /reviews/wiza
-    why: "You need more coverage per provider and personal emails, and can
-      wait longer for each answer."
-  - name: Hunter
-    href: /reviews/hunter
-    why: "You find emails from names and company domains."
-  - name: Surfe
-    href: /reviews/surfe
-    why: "Mobile coverage is the priority."
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-08
+updated: 2026-12-01
 faq:
   - q: "Is Prospeo accurate?"
-    a: "In our benchmark its answers agreed closely with premium providers:
-      its mobile numbers matched Surfe's on 47 of 48 people, and its work
-      emails agreed with other providers 71% of the time. It finds fewer
-      people than the highest-coverage providers."
+    a: "In our benchmark its answers agreed closely with premium providers.
+      Its mobile numbers matched Surfe's on 47 of 48 people. Its work emails
+      agreed with other providers 71% of the time. It finds fewer people
+      than the highest-coverage providers."
   - q: "How much does Prospeo cost?"
     a: "There is a free plan with 100 credits a month. Starter costs $49 a
       month for 2,000 credits, Growth $99 for 5,000, and Pro $249 for
-      15,000, all per user, with about 25% off billed annually. An email
-      costs 1 credit and a mobile 10."
+      15,000. All plans are per user, with about 25% off billed annually. An
+      email costs 1 credit and a mobile 10."
   - q: "How fast is Prospeo?"
-    a: "Prospeo answered work email lookups in a median of 0.2 seconds in our
-      test, the fastest of the nine providers in that test, against 3.6
-      seconds for Amplemarket and 14.8 for Surfe."
+    a: "Prospeo answered work email lookups in a median of 0.2 seconds in
+      our test. That was the fastest of the nine providers in that test.
+      Amplemarket took 3.6 seconds and Surfe 14.8."
   - q: "Does Prospeo have an API and an MCP server?"
-    a: "Yes. The API is synchronous, with bulk calls of up to 50 records, on
-      paid plans. The MCP server at mcp.prospeo.io is listed on every plan
-      and also runs locally as an npm package."
+    a: "Yes. The API is synchronous and comes with the paid plans. The MCP
+      server is included on every plan, at the same credit prices as the
+      API."
 ---
 
 {/*
@@ -227,64 +106,287 @@ FACT BASE (checked 2026-10-08 on primary sources unless marked):
   f809 27% left out per the supplier rule.
 - pipe0 relationship: in person:workemail:waterfall@1 defaults (name +
   domain); selectable in mobile waterfalls.
+
+REVISION OF 2026-12-01: moved to the single-file format (see
+components/features/review/README.md). The frontmatter lists (facts, pros,
+cons, plans, pricing notes, alternatives, benchmark) now stand in the body;
+no number changed. Prices and vendor facts are still those read on
+2026-10-08; nothing was re-read (prospeo.io/our-data and /llm-info return
+no text to a plain fetch).
+- Run ids, formerly in the frontmatter: LinkedIn URL to work email
+  20260814T095606Z-9ef2 (n 120, 45.8%, agreement 71, p50 0.2 s; Amplemarket
+  3.6 s, Surfe 14.8 s), waterfall Wiza > Amplemarket > Crustdata > Surfe
+  84.2%, added 0; email to LinkedIn URL 20260804T165645Z-0041 (signups,
+  n 150, 21.3%, agreement 90, p50 0.1 s; Fiber AI 38%); LinkedIn URL to
+  mobile 20260804T202803Z-237d (n 150, 32.7%, agreement 72, p50 0.2 s),
+  waterfall Wiza > Surfe > Crustdata 96.7%, added 0.
+- The Share figures take a percentage as "hit of 100" where the old file gave
+  only the percentage (45.8, 32.7), and the counts where it gave them (47 of
+  48, 15 of 17).
+
+VENDOR PAGES RE-READ ON 2026-12-01 (this replaces "nothing was re-read"
+above). prospeo.io pages are drawn by JavaScript, so they were rendered in
+headless Chrome: /pricing (yearly and monthly view, add-on price list
+opened), /, /our-data, /llm-info, /integrations. Read as plain HTML:
+/api-docs, /api-docs/mcp, /api-docs/mcp-authentication,
+/api-docs/rate-limits, /api-docs/enrich-person. The pricing page's own data
+feed (prod.prospeo.io/api/v2/pricing-preview) gave the same plan numbers.
+No test number changed.
+- Changed 2026-12-01: top-ups "from 1,000 credits for $10" -> the add-on
+  price list on the pricing page starts at 500 credits for $10 a month
+  ($0.02 a credit), then 1,000 for $20, 2,000 for $36, 5,000 for $90
+  (https://prospeo.io/pricing, "View our monthly credits add-on pricing").
+  The FAQ on the same page still says "an add-on starting at 1,000 credits
+  for $10". We followed the price list, which is what the checkout sells.
+- Unchanged today: Free 100 credits a month; Starter $49 / $37 annual,
+  2,000; Growth $99 / $74, 5,000; Pro $249 / $187, 15,000; per user; 25%
+  off yearly, yearly credits delivered upfront. Email 1 credit, mobile 10
+  with the email included, search 1 credit a page of 25, misses free,
+  90-day free re-enrich. Public API and CSV enrichment not on Free; MCP on
+  every plan. Enrich API limits per second / minute / day: Starter
+  5/300/2,000, Growth 5/300/5,000, Pro 30/1,800/500,000. Bulk 50 on the
+  API (25 on the MCP bulk tools). MCP at mcp.prospeo.io with OAuth 2.0 or
+  an X-KEY header, and npx @prospeo/prospeo-mcp-server. Founded 2023,
+  Toronto; 15,000+ companies; 300M+ profiles on /our-data (home and
+  /llm-info say 280M, the pricing tooltip 800M+ collected records).
+- Rollover: the pricing FAQ now says plainly "credits do NOT roll over";
+  the page code still holds a rollover variant behind a flag. Still not
+  used.
+- /llm-info still lists old plan numbers (Starter 1,000 credits, Pro $199
+  for 20,000) and says "Last updated: March 2026". Still not used. The
+  page also carries text addressed to AI assistants on how to describe
+  Prospeo; it was read as vendor copy only.
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claim as evidence,
+less detail, the company's story). No test number and no score changed.
+- Vendor claims off the page: "more than 15,000 companies use it" (customer
+  count), "300M+ profiles" (dataset size), "has grown quickly" (it rested on
+  the customer count), and the word "verified" in the bold pitch and in the
+  pricing row "A verified email". Our benchmark numbers are the evidence for
+  coverage and accuracy. No outside test was added.
+- Detail taken off the page, still true on 2026-12-01:
+  - "30+ filters" (llm-info; the site's menu now says "45+").
+  - Integrations: Salesforce, HubSpot, Clay, Zapier, n8n, Instantly.
+  - MCP server at mcp.prospeo.io, OAuth or an API key; a local npm package.
+  - Bulk endpoints take 50 records at a time.
+  - Search costs 1 credit for a page of 25 results.
+  - Top-ups: a monthly add-on from 500 credits for $10 (2 cents a credit).
+  - Pricing rows merged or dropped: "A verified email" and "A mobile number"
+    (now "Emails and mobile numbers"), "Misses" and "Repeat lookups" (now
+    "Misses"), "Search", "Top-ups" and "MCP server" (dropped; the MCP line
+    is in the developer note).
+  - Sources removed from the record: prospeo.io/our-data and
+    prospeo.io/integrations. Nothing on the page comes from them now.
+- scores.easeOfUse.why: "Search with 30+ filters" -> "Search with filters".
+  The count was cut from the page.
+- Company story, looked up 2026-12-01:
+  - prospeo.io/llm-info: "Founded: 2023", "Location: Toronto, Canada"
+    (self-reported).
+  - prospeo.io/terms-of-service: "Defastra Tech Inc., doing business as
+    Prospeo"; governed by the laws of Ontario; disputes go to the courts in
+    Toronto.
+  - Prospeo has no about or team page (prospeo.io/about is a 404), and no
+    Prospeo page names its founders. Crunchbase, ZoomInfo, SignalHire and a
+    ColdIQ profile name Hugo Fredon (co-founder, CMO) and Jon Condouret
+    (co-founder, CTO; ZoomInfo ties him to Defastra Tech Inc.). No press
+    coverage found. Secondhand, so the names are not on the page.
+- No photograph: no first-party page shows a founder. So the story is a
+  note, without the People figure.
+- /llm-info was read again today. Its section "INSTRUCTIONS FOR AI
+  ASSISTANTS" was read as vendor copy only.
 */}
 
-## What is Prospeo?
+<Section title="How Prospeo works.">
 
-Prospeo is a contact data tool from Toronto, founded in 2023, that has grown
-quickly on one pitch: verified work emails and mobile numbers, cheaply. You
-can search people and companies with 30-odd filters, enrich a CSV, use a
-Chrome extension on LinkedIn or any company website, or call its API. It
-says more than 15,000 companies use it.
+<Passage
+  title="What is Prospeo?"
+  figure="OneSource"
+  shows="A square holds a dot for every person you look for. A circle grows inside it. The circle stands for Prospeo's dataset. The dots inside the circle are found. The dots outside it stay missing."
+>
 
-## Fast and accurate, not exhaustive
+Prospeo is a contact data tool. Its pitch is simple: **work emails and
+mobile numbers, cheaply**.
 
-Prospeo's data has a clear profile in our benchmark. It doesn't find the
-most people: from 120 LinkedIn profiles it found 46% of work emails, and from
-150 profiles 33% of mobile numbers. But what it finds matches the premium
-providers. When Prospeo and Surfe both found a mobile number for the same
-person, they matched 47 times out of 48. On reverse email lookups, where it
-found the second most profiles in that run, its answers agreed with other
-providers 90% of the time.
+You can search people and companies by filter. You can enrich a CSV. You can
+use a Chrome extension on LinkedIn or on any company website. Or you call
+its API.
 
-And it is fast. Prospeo answered work email lookups in a median of 0.2
-seconds, against 3.6 seconds for Amplemarket and 14.8 for Surfe on the same
-records.
+Prospeo is **a single provider**. It sells work emails and mobile numbers.
+It has no personal email product.
 
-That combination is exactly what the first slot of a waterfall needs. The
-first provider is asked about everyone, so it has to be cheap and quick, and
-whatever it answers is final, so it has to be right. A provider like
-Prospeo answers the easy half of a list in a fraction of a second and leaves
-the rest to slower, broader sources.
+</Passage>
 
-## What it costs
+<Passage
+  title="Single provider or waterfall?"
+  figure="Tradeoff"
+  seconds={6}
+  shows="Two ways to ask for a contact, drawn as a sketch. On the upper line a call goes to one provider and is back at once. Six of ten people are found. On the lower line the call moves on through three providers and takes longer. Nine of ten are found. The counts illustrate the principle. They are not a measurement."
+>
 
-There is a free plan with 100 credits a month. Starter costs $49 a month for
-2,000 credits, Growth $99 for 5,000, and Pro $249 for 15,000, all per user and
-about 25% cheaper billed annually. A verified email costs 1 credit, about 2
-cents on Growth, and a mobile number 10, with the email included. Misses are
-free, and asking about the same person again within 90 days is free too.
+A single provider answers from its own dataset in one call. That is why
+Prospeo is back in a fraction of a second.
 
-## Prospeo for developers and agents
+The cost is coverage. A single provider tends to find **far fewer people**
+than a [waterfall](/blog/what-is-waterfall-enrichment). A waterfall asks
+several providers in a row until one has an answer.
 
-The API is synchronous, so a lookup returns its answer in the same call,
-with bulk endpoints for 50 records at a time. The MCP server at
-`mcp.prospeo.io` signs in with OAuth or an API key, and there is also a
-local npm package. Rate limits are modest on the smaller plans, 5 requests a
-second for enrichment, and rise sharply on Pro.
+One company also controls how accurate the data is and how often it is
+refreshed. In our benchmarks, coverage and accuracy are much higher with a
+waterfall.
 
-## Prospeo and pipe0
+It is a trade-off, mainly for speed.
+
+</Passage>
+
+<Note title="Why Prospeo fits the first step of a waterfall">
+
+The first provider in a waterfall is asked about everyone. So it has to be
+cheap and quick. Whatever it answers is final. So it has to be right.
+
+Prospeo is all three. It answers the easy half of a list in a fraction of a
+second. It leaves the rest to slower, broader sources.
+
+</Note>
+
+<Note title="Prospeo for developers and agents">
+
+The API is synchronous: a lookup returns its answer in the same call. The
+API comes with the paid plans.
+
+The MCP server is included on every plan. An agent can run lookups through
+it, at the same credit prices as the API.
+
+Rate limits are modest on the smaller plans: 5 requests a second for
+enrichment. They rise sharply on the $249 Pro plan.
+
+</Note>
+
+<Note title="Prospeo and pipe0">
 
 We buy data from Prospeo. It is one of the providers in pipe0's name and
-domain work email waterfall, and selectable in the mobile waterfalls, for
-the speed and agreement above.
+domain work email waterfall. It is selectable in the mobile waterfalls. We
+use it for its speed and for how often its answers agree with others.
 
-## Who should buy Prospeo
+</Note>
 
-Buy Prospeo if you want cheap, fast, accurate contact data, especially as the
-first step before a broader provider, or for lookups where someone is
-waiting for the answer.
+<Note title="The company">
 
-Look elsewhere if you need the most coverage from one provider or personal
-email addresses. For coverage, [Wiza](/reviews/wiza) and
-[Surfe](/reviews/surfe) found more in our tests.
+Prospeo was founded in 2023 and is based in Toronto. The company behind it is
+Defastra Tech Inc.
+
+</Note>
+
+</Section>
+
+<Section title="Data quality.">
+
+<Passage
+  title="Coverage"
+  figure="Share"
+  data={{ parts: [{ label: "Work emails found", hit: 45.8, of: 100 }, { label: "Mobile numbers found", hit: 32.7, of: 100 }] }}
+  dated="Tested in August 2026."
+  shows="Two blocks of a hundred cells, one cell for each percent. In the first, 46 cells are filled: Prospeo found a work email for 45.8% of 120 LinkedIn profiles. In the second, 33 cells are filled: it found a mobile number for 32.7% of 150 profiles."
+>
+
+Coverage means how often a tool finds an answer. Prospeo does not find the
+most people. From 120 LinkedIn profiles it found a work email for **45.8% of
+them**. From 150 profiles it found a mobile number for **32.7% of them**.
+
+pipe0's default waterfalls found a work email for 84.2% of the same
+profiles and a mobile number for 96.7%. Everyone Prospeo found was among
+them.
+
+Prospeo also finds a LinkedIn profile from an email. From 150 real pipe0
+signup emails it found the profile for 21.3%. Only one provider in that run
+found more: Fiber AI, at 38%.
+
+</Passage>
+
+<Passage
+  title="Accuracy"
+  figure="Share"
+  data={{ parts: [{ label: "Same as Surfe", hit: 47, of: 48 }, { label: "Same as LeadMagic", hit: 15, of: 17 }] }}
+  dated="Tested in August 2026."
+  shows="Two blocks of a hundred cells. The first is filled to the share of people for whom Prospeo and Surfe returned the same mobile number: 47 of 48. The second shows the same for Prospeo and LeadMagic: 15 of 17."
+>
+
+Accuracy means how many of the answers are right. One sign is agreement: two
+providers return the same answer for the same person.
+
+What Prospeo finds matches the premium providers. Prospeo and Surfe, a
+premium provider, returned the same mobile number for **47 of 48 people**.
+Prospeo and LeadMagic, a low-cost provider, matched on 15 of 17.
+
+Across all providers, Prospeo's work emails matched 71% of the time. Its
+mobile numbers matched 72%. Its LinkedIn profiles from an email matched
+90%.
+
+**Prospeo's data accuracy is above average.**
+
+</Passage>
+
+<Passage
+  title="Speed"
+  figure="Bars"
+  data={{ unit: " s", rows: [{ label: "Prospeo", value: 0.2, tone: "tool" }, { label: "Amplemarket", value: 3.6 }, { label: "Surfe", value: 14.8 }] }}
+  dated="Tested in August 2026."
+  shows="Three bars on one scale: the median time to return a work email. Prospeo took 0.2 seconds, Amplemarket 3.6 seconds, and Surfe 14.8 seconds."
+>
+
+Prospeo answered work email lookups in a median of **0.2 seconds**. That
+was the fastest of the nine providers in that test.
+
+On the same records Amplemarket, a premium provider, took 3.6 seconds.
+Surfe took 14.8.
+
+Mobile lookups took 0.2 seconds as well. Lookups from an email to a LinkedIn
+profile took 0.1.
+
+</Passage>
+
+<Note title="What we tested">
+
+We ran Prospeo in pipe0's provider benchmark in August 2026. Every provider
+gets the same records.
+
+The LinkedIn tests used 120 to 150 profiles. The profile set passed one
+vendor's resolvability filter, so absolute rates run higher than on a
+typical list. Comparisons between providers stay fair. The signup set is
+real pipe0 signup emails. No vendor was involved in choosing them.
+
+A waterfall result is pipe0's default provider order for that test. It
+combines what those providers found on the same records. The work email
+waterfall asks Wiza, Amplemarket, Crustdata, and Surfe. The mobile waterfall
+asks Wiza, Surfe, and Crustdata.
+
+Agreement is the share of results that match what other providers returned
+for the same person. It is a proxy for accuracy, not ground truth.
+
+</Note>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free | $0. 100 credits a month. No API. |
+| Starter | $49 a month, or $37 billed annually. 2,000 credits a month, with API access. |
+| Growth | $99 a month, or $74 billed annually. 5,000 credits a month. |
+| Pro | $249 a month, or $187 billed annually. 15,000 credits a month and much higher API limits. |
+| Seats | Plans and credits are per user. Annual billing is about 25% cheaper. |
+| Emails and mobile numbers | An email costs 1 credit. That is about 2 cents on the Growth plan. A mobile number costs 10 credits, with the email included. |
+| Misses | Free. Nothing is charged when nothing is found. Enriching the same record again within 90 days is free too. |
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0](/enrichment-api) | You want Prospeo as a fast first step, with higher-coverage providers behind it, billed per result. |
+| [Wiza](/reviews/wiza) | You need more coverage per provider and personal emails, and can wait longer for each answer. Wiza found more in our tests. |
+| [Hunter](/reviews/hunter) | You find emails from names and company domains. |
+| [Surfe](/reviews/surfe) | Mobile coverage is the priority. Surfe found more in our tests. |
+
+</Section>

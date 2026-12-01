@@ -164,13 +164,14 @@ const criterion = z.object({
   why: z.string(),
 });
 
-const noteList = z.array(z.object({ title: z.string(), body: z.string() }));
-
 /**
- * Tool reviews (/reviews/<slug>). The structured fields render the fixed
- * review layout (verdict card, facts, pros and cons, pricing, alternatives,
- * FAQ) and ship as Review structured data; the MDX body holds the prose.
- * Everything here is plain text: no Markdown, no links.
+ * Tool reviews (/reviews/<slug>). One file is the whole review. These
+ * fields are its record: what the page prints around the text (the summary,
+ * the scores, the two fit lists, the questions, the sources) and what the
+ * reviews index, the sitemap and the structured data need. The MDX body is
+ * the page's text, as sections and passages
+ * (components/features/review/README.md). A fact stands in one place: what
+ * the body says is not repeated here.
  */
 export const reviews = defineCollections({
   type: "doc",
@@ -194,8 +195,8 @@ export const reviews = defineCollections({
       ]),
     }),
     /**
-     * The review in one sentence, 30 words or fewer. Used as the TL;DR,
-     * the card line, the llms.txt line, and the Review `reviewBody`.
+     * The review in one sentence, 30 words or fewer: the card on the
+     * reviews index, the llms.txt line, and the Review `reviewBody`.
      */
     verdict: z.string(),
     /** The four fixed criteria. The overall score is their mean. */
@@ -205,25 +206,8 @@ export const reviews = defineCollections({
       pricingValue: criterion,
       agentAccess: criterion,
     }),
-    /**
-     * What the review covered, printed above the verdict. For tools much
-     * broader than the use cases we tested (search APIs, data platforms),
-     * so the score reads as "for these jobs", not "for everything".
-     */
-    scope: z
-      .object({
-        /** One or two sentences: the context the tool was reviewed in. */
-        summary: z.string(),
-        /** The jobs we tested it on. */
-        tested: z.array(z.string()).min(1),
-        /** Parts of the product the review doesn't score. */
-        notTested: z.array(z.string()).optional(),
-      })
-      .optional(),
     bestFor: z.array(z.string()),
     skipIf: z.array(z.string()),
-    pros: noteList,
-    cons: noteList,
     pricing: z.object({
       /** Date the prices were read off the vendor's pricing page. */
       asOf: z.iso.date().or(z.date()),
@@ -235,29 +219,24 @@ export const reviews = defineCollections({
       /** "month" prints "$49/mo"; "one-time" prints "$39" for credit packs. */
       startingAtPeriod: z.enum(["month", "one-time"]).default("month"),
       freePlan: z.boolean(),
-      plans: z.array(
-        z.object({
-          name: z.string(),
-          price: z.string(),
-          includes: z.string(),
-        }),
-      ),
-      /** Costs the plan table doesn't show. */
-      notes: z.array(z.string()).optional(),
     }),
-    /** Key facts table. Each row names its source. */
-    facts: z.array(
-      z.object({
-        label: z.string(),
-        value: z.string(),
-        source: z.url().optional(),
-      }),
-    ),
-    alternatives: z.array(
-      z.object({ name: z.string(), href: z.string(), why: z.string() }),
-    ),
     /** The matching /compare/pipe0-vs-<tool> page, if there is one. */
     compare: z.string().optional(),
+    /** An illustration over the title, under /public. Without one the
+     *  tool's logo stands there. */
+    art: z.string().optional(),
+    /** The title of the closing band, when the default does not fit. */
+    closing: z.string().optional(),
+    /**
+     * The pages the review's facts are taken from: the tool's own pages and
+     * public registers, each one backing something the review says. Printed
+     * as one line at the end of the page.
+     */
+    sources: z
+      .array(z.object({ title: z.string(), url: z.url() }))
+      .default([]),
+    /** The day the sources were read. */
+    sourcesChecked: z.iso.date().or(z.date()).optional(),
     /**
      * How pipe0 relates to the tool; picks the disclosure line under the
      * byline. "supplier" means pipe0 buys its data for waterfalls.
@@ -267,143 +246,6 @@ export const reviews = defineCollections({
       .default("competitor"),
     /** Overrides the relationship's default disclosure line. */
     disclosure: z.string().optional(),
-    /**
-     * Results from pipe0's provider benchmark. Copy numbers only from
-     * evidence.md or a read-only query of bench.db, with the run id.
-     */
-    benchmark: z
-      .object({
-        /** When the runs happened, e.g. "August 2026". */
-        period: z.string(),
-        rows: z.array(
-          z.object({
-            /** What went in and what came out, e.g. "LinkedIn URL to mobile". */
-            test: z.string(),
-            /**
-             * Which seed population: 1,204 stratified LinkedIn profiles, or
-             * real pipe0 signup emails. Decides which caveats print.
-             */
-            dataset: z.enum(["profiles", "signups"]).default("profiles"),
-            run: z.string(),
-            n: z.number().int(),
-            /** Share of records with a result, in percent. */
-            coverage: z.number(),
-            /** Share of results matching other providers, in percent. */
-            agreement: z.number().optional(),
-            /** Median response time, e.g. "0.9 s". */
-            latency: z.string().optional(),
-            /**
-             * pipe0's default waterfall on the same records, drawn next to
-             * the tool's coverage. Only when every default provider (bar
-             * ones known broken) ran on these records. Union of their
-             * results, from bench.db; record the derivation in evidence.md.
-             */
-            waterfall: z
-              .object({
-                /** Default order, display names, e.g. ["Wiza", "Surfe"]. */
-                providers: z.array(z.string()).min(2),
-                /** Share of records any of them found, in percent. */
-                coverage: z.number(),
-                /**
-                 * Records the tool found that the waterfall missed. Leave
-                 * out when the tool is one of the waterfall's providers.
-                 */
-                added: z.number().int().nonnegative().optional(),
-                /** A second run on the same inputs, when one provider's results come from it. */
-                run: z.string().optional(),
-              })
-              .optional(),
-          }),
-        )
-          // Verifier reviews carry a `verification` scorecard instead.
-          .default([]),
-        /** Run-specific caveats, on top of the standard ones. */
-        notes: z.array(z.string()).optional(),
-        /**
-         * Head-to-head agreement with two to four named providers on one
-         * test, drawn as tiles. Copy `compared` and `agreed` from the run
-         * report's `agreement.perPair` entry for the pair.
-         */
-        agreement: z
-          .object({
-            /** Must match a row's `test`. */
-            test: z.string(),
-            run: z.string(),
-            /** What both returned, singular, e.g. "mobile number". */
-            unit: z.string(),
-            /** What one tile stands for: a person looked up, or an address checked. */
-            subject: z.enum(["people", "addresses"]).default("people"),
-            /** One sentence under the tiles: our accuracy verdict, e.g. "below average". */
-            conclusion: z.string().optional(),
-            /**
-             * Render the tiles where the body places `<Agreement />` instead
-             * of in the benchmark block, next to the text that discusses them.
-             */
-            inline: z.boolean().optional(),
-            pairs: z
-              .array(
-                z.object({
-                  provider: z.string(),
-                  tier: z.enum(["Low-cost", "Premium"]).optional(),
-                  compared: z.number().int().positive(),
-                  agreed: z.number().int().nonnegative(),
-                }),
-              )
-              .min(1)
-              .max(4),
-          })
-          .optional(),
-        /**
-         * Verifier scorecard against a labelled dataset: every verifier on the same addresses,
-         * each verdict scored against the known answer. Copy from `bench verify-score <run>`.
-         */
-        verification: z
-          .object({
-            run: z.string(),
-            /** Labelled addresses, and how many of them are known valid. */
-            n: z.number().int().positive(),
-            valid: z.number().int().positive(),
-            rows: z
-              .array(
-                z.object({
-                  provider: z.string(),
-                  accuracy: z.number(),
-                  validConfirmed: z.number().int(),
-                  invalidCaught: z.number().int(),
-                  falsePositives: z.number().int(),
-                  falseNegatives: z.number().int(),
-                  undetermined: z.number().int(),
-                  latency: z.string().optional(),
-                }),
-              )
-              .min(2),
-          })
-          .optional(),
-        /**
-         * Median response time against two or three named providers on one
-         * test, drawn as bars. Only uncached calls from the same run count.
-         */
-        latency: z
-          .object({
-            /** Must match a row's `test`. */
-            test: z.string(),
-            run: z.string(),
-            /** The reviewed tool's median, in seconds. */
-            seconds: z.number().positive(),
-            others: z
-              .array(
-                z.object({
-                  provider: z.string(),
-                  tier: z.enum(["Low-cost", "Premium"]).optional(),
-                  seconds: z.number().positive(),
-                }),
-              )
-              .min(1)
-              .max(3),
-          })
-          .optional(),
-      })
-      .optional(),
     authors: z.array(z.object({ name: z.string(), title: z.string() })),
     date: z.iso.date().or(z.date()),
     /** Last substantive revision (new prices, re-scored criteria). */

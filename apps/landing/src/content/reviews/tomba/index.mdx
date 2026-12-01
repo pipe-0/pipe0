@@ -1,171 +1,70 @@
 ---
 title: "Tomba review (2026): cheap email finding, but check every answer"
-description: "Tomba is a Hunter-style email finder and verifier with a
-  generous API, an MCP server and plans from $49 a month. In our tests a
-  third of the work emails it returned were personal mailboxes, and fewer
-  than half of its phone numbers matched another provider's. Use it for
-  pattern-based finding you verify, not as a final source."
+description: "Tomba finds and verifies work emails from its own index of
+  public web pages. It is cheap and easy to call, with plans from $49 a month.
+  In our tests, 6 of the 17 work emails it returned were personal mailboxes,
+  and 9 of its 22 phone numbers matched another provider's. Verify every
+  answer before you send."
 tool:
   name: Tomba
   url: https://tomba.io
   logo: /media/reviews/logos/tomba.png
   category: Contact finder
-verdict: "Inexpensive, easy to call and agent-ready, but it often returns
-  personal mailboxes as work emails, so every answer needs a check before
-  outreach."
+verdict: "Inexpensive, easy to call and agent-ready. It often returns personal
+  mailboxes as work emails, so every answer needs a check before outreach."
 relationship: neutral
+sourcesChecked: 2026-12-01
+sources:
+  - title: About Tomba
+    url: https://tomba.io/about
+  - title: Tomba pricing
+    url: https://tomba.io/pricing
+  - title: Tomba usage and quotas
+    url: https://docs.tomba.io/usage-and-quotas
+  - title: Tomba Email Finder API reference
+    url: https://docs.tomba.io/api/finder
 scores:
   easeOfUse:
     score: 4
-    why: "One GET request per lookup with a key and a secret, and a clear
-      score and status on each answer. The free plan's limits are tight."
+    why: "One GET request per lookup. Each answer carries a score and a
+      status. The free plan's limits are tight."
   dataQuality:
     score: 2.5
-    why: "6 of the 17 work emails it returned were personal
-      mailboxes, and 9 of its 22 phone numbers matched another provider's."
+    why: "6 of its 17 work emails were personal mailboxes. 9 of its 22 phone
+      numbers matched another provider's."
   pricingValue:
     score: 3.8
-    why: "From $49 a month for 2,500 searches and 2,500 verifications. A
-      finder miss is free, but unused credits don't carry over."
+    why: "From $49 a month for 2,500 searches and 2,500 verifications. Misses
+      are free. Unused credits don't carry over."
   agentAccess:
     score: 4
-    why: "A REST API, 13 SDKs, a CLI and an MCP server. The free plan allows
-      2 requests a minute and 10 a day per endpoint."
+    why: "A REST API, a CLI and an MCP server. The free plan allows 5 finder
+      lookups a day."
 bestFor:
-  - "Finding likely addresses from a name and a company domain"
-  - "Teams that verify every address before they send"
-  - "Low-volume lookups on a small monthly budget"
+  - "You need likely addresses from a name and a company domain"
+  - "You verify every address before you send"
+  - "You run few lookups on a small monthly budget"
 skipIf:
   - "You send to work emails without verifying them"
   - "You need mobile numbers that match other sources"
   - "You want to test it seriously on the free plan"
-pros:
-  - title: "Misses are free"
-    body: "A finder lookup costs a credit only when it returns an address whose
-      status isn't unknown. A verification is free when the answer is unknown
-      or disposable."
-  - title: "Built for developers and agents"
-    body: "Tomba lists 13 official SDKs, a REST API, a CLI and an MCP server.
-      Every answer carries a score, a verification status and its sources."
-  - title: "Valid phone numbers"
-    body: "All 22 numbers it returned were real, well-formed
-      numbers, and 18 of them were mobiles."
-  - title: "A working verifier"
-    body: "It called all 10 real work addresses we checked valid, the same
-      answer ZeroBounce gave."
-cons:
-  - title: "Personal mailboxes as work emails"
-    body: "Of 17 work emails Tomba returned, 6 were Gmail, Yahoo,
-      Hotmail or Outlook addresses, and only 3 were on the person's company
-      domain."
-  - title: "Phones that don't match"
-    body: "Only 9 of its 22 mobile numbers matched a number another provider
-      returned for the same person."
-  - title: "A free plan you can't test with"
-    body: "2 requests a minute and 10 a day per endpoint. Our account showed
-      25 searches, but the daily cap stopped us long before we used them."
-  - title: "Credits reset monthly"
-    body: "Unused plan credits don't carry over. Pay-as-you-go packs last 365
-      days."
 pricing:
-  asOf: 2026-10-17
+  asOf: 2026-12-01
   source: https://tomba.io/pricing
   startingAt: 49
   startingAtNote: "Basic, 2,500 searches and 2,500 verifications a month"
   startingAtPeriod: month
   freePlan: true
-  plans:
-    - name: Free
-      price: "$0"
-      includes: "25 searches every 30 days, 2 requests a minute and 5 to 10 a
-        day per endpoint."
-    - name: Basic
-      price: "$49/mo, $37 billed yearly"
-      includes: "2,500 searches and 2,500 verifications a month."
-    - name: Growth
-      price: "$89/mo, $67 billed yearly"
-      includes: "5,000 searches and 5,000 verifications, phone finder, browser
-        extensions and API access."
-    - name: Pro
-      price: "$199/mo, $149 billed yearly"
-      includes: "20,000 searches and 20,000 verifications a month."
-    - name: Pro Plus
-      price: "$449/mo, $337 billed yearly"
-      includes: "50,000 searches and 50,000 verifications, no per-minute
-        limits."
-  notes:
-    - "A finder search costs 1 credit, or 6 with phone data, and only when an
-      address with a known status comes back."
-    - "Yearly billing is 25% off. Unused plan credits don't carry over."
-facts:
-  - label: Company
-    value: "Tomba technology web service LLC, founded 2021"
-    source: https://tomba.io/about
-  - label: Registered
-    value: "Claymont, Delaware, USA"
-    source: https://tomba.io/about
-  - label: Users
-    value: "150,000+ professionals"
-    source: https://tomba.io/about
-  - label: Database
-    value: "450M+ contacts, 80M+ companies (self-reported)"
-    source: https://tomba.io/about
-  - label: API
-    value: "REST, 13 SDKs, CLI, MCP server"
-    source: https://tomba.io/about
-  - label: Free plan limits
-    value: "2 requests a minute, 10 a day per endpoint"
-    source: https://tomba.io/pricing
-benchmark:
-  period: "October 2026"
-  rows: []
-  notes:
-    - "Tomba was asked only about people that cheaper providers had missed,
-      so these are the harder people to find. 22 mobile numbers in total."
-  agreement:
-    test: "LinkedIn URL to mobile"
-    run: 20261017T205207Z-a09a
-    unit: "mobile number"
-    conclusion: "Tomba's mobile accuracy is below average: its numbers match
-      Amplemarket's only about half the time, and Surfe's and Wiza's about a
-      third, where most providers we test match them 70% of the time or
-      more."
-    pairs:
-      - provider: Amplemarket
-        tier: Premium
-        compared: 19
-        agreed: 10
-      - provider: Surfe
-        tier: Premium
-        compared: 22
-        agreed: 8
-      - provider: Wiza
-        tier: Low-cost
-        compared: 17
-        agreed: 6
-alternatives:
-  - name: Hunter
-    href: /reviews/hunter
-    why: "You want name and domain lookups that agreed with other providers
-      95% of the time in our test."
-  - name: Prospeo
-    href: /reviews/prospeo
-    why: "You want a low-cost finder whose emails and phones matched other
-      sources more often."
-  - name: pipe0
-    href: /docs/pipe-catalog
-    why: "You want several finders in a waterfall, with verification chained
-      into the same request."
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-17
+updated: 2026-12-01
 faq:
   - q: "Is Tomba accurate?"
-    a: "Not reliably for work emails. In our tests, 6 of 17 work emails it
+    a: "Not reliably for work emails. In our tests, 6 of the 17 work emails it
       returned were personal mailboxes, and only 3 were on the person's
-      company domain. Its verifier called 10 of 10 real work addresses
-      valid."
+      company domain. Its verifier called 10 of 10 real work addresses valid."
   - q: "How much does Tomba cost?"
     a: "Basic costs $49 a month, or $37 billed yearly, for 2,500 searches and
       2,500 verifications. Growth is $89 and Pro $199. The free plan gives 25
@@ -175,11 +74,11 @@ faq:
       with a known status. A verification is free when the result is unknown
       or disposable."
   - q: "Can I test Tomba on the free plan?"
-    a: "Only lightly. The free plan allows 2 requests a minute and 10 a day
-      per endpoint, so a test of a few hundred lookups takes weeks."
+    a: "Only lightly. The free plan allows 2 finder requests a minute and 5 a
+      day. A test of a few hundred lookups takes weeks."
   - q: "Does Tomba have an MCP server?"
-    a: "Yes. Tomba lists an MCP server alongside a REST API, a CLI and 13
-      official SDKs."
+    a: "Yes. An agent can find and verify emails through Tomba's MCP server,
+      its REST API or its CLI. The free plan allows 5 finder lookups a day."
 ---
 
 {/*
@@ -202,56 +101,250 @@ FACT BASE (2026-10-17):
   status "Valid" (capitalised).
 - Billing: docs.tomba.io/usage-and-quotas. Pricing: tomba.io/pricing. Company:
   tomba.io/about. pipe0 relationship: none.
+
+FACT BASE, REVISION OF 2026-12-01:
+- Moved to the single-file format. The frontmatter is the record, the body
+  is the page. What facts, pros, cons, pricing.plans, pricing.notes,
+  alternatives and benchmark held is now in the body.
+- Agreement pairs, formerly in the frontmatter: LinkedIn URL to mobile, run
+  20261017T205207Z-a09a: Amplemarket 10/19, Surfe 8/22, Wiza 6/17.
+- Tomba's pages re-read 2026-12-01 (about, pricing, usage and quotas, API
+  finder). Prices unchanged. A Black Friday offer (50% off yearly plans
+  until December 8) is left out. The pricing page now lists the Free plan
+  as 25 search credits, no verification credits, "Finder 1/s · 2/min ·
+  5/day" and no verifier line, so the page says 2 finder requests a minute
+  and 5 a day where it said 10 a day per endpoint (10 was the daily limit
+  we hit on the verifier in October). Larger sales-assisted plans (Scale,
+  Enterprise) are left out of the price list.
+- New from Tomba's pages: about, "We crawl over 2 billion pages every month
+  to build one of the most comprehensive B2B email databases, without
+  relying on third-party data providers"; finder docs, "Tomba returns a
+  stored address when it has one; otherwise it generates candidate addresses
+  and checks them against the company's mail servers"; usage and quotas,
+  phone finder "5 search credits, or 1 when the request includes domain".
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claims as evidence,
+less detail, the company's story):
+- Vendor claim off the page: "more than 150,000 professionals use Tomba"
+  (tomba.io/about). A customer count is not evidence.
+- Vendor claim off the page: a database of 450 million contacts at 80
+  million companies (tomba.io/about, "Tomba internal counts, October 2026").
+- Vendor claim off the page: "crawls more than 2 billion web pages a month"
+  (tomba.io/about). Kept, attributed: it builds its own index and says it
+  uses no third-party data providers.
+- Not used, also Tomba's own claims: "Every email is verified before we
+  deliver it" (about); "Email Finder #1 in benchmarks ... 76.9% coverage ...
+  2,500-lead benchmark" (press page, December 2025) and "#1 of 9 in our
+  public 5,000-lead benchmark" (pricing page). Our own numbers stand for
+  accuracy: 6 of 17 work emails were personal mailboxes, 9 of 22 phone
+  numbers matched another provider's.
+- The stored-address-or-candidates description of the finder is now
+  attributed to Tomba ("Tomba says").
+- Detail off the page, still true on 2026-12-01: 13 official SDKs (also out
+  of the agent access reason line and the MCP question in the FAQ).
+- Price list detail off the page: Growth "with the phone finder, browser
+  extensions and API access"; Pro Plus "with no per-minute limits"; the row
+  "Yearly billing, 25% off" (each plan row already shows its yearly price).
+- Price list rows folded: "A finder search" and "A verification" are one
+  row, "A result".
+- Company story (tomba.io/about, milestones and "Who we are", read
+  2026-12-01): "2021 Tomba is founded and starts building its web crawler
+  and email discovery engine"; "2024 The rebuilt platform launches as a
+  public SaaS"; "May 2025 Phone Finder and Phone Validator launch"; Tomba
+  technology web service LLC, registered in Claymont, Delaware.
+- No photograph and no founder named: Tomba's about page, press page
+  (tomba.io/press) and founding note (tomba.io/changelog/founding-2021) name
+  no person. One third-party directory (getlatka.com) names a founder; that
+  is not a company page or established press, so the name is not used. The
+  story is a note without the People figure.
+- 2026-12-01: Prospeo taken out of the alternatives, at Florian's word
+  ("Prospeo is just a bad service"). Do not offer it as an alternative.
 */}
 
-## What is Tomba?
+<Section title="How Tomba works.">
 
-Tomba is an email finder and verifier in the mould of Hunter. Give it a name
-and a company domain, a LinkedIn profile URL or a domain, and it returns the
-most likely address with a score, a verification status and the web pages
-it found it on. Tomba technology web service LLC was founded in 2021 and
-says 150,000 professionals use it.
+<Passage
+  title="What is Tomba?"
+  figure="OneSource"
+  shows="A square stands for everyone you look for, with a dot for each person. A circle inside the square is one provider's dataset, here Tomba's. The dots inside the circle are found. The dots outside it stay missing."
+>
+
+Tomba is an email finder and verifier in the mold of Hunter. Give it a name
+and a company domain, a LinkedIn profile URL, or just a domain. It returns
+the most likely address.
+
+Each answer carries a score, a verification status and the web pages the
+address was found on.
 
 Around the finder sit a verifier, a phone finder, a domain search, browser
-extensions and integrations, plus an API with 13 SDKs and an MCP server.
+extensions and integrations.
 
-## How it did in our tests
+</Passage>
 
-Tomba's free plan allows 2 requests a minute and 10 a day per endpoint, so
-we could not run it across our full benchmark. We have two smaller views of
-its data instead.
+<Passage
+  title="Where does Tomba's data come from?"
+  figure="Index"
+  seconds={6}
+  shows="Web pages scattered across a sheet are filed into one search index. A question then picks the matching entries out of the index."
+>
 
-The first is direct. Of 5 LinkedIn lookups, Tomba found 3 addresses: one
-matched what other providers returned, one was a Hotmail address, and one
-was a two-letter mailbox on a domain that accepts all mail. Its verifier
-called all 10 real work addresses we checked valid, the same verdict
-ZeroBounce gave.
+Tomba builds its own index from public web pages. It uses no third-party data
+providers.
 
-The second covers people that cheaper providers had already missed. There
-Tomba answered 17 work email lookups and 22 mobile lookups. 6 of the 17 emails were personal mailboxes, such as
-`@gmail.com` and `@yahoo.com`, and only 3 were on the person's company
-domain. All 22 phone numbers were valid, 18 of them mobiles, but only 9
-matched a number another provider found for the same person.
+When you ask for a person, Tomba returns a stored address if it has one. If it
+has none, it generates candidate addresses and checks them against the
+company's mail servers.
 
-These are the harder cases, people the cheaper providers could not find,
-so they are not a fair measure of Tomba's overall coverage. They do show
-how it fails: when it isn't sure, it still returns an address, and that
-address is often a personal one.
+</Passage>
 
-## What it costs
+<Passage
+  title="Single provider or waterfall?"
+  figure="Tradeoff"
+  seconds={6}
+  shows="Two ways to ask for a contact. In the upper one, a call goes to one provider and is back at once, and six of ten people are found. In the lower one, a call passes down a waterfall of three providers and takes longer, and nine of ten are found. The counts illustrate the principle. They are not test results."
+>
 
-Basic costs $49 a month, or $37 billed yearly, for 2,500 searches and 2,500
-verifications, about 2 cents a search. Growth at $89 adds the phone finder,
-and Pro at $199 covers 20,000 of each. A finder search is free when nothing
-comes back, but plan credits reset every month.
+Tomba is a single provider. Every answer comes from one company's index.
+That company alone decides how accurate the data is and how often it is
+refreshed.
 
-## Who should use Tomba
+A [waterfall](/blog/what-is-waterfall-enrichment) works differently. It asks
+several providers in a row and stops at the first answer.
 
-Use Tomba if you find addresses from names and domains on a small budget and
-verify everything before you send. Its pricing and API make it an easy
-first step.
+One call to one provider is back sooner. But a single provider tends to find
+**far fewer people** than a waterfall. In our benchmarks, coverage and
+accuracy are much higher with a waterfall. It is a trade-off, mainly for
+speed.
 
-Look elsewhere if the address goes straight into a sequence. In our tests
-too many of its work emails were personal mailboxes, and for phones,
+Tomba's price and API make it an easy first step. Verify what it returns
+before you send.
+
+</Passage>
+
+<Note title="Tomba for developers and agents">
+
+A lookup is one GET request with a key and a secret. An agent can also reach
+Tomba through a CLI or an MCP server.
+
+The free plan is tight. It allows 2 finder requests a minute and 5 a day.
+Our account showed 25 searches, but the daily cap stopped us long before we
+used them. A test of a few hundred lookups takes weeks.
+
+</Note>
+
+<Note title="What we tested">
+
+The free plan's limits kept Tomba out of our full benchmark. We have two
+smaller views of its data.
+
+The first is direct, on a free account: 5 LinkedIn lookups and 10
+verifications.
+
+The second covers people that cheaper providers had already missed: 17 work
+email lookups and 22 mobile lookups. These are the harder people to find.
+They are not a fair measure of Tomba's overall coverage.
+
+</Note>
+
+<Note title="The company">
+
+Tomba was founded in 2021. It started by building a web crawler and an email
+finding engine. The platform it sells today was rebuilt and launched as a
+public product in 2024. A phone finder followed in May 2025.
+
+The company is Tomba technology web service LLC, registered in Claymont,
+Delaware.
+
+</Note>
+
+</Section>
+
+<Section title="Data quality.">
+
+<Passage
+  title="Verification"
+  figure="Checks"
+  seconds={7}
+  dated="Tested on October 17, 2026."
+  shows="Three addresses pass through three checks: syntax, domain and mailbox. The first passes all three and is valid. The second fails at the domain and is invalid. The third is on a catch-all domain, so its mailbox cannot be confirmed."
+>
+
+Tomba also verifies addresses. Its verifier called **all 10 real work
+addresses** we checked valid. ZeroBounce gave the same verdict.
+
+A verifier makes three checks. Is the address written correctly? Does its
+domain take mail? Does the mailbox exist?
+
+Some domains accept mail for any name. They are called catch-all domains.
+The server says yes to every mailbox, so the mailbox cannot be confirmed.
+
+</Passage>
+
+<Passage
+  title="Work email accuracy"
+  figure="Share"
+  data={{ parts: [{ label: "Personal mailboxes", hit: 6, of: 17 }, { label: "On the company domain", hit: 3, of: 17 }] }}
+  dated="Tested on October 17, 2026."
+  shows="Two blocks of one hundred cells for the 17 work emails Tomba returned. The first is filled by the share that were personal mailboxes: 6 of 17. The second is filled by the share on the person's company domain: 3 of 17."
+>
+
+Tomba answered 17 work email lookups for people that cheaper providers had
+missed. **6 of the 17 were personal mailboxes**, such as Gmail, Yahoo,
+Hotmail or Outlook addresses. Only **3 were on the person's company
+domain**.
+
+When Tomba isn't sure, it still returns an address. That address is often a
+personal one.
+
+Asked directly, Tomba found 3 addresses in 5 LinkedIn lookups. One matched
+what other providers returned. One was a Hotmail address. One was a
+two-letter mailbox on a catch-all domain.
+
+</Passage>
+
+<Passage
+  title="Mobile accuracy"
+  figure="Share"
+  data={{ parts: [{ label: "Matches Amplemarket", hit: 10, of: 19 }, { label: "Matches Surfe", hit: 8, of: 22 }] }}
+  dated="Tested on October 17, 2026."
+  shows="Two blocks of one hundred cells. The first is filled by the share of people for whom Tomba and Amplemarket returned the same mobile number: 10 of 19. The second shows the same for Tomba and Surfe: 8 of 22."
+>
+
+Tomba returned 22 phone numbers for people that cheaper providers had
+missed. All 22 were real, well-formed numbers. 18 of them were mobiles.
+
+But only **9 of the 22** matched a number another provider returned for the
+same person. Tomba's numbers matched Amplemarket's for 10 of 19 people,
+Surfe's for 8 of 22 and Wiza's for 6 of 17. Most providers we test match
+them 70% of the time or more.
+
+**Tomba's mobile accuracy is below average.** For phones,
 [Surfe](/reviews/surfe) and [Wiza](/reviews/wiza) agreed with other sources
 far more often.
+
+</Passage>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free | $0. 25 searches every 30 days. The finder allows 2 requests a minute and 5 a day. |
+| Basic | $49 a month, or $37 billed yearly. 2,500 searches and 2,500 verifications a month. That is about 2 cents a search. |
+| Growth | $89 a month, or $67 billed yearly. 5,000 searches and 5,000 verifications a month. |
+| Pro | $199 a month, or $149 billed yearly. 20,000 searches and 20,000 verifications a month. |
+| Pro Plus | $449 a month, or $337 billed yearly. 50,000 searches and 50,000 verifications a month. |
+| A result | A finder search costs 1 credit, or 6 with phone data. It is charged only when an address with a known status comes back. A verification costs 1 credit. It is free when the answer is unknown or disposable. |
+| Unused credits | Plan credits reset every month and don't carry over. Pay-as-you-go packs last 365 days. |
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [Hunter](/reviews/hunter) | You want name and domain lookups that agreed with other providers 95% of the time in our test. |
+| [pipe0](/docs/pipe-catalog) | You want several finders in a waterfall, with verification chained into the same request. |
+
+</Section>

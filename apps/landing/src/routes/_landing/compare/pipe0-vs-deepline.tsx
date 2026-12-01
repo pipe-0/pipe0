@@ -25,6 +25,7 @@ import { Band, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
+import { Term } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
@@ -189,9 +190,9 @@ function DeeplinePage() {
             shows="Two balls get the same push. Deepline's carries a saved workflow inside it, rolls two cells and settles back. pipe0's is empty and rolls fifteen cells."
           >
             <Said by="Deepline">
-              A waterfall in Deepline is a Play: a versioned workflow that is
-              saved, run, and polled. 32 come prebuilt. Anything else has to be
-              created.
+              A <Term is="waterfall">waterfall</Term> in Deepline is a Play: a
+              versioned workflow that is saved, run, and polled. 32 come
+              prebuilt. Anything else has to be created.
             </Said>
             <Said by="pipe0">
               Blocks compose on the fly. The agent names the pipes it wants and

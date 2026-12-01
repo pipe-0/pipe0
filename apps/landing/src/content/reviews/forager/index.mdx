@@ -1,194 +1,94 @@
 ---
 title: "Forager review (2026): the fastest contact data we measured"
-description: "Forager is the fastest contact API we measured, at 80
-  milliseconds a phone lookup, with answers that match premium sources and
-  strong personal-email coverage. It is the weaker choice if you want an MCP
-  server, a no-code app, or the highest mobile coverage from one provider. Use
-  it in products and agents that need contact data in real time."
+description: "Forager is a contact data API from a single provider. It answered
+  phone lookups in 80 milliseconds, the fastest we measured, and its answers
+  match premium sources. Coverage is the trade-off: it found a mobile number
+  for 43% of people and a personal email for 52%."
 tool:
   name: Forager
   url: https://www.forager.ai
   logo: /media/reviews/logos/forager.png
   category: Agent data tools
-verdict: "The fastest contact data API we measured, at 80 milliseconds a
-  phone lookup, with fresh LinkedIn-based data and answers that match
-  premium sources. Built for developers, with no MCP server yet."
+verdict: "The fastest contact data API we measured, at 80 milliseconds a phone
+  lookup, with answers that match premium sources. For developers. No MCP
+  server yet."
 relationship: supplier
+sourcesChecked: 2026-12-01
+sources:
+  - title: Forager
+    url: https://www.forager.ai
+  - title: Forager pricing
+    url: https://www.forager.ai/pricing
+  - title: Forager docs
+    url: https://docs.forager.ai
+  - title: Forager docs, credit pricing
+    url: https://docs.forager.ai/api-overview/credit-pricing
+  - title: Forager terms and conditions
+    url: https://www.forager.ai/terms-conditions
+  - title: Forager GDPR compliance
+    url: https://www.forager.ai/gdpr-compliance
+  - title: Forager newsroom, company facts
+    url: https://www.forager.ai/newsroom
+  - title: Forager job posting, with its description of the company
+    url: https://www.forager.ai/careers/sales-development-representative-phone-first-5c53524eaa
 scores:
   easeOfUse:
     score: 4
-    why: "A mostly synchronous REST API with one request per lookup, plus bulk
-      data feeds and a simple web app. Credit use per call isn't fully
-      documented."
+    why: "A mostly synchronous REST API, one request per lookup. Bulk data
+      feeds and a simple web app."
   dataQuality:
     score: 4
-    why: "Its mobile numbers matched Surfe's 86% of the time, it tied for the
-      most personal emails found, and it recrawls every 2.5 weeks."
+    why: "Its mobile numbers matched Surfe's 86% of the time. It tied for
+      the most personal emails found."
   pricingValue:
     score: 3.5
-    why: "From $50 a month, with mobiles from 21 to 33 cents and emails from
-      7 to 11 cents. Credit use per call is not fully documented."
+    why: "From $50 a month. A mobile number costs 15 to 20 cents. Misses are
+      free."
   agentAccess:
     score: 4
-    why: "The fastest API we tested, at 80 milliseconds a lookup, which suits
-      agents making many calls. No MCP server and no published rate limits."
+    why: "The fastest API we tested, at 80 milliseconds a lookup. Its MCP
+      server is announced, not live."
 bestFor:
-  - "Products and agents that need contact data in real time"
-  - "Personal email lookups from LinkedIn profiles"
-  - "Platforms that want bulk people and company data as a feed"
+  - "Your product or agent needs contact data in real time"
+  - "You look up personal emails from LinkedIn profiles"
+  - "You run a platform and want bulk people and company data as a feed"
 skipIf:
-  - "You want an MCP server or a no-code prospecting app"
+  - "You want an MCP server today"
   - "You need the highest mobile coverage from one provider"
-  - "You need documented rate limits and billing for every call"
-pros:
-  - title: "Faster than anything else we measured"
-    body: "Forager answered phone lookups in a median of 80 milliseconds,
-      against 3 seconds for Wiza and 4.4 for Surfe on the same profiles."
-  - title: "Answers that match premium sources"
-    body: "When Forager and Surfe both found a mobile number for the same
-      person, they matched 56 times out of 65."
-  - title: "Strong on personal email"
-    body: "From 150 LinkedIn profiles, Forager and Wiza tied for the most
-      personal email addresses found, 52% each."
-  - title: "Fresh data, several ways in"
-    body: "Forager recrawls its records about every 2.5 weeks and delivers
-      them by API or as bulk feeds to S3, Google Cloud Storage, or Snowflake."
-cons:
-  - title: "No MCP server"
-    body: "Agents reach Forager through its REST API only. There is no MCP
-      server or agent plugin."
-  - title: "Mid-pack mobile coverage"
-    body: "From 150 LinkedIn profiles it found 43% of mobile numbers, behind
-      the highest-coverage providers."
-  - title: "Gaps in the docs"
-    body: "Rate limits aren't published, and the docs don't say whether a
-      phone lookup that finds nothing is charged."
-  - title: "Personal email means webmail only"
-    body: "The personal email endpoint returns consumer addresses like Gmail
-      and Outlook, and reverse lookups only work on those."
+  - "You need published rate limits before you build"
 pricing:
-  asOf: 2026-10-08
+  asOf: 2026-12-01
   source: https://www.forager.ai/pricing
   startingAt: 50
   startingAtNote: "for Starter, billed monthly ($45 annual)"
   freePlan: false
-  plans:
-    - name: Starter
-      price: "$50/mo, $45 annual"
-      includes: "2,250 credits a month."
-    - name: Growth
-      price: "$100/mo, $90 annual"
-      includes: "5,250 credits a month."
-    - name: Pro
-      price: "$250/mo, $225 annual"
-      includes: "16,200 credits a month."
-    - name: Enterprise
-      price: "Custom"
-      includes: "Volume pricing and data feeds."
-  notes:
-    - "Person details cost 1 credit, a work or personal email 5, a phone
-      number 15, and a reverse email lookup 5."
-    - "Forager shows effective prices of 21 to 33 cents per mobile and 7 to
-      11 cents per email, depending on the plan."
-    - "Email lookups that find nothing are free. Monthly credits roll over,
-      and plans can be cancelled anytime."
-facts:
-  - label: Company
-    value: "Forager.ai, LLC"
-    source: https://www.forager.ai/terms-conditions
-  - label: Data
-    value: "850M+ records, refreshed every 2.5 weeks"
-    source: https://www.forager.ai
-  - label: Mobile numbers
-    value: "200M+"
-    source: https://www.forager.ai
-  - label: Delivery
-    value: "REST API, bulk feeds, web app"
-    source: https://www.forager.ai
-  - label: API
-    value: "Mostly synchronous"
-    source: https://docs.forager.ai
-  - label: GDPR
-    value: "Describes itself as primarily a data processor"
-    source: https://www.forager.ai/gdpr-compliance
-benchmark:
-  period: "August 2026"
-  rows:
-    - test: "LinkedIn URL to mobile"
-      run: 20260804T202803Z-237d
-      n: 150
-      coverage: 43.3
-      agreement: 72
-      latency: "0.08 s"
-      waterfall:
-        providers: [Wiza, Surfe, Crustdata]
-        coverage: 96.7
-        added: 0
-    - test: "LinkedIn URL to personal email"
-      run: 20260814T102434Z-7165
-      n: 150
-      coverage: 52
-      agreement: 80
-  notes:
-    - "On personal email, Forager and Wiza tied for the most found, 52% each."
-  agreement:
-    test: "LinkedIn URL to mobile"
-    run: 20260804T202803Z-237d
-    unit: "mobile number"
-    conclusion: "Forager's data accuracy is above average."
-    pairs:
-      - provider: Surfe
-        tier: Premium
-        compared: 65
-        agreed: 56
-      - provider: Crustdata
-        tier: Premium
-        compared: 54
-        agreed: 38
-  latency:
-    test: "LinkedIn URL to mobile"
-    run: 20260804T202803Z-237d
-    seconds: 0.08
-    others:
-      - provider: Wiza
-        seconds: 3.0
-      - provider: Surfe
-        tier: Premium
-        seconds: 4.4
-alternatives:
-  - name: pipe0
-    href: /enrichment-api
-    why: "You want Forager's speed inside a waterfall with higher-coverage
-      providers behind it, plus an MCP server."
-  - name: Crustdata
-    href: /reviews/crustdata
-    why: "You need live company signals and an agent-ready MCP setup."
-  - name: Fiber AI
-    href: /reviews/fiber
-    why: "You want a data API with MCP servers and strong email lookups."
-  - name: Surfe
-    href: /reviews/surfe
-    why: "Mobile coverage is the priority."
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-08
+updated: 2026-12-01
 faq:
   - q: "How fast is Forager?"
     a: "In our benchmark Forager answered phone lookups from LinkedIn
-      profiles in a median of 80 milliseconds, the fastest of any provider we
-      have measured, against 3 seconds for Wiza and 4.4 for Surfe."
+      profiles in a median of 80 milliseconds. That is the fastest of any
+      provider we have measured. Wiza took 3 seconds and Surfe 4.4."
   - q: "How much does Forager cost?"
-    a: "Plans start at $50 a month for 2,250 credits, then $100 for 5,250 and
-      $250 for 16,200, about 10% less billed annually. A phone number costs
-      15 credits and an email 5, which Forager shows as 21 to 33 cents per
-      mobile and 7 to 11 cents per email."
+    a: "Plans start at $50 a month for 3,750 credits, then $100 for 8,250,
+      $250 for 22,500, and $500 for 50,000. Billed yearly, they cost 10%
+      less. A phone number costs 15 credits and an email 5. Forager shows
+      that as 15 to 20 cents per mobile and 5 to 7 cents per email on
+      monthly billing. Prices as of December 2026."
   - q: "Is Forager's data accurate?"
     a: "Its mobile numbers matched Surfe's on 56 of 65 people in our
-      benchmark, and it recrawls its records about every 2.5 weeks."
+      benchmark."
   - q: "Does Forager have an MCP server?"
-    a: "No. Forager offers a REST API and bulk data feeds, but no MCP server
-      or agent plugin."
+    a: "Not yet. An MCP server is coming soon. Today it
+      offers a REST API, bulk data feeds, and a web app."
+  - q: "Is Forager a waterfall?"
+    a: "No. Forager is a single provider: every answer comes from its own
+      dataset. That makes it very fast. A waterfall asks several providers in
+      a row and finds more people. In our test Forager found a mobile number
+      for 43.3% of people, and pipe0's default waterfall found 96.7%."
 ---
 
 {/*
@@ -214,64 +114,251 @@ FACT BASE (checked 2026-10-08 on primary sources unless marked):
   1.3% on a mixed slice (consumer-only endpoint) left out.
 - pipe0 relationship: in the default personal email waterfall (wiza >
   aviato > mixrank > forager > leadmagic).
+
+REVISION OF 2026-12-01:
+- Moved to the single-file format: the frontmatter is the record, the body
+  is the page (sections, passages, notes, two-column tables). What `facts`,
+  `pros`, `cons`, `pricing.plans`, `pricing.notes`, `alternatives` and
+  `benchmark` held is in the body now. No benchmark number was added or
+  changed. The coverage Share figure takes the percentages over 100,
+  because the file holds percentages, not counts.
+- Benchmark record, from the old frontmatter (period August 2026): LinkedIn
+  URL to mobile, run 20260804T202803Z-237d, n 150, coverage 43.3, agreement
+  72, latency 0.08 s, pipe0 default waterfall Wiza > Surfe > Crustdata
+  96.7, added 0. LinkedIn URL to personal email, run
+  20260814T102434Z-7165, n 150, coverage 52, agreement 80; Forager and Wiza
+  tied for the most found, 52% each. Agreement pairs (mobile): Surfe 56/65
+  (premium), Crustdata 38/54 (premium). Latency others: Wiza 3.0 s, Surfe
+  4.4 s (premium).
+- Florian, 2026-12-01: Forager is an agent data tool and a single provider.
+  The page states the single-provider against waterfall trade-off as a
+  principle: a single provider answers very fast, tends to find far fewer
+  people, one company controls accuracy and refresh rate, coverage and
+  accuracy are much higher with a waterfall in our benchmarks.
+- Forager's site was rebuilt between 2026-10-08 and 2026-12-01. Read
+  2026-12-01 (forager.ai, /pricing.md, /llms.txt, docs credit pricing):
+  Prices changed. Starter $50 / $45 yearly, 3,750 credits (was 2,250);
+  Growth $100 / $90, 8,250 (was 5,250); Pro $250 / $225, 22,500 (was
+  16,200); new Scale $500 / $450, 50,000; no "Enterprise" plan named,
+  platforms and data feeds priced by agreement. Effective price per mobile
+  $0.20, $0.18, $0.17, $0.15 on monthly billing ($0.18 to $0.13 yearly);
+  per email $0.07, $0.06, $0.06, $0.05 ($0.06 to $0.04 yearly); the page
+  said 21 to 33 cents and 7 to 11 cents before. Credits unchanged: person
+  1, email 5, mobile 15, reverse email 5; reverse phone 15. "A mobile or
+  email lookup that returns nothing costs 0 credits", so the old con "the
+  docs don't say whether a phone miss is charged" is gone. "$5 in free
+  credits", no card. The pricingValue score is unchanged at 3.5 although
+  the prices fell: Florian's call.
+- Also changed on the site: "850M+ person and company records, people and
+  companies in one dataset" still there, next to "800M+ people and 65M+
+  companies"; refresh is now "30-day refresh on the most active profiles,
+  written into the contract" ("every 2.5 weeks" is gone, and so is "200M+
+  mobile numbers", which the page no longer repeats); feeds to S3, GCS,
+  Snowflake and Databricks; "Every mobile is validated for connectivity,
+  name match and profile match"; MCP server, Claude, ChatGPT and Cursor are
+  listed as "Soon ... Not live yet"; a "Prospecting web app ... no code
+  needed" is a product, so the old skip line "or a no-code prospecting app"
+  is gone; "based in Gulf Stream, Florida". GDPR page: "acts primarily as a
+  Data Processor".
+- Not re-read: sync and async behavior of the endpoints, webmail-only
+  personal emails (kept from 2026-10-08). No rate limits were on any page
+  read on 2026-12-01.
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claim as evidence,
+less detail, the company's story):
+- Off the page as Forager's own claims, not evidence: "850M+ person and
+  company records" (also "800M+ people and 65M+ companies"), "30-day refresh
+  on the most active profiles", and "fresh LinkedIn-based data" in the
+  verdict. Our benchmark runs are the evidence for quality. No benchmark
+  number and no score was changed.
+- Taken off the page as detail, still true on 2026-12-01:
+  - Feeds go to S3, Google Cloud Storage, Snowflake and Databricks.
+  - Work email lookups run as asynchronous jobs you poll, with a webhook for
+    bulk requests.
+  - Person details cost 1 credit. A reverse email lookup costs 5.
+  - $5 in free credits to start, with no card.
+  - Platforms and data feeds are priced by agreement.
+  - The "Company." table (company, data, delivery, API, MCP server, GDPR).
+    Based in Florida and the GDPR role moved into the note "The company".
+- Company facts, read 2026-12-01 on Forager's own pages. Newsroom and press
+  page: Forager.ai, LLC, address of record 4001 N. Ocean Blvd., Gulf Stream,
+  Florida; llms.txt says "Delaware LLC"; brand page: "based in Gulf Stream,
+  Florida"; "No press releases yet". Job posting (sales development
+  representative): "a bootstrapped B2B data company", "made available
+  through API and data feeds to sales, recruiting and data platforms that
+  build our data into their own products, and increasingly to go-to-market
+  teams directly", "a fully remote team of about ten people". Careers page:
+  team members in the United States, Ukraine, the Philippines, Poland and
+  Mexico.
+- No People figure. Forager's pages name no founder and no CEO, and show no
+  photographs: "Leadership bios and headshots are available on request
+  through the press page" (newsroom). Directory sites give a founding year
+  of 2021 and Santa Monica or New York as the base; they conflict with
+  Forager's own pages and are not used. The story is a note, "The company".
 */}
 
-## What is Forager?
+<Section title="How Forager works.">
 
-Forager is B2B data infrastructure: people, company, and job data for
-platforms, AI agents, and waterfall tools rather than for salespeople
-clicking through an app. It says it holds more than 850 million person and
-company records and 200 million mobile numbers, and it recrawls them about
-every 2.5 weeks. You can query it by API, or take the whole dataset as a feed
-into S3, Google Cloud Storage, or Snowflake.
+<Passage
+  title="What is Forager?"
+  figure="OneSource"
+  shows="A square stands for everyone you are looking for, with a dot for each person. One provider's dataset is a circle inside the square. The people inside the circle are found. The people outside it stay missing, however often you ask."
+>
 
-## Speed first
+Forager is B2B data infrastructure: people, company, and job data. It is
+built for platforms and AI agents, not for salespeople clicking through an
+app.
 
-Forager's defining number in our benchmark is speed. It answered phone
-lookups from LinkedIn profiles in a median of 80 milliseconds. Wiza took 3
-seconds on the same profiles and Surfe 4.4. For a product where a
+**Forager is a single provider.** Every answer comes from its own dataset.
+You can query it by API. You can also take the whole dataset as a bulk feed.
+
+</Passage>
+
+<Passage
+  title="One provider or a waterfall?"
+  figure="Tradeoff"
+  seconds={6}
+  shows="Two requests start at the same time. The upper one asks a single provider and is back at once, with six of ten people found. The lower one passes three providers in a row. It takes longer and comes back with nine of ten."
+>
+
+A [waterfall](/blog/what-is-waterfall-enrichment) asks several providers for
+the same thing, one after another. It stops at the first answer.
+
+**A single provider answers very fast.** Forager answered in 80 milliseconds.
+But a single provider tends to find far fewer people than a waterfall. And
+one company controls how accurate the data is and how often it is refreshed.
+
+In our benchmarks, **coverage and accuracy are much higher with a
+waterfall**. A single provider is a trade-off. You make it mainly for speed.
+
+Forager is also built to be one step in a waterfall. pipe0 uses it that way.
+
+</Passage>
+
+<Note title="Forager for developers">
+
+An agent can look up a mobile number, an email, a person, or a company in
+one request. Most endpoints are synchronous and very fast.
+
+An MCP server is coming soon. Today agents reach Forager through its REST API,
+or through a tool that wraps it.
+
+Ask Forager for its rate limits before you plan a large job.
+
+</Note>
+
+<Note title="Forager and pipe0">
+
+We buy data from Forager. It is part of pipe0's default personal email
+waterfall. We chose it for the personal email result below. Its speed makes
+it a good fit wherever an agent is waiting on the answer.
+
+</Note>
+
+<Note title="The company">
+
+Forager.ai is a small company based in Gulf Stream, Florida. It is
+bootstrapped, with a remote team of about ten people.
+
+Most people meet its data inside another product. Forager sells mainly to
+sales, recruiting, and data platforms that build its numbers and emails into
+their own tools.
+
+Under GDPR, Forager is primarily a data processor.
+
+</Note>
+
+</Section>
+
+<Section title="Data quality.">
+
+<Passage
+  title="Coverage"
+  figure="Share"
+  dated="Tested in August 2026."
+  data={{ parts: [{ label: "Mobile numbers", hit: 43.3, of: 100 }, { label: "Personal emails", hit: 52, of: 100 }] }}
+  shows="Two blocks of a hundred cells, one cell for each percent of the people we looked up. In the first, 43 cells are filled: Forager found a mobile number for 43.3% of 150 people. In the second, 52 are filled: a personal email for 52% of 150 people."
+>
+
+Coverage means how often a tool finds an answer. We tested Forager on 150
+LinkedIn profiles.
+
+Forager found a mobile number for **43.3%** of them. That is mid-pack, behind
+the providers that run their own waterfalls. pipe0's default waterfall found
+96.7% on the same profiles, and it found every person Forager found.
+
+On personal email, Forager was among the best. Forager and Wiza tied for the
+most found, at **52% each**.
+
+The personal email endpoint returns webmail addresses, such as Gmail and
+Outlook. That is usually what a personal email search is for. Reverse lookups
+only work on those addresses.
+
+</Passage>
+
+<Passage
+  title="Accuracy"
+  figure="Share"
+  dated="Tested in August 2026."
+  data={{ parts: [{ label: "Same as Surfe", hit: 56, of: 65 }, { label: "Same as Crustdata", hit: 38, of: 54 }] }}
+  shows="Two blocks of a hundred cells. They show how often Forager and another provider returned the same mobile number for the same person. With Surfe, 56 of 65 numbers matched. With Crustdata, 38 of 54 matched."
+>
+
+Accuracy means how many of the answers are right. We measure it by agreement:
+when two providers find a mobile number for the same person, is it the same
+number?
+
+Forager and Surfe agreed on **56 of 65 people**. Forager and Crustdata agreed
+on 38 of 54. Both are premium sources.
+
+Across all providers, Forager's mobile numbers matched 72% of the time and
+its personal emails 80%. Its speed doesn't come at the cost of accuracy.
+
+**Forager's data accuracy is above average.**
+
+</Passage>
+
+<Passage
+  title="Speed"
+  figure="Bars"
+  dated="Tested in August 2026."
+  data={{ unit: " s", rows: [{ label: "Forager", value: 0.08, tone: "tool" }, { label: "Wiza", value: 3 }, { label: "Surfe", value: 4.4 }] }}
+  shows="Three bars on one scale: the median time to return a mobile number. Forager took 0.08 seconds, Wiza 3 seconds, and Surfe 4.4 seconds. Forager's bar is barely visible next to the other two."
+>
+
+Speed is Forager's defining number. It answered phone lookups from LinkedIn
+profiles in a median of **80 milliseconds**. Wiza took 3 seconds on the same
+profiles and Surfe 4.4.
+
+**Forager is the fastest provider we have measured.** For a product where a
 user is waiting, or an agent making hundreds of lookups in a row, that
 difference is the whole experience.
 
-Speed doesn't come at the cost of accuracy. When Forager and Surfe both
-found a mobile number for the same person, they matched 56 times out of 65.
-Its coverage sits in the middle: it found a mobile for 43% of 150 profiles,
-behind the providers that run their own waterfalls.
+</Passage>
 
-On personal email it was among the best. From the same set of profiles,
-Forager and Wiza tied for the most consumer addresses found, at 52% each.
-Its personal email endpoint only returns webmail addresses like Gmail and
-Outlook, which is usually what a personal email search is for anyway.
+</Section>
 
-## What it costs
+<Section title="Pricing.">
 
-Plans start at $50 a month for 2,250 credits, then $100 for 5,250 and $250
-for 16,200, with 10% off billed annually. A phone number costs 15 credits and
-an email 5, which Forager itself shows as 21 to 33 cents per mobile and 7 to 11
-cents per email. Monthly credits roll over and plans cancel anytime.
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Starter | $50 a month, or $45 billed yearly. 3,750 credits a month. |
+| Growth | $100 a month, or $90 billed yearly. 8,250 credits a month. |
+| Pro | $250 a month, or $225 billed yearly. 22,500 credits a month. |
+| Scale | $500 a month, or $450 billed yearly. 50,000 credits a month. |
+| A result | A mobile number costs 15 credits and an email 5. Forager shows that as 15 to 20 cents per mobile and 5 to 7 cents per email, depending on the plan. |
+| Misses | A mobile or email lookup that returns nothing costs 0 credits |
+| Unused credits | Monthly credits roll over. Plans can be canceled anytime. |
 
-The docs leave some questions open. Email lookups that find nothing are
-free, but the docs don't say whether the same is true for phones, and rate
-limits aren't published.
+</Section>
 
-## Forager for developers
+<Section title="Alternatives.">
 
-Most endpoints are synchronous and very fast; work email lookups run as
-async jobs you poll, with a webhook for bulk requests. There is no MCP
-server, so agents reach Forager through its REST API or through a tool that
-wraps it.
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0](/enrichment-api) | You want Forager's speed inside a waterfall with higher-coverage providers behind it, plus an MCP server. |
+| [Crustdata](/reviews/crustdata) | You need live company signals and an agent-ready MCP setup. |
+| [Fiber AI](/reviews/fiber) | You want a data API with MCP servers and strong email lookups. |
+| [Surfe](/reviews/surfe) | Mobile coverage is the priority. |
 
-## Forager and pipe0
-
-We buy data from Forager. It is part of pipe0's default personal email
-waterfall, chosen for the personal email result above, and its speed makes
-it a good fit wherever an agent is waiting on the answer.
-
-## Who should buy Forager
-
-Buy Forager if you are building a product or an agent that needs contact
-data in real time, or if you want bulk people and company data delivered as
-a feed.
-
-Look elsewhere if you want an MCP server, a prospecting app for your sales
-team, or the highest mobile coverage from a single provider.
+</Section>

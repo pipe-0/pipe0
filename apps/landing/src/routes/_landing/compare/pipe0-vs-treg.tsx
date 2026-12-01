@@ -25,10 +25,12 @@ import {
   type VersusRow,
 } from "@/components/features/compare/versus";
 import { Friends } from "@/components/features/compare/versus-friends";
+import { Pieces } from "@/components/features/review/treg-figures";
 import { Band, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
+import { Term } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
@@ -190,7 +192,7 @@ function TregPage() {
         <SectionHead
           align="start"
           boxed
-          title="Five limitations and how we addressed them."
+          title="Six limitations and how we addressed them."
         />
         {/* Set like an article: each limitation is a passage on the left
             half and a figure on the right half, on blueprint paper. Every
@@ -207,8 +209,12 @@ function TregPage() {
           >
             <Said by="Treg">
               A routed lookup uses your own keys first, then the cheapest
-              provider per hit. A waterfall stops at the first answer, so by
-              default the cheapest answer is the one you get.
+              provider per hit. A <Term is="waterfall">waterfall</Term> stops at
+              the first answer, so by default{" "}
+              <Term is="firstProvider">
+                the cheapest answer is the one you get
+              </Term>
+              .
             </Said>
             <Said by="pipe0">
               Our default order comes from benchmarks. First come the providers
@@ -259,6 +265,27 @@ function TregPage() {
           <Limitation
             n={4}
             them="Treg"
+            title="Retrieval is not orchestration"
+            seconds={8}
+            figure={Pieces}
+            shows="Three calls go out through Treg's gate, one to each of three providers, and three answers come back: a circle, a triangle and a square. They end up as loose pieces beside the agent, which is left to put them together itself."
+          >
+            <Said by="Treg">
+              Treg is often taken for an orchestrator. It is a proxy. It only
+              fetches data, one call at a time. When a job needs more than one
+              tool, the agent has to work out the workflow itself. It does that
+              from scratch every time.
+            </Said>
+            <Said by="pipe0">
+              pipe0 is the orchestrator. One request chains searches,
+              enrichments, and checks. Each step feeds the next. It runs the
+              same way every time.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={5}
+            them="Treg"
             title="Tool calls alone break at scale"
             seconds={5}
             figure={Vessels}
@@ -277,7 +304,7 @@ function TregPage() {
           </Limitation>
 
           <Limitation
-            n={5}
+            n={6}
             them="Treg"
             title="It stops at the answer"
             seconds={5}

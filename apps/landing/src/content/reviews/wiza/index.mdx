@@ -1,220 +1,92 @@
 ---
 title: "Wiza review (2026): broad coverage, below-average accuracy"
-description: "Wiza finds contact data from every input we tested, LinkedIn URLs
-  and names and domains, with cheap API credits. Its data accuracy is below
-  average, and email reveals take seconds to minutes, so it is the weaker choice
-  when you need an answer immediately. Use it for Sales Navigator prospecting
-  and as a broad first provider in a waterfall."
+description: "Wiza turns LinkedIn profiles, or names and company domains, into
+  emails and mobile numbers. Its coverage is broad and its API credits are
+  cheap. Its data accuracy is below average. Email reveals take seconds to
+  minutes."
 tool:
   name: Wiza
   url: https://wiza.co
   logo: /media/reviews/logos/wiza.png
   category: Contact finder
 verdict: "Broad coverage from LinkedIn URLs and from names and domains, with
-  cheap API credits and an MCP server. Its data accuracy is below average,
-  and email reveals take seconds to minutes."
+  cheap API credits and an MCP server. Data accuracy is below average, and
+  email reveals take seconds to minutes."
 relationship: supplier
+sourcesChecked: 2026-12-01
+sources:
+  - title: Wiza homepage
+    url: https://wiza.co
+  - title: Wiza pricing
+    url: https://wiza.co/pricing
+  - title: Wiza plan limits
+    url: https://help.wiza.co/en/articles/12315280-wiza-plan-limits-emails-phones-and-export-credits
+  - title: Wiza API docs
+    url: https://docs.wiza.co
+  - title: Wiza API, start an individual reveal
+    url: https://docs.wiza.co/api-reference/individual-reveals/start-individual-reveal
+  - title: Wiza MCP
+    url: https://wiza.co/mcp
+  - title: "Wiza blog: why we created Wiza (2019)"
+    url: https://wiza.co/blog/why-we-created-wiza/
+  - title: "Wiza blog: podcast recap with Stephen Hakami (2020)"
+    url: https://wiza.co/blog/?p=884
 scores:
   easeOfUse:
     score: 4.5
-    why: "Export a Sales Navigator search or a LinkedIn profile with the
-      Chrome extension and get emails and phones back. A free plan to start."
+    why: "Export a Sales Navigator search with the Chrome extension and get
+      emails and phones back."
   dataQuality:
     score: 3.5
-    why: "Broad coverage: 73% on name and domain lookups, 66% on mobiles and
-      work emails, and level with the best on personal email. Its data
-      accuracy is below average."
+    why: "Broad coverage on every input we tested. Its data accuracy is below
+      average."
   pricingValue:
     score: 4.2
-    why: "API credits are cheap, about 5 cents an email and 12.5 cents a
-      phone. App plans are per user, and credits don't roll over."
+    why: "API credits cost about 5 cents an email. App plans are per user,
+      without rollover."
   agentAccess:
     score: 4
-    why: "An async API with webhooks and an MCP server with OAuth. Work email
-      reveals average about 25 seconds, so plan for polling."
+    why: "An async API with webhooks and an MCP server. Email reveals average 25 seconds."
 bestFor:
-  - "Sales teams that prospect in LinkedIn Sales Navigator"
-  - "Developers who want one API for emails, personal emails, and phones"
-  - "Waterfalls that need a cheap, broad first provider"
+  - "Your sales team prospects in LinkedIn Sales Navigator"
+  - "You want one API for emails, personal emails, and phones"
+  - "Your waterfall needs a cheap, broad first provider"
 skipIf:
   - "You need a work email back in under a second"
   - "Your team is large and few people need data"
   - "You need company signals rather than contact details"
-pros:
-  - title: "Broad coverage"
-    body: "From a name and domain, Wiza found 73 of 100 work emails. From
-      LinkedIn profiles, it found 66% of work emails and 65% of mobiles, and
-      tied for first on personal email."
-  - title: "Cheap API credits"
-    body: "API credits cost 2.5 cents each: 2 per email and 5 per phone, so
-      about 5 and 12.5 cents, and nothing is charged when no data is found."
-  - title: "Built around Sales Navigator"
-    body: "Export a search or list from Sales Navigator or Recruiter, or
-      reveal one profile with the Chrome extension, and enrich it in place."
-  - title: "Fast phone reveals"
-    body: "Mobile numbers came back in a median of 3 seconds in our test,
-      faster than the two highest-coverage phone providers."
-cons:
-  - title: "Slow email reveals"
-    body: "Wiza says a work email reveal averages about 25 seconds and can
-      take several minutes, because it verifies in real time."
-  - title: "Per-user plans"
-    body: "App plans are priced per user, from $49 a month, and monthly
-      credits reset on the billing date without rolling over."
-  - title: "Unlimited has a cap"
-    body: "Annual plans advertise unlimited emails, but bulk list exports
-      stop at 2,500 a month."
-  - title: "API access is separate"
-    body: "The API runs on its own credit pool, bought separately from the
-      app plans, and only the Team plan lists API access."
 pricing:
-  asOf: 2026-10-08
+  asOf: 2026-12-01
   source: https://wiza.co/pricing
   startingAt: 49
   startingAtNote: "per user for Starter, billed monthly"
   freePlan: true
-  plans:
-    - name: Free
-      price: "$0"
-      includes: "20 valid emails and 5 phone numbers."
-    - name: Starter
-      price: "$49/user/mo"
-      includes: "100 emails and 100 phones a month."
-    - name: Email + Phone
-      price: "$199/user/mo, or $166/mo annual"
-      includes: "500 emails and 500 phones a month; annual is unlimited
-        reveals with 2,500 bulk exports a month."
-    - name: API credits
-      price: "$0.025 a credit, from $50"
-      includes: "1 credit per profile, 2 per email, 5 per phone, charged only
-        when data is found."
-    - name: Team
-      price: "Custom"
-      includes: "3+ users, annual, API access."
-  notes:
-    - "Only valid emails are charged; risky emails are free to export."
-    - "Monthly plan credits reset on the billing date and don't roll over."
-    - "Extra reveals on app plans cost $0.15 per email and $0.35 per phone."
-facts:
-  - label: Customers
-    value: "50,000+ businesses"
-    source: https://wiza.co/integrations
-  - label: Database
-    value: "850M+ contacts"
-    source: https://wiza.co
-  - label: Data
-    value: "Work email, personal email, mobiles"
-    source: https://wiza.co
-  - label: API
-    value: "Async, with polling or webhooks"
-    source: https://docs.wiza.co
-  - label: MCP server
-    value: "mcp.wiza.co"
-    source: https://mcp.wiza.co/usage.html
-  - label: Integrations
-    value: "Salesforce, HubSpot, Pipedrive, Clay, Zapier"
-    source: https://wiza.co/integrations
-benchmark:
-  period: "August and September 2026"
-  rows:
-    - test: "Name and domain to work email"
-      dataset: signups
-      run: 20260907T143742Z-3e4b
-      n: 100
-      coverage: 73
-      agreement: 89
-      waterfall:
-        providers: [LeadMagic, Wiza, Prospeo, Amplemarket, Hunter]
-        coverage: 84
-        run: 20260731T122257Z-f809
-    - test: "LinkedIn URL to work email"
-      run: 20260814T095606Z-9ef2
-      n: 120
-      coverage: 65.8
-      waterfall:
-        providers: [Wiza, Amplemarket, Crustdata, Surfe]
-        coverage: 84.2
-    - test: "LinkedIn URL to mobile"
-      run: 20260804T202803Z-237d
-      n: 150
-      coverage: 65.3
-      agreement: 70
-      latency: "3.0 s"
-      waterfall:
-        providers: [Wiza, Surfe, Crustdata]
-        coverage: 96.7
-    - test: "LinkedIn URL to personal email"
-      run: 20260814T102434Z-7165
-      n: 150
-      coverage: 52
-      agreement: 78
-  notes:
-    - "On personal email, Wiza and Forager tied for the most found, 52% each."
-    - "Name and domain are derived from each signup email, so that test
-      measures finding a person's address format, not finding the company."
-  agreement:
-    test: "LinkedIn URL to mobile"
-    run: 20260804T202803Z-237d
-    unit: "mobile number"
-    conclusion: "Wiza's data accuracy is below average."
-    pairs:
-      - provider: Fiber AI
-        compared: 94
-        agreed: 91
-      - provider: Surfe
-        tier: Premium
-        compared: 98
-        agreed: 73
-  latency:
-    test: "LinkedIn URL to mobile"
-    run: 20260804T202803Z-237d
-    seconds: 3.0
-    others:
-      - provider: Surfe
-        seconds: 4.4
-      - provider: Crustdata
-        seconds: 0.9
-alternatives:
-  - name: pipe0
-    href: /enrichment-api
-    why: "You want Wiza as the first step of a waterfall, with Surfe and
-      Crustdata behind it, billed per result with no per-user plans."
-  - name: Surfe
-    href: /reviews/surfe
-    why: "You need the highest mobile coverage and work from LinkedIn into a
-      CRM."
-  - name: FullEnrich
-    href: /reviews/fullenrich
-    why: "You want a hands-off waterfall for emails and phones from a CSV."
-  - name: Prospeo
-    href: /reviews/prospeo
-    why: "You need sub-second email lookups and pay per credit."
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-08
+updated: 2026-12-01
 faq:
   - q: "Is Wiza's data good?"
-    a: "Its coverage is broad and its data accuracy below average. In our
-      benchmark it found 73% of work emails from names and domains, 66% of
-      work emails and 65% of mobiles from LinkedIn profiles, and tied for
-      first on personal email at 52%."
+    a: "Its coverage is broad. Its data accuracy is below average. In our
+      benchmark it found 73% of work emails from names and domains, and 66% of
+      work emails and 65% of mobiles from LinkedIn profiles. It tied for first
+      on personal email at 52%."
   - q: "How much does Wiza cost?"
     a: "Wiza has a free plan with 20 emails and 5 phones. App plans start at
       $49 per user a month. API credits are sold separately at 2.5 cents
-      each: 2 credits per email and 5 per phone, charged only when found."
+      each. An email costs 2 credits and a phone 5, charged only when found."
   - q: "Does Wiza have an API and an MCP server?"
-    a: "Yes. The API is asynchronous: you start a reveal and poll or wait for
-      a webhook. The MCP server at mcp.wiza.co works with Claude, Claude
-      Code, and Codex, and both use API credits."
+    a: "Yes. The API is asynchronous: you start a reveal, then poll or wait
+      for a webhook. An agent can run the same lookups over the MCP server.
+      The API uses API credits. The MCP server uses plan credits or API
+      credits."
   - q: "Why is Wiza slow on emails?"
-    a: "Wiza verifies emails in real time rather than serving cached results.
-      It says a work email reveal averages about 25 seconds; phone numbers
-      came back in about 3 seconds in our test."
+    a: "Wiza checks each email when you ask for it and does not serve stored results. A work email reveal averages about 25 seconds. Phone numbers came back in about 3 seconds in our test."
   - q: "Wiza or Surfe: which should I choose?"
-    a: "Surfe found more mobile numbers in our benchmark, 96% against 65%. Wiza
-      covers more inputs, including names and domains, and its API credits are
-      cheaper per result."
+    a: "Surfe found more mobile numbers in our benchmark: 96% against 65%.
+      Wiza covers more inputs, including names and domains. Its API credits
+      are cheaper per result."
 ---
 
 {/*
@@ -238,63 +110,327 @@ FACT BASE (checked 2026-10-08 on primary sources unless marked):
   0.78. Pairs on phone 237d: fiber|wiza 91/94, surfe|wiza 73/98.
 - pipe0 relationship: first in default mobile (wiza > surfe > crustdata)
   and work-email profileurl waterfalls; second in name+domain.
+
+REVISION OF 2026-12-01: moved to the single-file format (see
+components/features/review/README.md). The frontmatter lists (facts, pros,
+cons, plans, pricing notes, alternatives, benchmark) now stand in the body;
+no number changed. Prices and vendor facts are still those read on
+2026-10-08. Read on 2026-12-01: the docs page "Start Individual Reveal"
+(inputs: name with company or domain, or an email, or a LinkedIn URL;
+webhook or GET polling).
+- Run ids, formerly in the frontmatter: name and domain to work email
+  20260907T143742Z-3e4b (signups, n 100, 73%, agreement 89), waterfall
+  LeadMagic > Wiza > Prospeo > Amplemarket > Hunter 84% with run
+  20260731T122257Z-f809; LinkedIn URL to work email 20260814T095606Z-9ef2
+  (n 120, 65.8%), waterfall Wiza > Amplemarket > Crustdata > Surfe 84.2%;
+  LinkedIn URL to mobile 20260804T202803Z-237d (n 150, 65.3%, agreement 70,
+  p50 3.0 s; Surfe 4.4 s, Crustdata 0.9 s), waterfall Wiza > Surfe >
+  Crustdata 96.7%; LinkedIn URL to personal email 20260814T102434Z-7165
+  (n 150, 52%, agreement 78).
+- The Share figures take a percentage as "hit of 100" where the old file gave
+  only the percentage (65.8, 65.3), and the counts where it gave them (73 of
+  100, 91 of 94, 73 of 98).
+
+VENDOR PAGES RE-READ ON 2026-12-01 (this replaces "prices and vendor facts
+are still those read on 2026-10-08" above). Read today: wiza.co, /pricing,
+/integrations, /mcp, mcp.wiza.co/usage.html, docs.wiza.co (llms.txt, start
+individual reveal, credit deduction, purchasing API credits, usage limits,
+find emails, find mobile), and help articles 12315280, 2978461, 13551713,
+14115896, 6676375, 6680457, 9868095. No test number changed.
+- Changed 2026-12-01: MCP "signs in with OAuth" -> OAuth 2.1, or an API key
+  as a bearer token for clients without OAuth
+  (https://mcp.wiza.co/usage.html).
+- Changed 2026-12-01: MCP "works with Claude, Claude Code, and Codex" ->
+  ChatGPT is now listed too (https://wiza.co/mcp).
+- Changed 2026-12-01: "the API and the MCP server both use API credits" ->
+  the MCP server uses "your existing plan credits or API credits"; "You
+  don't need separate API credits to use Wiza MCP" (https://wiza.co/mcp).
+  The usage guide's prerequisites still say "available API credits", so the
+  two Wiza pages do not fully agree. We followed wiza.co/mcp.
+- Changed 2026-12-01: annual plans "bulk list exports stop at 2,500 a
+  month" -> still a "hard cap of 2,500 export credits per month", but "Wiza
+  may allow export-credit overages when overages are enabled and a card is
+  on file" (https://help.wiza.co/en/articles/12315280, updated 2026-10-26).
+- Unchanged today: Free 20 valid emails + 5 phones; Starter $49 (100 +
+  100); Email $99 (500); Email + Phone $199 (500 + 500); annual $83 and
+  $166 a month (billed $990 and $1,990) with unlimited reveals and 2,500
+  exports a month; Team custom, 3+ users, billed annually, API access;
+  overage $0.15 email and $0.35 phone; no rollover. API credits $0.025,
+  minimum 2,000 ($50); profile 1, email 2, phone 5; misses free. Work
+  email 0 to 380 s, about 25 s on average. 850M+ contacts, 50,000+
+  businesses. Integrations: Salesforce, HubSpot, Pipedrive, Clay, Zapier.
+- API credit expiry still conflicts between Wiza's pages (help 13551713
+  "do not expire"; docs and help 14115896 "12 months"). Still not used.
+- API concurrency (docs usage limits): Starter API 5, Enterprise API 15+.
+  Not on the page.
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claim as evidence,
+less detail, the company's story with the founder's photo). No test number
+and no score changed.
+- Vendor claims off the page: "50,000+ businesses" (customer count) and
+  "850M+ contacts" (dataset size, was bold). Our benchmark numbers are the
+  evidence for coverage and accuracy. No outside test was added.
+- "Wiza verifies each email in real time and does not serve it from a cache"
+  was stated as fact. It is now attributed ("Wiza says") and kept only
+  because it explains the wait. The 25 s average is Wiza's own figure for a
+  limit. It is attributed everywhere now, including scores.agentAccess.why.
+- Detail taken off the page, still true on 2026-12-01:
+  - Integrations: Salesforce, HubSpot, Pipedrive, Clay, Zapier.
+  - MCP server at mcp.wiza.co, OAuth or an API key. Clients: ChatGPT, Claude,
+    Claude Code, Codex.
+  - Extra reveals on app plans: $0.15 an email, $0.35 a phone.
+  - A profile costs 1 API credit.
+  - Annual plans: Wiza may allow paid export overage beyond 2,500 a month.
+  - Pricing rows merged or dropped: "Unlimited emails" (now in the Email +
+    Phone row), "Valid and risky emails" and "Misses on the API" (now
+    "Misses"), "API access" (now in "API credits"), "For developers and
+    agents: one of the lower prices in the market" (dropped).
+  - Sources removed from the record: "Wiza integrations"
+    (wiza.co/integrations) and "Wiza MCP server"
+    (mcp.wiza.co/usage.html). Nothing on the page comes from them now.
+- Company story, looked up 2026-12-01. Wiza has no about or team page
+  (wiza.co/about is a 404). Both sources are on Wiza's own blog:
+  - "Why we created Wiza", Stephen Hakami, May 25, 2019
+    (wiza.co/blog/why-we-created-wiza/): he ran a cold email agency,
+    Kindling, for about two years. It found leads on LinkedIn by hand and
+    with third-party tools, built its own technology, then sold it as a
+    standalone product.
+  - "Podcast Recap: Wiza CEO Stephen Hakami on Growth + Learning", June 4,
+    2020 (wiza.co/blog/?p=884): "We actually just launched it in May of
+    2019"; "the company eventually pivoted over and now we're all on Wiza
+    full time".
+  - Open roles on apply.workable.com/wiza-inc on 2026-12-01: Toronto and New
+    York, both remote. Wiza's site states no headquarters. Third-party
+    profiles say Toronto.
+  - Hakami as CEO today: Wiza's 2020 post and current third-party profiles.
+    No Wiza page dated 2026 states it.
+  - Not used: "bootstrapped" and "self-funded" (podcast pages and profiles
+    only, no press), and revenue figures from podcasts.
+- Photo: the author picture shown next to "Stephen Hakami" on Wiza's own
+  blog (wiza.co/blog and wiza.co/blog/author/stephen/). The file is served
+  from Gravatar and was fetched at 600 px. Saved as
+  public/media/reviews/people/wiza-stephen-hakami.webp.
+- 2026-12-01: Prospeo taken out of the alternatives, at Florian's word
+  ("Prospeo is just a bad service"). Do not offer it as an alternative.
 */}
 
-## What is Wiza?
+<Section title="How Wiza works.">
 
-Wiza started as the tool that turns a LinkedIn Sales Navigator search into a
-spreadsheet of emails, and that is still how most of its 50,000-plus business
-customers use it. Export a search, a lead list, or a Recruiter project, or
-open a profile with the Chrome extension, and Wiza adds work emails, personal
-emails, and up to three mobile numbers per person.
+<Passage
+  title="What is Wiza?"
+  figure="OneSource"
+  shows="A square holds a dot for every person you look for. A circle grows inside it. The circle stands for Wiza's dataset. The dots inside the circle are found. The dots outside it stay missing."
+>
 
-Underneath is an API that does the same from a LinkedIn URL, a name and a
-company domain, or an email address, plus an MCP server for agents.
+Wiza turns a LinkedIn Sales Navigator search into a list of emails and phone
+numbers. That is how it started.
 
-## Strong on every input
+You export a search, a lead list, or a Recruiter project. Or you open one
+profile with the Chrome extension. Wiza adds work emails, personal emails,
+and up to three mobile numbers per person.
 
-Most contact providers are good at one input and weak at another. Wiza was
-strong on most of them in our benchmark. Given the names and company
-domains of 100 real pipe0 signups, it found a work email for 73. From 120
-LinkedIn profiles it found 66% of work emails, and from 150 profiles it found
-65% of mobile numbers. On personal email, it tied for first at 52%.
+Wiza is **a single provider**: one company with one dataset.
 
-That consistency is why it runs first in pipe0's default mobile and work
-email waterfalls. When Wiza and Fiber both found a mobile number for the
-same person, they matched 91 times out of 94.
+</Passage>
 
-## Speed: fast phones, slow emails
+<Passage
+  title="Who is behind Wiza?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Photos: Wiza", people: [{ name: "Stephen Hakami", role: "Founder, CEO", photo: "/media/reviews/people/wiza-stephen-hakami.webp" }] }}
+  dated="Looked up on December 1, 2026."
+  shows="A photograph of Wiza's founder, Stephen Hakami."
+>
 
-Wiza verifies emails in real time instead of serving them from a cache, and
-that costs time. Its own docs put an average work email reveal at about 25
-seconds, sometimes several minutes. Phone numbers are a different story: in
-our test they came back in a median of 3 seconds, faster than Surfe at 4.4
-seconds.
+Stephen Hakami started Wiza in 2019. At the time he ran a cold email agency.
+The agency found its leads on LinkedIn and needed their email addresses, so
+it built its own tool.
 
-The API is asynchronous for that reason. You start a reveal and either poll
-for the result or give Wiza a webhook to call.
+Other sales teams had the same problem. Hakami sold the tool as a product,
+and the agency became Wiza.
 
-## What it costs
+Hakami still runs the company as CEO. It hires in Toronto and New York.
 
-There are two ways to pay. App plans are per user: a free plan with 20
-emails and 5 phones, Starter at $49 a user per month, and Email + Phone at
-$199, or $166 billed annually for unlimited reveals with 2,500 bulk exports a
-month. Monthly credits reset on the billing date.
+</Passage>
 
-The API has its own credits at 2.5 cents each. An email costs 2 credits and a
-phone 5, so about 5 and 12.5 cents, charged only when Wiza finds something.
-For a developer or an agent, that is one of the lower prices in the market.
+<Passage
+  title="Single provider or waterfall?"
+  figure="Tradeoff"
+  seconds={6}
+  shows="Two ways to ask for a contact, drawn as a sketch. On the upper line a call goes to one provider and is back at once. Six of ten people are found. On the lower line the call moves on through three providers and takes longer. Nine of ten are found. The counts illustrate the principle. They are not a measurement."
+>
 
-## Wiza and pipe0
+A single provider answers from its own dataset in one call. A
+[waterfall](/blog/what-is-waterfall-enrichment) asks several providers in a
+row until one has an answer.
+
+One call is quicker than several. But a single provider tends to find **far
+fewer people** than a waterfall. One company also controls how accurate the
+data is and how often it is refreshed.
+
+In our benchmarks, coverage and accuracy are much higher with a waterfall.
+It is a trade-off, mainly for speed.
+
+Wiza is a broad single provider. It still found fewer people than the
+waterfalls it is part of.
+
+</Passage>
+
+<Note title="Wiza for developers and agents">
+
+Wiza's API does the same job as the app. It takes a LinkedIn URL, a name and
+a company domain, or an email address. An agent can run the same lookups
+over Wiza's MCP server.
+
+The API is asynchronous. You start a reveal. Then you poll for the result,
+or you give Wiza a webhook: a URL it calls when the reveal is done. So an
+agent waits for each email.
+
+The API uses API credits. The MCP server uses your plan credits or API
+credits.
+
+</Note>
+
+<Note title="Wiza and pipe0">
 
 We buy data from Wiza. It runs first in pipe0's default mobile and work
-email waterfalls, chosen on price and the coverage above, with Surfe and
-Crustdata behind it for the people it misses.
+email waterfalls. We chose it on price and coverage. Surfe and Crustdata run
+behind it for the people it misses. In the name and domain waterfall, Wiza
+runs second.
 
-## Who should buy Wiza
+</Note>
 
-Buy Wiza if your team prospects in Sales Navigator, or if you need one API
-that finds emails, personal emails, and phones from whatever input you have.
+</Section>
 
-Look elsewhere if you need an email back in under a second, or if a large
-team needs data but only a few people would use a seat.
+<Section title="Data quality.">
+
+<Passage
+  title="Coverage"
+  figure="Share"
+  data={{ parts: [{ label: "Work emails found", hit: 65.8, of: 100 }, { label: "Mobile numbers found", hit: 65.3, of: 100 }] }}
+  dated="Tested in August 2026."
+  shows="Two blocks of a hundred cells, one cell for each percent. In the first, 66 cells are filled: Wiza found a work email for 65.8% of 120 LinkedIn profiles. In the second, 65 cells are filled: it found a mobile number for 65.3% of 150 profiles."
+>
+
+Coverage means how often a tool finds an answer. We gave Wiza 120 LinkedIn
+profiles. It found a work email for **65.8% of them**. From 150 profiles it
+found a mobile number for **65.3% of them**.
+
+pipe0's default waterfalls ask Wiza first and other providers after it. On
+the same profiles they found a work email for 84.2% and a mobile number for
+96.7%.
+
+Wiza also found a personal email for 52% of 150 profiles. It tied with
+Forager for the most found.
+
+</Passage>
+
+<Passage
+  title="From a name and a domain"
+  figure="Share"
+  data={{ parts: [{ label: "Work emails found", hit: 73, of: 100 }] }}
+  dated="Tested in September 2026."
+  shows="A block of a hundred cells, one for each person we looked up. 73 are filled: from a name and a company domain, Wiza found a work email for 73 of 100 people."
+>
+
+Most contact providers are good at one input and weak at another. Wiza was
+strong on most of them.
+
+We gave it the names and company domains of 100 real pipe0 signups. It found
+a work email for **73 of 100**.
+
+pipe0's waterfall for this lookup found 84% of the same signups. It asks
+LeadMagic, Wiza, Prospeo, Amplemarket, and Hunter in that order.
+
+</Passage>
+
+<Passage
+  title="Accuracy"
+  figure="Share"
+  data={{ parts: [{ label: "Same as Fiber AI", hit: 91, of: 94 }, { label: "Same as Surfe", hit: 73, of: 98 }] }}
+  dated="Tested in August 2026."
+  shows="Two blocks of a hundred cells. The first is filled to the share of people for whom Wiza and Fiber AI returned the same mobile number: 91 of 94. The second shows the same for Wiza and Surfe: 73 of 98."
+>
+
+Accuracy means how many of the answers are right. One sign is agreement: two
+providers return the same answer for the same person.
+
+Wiza and Fiber AI both found a mobile number for 94 people. They returned
+the same number for **91 of 94**. Wiza and Surfe, a premium provider,
+matched on 73 of 98.
+
+Across all providers, Wiza's mobile numbers matched 70% of the time. Its
+personal emails matched 78%. Its work emails from a name and a domain
+matched 89%.
+
+**Wiza's data accuracy is below average.**
+
+</Passage>
+
+<Passage
+  title="Speed"
+  figure="Bars"
+  data={{ unit: " s", rows: [{ label: "Wiza", value: 3.0, tone: "tool" }, { label: "Surfe", value: 4.4 }, { label: "Crustdata", value: 0.9 }] }}
+  dated="Tested in August 2026."
+  shows="Three bars on one scale: the median time to return a mobile number. Wiza took 3 seconds, Surfe 4.4 seconds, and Crustdata 0.9 seconds."
+>
+
+Wiza returned a mobile number in a median of **3 seconds**. On the same
+lookups Surfe took 4.4 seconds and Crustdata 0.9. Wiza was faster than the
+two phone providers with the highest coverage.
+
+Emails are slower. Wiza checks each email at the moment you ask and does not
+serve stored results. A work email reveal averages **about 25 seconds** and
+can take several minutes.
+
+</Passage>
+
+<Note title="What we tested">
+
+We ran Wiza in pipe0's provider benchmark in August and September 2026.
+Every provider gets the same records.
+
+The LinkedIn tests used 120 to 150 profiles. The profile set passed one
+vendor's resolvability filter, so absolute rates run higher than on a
+typical list. Comparisons between providers stay fair.
+
+The name and domain test used 100 real pipe0 signup emails. No vendor was
+involved in choosing them. We took each name and domain from the signup
+email itself. So that test measures finding a person's address format, not
+finding the company.
+
+A waterfall result is pipe0's default provider order for that test. It
+combines what those providers found on the same records. The work email
+waterfall asks Wiza, Amplemarket, Crustdata, and Surfe. The mobile waterfall
+asks Wiza, Surfe, and Crustdata.
+
+Agreement is the share of results that match what other providers returned
+for the same person. It is a proxy for accuracy, not ground truth.
+
+</Note>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free | $0. 20 valid emails and 5 phone numbers. |
+| Starter | $49 per user a month. 100 emails and 100 phones a month. |
+| Email + Phone | $199 per user a month, or $166 a month billed annually. 500 emails and 500 phones a month. The annual plan has unlimited reveals, but bulk list exports are capped at 2,500 a month. |
+| Team | Custom price. 3 or more users, billed annually, with API access. |
+| API credits | $0.025 a credit, from $50, bought separately from the app plans. An email costs 2 credits and a phone 5. That is about 5 cents an email and 12.5 cents a phone. |
+| Misses | Free on the API. Credits are charged only when data is found. On app plans, only valid emails are charged. |
+| Unused credits | Monthly plan credits reset on the billing date. They do not roll over. |
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0](/enrichment-api) | You want Wiza as the first step of a waterfall, with Surfe and Crustdata behind it, billed per result with no per-user plans. |
+| [Surfe](/reviews/surfe) | You need the highest mobile coverage and work from LinkedIn into a CRM. |
+| [FullEnrich](/reviews/fullenrich) | You want a hands-off waterfall for emails and phones from a CSV. |
+
+</Section>

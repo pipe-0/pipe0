@@ -26,6 +26,7 @@ import { Band, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
+import { Term, termUrl } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
@@ -141,6 +142,10 @@ const faqs: Faq[] = [
   {
     q: "What is waterfall enrichment?",
     a: "A waterfall asks several data providers for the same thing, one after the other, and stops at the first answer. It raises coverage. Which provider comes first decides how accurate the result is.",
+    link: {
+      href: termUrl("waterfall"),
+      label: "Waterfall enrichment, explained",
+    },
   },
 ];
 
@@ -212,8 +217,9 @@ function FullEnrichPage() {
               result does not say which provider found it.
             </Said>
             <Said by="pipe0">
-              You choose the providers and their order for every waterfall.
-              Chain a validation step behind it, and choose who validates.
+              You choose the providers and their order for every{" "}
+              <Term is="waterfall">waterfall</Term>. Chain a validation step
+              behind it, and choose who validates.
             </Said>
           </Limitation>
 

@@ -152,8 +152,8 @@ export const INDIGO = "var(--primary)";
 export const LINE = 0.065;
 
 const ruled = new Map<string, { minor: string; major: string }>();
-function rules(width: number, height: number, from: number) {
-  const key = `${width} ${height} ${from}`;
+function rules(width: number, height: number, from: number, phase: number) {
+  const key = `${width} ${height} ${from} ${phase}`;
   let found = ruled.get(key);
   if (!found) {
     const draw = (every: (i: number) => boolean) => {
@@ -164,8 +164,8 @@ function rules(width: number, height: number, from: number) {
       return d;
     };
     found = {
-      minor: draw((i) => i % MAJOR !== 0),
-      major: draw((i) => i % MAJOR === 0),
+      minor: draw((i) => i % MAJOR !== phase),
+      major: draw((i) => i % MAJOR === phase),
     };
     ruled.set(key, found);
   }
@@ -174,17 +174,19 @@ function rules(width: number, height: number, from: number) {
 
 /** The paper's grid for an SVG whose units are cells. `open` leaves out
  *  the line on the left edge, for paper that joins something with a line
- *  of its own there. */
+ *  of its own there. `phase` is the cell the stronger lines start on. */
 export function Grid({
   width,
   height,
   open,
+  phase = 0,
 }: {
   width: number;
   height: number;
   open?: boolean;
+  phase?: number;
 }) {
-  const { minor, major } = rules(width, height, open ? 1 : 0);
+  const { minor, major } = rules(width, height, open ? 1 : 0, phase);
   return (
     <g shapeRendering="crispEdges" strokeWidth={0.0425}>
       <path d={minor} stroke="hsl(228 26% 93.5%)" />

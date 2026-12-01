@@ -20,7 +20,14 @@ export function CodeSample({ code }: { code: string }) {
     return [
       plain,
       <span key={match.index} className={COLOR[kind as keyof typeof COLOR]}>
-        {match[0]}
+        {/* A long ID ("person:workemail:waterfall@1") may break after a
+            colon on a narrow screen. Nothing is added to what is copied. */}
+        {kind === "string"
+          ? match[0].split(/(?<=:)/).flatMap((part, i) => [
+              i > 0 && <wbr key={i} />,
+              part,
+            ])
+          : match[0]}
       </span>,
     ];
   });

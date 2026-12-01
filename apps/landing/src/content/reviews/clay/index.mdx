@@ -1,196 +1,127 @@
 ---
 title: "Clay review (2026): is it worth the price?"
-description: "Clay is the most complete enrichment table on the market, with
-  150+ providers and a huge template community. It is the weaker choice if
-  agents or code should build the workflow, if your tables pass 50,000 rows,
-  or if you need a bill you can forecast. Pick it if your team lives in a
-  table and will spend weeks learning it."
+description: "Clay is a table that enriches a list one column at a time. It
+  has 150+ data providers and the largest template community. A table stops
+  at 50,000 rows. Billing runs on two meters, data credits and actions."
 tool:
   name: Clay
   url: https://www.clay.com
   logo: /media/reviews/logos/clay.png
   category: Enrichment platform
 verdict: "The most complete enrichment table on the market, with 150+
-  providers and a huge template community, held back by a two-meter credit
-  model and a learning curve measured in weeks."
+  providers and a huge template community, held back by two billing meters
+  and a learning curve of weeks."
+relationship: competitor
+compare: /compare/pipe0-vs-clay
+sourcesChecked: 2026-12-01
+sources:
+  - title: Clay pricing
+    url: https://www.clay.com/pricing
+  - title: Clay pricing calculator
+    url: https://www.clay.com/pricing-calculator
+  - title: "Clay docs: actions and data credits"
+    url: https://university.clay.com/docs/actions-data-credits
+  - title: "Clay docs: credit refunds"
+    url: https://university.clay.com/docs/credit-refunds
+  - title: "Clay docs: work email waterfall"
+    url: https://university.clay.com/docs/work-email-waterfall
+  - title: "Clay docs: sources and row limits"
+    url: https://university.clay.com/docs/sources
+  - title: Clay API and CLI guide
+    url: https://university.clay.com/docs/clay-api-cli
+  - title: Clay developer docs
+    url: https://developers.clay.com
+  - title: Clay Tables API
+    url: https://developers.clay.com/tables.md
+  - title: Clay Routines API
+    url: https://developers.clay.com/routines/api.md
+  - title: Clay MCP
+    url: https://www.clay.com/mcp
+  - title: Clay agent plugin announcement
+    url: https://www.clay.com/blog/build-on-clay-with-agent-plugin
+  - title: About Clay
+    url: https://www.clay.com/about
+  - title: Clay press page
+    url: https://www.clay.com/press
+  - title: "BetaKit: Clay lands $115 million Series D (September 2026)"
+    url: https://betakit.com/clay-lands-115-million-usd-series-d-at-7-billion-valuation/
+  - title: "Forbes: Clay's founding and change of direction (January 2025)"
+    url: https://www.forbes.com.au/?p=124310
+  - title: Sculpt, Clay's conference
+    url: https://sculpt.clay.com/
+  - title: "Clay events: GTM in GMT"
+    url: https://events.clay.com/event/gtm-in-gmt
 scores:
   easeOfUse:
     score: 3
-    why: "Templates help, but most teams need a specialist or an agency to
-      build and debug tables that run in production."
+    why: "Templates help. Most teams still need a specialist or an agency to
+      build tables for production."
   dataQuality:
     score: 4.5
-    why: "Waterfalls across 150+ providers give it coverage no single
-      database matches. Quality depends on the order you build."
+    why: "Waterfalls across 150+ providers reach further than any single
+      database. Quality depends on the order you build."
   pricingValue:
     score: 2.5
-    why: "Two meters that expire and top up on different rules, a 30% top-up
-      premium, and BYOK lookups still billed in actions. Hard to plan and
-      expensive at volume."
+    why: "Two meters with different rules, a 30% top-up premium, and an
+      action charged on your own keys."
   agentAccess:
     score: 2.5
-    why: "Agents can run functions a person built, 100 items at a time. They
-      can't build or edit tables, and reading tables over the API is
-      Enterprise-only."
+    why: "Agents run functions built in Clay, 100 items a call. Over the API,
+      tables can only be read."
 bestFor:
-  - "GTM engineers and RevOps teams who live in a table"
-  - "Agencies that reuse templates across clients"
-  - "Teams that want 150+ data providers under one bill"
+  - "Your GTM engineers or RevOps team live in a table"
+  - "You run an agency and reuse templates across clients"
+  - "You want 150+ data providers under one bill"
 skipIf:
   - "You need tables larger than 50,000 rows"
-  - "You want agents or code to build the workflow, not just run it"
+  - "You want agents or code to build and edit the table, not only run it"
   - "You need a bill you can forecast to the dollar"
-pros:
-  - title: "The largest provider marketplace"
-    body: "Clay lists 150+ data providers on one subscription, plus Claygent
-      for web research. If a data source exists, it is probably a column in
-      Clay already."
-  - title: "Templates and a real community"
-    body: "Clay has the largest template library and the most active
-      community in the category. Agencies and freelancers sell Clay builds,
-      so help is easy to hire."
-  - title: "Unlimited seats on every plan"
-    body: "Seats are free on every plan, including Free. You pay for usage,
-      not for headcount, which suits teams where many people look and few
-      people build."
-  - title: "You don't pay for misses"
-    body: "If an enrichment returns nothing, Clay charges neither data
-      credits nor actions. BYOK lookups cost one action and no data credits."
-cons:
-  - title: "Two meters that move separately"
-    body: "Data credits pay for data and actions pay for every step that
-      runs. They are priced, topped up, and rolled over differently, so you
-      can run out of one while the other sits unused."
-  - title: "A learning curve measured in weeks"
-    body: "Clay is closer to a low-code platform than a sales tool. Waterfall
-      order, run conditions, and formulas all need someone who has done it
-      before, and there is no sandbox for practice runs."
-  - title: "50,000 rows per table"
-    body: "Every plan stops at 50,000 rows per table (200 on Free). Larger
-      lists get split across tables, or moved to Enterprise workarounds like
-      passthrough tables."
-  - title: "The API runs what the UI built"
-    body: "The public API runs functions and workflows that already exist,
-      1 to 100 items per call. Reading tables over the API is Enterprise-only
-      and read-only."
 pricing:
-  asOf: 2026-10-06
+  asOf: 2026-12-01
   source: https://www.clay.com/pricing
   startingAt: 167
   startingAtNote: "for Launch, billed annually ($185 billed monthly)"
   freePlan: true
-  plans:
-    - name: Free
-      price: "$0"
-      includes: "100 data credits and 500 actions a month. 200 rows per table,
-        no phone enrichment, no CRM integrations."
-    - name: Launch
-      price: "$167/mo annual, $185/mo monthly"
-      includes: "2,500 data credits and 15,000 actions a month. Up to 50,000
-        rows per table, unlimited seats."
-    - name: Growth
-      price: "$446/mo annual, $495/mo monthly"
-      includes: "6,000 data credits and 40,000 actions a month, unlimited
-        seats."
-    - name: Enterprise
-      price: "Custom, annual"
-      includes: "100,000+ data credits and 200,000+ actions. Tables API,
-        passthrough tables, and bulk enrichment."
-  notes:
-    - "Clay's own calculator assumes 1 data credit and 3 actions per work
-      email, and 5 data credits and 3 actions per phone number. On Launch,
-      billed annually, that is about 6 cents per email and 24 cents per phone,
-      before retries and validation failures."
-    - "Actions don't roll over. Monthly data credits roll over up to twice
-      the monthly amount; anything above that is dropped at renewal."
-    - "Top-ups are data credits only, at a 30% premium over plan rates.
-      Running out of actions means moving up a plan."
-    - "A waterfall provider that returns an email which later fails
-      validation is still charged."
-facts:
-  - label: Founded
-    value: "2017, New York"
-    source: https://www.clay.com/about
-  - label: Funding
-    value: "$115M Series D at $7.1B, September 2026"
-    source: https://www.clay.com/blog/series-d
-  - label: Customers
-    value: "17,000+"
-    source: https://www.clay.com/blog/series-d
-  - label: Data providers
-    value: "150+"
-    source: https://www.clay.com/pricing
-  - label: Rows per table
-    value: "50,000 on paid plans, 200 on Free"
-    source: https://university.clay.com/docs/sources
-  - label: Seats
-    value: "Unlimited on every plan"
-    source: https://www.clay.com/pricing
-  - label: API and CLI
-    value: "Public since July 2026, all plans"
-    source: https://www.clay.com/blog/build-on-clay-with-agent-plugin
-  - label: MCP clients
-    value: "Claude, ChatGPT, Copilot, Gemini, Grok, and Cursor"
-    source: https://www.clay.com/mcp
-  - label: Tables API
-    value: "Read-only, Enterprise plans only"
-    source: https://developers.clay.com/tables.md
-alternatives:
-  - name: pipe0
-    href: /compare/pipe0-vs-clay
-    why: "You want Clay-style tables up to 2M rows, plus stateless API and
-      MCP access where an agent can build the workflow, not just run it."
-  - name: Apollo
-    href: /reviews/apollo
-    why: "You want one simple per-seat tool with its own database,
-      sequences, and a dialer, and your market is mostly US tech."
-  - name: FullEnrich
-    href: /compare/pipe0-vs-fullenrich
-    why: "You only need emails and phone numbers from a waterfall, at a flat
-      price per result, without building tables."
-  - name: ZoomInfo
-    href: /compare/pipe0-vs-zoominfo
-    why: "You are an enterprise buying a US data contract with intent data,
-      and budget matters less than procurement."
-compare: /compare/pipe0-vs-clay
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-06
+updated: 2026-12-01
 faq:
   - q: "Is Clay worth it?"
-    a: "For a GTM engineer or agency that builds tables every day, yes: no
+    a: "For a GTM engineer or an agency that builds tables every day, yes. No
       other tool has as many data providers or templates. For a small sales
       team that wants contact data without learning a platform, the cost and
       the weeks of setup are hard to justify."
   - q: "How much does Clay cost?"
-    a: "Clay has a free plan. Launch costs $167 a month billed annually or
-      $185 billed monthly, Growth costs $446 or $495, and Enterprise is
-      custom. Every plan has unlimited seats. Prices as of October 2026."
+    a: "Clay has a free plan. Launch costs $167 a month billed annually, or
+      $185 billed monthly. Growth costs $446 or $495. Enterprise has a custom
+      price. Every plan has unlimited seats."
   - q: "How much does Clay charge per email?"
-    a: "Clay doesn't publish a rate card. Its pricing calculator assumes 1
-      data credit and 3 actions per work email, which is about 6 cents on the
-      Launch plan billed annually. A phone number is assumed at 5 data
-      credits and 3 actions, about 24 cents. Real costs depend on the
-      providers in your waterfall."
+    a: "Clay publishes no rate card. Its pricing calculator assumes 1 data
+      credit and 3 actions per work email. That is about 6 cents on the Launch
+      plan billed annually. A phone number is assumed at 5 data credits and 3
+      actions, about 24 cents. Real costs depend on the providers in your
+      waterfall."
   - q: "Does Clay have an API?"
-    a: "Yes. Since July 9, 2026, Clay has a public API, a CLI, and an MCP
-      server on all plans. The API runs functions and workflows that were
-      built in Clay, 1 to 100 items per call. Reading tables through the API
-      is limited to Enterprise plans and is read-only."
-  - q: "How many rows can a Clay table hold?"
-    a: "50,000 rows per table on paid plans and 200 rows on the free plan.
-      Enterprise customers work around the limit with passthrough tables and
-      bulk enrichment."
+    a: "Yes. Since July 2026, Clay has a public API, a CLI, and an MCP server
+      on all plans. The API runs functions that were built in Clay, up to 100
+      items a call. Tables are read-only over the API."
   - q: "Clay or Apollo: which should I choose?"
     a: "Choose Apollo if you want one tool for finding contacts and sending
       sequences, and your market is mostly US tech. Choose Clay if you need
       coverage from many providers and custom enrichment logic, and someone
       on the team will own the build."
   - q: "Does Clay charge for failed lookups?"
-    a: "No. An enrichment that returns no result costs no data credits and
-      no actions. The exception is a waterfall provider that returns an email
-      that later fails validation; that provider is still charged."
+    a: "No. An enrichment that returns no result costs no data credits and no
+      actions. There is one exception. A waterfall provider that returns an
+      email is charged, even if that email then fails validation."
+  - q: "Clay or pipe0: what is the difference?"
+    a: "Both enrich lists of people and companies in a table, with waterfalls
+      and CRM write-back. A Clay table holds 50,000 rows and a pipe0 sheet 2
+      million. pipe0's engine is also a stateless API and an MCP server, so
+      an agent can build the workflow or get one answer without a table. Clay
+      has functions, a sequencer, and audiences that pipe0 does not have."
 ---
 
 {/*
@@ -232,99 +163,322 @@ FACT BASE (checked 2026-10-06 on primary sources unless marked):
 - Providers: 150+ (pricing FAQ, docs) vs 200+ (site nav).
 - "March 2026 repricing" date comes from our earlier posts (0035, 0040,
   0044 fact base, Clay's public pricing memo); not re-checked this pass.
+
+REVISION OF 2026-12-01:
+- Moved to the single-file format: the frontmatter is the record, the body
+  is the page (sections, passages, notes, two-column tables). facts, pros,
+  cons, plans, pricing notes and alternatives now stand in the body.
+- Sources re-read on 2026-12-01; plan prices, meters, rollover, top-ups,
+  the calculator assumptions and the 50,000-row limit are unchanged.
+- Corrected against Clay's own pages: Clay has a sandbox mode (max 50 rows,
+  university.clay.com/docs/sandbox-mode), so "no sandbox for practice runs"
+  was dropped. Formulas and filters cost no actions (actions-data-credits),
+  so they left the list of steps that burn actions. clay.com/mcp no longer
+  names Gemini or Grok; it names Claude, ChatGPT, Codex, Copilot and Cursor.
+  Tables over the API: the API and CLI guide says basic row reads work on
+  any plan and structured queries need an Enterprise feature; tables.md says
+  "Tables are available on Enterprise plans". The page says read-only, with
+  structured queries on Enterprise. Enterprise allowances: the docs say
+  100,000+ actions, the old pricing page said 200K+; only the credits figure
+  is on the page.
+- From the comparison page (vendor pages read November 2026): the default
+  email and mobile waterfalls each chain 14 providers; standard search is
+  free and runs on one dataset; functions, sequencer and audiences.
+- New from Clay's docs: a fully enriched record "typically costs 6-20 Data
+  Credits"; an import stops at the row limit without an error message.
+- Workflows are "Alpha" on developers.clay.com and "Beta" in the API and
+  CLI guide; the page says "an early release".
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claim as evidence,
+less detail, the company's story with the founders' photos):
+- Off the page as Clay's own claim: "more than 17,000 customers" (Series D
+  post; the press page says "500K+"). "150+ providers" stays as a product
+  fact: the marketplace is what Clay is.
+- No accuracy section. Clay is a table, and its data quality depends on the
+  providers a user picks. The dataQuality score and its reason are unchanged.
+  One outside test exists and is not on the page: EmailWarmup (sells email
+  warmup and validation), May 20, 2026, 500 records, gave a Clay waterfall
+  95.7% "tested accuracy".
+- Company story, read 2026-12-01:
+  - BetaKit, September 9, 2026: "launched in 2017 by McGill University
+    graduates and repeat entrepreneurs Amin and Nicolae Rusan"; Rusan "has
+    since left Clay"; Amin "co-founder and CEO"; "New York City-based";
+    Series D of $115M at $7.1B led by Wellington; Series C of $100M at $3.1B
+    in August 2025.
+  - Forbes, January 23, 2025 (Alex Konrad): "By 2017, they were working on
+    what would become Clay"; first "a tool focused on helping developers do
+    more with APIs", then "no-code internal software"; "In came Varun
+    Anand ... as a new cofounder"; "In the wake of the refocus, Rusan and
+    others left"; narrowed "from a do-anything, horizontal solution to one
+    pointed only at growth".
+  - clay.com/about: "Clay began in Brooklyn in 2017"; "We built a
+    spreadsheet that let anyone connect information and automate work
+    without writing code."
+  - Conflict: clay.com/press says "Year founded, by Kareem Amin and Varun
+    Anand in Brooklyn." The press names Amin and Rusan as the 2017 founders
+    and Anand as a later co-founder. The page follows the press. The year
+    Anand joined (2021 in secondary sources) is not on the page.
+- Photos: Kareem Amin from sculpt.clay.com, the speaker card "Kareem Amin,
+  Co-founder & CEO @ Clay" (1080 px). Varun Anand from
+  events.clay.com/event/gtm-in-gmt, the speaker card "Varun Anand, COO,
+  Clay" (1613 px). Saved as public/media/reviews/people/clay-kareem-amin.webp
+  and clay-varun-anand.webp. Not used: the press kit "Clay founders photos"
+  (assets.clayrun.dev), five photos of two people together with no caption
+  that says who is who. No first-party photo of Nicolae Rusan.
+- Taken off the page as detail, still true on 2026-12-01:
+  - The default email and mobile waterfalls each chain 14 providers.
+  - Product list from the old company note: signals, CRM enrichment, a
+    workflow builder.
+  - An import stops at the row limit without an error message.
+  - Enterprise ways around the row limit: passthrough tables, which delete
+    rows automatically, and bulk enrichment.
+  - Sandbox mode tests a change on up to 50 rows.
+  - The API and CLI opened on July 9, 2026. A plugin bundles them with an
+    MCP server for Claude, ChatGPT, Codex, Copilot and Cursor.
+  - API calls take 1 to 100 items and are polled for results.
+  - A people search over MCP returns up to 1,000 results.
+  - Structured table queries over the API need an Enterprise plan.
+  - The free plan has no phone enrichment and no CRM integrations.
+  - Data credits above twice the monthly amount are dropped at renewal.
+  - Enterprise also lists structured table queries, passthrough tables and
+    bulk enrichment in its pricing row.
+  - Seats are unlimited on every plan (still said under "What Clay is best
+    at"; the pricing row is gone).
+  - The FAQ entry on the row limit (50,000 paid, 200 free) is gone; the
+    limit stays in its own passage.
 */}
 
-## What is Clay?
+<Section title="How Clay works.">
 
-Clay is a spreadsheet where every column can call a data provider, an AI
-model, or another tool. You load a list of companies or people, add columns
-that find work emails, phone numbers, tech stack, or hiring signals, and push
-the results into a CRM or a sequencer. It has been doing this since 2017 and,
-more than anyone, made the enrichment table the default way GTM teams build
-lists.
+<Passage
+  title="What is Clay?"
+  figure="Columns"
+  seconds={5}
+  shows="A table that is filled one column at a time. A step is added and runs down the rows. Then the next step follows, until four columns are filled."
+>
 
-The company raised $115 million at a $7.1 billion valuation in September
-2026 and says it has more than 17,000 customers. That size shows in the
-product: Claygent for web research, signals,
-CRM enrichment, a workflow builder, and since July 2026 an API, a CLI, and an
-MCP server.
+Clay is a [table tool](/blog/what-is-clay): a spreadsheet where every column
+can call a data provider, an AI model, or another tool.
 
-## How Clay works
+You load a list of companies or people. You add columns that find work
+emails, phone numbers, tech stack, or hiring signals. Then you push the
+results into a CRM or a sequencer.
 
-A Clay table is a program you can see. Each column is a step, each row runs
-through the steps, and each cell shows what came back. A typical build looks
-like this: import accounts from HubSpot, find three people per account by
-title, run a work-email waterfall that tries several providers in order, ask
-Claygent to summarize each company's last press release, and send the rows
-that pass a filter to a sequencer.
+**A Clay table is a program you can see.** Each column is a step. Each row
+runs through the steps. Each cell shows what came back.
 
-The waterfall is where Clay earns its reputation. You choose which providers
-to try and in what order, and Clay stops at the first one that answers. With
-150+ providers in the marketplace, few lookups have nowhere left to go.
+</Passage>
 
-That flexibility comes with a cost in time. Waterfall order, run conditions,
-formulas, and column dependencies are all yours to get right. Teams that do
-well with Clay usually have one person who owns it, or they hire one of the
-many agencies that build Clay tables for a living.
+<Passage
+  title="Who is behind Clay?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Photos: Clay", people: [{ name: "Kareem Amin", role: "Co-founder, CEO", photo: "/media/reviews/people/clay-kareem-amin.webp" }, { name: "Varun Anand", role: "Co-founder, COO", photo: "/media/reviews/people/clay-varun-anand.webp" }] }}
+  dated="Looked up on December 1, 2026."
+  shows="Photographs of Kareem Amin and Varun Anand, two of Clay's co-founders."
+>
 
-## What Clay costs in practice
+Kareem Amin and Nicolae Rusan started Clay in Brooklyn in 2017. It was a
+spreadsheet for automating almost any kind of work.
 
-Clay bills in two currencies. Data credits pay for data from Clay-managed
-providers. Actions pay for every step that runs: each enrichment, each AI
-prompt, each HTTP call. Since the March 2026 repricing, each plan's price
-is the sum of the two, and the pricing page shows both parts.
+Then Clay narrowed to one job: helping companies find customers. Varun Anand
+joined as a co-founder, and Rusan left. More than anyone, Clay made the
+enrichment table the default way GTM teams build lists.
 
-The meters behave differently, and that is the part to model before you buy.
-Actions expire at the end of each month. Monthly data credits roll over, but
-only up to twice the monthly amount. You can buy more data credits at a 30%
-premium, but you can't buy more actions; you move up a plan. A team that
-runs many cheap steps (formulas, AI prompts, HTTP calls) can burn through
-actions while credits pile up, and the reverse happens to teams that mostly
-buy data.
+Clay is based in New York, and Amin is its CEO. In September 2026 investors
+valued it at **$7.1 billion**.
 
-Two policies work in your favor. A lookup that finds nothing costs nothing,
-and bringing your own provider API key costs one action and no data credits.
-Clay's own calculator puts a work email at about 6 cents on the Launch plan
-billed annually, and a phone number at about 24 cents. Treat those as the
-floor: they assume the first provider answers.
+</Passage>
 
-## Agents, the API, and the CLI
+<Passage
+  title="How does a Clay waterfall work?"
+  figure="Tradeoff"
+  seconds={6}
+  shows="The principle of a waterfall, not a measurement of Clay. Above, one provider answers at once and finds six of ten people. Below, three providers are asked one after another. The call takes longer, and nine of ten people are found."
+>
 
-Clay released a public API and CLI on July 9, 2026, on every plan, with a
-plugin that bundles them with an MCP server for Claude, ChatGPT, Cursor,
-and others. It is a real step forward from webhooks.
+A typical table imports accounts from HubSpot and finds three people per
+account by title. Then it runs a
+[waterfall](/blog/what-is-waterfall-enrichment) for work emails. A waterfall
+asks several providers in a row and stops at the first one that answers.
 
-The model behind it is that a person builds and an agent runs. The API runs
-functions and workflows that already exist in Clay, 1 to 100 items per call,
-and you poll until the results are ready. Reading tables over the API is
-limited to Enterprise and is read-only. Workflows, still in alpha, can now be
-edited from the CLI, which points to where Clay is heading. For now, an agent
-working with Clay is mostly a remote control for a table someone built by
-hand.
+The waterfall is where Clay earns its reputation. Clay has **150+ data
+providers** on one subscription. You choose which ones to try and in what
+order. Few lookups have nowhere left to go.
 
-## Clay vs pipe0
+After the waterfall, Claygent summarizes each company's last press release.
+Claygent is Clay's web research agent. A filter then sends the rows that pass
+to a sequencer.
 
-pipe0 has the same kind of table, with columns that run enrichments and
-waterfalls, but sheets hold up to 2 million rows instead of 50,000. Every
-sheet capability is also a REST API and an MCP server, so an agent can build
-the workflow, not only run it, and can do one-off lookups without creating a
-table at all. Waterfalls bill only the provider that answered, and we measure
-pipe0 as 6 to 12 times more cost efficient than Clay-style tools. Test that on
-your own list; the [full comparison](/compare/pipe0-vs-clay) has the details.
+</Passage>
 
-Clay is ahead on the things that take years: the template library, the
-community, the agency ecosystem, and the number of providers in its
-marketplace. If your team already has a Clay expert and your lists fit in
-50,000 rows, those are good reasons to stay.
+<Note title="What Clay is best at">
 
-## Who should buy Clay
+Clay has the largest template library and the most active community in its
+category. Agencies and freelancers sell Clay builds, so help is easy to hire.
 
-Buy Clay if one person on your team will own it, your lists are tens of
-thousands of rows rather than millions, and you value coverage across many
-providers over a predictable bill. Agencies get the most from it, because
-templates and the community carry across clients.
+Seats are unlimited on every plan, the free one included. You pay for usage,
+not for headcount. That suits teams where many people look and few build.
 
-Look elsewhere if you want agents or code to build the workflow, if your
-lists outgrow 50,000 rows, or if the finance team needs a number they can
-forecast. For contact data only, a dedicated waterfall or a database like
-[Apollo](/reviews/apollo) will be simpler.
+Functions package enrichment steps into one reusable column. Clay also has a
+sequencer for cold email, and audiences that sync to ads.
+
+</Note>
+
+</Section>
+
+<Section title="Limits.">
+
+<Passage
+  title="How big can a table get?"
+  figure="Bars"
+  seconds={5}
+  data={{ unit: "", rows: [{ label: "Rows in a Clay table", value: 50000, tone: "tool" }, { label: "Rows in a pipe0 sheet", value: 2000000, tone: "pipe0" }] }}
+  shows="Two bars on one scale: the rows one table can hold. A Clay table holds 50,000 rows. A pipe0 sheet holds 2,000,000 rows."
+>
+
+**A Clay table stops at 50,000 rows** on every paid plan. The free plan stops
+at 200.
+
+Larger lists are split across tables. Enterprise plans add ways around the
+limit.
+
+</Passage>
+
+<Passage
+  title="Where does a list come from?"
+  figure="OneSource"
+  seconds={5}
+  shows="A square stands for everyone a search is looking for, with a dot for each person. One circle, the single dataset behind Clay's standard search, covers part of the square. The people inside the circle are found. The people outside it stay missing."
+>
+
+**Clay's standard search is free.** You pay nothing to find people and
+companies.
+
+Every list from that search comes from one dataset, powered by one provider.
+Whoever that provider misses stays missing.
+
+The 150+ providers come in afterwards, when you enrich the rows you found.
+
+</Passage>
+
+<Note title="A learning curve of weeks">
+
+Clay is closer to a low-code platform than a sales tool. Waterfall order, run
+conditions, formulas, and column dependencies are yours to get right.
+
+Teams that do well with Clay usually have one person who owns it. Others hire
+one of the many agencies that build Clay tables for a living.
+
+</Note>
+
+</Section>
+
+<Section title="API and agents.">
+
+<Passage
+  title="What can an agent do with Clay?"
+  figure="Query"
+  seconds={5}
+  shows="A block of records stands for a Clay table. A question with two conditions marks a band of rows and a band of columns, and the records in both bands are the answer. Over the API an agent can read a table this way. It cannot write to one."
+>
+
+Clay opened a public API, a CLI, and an MCP server in July 2026, on every
+plan. It is a real step forward from webhooks.
+
+The model is that **a person builds and an agent runs**. The API runs
+functions that already exist in Clay, up to 100 items a call.
+
+**Tables are read-only over the API.** An agent cannot create a table, add a
+field, or write a record. Workflows are an early release. An agent can build
+them from the CLI.
+
+</Passage>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free | $0. 100 data credits and 500 actions a month. 200 rows per table. |
+| Launch | $167 a month billed annually, $185 billed monthly. 2,500 data credits and 15,000 actions a month. |
+| Growth | $446 a month billed annually, $495 billed monthly. 6,000 data credits and 40,000 actions a month. |
+| Enterprise | Custom price, billed annually. 100,000+ data credits. |
+| Misses | Free. An enrichment that returns nothing costs no data credits and no actions. One exception: a waterfall provider that returns an email is charged, even if that email then fails validation. |
+| Unused credits | Actions expire at the end of each billing cycle. Data credits roll over on monthly plans, up to twice the monthly amount. On annual plans 15% roll over. |
+| Top-ups | Data credits only, at a 30% premium. When actions run out, you move up a plan. |
+
+<Passage
+  title="What does a contact really cost?"
+  figure="Bars"
+  seconds={5}
+  data={{ unit: " cents", rows: [{ label: "Work email", value: 6, tone: "tool" }, { label: "Phone number", value: 24, tone: "tool" }] }}
+  shows="Two bars on one scale: about 6 cents for a work email and about 24 cents for a phone number. These follow from the assumptions in Clay's own pricing calculator, on the Launch plan billed annually."
+>
+
+Clay publishes no rate card. Its own calculator assumes 1 data credit and 3
+actions for a work email, and 5 data credits and 3 actions for a phone
+number.
+
+On Launch billed annually, that is **about 6 cents per email** and **about 24
+cents per phone number**.
+
+Treat those as the floor. They assume the first provider answers. Retries and
+failed validations add to them. A fully enriched record typically costs 6 to
+20 data credits.
+
+</Passage>
+
+<Note title="Two meters that move separately">
+
+Clay bills in two currencies. Data credits buy data and AI from the providers
+in Clay's marketplace. Actions pay for every step that runs: each enrichment,
+each AI prompt, each HTTP call. A step on your own API key still costs one
+action. Since March 2026 a plan's price is the sum of the two, and the
+pricing page shows both parts.
+
+The meters follow different rules. Actions expire each month. Data credits
+roll over, up to a cap. You can buy more data credits. You cannot buy more
+actions.
+
+So one meter can run out while the other sits unused. A team that runs many
+cheap steps, such as HTTP calls or AI on its own keys, uses up actions while
+data credits pile up. A team that mostly buys data sees the reverse. Model
+both meters before you buy.
+
+</Note>
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0](/compare/pipe0-vs-clay) | You want Clay-style tables up to 2 million rows, plus a stateless API and an MCP server where an agent can build the workflow, not just run it. |
+| [Apollo](/reviews/apollo) | You want one simple tool priced per seat, with its own database, sequences, and a dialer, and your market is mostly US tech. |
+| [FullEnrich](/reviews/fullenrich) | You only need emails and phone numbers from a waterfall, at a flat price per result, without building tables. |
+| [ZoomInfo](/reviews/zoominfo) | You are an enterprise buying a US data contract with intent data, and budget matters less than procurement. |
+
+<Note title="Clay and pipe0">
+
+pipe0 has the same kind of table. Columns run enrichments and waterfalls. A
+pipe0 sheet holds up to 2 million rows. A Clay table holds 50,000.
+
+Every sheet capability is also a REST API and an MCP server. An agent can
+build the workflow, not only run it. It can also answer a one-off lookup
+without creating a table.
+
+Waterfalls bill only the provider that answered. Each lookup follows its own
+volume price, and AI is billed by the tokens a run uses. We measure pipe0 as
+6 to 12 times more cost efficient than Clay-style tools. Test that on your
+own list.
+
+Clay is ahead on what takes years: the template library, the community, the
+agency ecosystem, and the number of providers in its marketplace. If your
+team already has a Clay expert and your lists fit in 50,000 rows, those are
+good reasons to stay.
+
+</Note>
+
+</Section>

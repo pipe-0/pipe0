@@ -265,8 +265,12 @@ function ProductsMenu({
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const matchRoute = useMatchRoute();
-  /* The homepage's top has no rails: they start under the film. */
-  const isHome = Boolean(matchRoute({ to: "/" }));
+  /* A page that opens on a film has no rails at its top: they start under
+     the film. */
+  const opensOnFilm =
+    Boolean(matchRoute({ to: "/" })) ||
+    Boolean(matchRoute({ to: "/mcp" })) ||
+    Boolean(matchRoute({ to: "/enrichment-api" }));
   /* Two states. At the top of a page the header is part of the page: the
      logo, the sections and Log in, with nothing drawn around them but the
      page's own rails. Once the page moves, it lifts off as a small bar
@@ -289,7 +293,7 @@ export function Header() {
           ? "border-transparent bg-transparent"
           : cn(
               "bg-background",
-              isHome ? "border-transparent" : "border-[var(--rule)]",
+              opensOnFilm ? "border-transparent" : "border-[var(--rule)]",
             ),
       )}
     >
@@ -332,7 +336,7 @@ export function Header() {
                 )
               : cn(
                   "h-16 rounded-none border-transparent px-3 sm:px-5",
-                  !isHome && "sm:border-x-[var(--rule)]",
+                  !opensOnFilm && "sm:border-x-[var(--rule)]",
                 ),
           )}
         >

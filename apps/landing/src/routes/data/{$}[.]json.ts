@@ -1,5 +1,6 @@
 import { getDocsPage, getDocsTree } from "@/lib/docs.functions";
 import {
+  getCatalogCounts,
   getCatalogDocPaths,
   getProviderTiles,
 } from "@/lib/marketing.functions";
@@ -11,6 +12,7 @@ const files: Record<string, (key: string[]) => unknown> = {
   docs: (slugs) => getDocsPage(slugs),
   "provider-tiles": () => getProviderTiles(),
   "catalog-doc-paths": () => getCatalogDocPaths(),
+  "catalog-counts": () => getCatalogCounts(),
 };
 
 export const Route = createFileRoute("/data/{$}.json")({

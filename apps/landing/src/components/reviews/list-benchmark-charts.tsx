@@ -1,6 +1,5 @@
-import { barSkin, Cross } from "@/components/grid";
+import { type } from "@/components/grid";
 import { cn } from "@/lib/utils";
-import { Check, CircleDashed, TriangleAlert, X } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import {
   costPerThousand,
@@ -31,12 +30,20 @@ import {
  * The list-building benchmark as charts, for use in review MDX:
  * `<ListBenchmark chart="rows" highlight="exa" />`.
  *
- * Drawn in the landing page's line-grid language (components/grid.tsx): a
- * square frame with registration crosses, a header band, and sections laid
- * out as cells that share 1px walls. Bars sit in bordered wells and use the
- * landing's glossy skins: indigo for the reviewed vendor, amber for what it
- * is compared against. Every bar prints its value, so nothing depends on
- * colour alone. The .md twin swaps each tag for the same numbers as a table.
+ * A chart is set like a passage of the review (features/review/passage.tsx):
+ * its title and what you need to read it stand on the left as text, and the
+ * bars are drawn on the right, on the same blueprint paper as the figures.
+ * There is no frame around it and no band under it: the page's own lines
+ * are the only ones. A chart too wide for half the page (four panels, a
+ * table) puts its text on top and uses the full width.
+ *
+ * On the paper everything is measured in the paper's cells: a bar is one
+ * cell high and starts on the line two cells in, and a row is three cells.
+ * The reviewed tool is drawn in ink and what it is compared with is
+ * hatched, as on the comparison pages; indigo stays pipe0's. Type is the
+ * site's scale (14 and 16 pixels), and every bar prints its value beside
+ * its name, so nothing depends on the drawing alone. The .md twin swaps each
+ * tag for the same numbers as a table.
  */
 export function ListBenchmark({
   chart,
@@ -69,10 +76,54 @@ export function ListBenchmark({
 
 /* ---- Frame ---------------------------------------------------------- */
 
+const INK = "#1c2333";
+const GREY = "#8a91a8";
+
+/* The paper: a tile of four cells, with the stronger line on its edge. The
+   same lines and tones as the figures' sheets (compare/blueprint.tsx). */
+const PAPER = `url("data:image/svg+xml,${encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4' shape-rendering='crispEdges' fill='none'>" +
+    "<path d='M1 0V4M2 0V4M3 0V4M0 1H4M0 2H4M0 3H4' stroke='hsl(228 26% 93.5%)' stroke-width='0.0425'/>" +
+    "<path d='M0 0V4M4 0V4M0 0H4M0 4H4' stroke='hsl(228 22% 88%)' stroke-width='0.085'/>" +
+    "</svg>",
+)}")`;
+
+/* One cell of the paper, as a length. A sheet is 28 cells across, like a
+   figure's; the wide one is two of them side by side from `lg`. */
+const cell = (n: number) => `calc(var(--cell) * ${n})`;
+
 /**
- * The figure: a square frame with crosses on its corners, a header band
- * (title, one line of method, the period on the right), the body, and an
- * optional legend and note band on the well colour.
+ * A sheet of paper that grows with what is drawn on it. What stands on it
+ * is laid out in cells (`--cell`), so bars and rows keep to the lines at
+ * every width.
+ */
+function Sheet({ wide, children }: { wide?: boolean; children: ReactNode }) {
+  return (
+    <div
+      className={cn(
+        "bg-[var(--well)] [container-type:inline-size] [background-size:calc(100%/7)_auto]",
+        wide && "lg:[background-size:calc(100%/14)_auto]",
+      )}
+      style={{ backgroundImage: PAPER }}
+    >
+      <div
+        className={cn(
+          "[--cell:calc(100cqw/28)]",
+          wide && "lg:[--cell:calc(100cqw/56)]",
+        )}
+        style={{ padding: `${cell(2)} ${cell(2)} ${cell(3)}` }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The figure. `side`: the words on the left half and the chart on the
+ * right, like a passage. `spread`: the words on top and the chart across
+ * both halves. `table`: the words on top and whatever follows at full
+ * width, off the paper.
  */
 export function Frame({
   title,
@@ -80,60 +131,63 @@ export function Frame({
   period = LIST_BENCHMARK_PERIOD,
   legend,
   note,
+  layout = "side",
   children,
 }: {
   title: string;
-  /** How to read the chart, when the bars alone don't say; printed in the note band. */
+  /** How to read the chart, when the bars alone don't say. */
   caption?: ReactNode;
-  /** When the runs happened, shown on the right of the header band. */
+  /** When the runs happened. */
   period?: string;
   legend?: ReactNode;
   note?: ReactNode;
+  layout?: "side" | "spread" | "table";
   children: ReactNode;
 }) {
-  return (
-    <figure className="not-prose my-10">
-      <div className="relative border border-[var(--rule)] bg-fd-background">
-        <Cross className="-left-[6px] -top-[6px]" />
-        <Cross className="-right-[6px] -top-[6px]" />
-        <Cross className="-bottom-[6px] -left-[6px]" />
-        <Cross className="-bottom-[6px] -right-[6px]" />
+  const words = (
+    <>
+      <h3 className={type.heading}>{title}</h3>
+      {(caption || note) && (
+        <div className={cn("mt-6 max-w-[52ch] space-y-5", type.body)}>
+          {caption && <p>{caption}</p>}
+          {note && <p>{note}</p>}
+        </div>
+      )}
+      {legend && <ul className={cn("mt-6 space-y-2", type.small)}>{legend}</ul>}
+      <p className="mt-6 text-[14px] leading-relaxed text-[var(--mark-text)]">
+        Tested in {period}.
+      </p>
+    </>
+  );
 
-        <figcaption className="flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-b border-[var(--rule)] px-4 py-4 sm:px-5">
-          <div className="min-w-0 flex-1 basis-[22rem]">
-            <p className="text-[16px] font-medium leading-snug tracking-[-0.01em] text-fd-foreground">
-              {title}
-            </p>
-          </div>
-          <span className="text-[12.5px] text-fd-muted-foreground">
-            {period}
-          </span>
+  if (layout === "side") {
+    return (
+      <figure
+        data-chart="side"
+        className="not-prose border-t border-[var(--rule)] lg:grid lg:grid-cols-2"
+      >
+        <figcaption className="px-6 pb-10 pt-12 sm:px-10 lg:px-12 lg:py-16">
+          <div className="lg:sticky lg:top-28">{words}</div>
         </figcaption>
-
-        {children}
-
-        {(legend || caption || note) && (
-          <div className="space-y-1.5 border-t border-[var(--rule)] bg-[var(--well)] px-4 py-3 sm:px-5">
-            {legend && (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-fd-muted-foreground">
-                {legend}
-              </div>
-            )}
-            {(caption || note) && (
-              <p className="text-[12.5px] leading-snug text-fd-muted-foreground text-pretty">
-                {caption}
-                {caption && note && " "}
-                {note}
-              </p>
-            )}
-          </div>
-        )}
-      </div>
+        <Sheet>{children}</Sheet>
+      </figure>
+    );
+  }
+  return (
+    <figure
+      data-chart={layout}
+      className="not-prose border-t border-[var(--rule)]"
+    >
+      <figcaption className="px-6 pb-10 pt-12 sm:px-10 lg:px-12 lg:pt-16">
+        {words}
+      </figcaption>
+      {layout === "spread" ? <Sheet wide>{children}</Sheet> : children}
     </figure>
   );
 }
 
-/** Sections that share 1px walls: two columns from `sm`, stacked below. */
+/** Groups of bars on one sheet: under each other, or two across on the
+ *  wide sheet. */
 export function Cells({
   children,
   columns = 1,
@@ -143,39 +197,50 @@ export function Cells({
 }) {
   return (
     <div
-      className={cn(
-        "grid gap-px bg-[var(--rule)]",
-        columns === 2 && "sm:grid-cols-2",
-      )}
+      className={cn("grid", columns === 2 && "lg:grid-cols-2")}
+      style={{ rowGap: cell(3), columnGap: cell(4) }}
     >
       {children}
     </div>
   );
 }
 
-/** One section: a small heading row, then its bars. */
+/** One group: what it is about, then its bars. */
 export function Cell({
   heading,
-  aside,
+  marker,
+  foot,
   children,
 }: {
   heading?: string;
-  aside?: string;
+  /** A reference line through every bar of the group, as a share of the
+   *  scale: a licence count, ten minutes. */
+  marker?: number;
+  /** What stands under the bars, clear of the reference line: the scale. */
+  foot?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <div className="min-w-0 bg-fd-background px-4 py-4 sm:px-5">
+    <div className="min-w-0">
       {heading && (
-        <div className="mb-3 flex items-baseline justify-between gap-3">
-          <p className="text-[13px] font-medium text-fd-foreground">{heading}</p>
-          {aside && (
-            <p className="text-right text-[12px] text-fd-muted-foreground">
-              {aside}
-            </p>
-          )}
-        </div>
+        <p
+          className="flex items-start text-[14px] font-medium leading-none text-foreground sm:text-[16px]"
+          style={{ height: cell(2) }}
+        >
+          <span className="bg-[var(--well)] pr-2">{heading}</span>
+        </p>
       )}
-      <div className="space-y-2.5">{children}</div>
+      <div className="relative grid" style={{ rowGap: cell(1) }}>
+        {children}
+        {marker !== undefined && (
+          <span
+            aria-hidden
+            className="absolute inset-y-0 w-px"
+            style={{ left: `${marker * 100}%`, background: INK }}
+          />
+        )}
+      </div>
+      {foot && <div style={{ marginTop: cell(1) }}>{foot}</div>}
     </div>
   );
 }
@@ -184,94 +249,77 @@ export function Cell({
 
 type Skin = "win" | "lose" | "faint";
 
+/* Ink for the tool the review is about. Hatching for what it is compared
+   with. A dashed outline for the part of a bar that did not count. */
 const skins: Record<Skin, CSSProperties> = {
-  win: barSkin.win,
-  lose: barSkin.lose,
-  // The unmatched remainder of a two-tone bar: the indigo skin, washed out.
-  faint: { ...barSkin.win, opacity: 0.28, boxShadow: "none" },
+  win: { background: INK },
+  lose: {
+    background: `repeating-linear-gradient(135deg, ${GREY} 0 1px, #fff 1px 5px)`,
+    boxShadow: `inset 0 0 0 1px ${GREY}`,
+  },
+  faint: {
+    background: "rgb(255 255 255 / 0.6)",
+    outline: `1px dashed ${GREY}`,
+    outlineOffset: "-1px",
+  },
 };
 
-/*
- * Label, track, value. Every column is fixed, so all tracks in a cell share
- * one length and reference lines (10 minutes, the licence count) line up
- * from row to row.
+/**
+ * A bar with its name and its value on the line above it. The bar's own
+ * row is one cell high and as wide as the scale; fills and reference lines
+ * are placed in it as shares of that width.
  */
-const COMPACT_COLUMNS = "grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_3.25rem]";
-const WIDE_COLUMNS =
-  "grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_5.75rem] sm:grid-cols-[13rem_minmax(0,1fr)_6.5rem]";
-
-/** Label, a bordered well with its fills, and the value in a fixed column. */
 export function Row({
   label,
-  sub,
   strong,
   value,
-  valueSub,
+  aside,
   title,
-  wide,
   children,
 }: {
   label: string;
-  sub?: string;
+  /** The row the review is about. */
   strong?: boolean;
   value: ReactNode;
-  valueSub?: string;
+  /** What else belongs to the value: a second count, a time, a price. */
+  aside?: string;
   title: string;
-  /** A wider label column, for charts with one column of cells. */
-  wide?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div
-      title={title}
-      className={cn(
-        "grid items-center gap-x-3",
-        wide ? WIDE_COLUMNS : COMPACT_COLUMNS,
-      )}
-    >
-      <div className="min-w-0">
-        <p
-          className={cn(
-            "text-[13px] leading-tight",
-            strong ? "font-medium text-fd-foreground" : "text-fd-muted-foreground",
-          )}
-        >
-          {label}
-        </p>
-        {sub && (
-          <p className="mt-0.5 text-[11.5px] leading-tight text-fd-muted-foreground">
-            {sub}
-          </p>
-        )}
-      </div>
-      <div className="relative h-3 min-w-0 rounded-[3px] border border-[var(--rule)] bg-[var(--well)]">
-        {children}
-      </div>
-      <div className="text-right leading-tight">
-        <span
-          className={cn(
-            "whitespace-nowrap text-[13px] tabular-nums",
-            strong ? "font-medium text-fd-foreground" : "text-fd-muted-foreground",
-          )}
-        >
-          {value}
-        </span>
-        {valueSub && (
-          <span className="block whitespace-nowrap text-[11px] tabular-nums text-fd-muted-foreground">
-            {valueSub}
+    <div title={title}>
+      <p className="flex h-[calc(var(--cell)*2)] items-end pb-1.5 text-[14px] leading-none sm:h-[var(--cell)] sm:items-center sm:pb-0">
+        <span className="relative z-10 flex flex-wrap items-baseline gap-x-2 bg-[var(--well)] pr-2">
+          <span
+            className={
+              strong ? "font-medium text-foreground" : "text-muted-foreground"
+            }
+          >
+            {label}
           </span>
-        )}
+          <span className="whitespace-nowrap font-medium text-foreground">
+            {value}
+          </span>
+          {aside && (
+            <span className="whitespace-nowrap text-muted-foreground">
+              {aside}
+            </span>
+          )}
+        </span>
+      </p>
+      <div className="relative" style={{ height: cell(1) }}>
+        {children}
       </div>
     </div>
   );
 }
 
-/** A fill from `from` to `to`, as shares of the track (0 to 1). */
+/** A fill from `from` to `to`, as shares of the scale (0 to 1). */
 export function Fill({
   from = 0,
   to,
   skin,
-  min = "4px",
+  min = "3px",
 }: {
   from?: number;
   to: number;
@@ -280,37 +328,33 @@ export function Fill({
 }) {
   return (
     <span
-      className="absolute -inset-y-px rounded-[3px]"
+      className="absolute inset-y-0"
       style={{
-        left: `calc(${from * 100}% - 1px)`,
-        width: `max(calc(${(to - from) * 100}% + 2px), ${min})`,
+        left: `${from * 100}%`,
+        width: `max(${(to - from) * 100}%, ${min})`,
         ...skins[skin],
       }}
     />
   );
 }
 
-/** A vertical reference line across a track, e.g. a licence count. */
-function Marker({ at }: { at: number }) {
+/** One line of a chart's key: the mark, and what it stands for. */
+export function Swatch({
+  skin,
+  children,
+}: {
+  skin: Skin;
+  children: ReactNode;
+}) {
   return (
-    <span
-      aria-hidden
-      className="absolute -inset-y-1 z-10 w-px bg-fd-foreground/55"
-      style={{ left: `${at * 100}%` }}
-    />
-  );
-}
-
-export function Swatch({ skin, children }: { skin: Skin; children: ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-1.5">
+    <li className="flex items-center gap-2.5">
       <span
         aria-hidden
-        className="inline-block h-2.5 w-4 rounded-[2px]"
+        className="inline-block h-3 w-6 shrink-0"
         style={skins[skin]}
       />
       {children}
-    </span>
+    </li>
   );
 }
 
@@ -342,10 +386,11 @@ function RowsChart({ highlight }: { highlight?: Vendor }) {
   );
   return (
     <Frame
+      layout="spread"
       title="How many businesses each tool finds"
-      caption="All four panels share one scale."
+      caption="All four lists share one scale."
       legend={vendorLegend(highlight)}
-      note="Company databases count every row they returned; most were neighbouring businesses such as suppliers, software and planners."
+      note="Company databases count every row they returned. Most were neighbouring businesses such as suppliers, software and planners."
     >
       <Cells columns={2}>
         {SCENARIOS.map((s) => (
@@ -403,33 +448,36 @@ function RangeChart({
     >
       <Cells>
         {RANGE_CHART_GROUPS.map((group, i) => (
-          <Cell key={group.label} heading={group.label}>
+          <Cell
+            key={group.label}
+            heading={group.label}
+            marker={marker}
+            foot={
+              i === RANGE_CHART_GROUPS.length - 1 ? (
+                <Axis ticks={ticks} />
+              ) : undefined
+            }
+          >
             {group.products.map((key) => {
               const span = range(key, measure);
               if (!span) return null;
               return (
                 <Row
                   key={key}
-                  wide
                   label={product(key).short}
-                  sub={product(key).kind}
                   strong={isSelf(key, highlight)}
                   value={label(span)}
                   title={`${product(key).name}: ${label(span)}`}
                 >
-                  {marker !== undefined && <Marker at={marker} />}
                   <Fill
                     from={scale(span[0])}
                     to={scale(span[1])}
                     skin={skinFor(key, highlight)}
-                    min="10px"
+                    min="8px"
                   />
                 </Row>
               );
             })}
-            {i === RANGE_CHART_GROUPS.length - 1 && (
-              <Axis ticks={ticks} marker={marker} />
-            )}
           </Cell>
         ))}
       </Cells>
@@ -437,33 +485,26 @@ function RangeChart({
   );
 }
 
-/** Tick labels under the track column, aligned with the wide rows. */
-function Axis({
-  ticks,
-  marker,
-}: {
-  ticks: { at: number; label: string }[];
-  marker?: number;
-}) {
+/** What the scale counts, written under the last bar. */
+function Axis({ ticks }: { ticks: { at: number; label: string }[] }) {
   return (
-    <div className={cn("grid gap-x-3", WIDE_COLUMNS)}>
-      <span />
-      <div className="relative h-4">
-        {ticks.map((t) => (
-          <span
-            key={t.label}
-            className={cn(
-              "absolute top-0 whitespace-nowrap font-mono text-[10.5px] tabular-nums",
-              t.at === marker ? "text-fd-foreground" : "text-fd-muted-foreground",
-              t.at === 0 ? "" : t.at === 1 ? "-translate-x-full" : "-translate-x-1/2",
-            )}
-            style={{ left: `${t.at * 100}%` }}
-          >
-            {t.label}
-          </span>
-        ))}
-      </div>
-      <span />
+    <div className="relative" style={{ height: cell(1) }}>
+      {ticks.map((t) => (
+        <span
+          key={t.label}
+          className={cn(
+            "absolute top-0 whitespace-nowrap bg-[var(--well)] px-1 text-[14px] leading-none text-[var(--mark-text)]",
+            t.at === 0
+              ? "-ml-1"
+              : t.at === 1
+                ? "-translate-x-full"
+                : "-translate-x-1/2",
+          )}
+          style={{ left: `${t.at * 100}%` }}
+        >
+          {t.label}
+        </span>
+      ))}
     </div>
   );
 }
@@ -473,8 +514,8 @@ function TimeChart({ highlight }: { highlight?: Vendor }) {
   return (
     <RangeChart
       title="How long a list takes"
-      caption="Each bar spans the fastest and the slowest list."
-      note="The line marks 10 minutes. Past it, a run doesn't fit an interactive workflow or the step limit most automation tools set."
+      caption="Each bar runs from the fastest list to the slowest. The line marks 10 minutes."
+      note="Past 10 minutes, a run doesn't fit an interactive workflow or the step limit most automation tools set."
       highlight={highlight}
       measure={(r) => r.seconds}
       scale={(s) => Math.min(s / MAX, 1)}
@@ -497,7 +538,7 @@ function CostChart({ highlight }: { highlight?: Vendor }) {
   return (
     <RangeChart
       title="What 1,000 rows cost"
-      caption="Vendor prices before any reseller margin, on a log scale."
+      caption="Vendor prices before any reseller margin. Each step on the scale is ten times the one before."
       note="Per-run pricing makes a short list expensive per row. Parallel Entity is the cheapest per row, but its rows are company profiles without an address or a phone."
       highlight={highlight}
       measure={costPerThousand}
@@ -520,15 +561,16 @@ function NycChart({ highlight }: { highlight?: Vendor }) {
   const row = (r: (typeof NYC_REGISTRY)[number]) => (
     <Row
       key={r.product}
-      wide
       label={product(r.product).short}
-      sub={r.note}
       strong={isSelf(r.product, highlight)}
-      value={format.int(r.rows)}
-      valueSub={r.licensed !== undefined ? `${format.int(r.licensed)} licensed` : undefined}
+      value={`${format.int(r.rows)} rows`}
+      aside={
+        r.licensed !== undefined
+          ? `${format.int(r.licensed)} licensed`
+          : undefined
+      }
       title={`${product(r.product).name}: ${format.int(r.rows)} rows${r.licensed !== undefined ? `, ${format.int(r.licensed)} matching a licensed shop` : ""}`}
     >
-      <Marker at={line} />
       {r.licensed !== undefined ? (
         <>
           <Fill to={r.rows / max} skin="faint" />
@@ -547,19 +589,15 @@ function NycChart({ highlight }: { highlight?: Vendor }) {
         <>
           <Swatch skin="win">Matches a licensed shop</Swatch>
           <Swatch skin="faint">Other rows</Swatch>
-          <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden className="inline-block h-3 w-px bg-fd-foreground/55" />
-            {format.int(NYC_LICENSED_BARBERSHOPS)} licensed shops
-          </span>
         </>
       }
       note="A list can pass the licence count: unlicensed shops, salons that also cut hair, and permanently closed listings, which DataForSEO flags."
     >
       <Cells>
-        <Cell heading="Checked against the licence list" aside="matched by address">
+        <Cell heading="Checked against the licence list" marker={line}>
           {NYC_REGISTRY.filter((r) => r.licensed !== undefined).map(row)}
         </Cell>
-        <Cell heading="Not checked" aside="row count only">
+        <Cell heading="Not checked" marker={line}>
           {NYC_REGISTRY.filter((r) => r.licensed === undefined).map(row)}
         </Cell>
       </Cells>
@@ -573,15 +611,25 @@ function FillChart() {
       title="DataForSEO rows ready to call or visit"
       note="94% of NYC records and 98% of Dallas records had been updated in 2026. Each row also carries rating, review count, opening hours and whether the owner claimed the listing."
     >
-      <Cells columns={2}>
+      <Cells>
         {DATAFORSEO_FILL.map((f) => {
           const s = SCENARIOS.find((x) => x.key === f.scenario)!;
           return (
             <Cell key={f.scenario} heading={s.label}>
-              <Row label="Phone" strong value={`${f.phone}%`} title={`${s.short}: ${f.phone}% with a phone`}>
+              <Row
+                label="With a phone"
+                strong
+                value={`${f.phone}%`}
+                title={`${s.short}: ${f.phone}% with a phone`}
+              >
                 <Fill to={f.phone / 100} skin="win" />
               </Row>
-              <Row label="Website" strong value={`${f.website}%`} title={`${s.short}: ${f.website}% with a website`}>
+              <Row
+                label="With a website"
+                strong
+                value={`${f.website}%`}
+                title={`${s.short}: ${f.website}% with a website`}
+              >
                 <Fill to={f.website / 100} skin="win" />
               </Row>
             </Cell>
@@ -593,10 +641,15 @@ function FillChart() {
 }
 
 function OverlapChart() {
+  const asides = EXA_IN_DATAFORSEO.filter((o) => o.note).map((o) => {
+    const s = SCENARIOS.find((x) => x.key === o.scenario)!;
+    return `${s.short} is measured ${o.note}.`;
+  });
   return (
     <Frame
       title="How much of Exa's list DataForSEO already had"
       caption="The rest are businesses DataForSEO missed, or rows just outside its radius or category."
+      note={asides.join(" ") || undefined}
     >
       <Cells>
         <Cell heading="Exa rows also in DataForSEO">
@@ -605,9 +658,7 @@ function OverlapChart() {
             return (
               <Row
                 key={o.scenario}
-                wide
                 label={s.short}
-                sub={o.note}
                 strong
                 value={`${o.share}%`}
                 title={`${s.label}: ${o.share}% of Exa's rows also in DataForSEO`}
@@ -627,7 +678,7 @@ function ShopifyChart() {
   return (
     <Frame
       title="Online brands: a filter beats a prompt"
-      caption="Query: “US sustainable apparel brands with their own Shopify store.” Verified means the domain serves a live Shopify store."
+      caption="We asked for US sustainable apparel brands with their own Shopify store. A brand is verified when its domain serves a live Shopify store."
       legend={
         <>
           <Swatch skin="win">Verified Shopify brands</Swatch>
@@ -637,15 +688,14 @@ function ShopifyChart() {
       note={`Crustdata already held ${SHOPIFY.exaAlsoInCrustdata} of the 26 brands Exa verified, and lists ${format.int(SHOPIFY.crustdataPool)} US apparel companies with Shopify detected.`}
     >
       <Cells>
-        <Cell heading="Verified brands per search" aside="cost in pipe0 credits">
+        <Cell heading="Verified brands per search">
           {SHOPIFY.rows.map((r) => (
             <Row
               key={r.name}
-              wide
               label={r.name}
-              sub={`${r.time} · ${r.cost}`}
               strong={r.name.startsWith("Exa")}
-              value={`${r.verified} / ${r.rows}`}
+              value={`${r.verified} of ${r.rows}`}
+              aside={`${r.time}, ${r.cost}`}
               title={`${r.name}: ${r.verified} verified of ${r.rows} rows`}
             >
               <Fill to={r.rows / max} skin="faint" />
@@ -662,7 +712,7 @@ function ExhibitorsChart() {
   return (
     <Frame
       title="A public directory: how much of it each tool returns"
-      caption={`Each track is the full official list of ${format.int(EXHIBITORS.official)} Natural Products Expo West 2026 exhibitors.`}
+      caption={`Each bar is measured against the official list of ${format.int(EXHIBITORS.official)} Natural Products Expo West 2026 exhibitors.`}
       legend={
         <>
           <Swatch skin="win">Exa</Swatch>
@@ -672,20 +722,17 @@ function ExhibitorsChart() {
       note="An agent that writes every row itself tops out at a few hundred. Copying the whole list needs a tool that reads the directory page directly, and finding that page is the hard part."
     >
       <Cells>
-        <Cell heading="Exhibitors returned" aside="share of the official list">
+        <Cell heading="Exhibitors returned">
           {EXHIBITORS.rows.map((r) => {
             const share = Math.min(r.found / EXHIBITORS.official, 1);
             const self = r.name.startsWith("Exa");
             return (
               <Row
                 key={r.name}
-                wide
                 label={r.name}
-                sub={r.sub}
                 strong={self}
-                value={r.value}
-                valueSub={`${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`}
-                title={`${r.name}: ${r.value} of ${format.int(EXHIBITORS.official)} exhibitors`}
+                value={`${r.value} (${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%)`}
+                title={`${r.name}: ${r.value} of ${format.int(EXHIBITORS.official)} exhibitors. ${r.sub}`}
               >
                 <Fill to={share} skin={self ? "win" : "lose"} />
               </Row>
@@ -699,45 +746,34 @@ function ExhibitorsChart() {
 
 /* ---- Fit matrix ----------------------------------------------------- */
 
-const FIT_STYLE: Record<Fit, { icon: ReactNode; className: string }> = {
-  best: {
-    icon: <Check aria-hidden className="size-3" />,
-    className: "border-emerald-600/25 bg-emerald-50 text-emerald-800",
-  },
-  good: {
-    icon: <Check aria-hidden className="size-3" />,
-    className: "border-[var(--rule-strong)] bg-fd-background text-fd-foreground",
-  },
-  mixed: {
-    icon: <TriangleAlert aria-hidden className="size-3" />,
-    className: "border-amber-600/25 bg-amber-50 text-amber-800",
-  },
-  weak: {
-    icon: <TriangleAlert aria-hidden className="size-3" />,
-    className: "border-amber-600/25 bg-amber-50 text-amber-800",
-  },
-  none: {
-    icon: <X aria-hidden className="size-3" />,
-    className: "border-[var(--rule)] text-fd-muted-foreground",
-  },
-  untested: {
-    icon: <CircleDashed aria-hidden className="size-3" />,
-    className: "border-dashed border-[var(--rule-strong)] text-fd-muted-foreground",
-  },
+/* How well a tool does a job, as a mark before the word: ink for the best
+   pick, grey for one that works, hatching for a mixed or weak result, an
+   outline for no fit, a dashed one where we did not test. */
+const FIT_MARK: Record<Fit, CSSProperties> = {
+  best: skins.win,
+  good: { background: GREY },
+  mixed: skins.lose,
+  weak: skins.lose,
+  none: { boxShadow: `inset 0 0 0 1px ${GREY}` },
+  untested: { outline: `1px dashed ${GREY}`, outlineOffset: "-1px" },
 };
 
 function FitMatrix({ highlight }: { highlight?: Vendor }) {
   return (
     <Frame
+      layout="table"
       title="Which tool for which list"
       caption="Company databases are Crustdata and Amplemarket, searched with their filters."
       note="One run per scenario. “Not tested” means we didn't measure it, not that it fails."
     >
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[760px] border-collapse text-left text-[13px]">
+      <div className="overflow-x-auto border-t border-[var(--rule)]">
+        <table className="w-full min-w-[820px] border-collapse text-left">
           <thead>
-            <tr className="bg-[var(--well)] text-[12px] text-fd-muted-foreground">
-              <th scope="col" className="px-4 py-2.5 font-medium sm:px-5">
+            <tr className={type.small}>
+              <th
+                scope="col"
+                className="w-[22%] px-6 py-4 font-normal sm:px-10 lg:px-12"
+              >
                 Job
               </th>
               {FIT_COLUMNS.map((c) => (
@@ -745,8 +781,9 @@ function FitMatrix({ highlight }: { highlight?: Vendor }) {
                   key={c.key}
                   scope="col"
                   className={cn(
-                    "border-l border-[var(--rule)] px-3 py-2.5 font-medium",
-                    c.key === highlight && "text-fd-foreground",
+                    "px-4 py-4 font-normal",
+                    c.key === highlight &&
+                      "bg-[var(--well)] font-medium text-foreground",
                   )}
                 >
                   {c.name}
@@ -756,32 +793,36 @@ function FitMatrix({ highlight }: { highlight?: Vendor }) {
           </thead>
           <tbody>
             {FIT_MATRIX.map((row) => (
-              <tr key={row.job} className="border-t border-[var(--rule)] align-top">
-                <th scope="row" className="px-4 py-3 font-medium text-fd-foreground sm:px-5">
+              <tr
+                key={row.job}
+                className="border-t border-[var(--rule)] align-top"
+              >
+                <th
+                  scope="row"
+                  className="px-6 py-5 text-[16px] font-medium leading-snug text-foreground sm:px-10 lg:px-12"
+                >
                   {row.job}
                 </th>
                 {FIT_COLUMNS.map((c) => {
-                  const cell = row.cells[c.key];
-                  const style = FIT_STYLE[cell.fit];
+                  const fit = row.cells[c.key];
                   return (
                     <td
                       key={c.key}
                       className={cn(
-                        "border-l border-[var(--rule)] px-3 py-3",
-                        c.key === highlight && "bg-fd-primary/[0.035]",
+                        "px-4 py-5",
+                        c.key === highlight && "bg-[var(--well)]",
                       )}
                     >
-                      <span
-                        className={cn(
-                          "inline-flex items-center gap-1 rounded-[4px] border px-1.5 py-0.5 text-[11.5px] font-medium",
-                          style.className,
-                        )}
-                      >
-                        {style.icon}
-                        {FIT_LABEL[cell.fit]}
+                      <span className="flex items-center gap-2 text-[16px] font-medium leading-snug text-foreground">
+                        <span
+                          aria-hidden
+                          className="inline-block size-3 shrink-0"
+                          style={FIT_MARK[fit.fit]}
+                        />
+                        {FIT_LABEL[fit.fit]}
                       </span>
-                      <span className="mt-1.5 block text-[12px] leading-snug text-fd-muted-foreground">
-                        {cell.why}
+                      <span className={cn("mt-1.5 block", type.small)}>
+                        {fit.why}
                       </span>
                     </td>
                   );

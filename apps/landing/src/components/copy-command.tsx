@@ -8,9 +8,16 @@ import { useState } from "react";
  */
 export function CopyCommand({
   command,
+  prompt = true,
+  label,
   className,
 }: {
   command: string;
+  /** The `$` in front. Off for something that is not a shell command. */
+  prompt?: boolean;
+  /** Set where copying is the page's main action: the button is then the
+   *  primary one, and says this. */
+  label?: string;
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -28,19 +35,27 @@ export function CopyCommand({
         className,
       )}
     >
-      <span aria-hidden className="select-none font-mono text-[13px] text-muted-foreground">
-        $
-      </span>
+      {prompt && (
+        <span aria-hidden className="select-none font-mono text-[13px] text-muted-foreground">
+          $
+        </span>
+      )}
       <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-left font-mono text-[12.5px] text-foreground [scrollbar-width:none] sm:text-[13.5px]">
         {command}
       </code>
       <button
         type="button"
         onClick={copy}
-        aria-label={copied ? "Copied" : "Copy command"}
-        className="btn-glossy-outline inline-flex size-8 shrink-0 items-center justify-center rounded-[7px] border text-muted-foreground hover:text-foreground"
+        aria-label={label ? undefined : copied ? "Copied" : "Copy command"}
+        className={cn(
+          "inline-flex shrink-0 items-center justify-center rounded-[7px] border outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+          label
+            ? "btn-glossy h-9 w-[5.25rem] gap-2 text-[14px] font-medium text-white sm:w-[6.75rem] max-sm:[&>svg]:hidden"
+            : "btn-glossy-outline size-8 text-muted-foreground hover:text-foreground",
+        )}
       >
         {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+        {label && <span aria-live="polite">{copied ? "Copied" : label}</span>}
       </button>
     </div>
   );

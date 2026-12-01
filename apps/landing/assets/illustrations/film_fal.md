@@ -10,7 +10,7 @@ film is DOM.
 - `faces.webp`: eight portraits, and `faces-8.png`, `faces-16.png`,
   `faces-32.png`: the first three again as pixels, for the terminal.
 
-About 105 KB in all.
+About 105 KB in all. `agents.webp` (34 KB) belongs to the film on /mcp.
 
 The helper is stills, not video. The film cuts from pose to pose and moves
 the picture itself (hops, squash, the little jump when it finds something),
@@ -161,6 +161,15 @@ One crop for every pose, so they register on the feet. If a new pose is
 taller or wider than the crop (340, 196, 1368 by 1540 of 2048), widen the
 crop for all of them and change `BLOB` in `hero-morph.tsx` to the same
 proportions.
+
+## 7. The agents (the film on /mcp)
+
+`public/media/website/film/agents.webp`: crab, star and black ball, the
+busts that look over the window's edge in `agent-film.tsx`. Not a new
+render: cut from `scenes/mcp.webp` with macOS's subject mask
+(`film_cut.swift <in.png> <out.png> x y w h`), the yellow cable by the crab
+erased, and packed as three 440 by 300 cells standing on one floor. Each is
+cropped above its cable, since only the upper part is ever out.
 
 ## Rules the film keeps
 

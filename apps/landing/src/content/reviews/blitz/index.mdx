@@ -1,247 +1,102 @@
 ---
 title: "Blitz API review (2026): fast, but coverage and accuracy are below average"
-description: "Blitz is a fast contact API with unlimited lookups for a flat
-  monthly fee, answering in a third of a second. Its coverage and data
-  accuracy are below average, on par with cheaper providers like LeadMagic:
-  it found a work email for 38% of people, where a waterfall found 84%. Use
-  it where speed matters, not as your only source."
+description: "Blitz API is a contact API that answers in a third of a second.
+  Plans are a flat monthly fee, from $99. Its coverage and data accuracy
+  are below average. It found a work email for 38% of people, where a
+  waterfall found 84%."
 tool:
   name: Blitz API
   url: https://blitz-api.ai
   logo: /media/reviews/logos/blitz.png
   category: Contact finder
-verdict: "A fast, developer-first data API with unlimited lookups for a flat
-  fee. Email coverage and accuracy are below average, on par with cheaper
-  providers like LeadMagic. It finds few mobile numbers, but the ones it
-  finds are accurate."
+verdict: "A fast, developer-first data API for a flat monthly fee. Email
+  coverage and accuracy are below average. It finds few mobile numbers, but
+  they are accurate."
 relationship: competitor
+sourcesChecked: 2026-12-01
+sources:
+  - title: Blitz API pricing
+    url: https://docs.blitz-api.ai/guide/concepts/pricing
+  - title: Blitz API data quality
+    url: https://docs.blitz-api.ai/guide/concepts/quality
+  - title: Blitz API SDKs
+    url: https://docs.blitz-api.ai/sdks/overview
+  - title: Blitz API MCP server
+    url: https://docs.blitz-api.ai/guide/integrations/MCP
+  - title: Blitz API Clay integration
+    url: https://docs.blitz-api.ai/guide/integrations/clay
+  - title: About Blitz API
+    url: https://www.blitz-api.ai/about
+  - title: Blitz API brand page
+    url: https://www.blitz-api.ai/brand
+  - title: Blitz API terms
+    url: https://www.blitz-api.ai/terms
+  - title: "French company register: BLITZ API SAS"
+    url: https://annuaire-entreprises.data.gouv.fr/entreprise/101473775
 scores:
   easeOfUse:
     score: 4
-    why: "Clear docs, typed SDKs, and errors that name the fix. It is built
-      for developers; other teams go through Clay, n8n, or Make."
+    why: "Clear docs, typed SDKs, and errors that name the fix. Built for
+      developers."
   dataQuality:
     score: 2.5
-    why: "Below-average coverage and accuracy: it found a work email for 38%
-      of profiles in our head-to-head test, where a waterfall found 84%.
-      It found a mobile number for 13%, where a waterfall found 98%."
+    why: "It found a work email for 38% of profiles. A waterfall found 84%."
   pricingValue:
     score: 3.5
-    why: "Unlimited lookups for a flat fee are cheap at high volume, but
-      email starts at $499 a month, whatever your volume."
+    why: "Flat plans from $99 a month include emails and US phones. No price
+      per lookup."
   agentAccess:
     score: 4.5
-    why: "A synchronous API that answered in about 0.3 seconds, plus an MCP
-      server with OAuth, built-in skills, and searchable docs."
+    why: "A synchronous API that answered in 0.3 seconds, plus an MCP server
+      for agents."
 bestFor:
-  - "Teams enriching tens of thousands of LinkedIn profiles a month"
-  - "Developers who want sub-second, synchronous lookups"
-  - "Agents and live forms that wait on each answer"
+  - "You enrich tens of thousands of LinkedIn profiles a month"
+  - "You want sub-second, synchronous lookups"
+  - "Your agent or live form waits on each answer"
 skipIf:
   - "You need an email for as many people on your list as possible"
   - "You need a mobile number for most people on your list"
   - "Your volume is low or uneven from month to month"
-pros:
-  - title: "Fast"
-    body: "Lookups came back in a median of 0.3 seconds, synchronously. Many
-      contact providers take several seconds or make you poll."
-  - title: "Flat-rate unlimited"
-    body: "Paid plans have no per-lookup fees, so re-running a list or
-      testing a new workflow costs nothing extra."
-  - title: "Agent-ready"
-    body: "An MCP server with one tool per endpoint and OAuth sign-in, plus
-      an llms.txt index and Python and TypeScript SDKs."
-cons:
-  - title: "Lower coverage"
-    body: "From 120 LinkedIn profiles, Blitz found a work email for 38%. A
-      waterfall of four providers found 84% of the same people."
-  - title: "Below-average accuracy"
-    body: "Its data accuracy was below average in our benchmark, on par with
-      cheaper providers like LeadMagic rather than premium sources."
-  - title: "Few mobile numbers"
-    body: "Blitz found a mobile number for 15 of 114 people, 13%. pipe0's
-      default phone waterfall found 98% of the same people. Phone lookups
-      need the $599 plan."
-  - title: "A high floor"
-    body: "Email lookups need the $499 a month plan. At low volume that is
-      more per email than paying per result."
-  - title: "Developers only"
-    body: "Blitz is an API. Without a developer, you work through
-      integrations such as Clay, n8n, or Make."
 pricing:
-  asOf: 2026-10-11
-  source: https://docs.blitz-api.ai/guide/concepts/pricing-unlimited
-  startingAt: 399
-  startingAtNote: "for Unlimited Leads, without email or phone lookups"
+  asOf: 2026-12-01
+  source: https://docs.blitz-api.ai/guide/concepts/pricing
+  startingAt: 99
+  startingAtNote: "for Start, with 200,000 records a month"
   freePlan: false
-  plans:
-    - name: Free trial
-      price: "$0"
-      includes: "1,000 records, charged per result found. No phone lookups."
-    - name: Unlimited Leads
-      price: "$399/mo"
-      includes: "People and company search, company data, and domain to
-        LinkedIn lookups."
-    - name: Unlimited Email
-      price: "$499/mo"
-      includes: "Everything in Leads, plus work email lookups."
-    - name: Unlimited Phone
-      price: "$599/mo"
-      includes: "Everything in Email, plus mobile numbers. Blitz lists
-        them as US only."
-  notes:
-    - "Unlimited plans are subject to a fair use policy."
-    - "Rate limits are per endpoint and depend on the plan."
-facts:
-  - label: Database
-    value: "550M+ contacts, 65M+ verified emails"
-    source: https://docs.blitz-api.ai/guide/concepts/quality
-  - label: Phones
-    value: "45M+ mobile numbers, US only"
-    source: https://docs.blitz-api.ai/guide/concepts/quality
-  - label: API
-    value: "REST, Python and TypeScript SDKs"
-    source: https://docs.blitz-api.ai/sdks/overview
-  - label: MCP server
-    value: "api.blitz-api.ai/mcp"
-    source: https://docs.blitz-api.ai/guide/integrations/MCP
-  - label: Integrations
-    value: "Clay, n8n, Make"
-    source: https://docs.blitz-api.ai/guide/integrations/clay
-benchmark:
-  period: "October 2026"
-  rows:
-    - test: "LinkedIn URL to work email"
-      run: 20261011T173839Z-27b0
-      n: 120
-      coverage: 37.5
-      agreement: 73
-      latency: "0.3 s"
-      waterfall:
-        providers: [Wiza, Amplemarket, Crustdata, Surfe]
-        coverage: 84.2
-        added: 0
-    - test: "LinkedIn URL to work email, all profiles"
-      run: 20261011T174046Z-5a57
-      n: 1204
-      coverage: 41.1
-      latency: "0.3 s"
-    - test: "LinkedIn URL to mobile"
-      run: 20261017T205207Z-a09a
-      n: 114
-      coverage: 13.2
-      agreement: 87
-      waterfall:
-        providers: [Wiza, Surfe, Crustdata]
-        coverage: 98.2
-        added: 0
-    - test: "Email to LinkedIn URL"
-      dataset: signups
-      run: 20261011T173957Z-de8f
-      n: 100
-      coverage: 10
-      agreement: 94
-      latency: "0.3 s"
-      waterfall:
-        providers: [Mixrank, Surfe, Crustdata]
-        coverage: 29
-        added: 0
-  notes:
-    - "The reverse lookup waterfall leaves out Aviato, part of pipe0's
-      default, which returned no person data on our account in October
-      2026."
-    - "Across all 1,204 profiles, Blitz's coverage ran from 54% in the
-      United States to 30% in Spain."
-    - "Phone latency wasn't measured."
-    - "On the same 114 profiles, Treg's full phone waterfall, which starts
-      with Blitz, found a number for 111, or 97%."
-    - "In a second email run, Blitz found a work email for 50 of 117
-      profiles, 43%, and its emails matched other providers 74% of the time,
-      close to the first run."
-    - "Blitz says its phone numbers cover the United States only, but 12 of
-      the 15 numbers it found were in other countries: India, France,
-      Brazil, the UK, Germany and Canada."
-  agreement:
-    test: "LinkedIn URL to work email"
-    run: 20261011T173839Z-27b0
-    unit: "work email"
-    conclusion: "Blitz API's data accuracy is below average."
-    pairs:
-      - provider: Wiza
-        tier: Low-cost
-        compared: 42
-        agreed: 34
-      - provider: Surfe
-        tier: Premium
-        compared: 41
-        agreed: 31
-      - provider: Amplemarket
-        tier: Premium
-        compared: 35
-        agreed: 26
-  latency:
-    test: "LinkedIn URL to work email"
-    run: 20261011T173839Z-27b0
-    seconds: 0.3
-    others:
-      - provider: Wiza
-        tier: Low-cost
-        seconds: 5.6
-      - provider: Surfe
-        seconds: 10.7
-      - provider: Amplemarket
-        tier: Premium
-        seconds: 0.5
-alternatives:
-  - name: pipe0
-    href: /enrichment-api
-    why: "You want an email for as many people as possible, from a
-      waterfall you can see, paying only when a result is found."
-  - name: Wiza
-    href: /reviews/wiza
-    why: "You want broad coverage from LinkedIn URLs with cheap per-result
-      API credits."
-  - name: Surfe
-    href: /reviews/surfe
-    why: "You need mobile numbers, including outside the United States."
-  - name: Prospeo
-    href: /reviews/prospeo
-    why: "You want fast email lookups and pay per credit instead of a flat
-      fee."
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-11
-updated: 2026-10-18
+updated: 2026-12-01
 faq:
   - q: "How much does Blitz API cost?"
-    a: "Plans are flat-rate and unlimited: $399 a month for search and
-      company data, $499 with work emails, and $599 with US mobile numbers.
-      A free trial includes 1,000 records."
+    a: "Plans are a flat monthly fee. Start costs $99 a month and covers
+      200,000 records. Scale costs $499 and covers 5,000,000. Both include
+      work emails and US phone numbers. A free trial includes 1,000 records
+      a month, without phone lookups."
   - q: "How good is Blitz API's email data?"
     a: "Below average, on par with cheaper providers like LeadMagic. In our
-      test of 120 LinkedIn profiles, Blitz found a work email for 38%, and
-      for 41% across 1,204 profiles, and its data accuracy was below
-      average."
+      test of 120 LinkedIn profiles, Blitz found a work email for 38%. Across
+      1,204 profiles it found 41%. Its data accuracy was below average."
   - q: "Does Blitz API have phone numbers outside the US?"
-    a: "Blitz says its mobile numbers cover the United States only. In our
+    a: "Blitz offers mobile numbers for the United States only. In our
       test, 12 of the 15 numbers it found were in other countries, including
-      India, France and Brazil. Phone lookups need the $599 a month plan."
+      India, France and Brazil. Phone lookups come with every paid plan, not
+      with the free trial."
   - q: "How good is Blitz API's phone data?"
-    a: "Accurate but thin. In our test of 114 LinkedIn profiles, Blitz found a
-      mobile number for 13%, where pipe0's phone waterfall found 98% and
-      Treg's, which starts with Blitz, found 97%. Its
-      numbers matched other providers 87% of the time, the highest of eight
-      providers on the same people."
+    a: "Accurate but thin. In our test of 114 LinkedIn profiles, Blitz found
+      a mobile number for 13%. pipe0's phone waterfall found 98%. Treg's,
+      which starts with Blitz, found 97%. Blitz's numbers matched other
+      providers 87% of the time, the highest of eight providers on the same
+      people."
   - q: "Does Blitz API have an MCP server?"
-    a: "Yes. The server at api.blitz-api.ai/mcp exposes one tool per API
-      endpoint, signs in with OAuth or an API key, and includes the docs and
-      built-in skills."
+    a: "Yes. It has one tool for each API endpoint. An agent can search for
+      people, enrich profiles, and look up emails and phone numbers, the
+      same as over the API."
   - q: "Blitz API or pipe0: which should I choose?"
-    a: "Blitz is cheaper per lookup at very high volume and faster, but it
+    a: "Blitz is faster, and cheaper per lookup at very high volume. But it
       found an email for 38% of the profiles where pipe0's waterfall found
-      84%. You can also run Blitz first and send only its
-      misses to pipe0."
+      84%. You can also run Blitz first and send only its misses to pipe0."
 ---
 
 {/*
@@ -279,84 +134,389 @@ FACT BASE (checked 2026-10-11 on primary sources unless marked):
   position 0 on 117 rows: 50 hit, 67 miss; pairwise 267/359 (74%, b220
   266/356); 44/50 match the majority. Only Blitz counts: later children see
   only rows earlier ones missed, so their rates are not comparable.
+
+REVISION OF 2026-12-01: moved to the single-file format (see
+components/features/review/README.md). The frontmatter lists (facts, pros,
+cons, plans, pricing notes, alternatives, benchmark) now stand in the body;
+no number changed. Prices and vendor facts are still those read on
+2026-10-11. Re-read on 2026-12-01: the quality page ("550M+ professional
+profiles", "65M+ verified emails", 45M+ US phone numbers, "We do not
+guess", emails "re-tested against mail servers at least once every 30
+days", "Phone enrichment is US-only"), all as before.
+- Run ids, formerly in the frontmatter: LinkedIn URL to work email
+  20261011T173839Z-27b0 (n 120, 37.5%, agreement 73, p50 0.3 s; Wiza 5.6 s,
+  Surfe 10.7 s, Amplemarket 0.5 s), waterfall Wiza > Amplemarket >
+  Crustdata > Surfe 84.2%, added 0; all profiles 20261011T174046Z-5a57
+  (n 1,204, 41.1%, p50 0.3 s); LinkedIn URL to mobile
+  20261017T205207Z-a09a (n 114, 13.2%, agreement 87), waterfall Wiza >
+  Surfe > Crustdata 98.2%, added 0; email to LinkedIn URL
+  20261011T173957Z-de8f (signups, n 100, 10%, agreement 94, p50 0.3 s),
+  waterfall Mixrank > Surfe > Crustdata 29%, added 0.
+- Method notes kept off the page: the reverse lookup waterfall leaves out
+  Aviato, part of pipe0's default, because Aviato returned no person data
+  on our account in October 2026. Phone latency was not measured.
+
+VENDOR PAGES RE-READ ON 2026-12-01 (this replaces "prices and vendor facts
+are still those read on 2026-10-11" above). Read today: docs pricing, fair
+use policy, quality, errors, MCP, SDKs, Clay, docs llms.txt, and
+www.blitz-api.ai/pricing and /llms.txt. No test number changed.
+- Changed 2026-12-01: Unlimited Leads $399 / Unlimited Email $499 /
+  Unlimited Phone $599 -> Start $99, Scale $499, Build Your Infra from $999;
+  every endpoint and data type on every plan, emails and US phones included
+  (https://docs.blitz-api.ai/guide/concepts/pricing). The old plans were a
+  launch offer that closed on 2026-10-13; accounts opened under it keep
+  their terms.
+- Changed 2026-12-01: "unlimited use under a fair use policy" -> the fair
+  use policy is a record count per month: 200,000 on Start, 5,000,000 on
+  Scale, custom on Build Your Infra. One record is one item returned; a
+  miss counts nothing. At the limit calls pause; unused records do not
+  carry over (https://docs.blitz-api.ai/guide/reference/fair-use-policy).
+- Changed 2026-12-01: "Per-lookup fees: none, running a list again costs
+  nothing extra" -> no price per lookup, but every result returned counts
+  toward the monthly record allowance
+  (https://docs.blitz-api.ai/guide/concepts/pricing).
+- Changed 2026-12-01: phone lookups need the $599 plan -> phone lookups on
+  every paid plan, still not on the free trial
+  (https://docs.blitz-api.ai/guide/concepts/pricing).
+- Changed 2026-12-01: free trial 1,000 records -> "1,000 free records
+  every month", no card, 5 requests a second per endpoint
+  (https://docs.blitz-api.ai/guide/concepts/pricing). The www pricing FAQ
+  says only "every account starts with 1,000 free records"; the docs
+  pricing page and the fair use table both say per month. Vendor still
+  calls it a free trial, so freePlan stays false.
+- Changed 2026-12-01: rate limits "per endpoint, by plan" -> 5 on the
+  trial, 10 on Start, 25 on Scale, custom on Build Your Infra, per endpoint
+  (https://docs.blitz-api.ai/guide/concepts/pricing).
+- Changed 2026-12-01: pricing URL
+  https://docs.blitz-api.ai/guide/concepts/pricing-unlimited ->
+  https://docs.blitz-api.ai/guide/concepts/pricing (the old one redirects).
+- Changed 2026-12-01: "550M+ contacts" -> "550M+ professional profiles";
+  "45M+ mobile numbers" -> "45M+ US phone numbers" (direct dials and
+  mobiles) (https://docs.blitz-api.ai/guide/concepts/quality).
+- Changed 2026-12-01: scores.pricingValue.why "Email starts at $499 a
+  month" -> "Flat plans from $99 a month include emails and US phones".
+  The score (3.5) was set against the old prices and was not touched.
+- Unchanged today: 65M+ verified emails, no pattern guessing, re-tested at
+  least every 30 days, phone US only; REST v2, x-api-key, SDKs for Python
+  and TypeScript; MCP at api.blitz-api.ai/mcp with OAuth or x-api-key, one
+  tool per endpoint, docs and skills; integration pages for Clay, n8n and
+  Make; docs llms.txt; errors suggest the closest valid field or value.
+- Left as written because they come from our test numbers: the "Cost per
+  email found" row and the 84% / 40% lines in "Blitz API and pipe0". Both
+  were written against the old prices.
+- Removed from the page 2026-12-01: the "Cost per email found" row ("about
+  two and a half times the cost per lookup"). It was written for the old
+  unlimited plans. A plan now counts results, and a miss counts nothing, so
+  the row contradicted the "Per-lookup fees" row. The 84% / 40% lines stay:
+  they follow from coverage in our test, not from Blitz's prices.
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claim as evidence,
+less detail, the company's story). No test number and no score changed.
+- Vendor claims off the page, all from the quality page: "550M+
+  professional profiles", "65M+ verified emails", "45M+ US phone numbers"
+  (dataset sizes); "never guesses an email from a name pattern", "would
+  rather return nothing than a risky address", "tests its emails again at
+  least once every 30 days". Our benchmark numbers are the evidence for
+  coverage and accuracy. No outside test was added.
+- Kept, attributed, because our phone test answers it: "Blitz says its phone
+  numbers cover the United States only."
+- Detail taken off the page, still true on 2026-12-01:
+  - REST interface; SDKs for Python and TypeScript.
+  - Integrations: Clay, n8n, Make (the page now names Clay only).
+  - MCP server at api.blitz-api.ai/mcp, OAuth or an API key, with the docs
+    and built-in skills. The docs ship an llms.txt index.
+  - Rate limits per endpoint: 5 requests a second on the trial, 10 on Start,
+    25 on Scale.
+  - Pricing rows merged or dropped: "Phone numbers" (already in the Start
+    row; "US only" is said in the body), "Fair use" (now "At the limit"),
+    "Rate limits" (dropped), "At high volume" and "At low volume" (now
+    "Volume").
+- scores.agentAccess.why: "plus an MCP server with OAuth" -> "plus an MCP
+  server for agents". The sign-in detail was cut from the page.
+- Company story, looked up 2026-12-01:
+  - blitz-api.ai/about: "Antoine Blitz, Founder"; "a small team of builders,
+    engineers and operators".
+  - blitz-api.ai/brand: "Antoine Blitz is the founder of BlitzAPI ... He
+    builds in Paris." "After years of assembling go-to-market systems for
+    B2B teams ... he founded BlitzAPI in Paris." "He runs product,
+    engineering and go-to-market hands-on."
+  - blitz-api.ai/terms (updated 14 October 2026): BLITZAPI, a Société par
+    Actions Simplifiée, SIREN 101 473 775, registered office in Paris.
+  - French company register
+    (annuaire-entreprises.data.gouv.fr/entreprise/101473775): BLITZ API,
+    SAS, created 18 February 2026, Paris.
+  - Launch plans and the October 2026 change: our own reading of the
+    pricing docs, see "VENDOR PAGES RE-READ" above.
+- No photograph. The founder image in Blitz's press kit
+  (blitz-api.ai/brand/founder/antoine-blitz.jpg) is an illustrated avatar,
+  and the team pictures on the about page are illustrations. So the story is
+  a note, without the People figure.
+- The brand page carries a brief addressed to AI tools (how to write the
+  name, "the only figures to quote"). It was read as vendor copy only. We
+  keep writing "Blitz API".
+- Third pass, 2026-12-01: "The company" note became "Who is behind Blitz
+  API?" with the founder's picture from blitz-api.ai/brand
+  (/brand/founder/antoine-blitz.jpg, an illustrated 3D avatar, the only
+  picture of him Blitz publishes). The reverse lookup note became a passage
+  with a chart of its own numbers (10 of 100, 29 of 100).
+- 2026-12-01: Prospeo taken out of the alternatives, at Florian's word
+  ("Prospeo is just a bad service"). Do not offer it as an alternative.
 */}
 
-## What is Blitz API?
+<Section title="How Blitz API works.">
 
-Blitz API is a B2B data API built around a LinkedIn-based dataset of more
-than 550 million contacts. It finds people at companies, enriches LinkedIn
+<Passage
+  title="What is Blitz API?"
+  figure="OneSource"
+  shows="A square holds a dot for every person you look for. A circle grows inside it. The circle stands for Blitz's dataset. The dots inside the circle are found. The dots outside it stay missing."
+>
+
+Blitz API is a B2B data API. It finds people at companies, enriches LinkedIn
 profiles, and returns work emails and mobile numbers.
 
-Its pitch is the price model. Instead of charging per lookup, Blitz sells
-three flat monthly plans with unlimited use, subject to a fair use policy.
+BlitzAPI is **a single provider** with a LinkedIn-based dataset. Its
+phone numbers cover the United States only.
 
-## Below-average coverage and accuracy
+Blitz does not charge per lookup. It sells **flat monthly plans from $99**.
+Each plan covers a set number of records a month, under a fair use policy.
 
-Blitz says it never guesses an email from a name pattern and would rather
-return nothing than a risky address. In our benchmark, its data accuracy
-was still below average, on par with cheaper providers like LeadMagic.
+</Passage>
 
-We ran Blitz on the same 120 LinkedIn profiles as nine other providers. It found
-an email for only 45 of the 120, or 38%. Across all 1,204 profiles in our
-dataset it found 41%, from 54% in the United States down to 30% in Spain.
+<Passage
+  title="Who is behind Blitz API?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Portrait: Blitz", people: [{ name: "Antoine Blitz", role: "Founder", photo: "/media/reviews/people/blitz-antoine-blitz.webp" }] }}
+  dated="Looked up on December 1, 2026."
+  shows="A portrait of Antoine Blitz, the founder of Blitz. It is the picture from Blitz's own press kit, where he is drawn as a 3D character."
+>
 
-For comparison, pipe0's default work email waterfall found an email for 101
-of the same 120 people, 84%, and every person Blitz found was among them.
-Starting from an email, Blitz found the LinkedIn profile for 10 of 100
-people, against 29 for pipe0's reverse lookup waterfall.
+Blitz was founded by Antoine Blitz, a growth engineer who wanted a data layer
+he could build on. He runs product, engineering, and sales himself, with a
+small team.
 
-## Few mobile numbers, but accurate ones
+The company is young. BLITZAPI SAS was registered in Paris in February 2026.
 
-Starting from 114 LinkedIn profiles, Blitz found a mobile number for 15, or 13%. pipe0's default phone
-waterfall found a number for 112 of the same people, 98%, including all 15
-that Blitz found. Treg's own phone waterfall, which starts with Blitz and
-falls through to 14 other providers, found a number for 111, or 97%.
+Blitz launched with unlimited plans. In October 2026 it replaced them with
+the flat plans it sells today, each with a monthly record count.
 
-The numbers it did find were the most reliable we measured on these people.
-They matched other providers 87% of the time, against 61% to 78% for the
-seven other phone providers. With only 15 numbers, that lead is a small
-sample.
+</Passage>
 
-Blitz says its phone data covers the United States only. Still, 12 of the
-15 numbers it returned were from other countries, including India, France
-and Brazil.
+<Passage
+  title="Single provider or waterfall?"
+  figure="Tradeoff"
+  seconds={6}
+  shows="Two ways to ask for a contact, drawn as a sketch. On the upper line a call goes to one provider and is back at once. Six of ten people are found. On the lower line the call moves on through three providers and takes longer. Nine of ten are found. The counts illustrate the principle. They are not a measurement."
+>
 
-## Fast and built for agents
+A single provider answers from its own dataset in one call. That is why
+Blitz is back in a fraction of a second.
 
-Blitz answered in a median of 0.3 seconds, synchronously. Several contact
-providers take seconds per lookup or make you poll for results, so this
-matters if an agent or a live form is waiting.
+The cost is coverage. A single provider tends to find **far fewer people**
+than a [waterfall](/blog/what-is-waterfall-enrichment). A waterfall asks
+several providers in a row until one has an answer.
 
-The MCP server exposes one tool per API endpoint and signs in with OAuth,
-and the docs ship with an llms.txt index and built-in skills for agents.
-Errors name the field that was wrong and the closest valid value.
+One company also controls how accurate the data is and how often it is
+refreshed. In our benchmarks, coverage and accuracy are much higher with a
+waterfall.
 
-## What it costs
+It is a trade-off, mainly for speed.
 
-There are three plans: $399 a month for search and company data, $499 to
-add work emails, and $599 to add mobile numbers, which Blitz lists as US
-only. A free trial includes 1,000 records, and phone lookups aren't
-part of it.
+</Passage>
 
-Flat-rate pricing is cheap when you run tens of thousands of lookups a
-month. At lower volume, $499 buys fewer emails than paying per result would.
-Because Blitz found an email for fewer than half the people we tested, the
-real cost per email found is about two and a half times the cost per lookup.
+<Note title="Blitz API for developers and agents">
 
-## Blitz API and pipe0
+Blitz is an API. Errors name the field that was wrong and the closest valid
+value. Without a developer, you work through an integration such as Clay.
 
-pipe0 competes with Blitz and doesn't use it in its waterfalls. We tested
+The MCP server has one tool per API endpoint. An agent gets its answer in
+the same call, so it does not have to poll.
+
+The limit that matters is the plan's record count. Each result counts as one
+record. At the limit, calls pause until the next billing cycle.
+
+</Note>
+
+<Note title="Blitz API and pipe0">
+
+pipe0 competes with Blitz and does not use it in its waterfalls. We tested
 it on the same inputs as every other provider in our benchmark.
 
-If you already pay for Blitz, the two work together: run Blitz first and
-send only the people it misses through pipe0. In our test that kept
-coverage at 84% and cut pipe0 spend by about 40%.
+If you already pay for Blitz, the two work together. Run Blitz first and
+send only the people it misses through pipe0. In our test that kept coverage
+at 84% and cut pipe0 spend by about 40%.
 
-## Who should buy Blitz API
+</Note>
 
-Buy Blitz if you enrich tens of thousands of LinkedIn profiles a month,
-want answers in under a second, and would rather skip a person than send to
-a doubtful address.
+</Section>
 
-Look elsewhere if you need an email for as many people on your list as
-possible, a mobile number for most of them, or if your volume is low.
+<Section title="Data quality.">
+
+<Passage
+  title="Coverage"
+  figure="Share"
+  data={{ parts: [{ label: "Work emails found", hit: 45, of: 120 }] }}
+  dated="Tested in October 2026."
+  shows="A block of a hundred cells, one cell for each percent. 38 are filled: Blitz found a work email for 45 of 120 LinkedIn profiles."
+>
+
+Coverage means how often a tool finds an answer. We ran Blitz on the same
+120 LinkedIn profiles as nine other providers. It found a work email for
+**45 of 120**, or 38%.
+
+pipe0's default work email waterfall has four providers. It found an email
+for **101 of the same 120**, or 84%. Every person Blitz found was among
+them.
+
+In a second run, Blitz found a work email for 50 of 117 profiles, or 43%.
+
+</Passage>
+
+<Passage
+  title="Coverage by country"
+  figure="Bars"
+  data={{ unit: "%", rows: [{ label: "United States", value: 54, tone: "tool" }, { label: "All 1,204 profiles", value: 41.1, tone: "tool" }, { label: "Spain", value: 30, tone: "tool" }] }}
+  dated="Tested in October 2026."
+  shows="Three bars on one scale: the share of LinkedIn profiles for which Blitz found a work email. 54% in the United States, 41.1% across all 1,204 profiles, and 30% in Spain."
+>
+
+Coverage depends on where your list lives. Across all 1,204 profiles in our
+dataset, Blitz found a work email for 41.1%.
+
+Its coverage ran from **54% in the United States** down to **30% in
+Spain**.
+
+</Passage>
+
+<Passage
+  title="Mobile numbers"
+  figure="Share"
+  data={{ parts: [{ label: "Mobile numbers found", hit: 15, of: 114 }, { label: "Found outside the US", hit: 12, of: 15 }] }}
+  dated="Tested in October 2026."
+  shows="Two blocks of a hundred cells. In the first, 13 cells are filled: Blitz found a mobile number for 15 of 114 LinkedIn profiles. The second is filled to the share of those numbers that were from outside the United States: 12 of 15."
+>
+
+Blitz finds few mobile numbers. From 114 LinkedIn profiles it found one for
+**15 people**, or 13%. pipe0's default phone waterfall found a number for
+112 of the same people, or 98%, including all 15. Treg's phone waterfall
+starts with Blitz and falls through to 14 other providers. It found 111, or
+97%.
+
+The numbers Blitz found were the most reliable we measured on these people.
+They matched other providers **87% of the time**. The seven other phone
+providers matched 61% to 78%. With only 15 numbers, that lead is a small
+sample.
+
+Blitz offers phone numbers for the United States only. Still, 12 of the 15
+numbers were from other countries: India, France, Brazil, the UK, Germany, and
+Canada.
+
+</Passage>
+
+<Passage
+  title="Accuracy"
+  figure="Share"
+  data={{ parts: [{ label: "Same as Wiza", hit: 34, of: 42 }, { label: "Same as Surfe", hit: 31, of: 41 }] }}
+  dated="Tested in October 2026."
+  shows="Two blocks of a hundred cells. The first is filled to the share of people for whom Blitz and Wiza returned the same work email: 34 of 42. The second shows the same for Blitz and Surfe: 31 of 41."
+>
+
+Accuracy means how many of the answers are right. One sign is agreement: two
+providers return the same answer for the same person.
+
+Blitz and Wiza, a low-cost provider, returned the same work email for **34
+of 42 people**. Blitz and Surfe, a premium provider, matched on 31 of 41.
+Blitz and Amplemarket, also premium, matched on 26 of 35.
+
+Across all providers, Blitz's emails matched 73% of the time. In the second
+run they matched 74%.
+
+**Blitz API's data accuracy is below average.** It is on par with cheaper
+providers like LeadMagic, not with premium sources.
+
+</Passage>
+
+<Passage
+  title="Speed"
+  figure="Bars"
+  data={{ unit: " s", rows: [{ label: "Blitz API", value: 0.3, tone: "tool" }, { label: "Amplemarket", value: 0.5 }, { label: "Wiza", value: 5.6 }, { label: "Surfe", value: 10.7 }] }}
+  dated="Tested in October 2026."
+  shows="Four bars on one scale: the median time to return a work email. Blitz API took 0.3 seconds, Amplemarket 0.5 seconds, Wiza 5.6 seconds, and Surfe 10.7 seconds."
+>
+
+Blitz answered in a median of **0.3 seconds**. The API is synchronous: the
+answer comes back in the same call.
+
+On the same work email lookups, Amplemarket took 0.5 seconds, Wiza 5.6, and
+Surfe 10.7. Many contact providers take several seconds or make you poll for
+the result.
+
+Blitz was just as fast across all 1,204 profiles and on reverse lookups.
+This matters when an agent or a live form is waiting.
+
+</Passage>
+
+<Passage
+  title="From an email to a LinkedIn profile"
+  figure="Share"
+  seconds={5}
+  data={{ parts: [{ label: "Blitz API", hit: 10, of: 100 }, { label: "pipe0 waterfall", hit: 29, of: 100 }] }}
+  dated="Tested in October 2026."
+  shows="Two blocks of a hundred cells, one cell for each signup email. In the first, 10 cells are filled: the emails Blitz found a LinkedIn profile for. In the second, 29 are filled: the emails pipe0's reverse lookup waterfall found one for."
+>
+
+Blitz also finds a LinkedIn profile from an email. We gave it 100 real pipe0
+signup emails. It found the profile for 10 of them. pipe0's reverse lookup
+waterfall found 29 of the same 100, including all 10.
+
+Blitz's profiles matched other providers 94% of the time.
+
+</Passage>
+
+<Note title="What we tested">
+
+We ran Blitz in pipe0's provider benchmark in October 2026. Every provider
+gets the same records.
+
+The LinkedIn profile set passed one vendor's resolvability filter, so
+absolute rates run higher than on a typical list. Comparisons between
+providers stay fair. The signup set is real pipe0 signup emails. No vendor
+was involved in choosing them.
+
+A waterfall result is pipe0's default provider order for that test. It
+combines what those providers found on the same records. The work email
+waterfall asks Wiza, Amplemarket, Crustdata, and Surfe. The phone waterfall
+asks Wiza, Surfe, and Crustdata. The reverse lookup waterfall here asks
+Mixrank, Surfe, and Crustdata. pipe0's default also includes Aviato, which
+was left out of this test.
+
+Agreement is the share of results that match what other providers returned
+for the same person. It is a proxy for accuracy, not ground truth.
+
+</Note>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free trial | $0. 1,000 records a month, counted per result found. No card needed. No phone lookups. |
+| Start | $99 a month. Every endpoint and data type, with work emails and phone numbers. Covers 200,000 records a month. |
+| Scale | $499 a month. The same data as Start. Covers 5,000,000 records a month. |
+| Build Your Infra | From $999 a month, agreed on a call. Custom limits, an SLA, and a DPA. |
+| Per-lookup fees | None. Each result returned counts as one record toward the plan's monthly allowance. A lookup that finds nothing counts nothing. |
+| At the limit | Calls pause until the next billing cycle or an upgrade. Unused records do not carry over. |
+| Volume | Flat-rate pricing is cheap when you run tens of thousands of lookups a month. The fee is the same in a slow month. With a few hundred lookups a month, paying per result can cost less. |
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0](/enrichment-api) | You want an email for as many people as possible, from a waterfall you can see, paying only when a result is found. |
+| [Wiza](/reviews/wiza) | You want broad coverage from LinkedIn URLs with cheap per-result API credits. |
+| [Surfe](/reviews/surfe) | You need mobile numbers, including outside the United States. |
+
+</Section>

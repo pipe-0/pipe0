@@ -1,0 +1,151 @@
+---
+title: What Is Proxy-Based Enrichment?
+date: 2026-12-01
+category: Sales data
+tags:
+    - data enrichment
+    - AI agents
+excerpt: "Proxy-based enrichment sends each lookup through a middleman that passes it to a data provider unchanged. Checking the data stays with you."
+tldr: "A proxy holds the API keys to many data providers and bills one balance. It passes your request on and the answer back, both unchanged. That makes it fast and broad. It does not check the data, join the answers, or keep your integrations working. In our test of one proxy, 12 of 94 mobile numbers were unusable."
+faq:
+    - q: "What is proxy-based enrichment?"
+      a: "It is data enrichment through a middleman that forwards each request to a data provider unchanged and returns the provider's answer unchanged. One account and one key replace a contract with every provider."
+    - q: "Is an enrichment proxy the same as a waterfall?"
+      a: "No. A waterfall asks several providers in a row and stops at the first answer. A proxy passes one call to one provider. Some proxies add a waterfall for a few common lookups, usually with the cheapest provider first."
+    - q: "Does a proxy improve data quality?"
+      a: "No. A proxy returns what the provider returns. In our test of Treg, 12 of 94 mobile numbers were invalid, lacked a country code, or were landlines, and 8 of 103 work emails were personal mailboxes."
+    - q: "Is Treg a proxy?"
+      a: "Yes. Treg's own guide says it relays and does not interpret. A call reaches the provider unchanged and the answer comes back as the provider sent it. For a few lookups Treg also runs a waterfall, cheapest provider first."
+    - q: "Is pipe0 a proxy?"
+      a: "No. pipe0 benchmarks each provider before adding it and returns the same fields whichever provider answered. Its waterfalls are ordered by those benchmarks, not by price."
+draft: true
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (2026-12-01):
+- Page type: definition. Reader: an engineer or RevOps lead choosing how an
+  AI agent gets GTM data. Question: "what is proxy-based enrichment", "is
+  Treg a proxy", "enrichment proxy vs enrichment API". The term is ours;
+  what ranks nearby is vendor pages on LLM gateways and unified APIs, none
+  with a measurement of what passes through.
+- Florian's points (session of 2026-12-01): a proxy injects credentials and
+  forwards the request as is; that is why it is fast and broad; the
+  maintenance burden stays with the user; it does not orchestrate; tool-only
+  models break on long lists; cheapest first is not most accurate first;
+  every provider is a vendor for compliance; credit the benefit (one balance
+  for many tools).
+- Treg, read 2026-12-01: skill.md "treg relays, it does not interpret";
+  llms.txt "Method, path, query and body reach the provider unchanged, and
+  its answer comes back verbatim"; catalog "4,271 endpoints across 117
+  platforms and 142 providers"; archived homepage 25 Aug 2026 "47
+  providers"; routed lookups "the cheapest per hit".
+- Our test of Treg (runs 20261017T205207Z-a09a and 20261017T201255Z-b220,
+  as in /reviews/treg): mobile 94 of 97 found, 12 clearly wrong; work email
+  103 of 120 found, 8 personal mailboxes.
+- Only Treg is named as a proxy: it is the one whose docs were read today.
+  [NEEDS: which other tools Florian wants named as proxies (Orthogonal?),
+  after reading their docs.]
+- [NEEDS: something Florian saw break when an agent worked a long list
+  through a proxy. "Long lists outgrow the agent" rests on his statement.]
+- [NEEDS: cover. The image service was out of credit on 2026-12-01.]
+- Links in, to add when this is published (a draft has no public URL): "a
+  simple proxy" on /reviews/treg, "It is a proxy" on /compare/pipe0-vs-treg,
+  and the relay paragraphs of (0057) and (0051).
+*/}
+
+_Proxy-based enrichment_ means your
+[data enrichment](/blog/what-is-data-enrichment) lookups, such as finding a
+work email or a mobile number, go through a middleman. The proxy holds the
+API keys to many data providers. It passes your request to one of them
+unchanged and passes the answer back unchanged.
+
+You get one account in place of dozens. The rest of the work stays with you.
+
+We tested one in October 2026. [Treg](/reviews/treg), a proxy that gives AI
+agents 4,200+ API endpoints, found a mobile number for 94 of 97 people.
+Twelve of those numbers were unusable: they were invalid, lacked a country
+code, or were landlines. A proxy does not check what it passes on.
+
+## How a proxy works
+
+The proxy adds an API key and sends a bill. It does not change the request
+or the answer. Treg says so itself: "treg relays, it does not interpret."
+
+| The proxy does | You still do |
+| --- | --- |
+| Holds the provider's API key | Read each provider's docs |
+| Bills one balance | Build each request |
+| Passes the request on | Read each provider's format |
+| Passes the answer back | Handle rate limits and errors |
+| Lists the endpoints | Check that the data is right |
+
+## Why proxies are fast and broad
+
+A proxy is fast because it does so little, and its catalog grows fast for
+the same reason. Adding a provider means listing its endpoints. The proxy
+does not translate them or test the data. Treg listed 47 providers in August
+2026 and 142 in December.
+
+That breadth is the reason to use one. One balance replaces dozens of vendor
+contracts, and you can try a provider in minutes. If your agent needs SEO,
+social and ad data next to contact data, a proxy is hard to beat.
+
+## What a proxy leaves to you
+
+### The workflow
+
+A proxy is not an orchestrator. An orchestrator runs several steps as one
+workflow. A proxy fetches one thing per call. When a job needs three tools,
+your agent has to decide the order and fit three answers together, and it
+works that out from scratch every time.
+
+### Checking the data
+
+The provider's answer comes back as it is. In the same test, eight of Treg's
+103 work emails were personal mailboxes, such as Gmail.
+
+Some proxies add a [waterfall](/blog/what-is-waterfall-enrichment) for common
+lookups: they ask several providers in a row, the cheapest first. A waterfall
+stops at the first answer, so
+[the first provider decides accuracy](/blog/cheapest-first-waterfall).
+Cheapest first is not most accurate first.
+
+### The integrations
+
+Every provider answers in its own format. When a provider changes its API,
+the proxy keeps working. Your software is what breaks.
+
+### Long lists
+
+Every raw answer lands in your agent's context. A few hundred rows no longer
+fit, so the agent starts writing files and guessing at each provider's
+format.
+
+### The vendor review
+
+Each provider your agent calls is a company that receives your data. A
+catalog of 142 providers is 142 possible vendors for your security team.
+
+## The other way: an engine with one data model
+
+An enrichment engine puts the providers behind one data model. A lookup
+returns the same fields whichever provider answered. Waterfalls are ordered
+by benchmark results. Lookups chain into a workflow that runs the same way
+every time, and a long list moves out of the agent into a table you can
+open.
+
+[pipe0](/compare/pipe0-vs-treg) is built this way. Its catalog is smaller,
+and every provider in it was benchmarked first.
+
+## Which one fits
+
+| You need | Use |
+| --- | --- |
+| Many kinds of tools behind one key | A proxy |
+| To try a provider before a contract | A proxy |
+| Data that goes straight into outreach | An engine |
+| The same workflow, run again and again | An engine |
+| A short vendor list for compliance | An engine |

@@ -74,8 +74,10 @@ export function Versus({
   legend,
   rows,
 }: {
-  /** The tool pipe0 is compared with. */
-  them: Tool;
+  /** The tool pipe0 is compared with. Left out where the other column is a
+   *  kind of tool and not a brand: it then has no mark, and `names.them`
+   *  says what it is. */
+  them?: Tool;
   /** What is compared: the table's caption, read but not shown. */
   label: string;
   /** What the strip shows and what it stands for, in a sentence or two,
@@ -88,12 +90,12 @@ export function Versus({
   /** What each tool calls the thing compared, set beside its mark. */
   names?: Record<Side, string>;
   /** A line the strip needs to be read, such as its scale. */
-  legend?: string;
+  legend?: ReactNode;
   rows: VersusRow[];
 }) {
   const strip = useRef<HTMLElement>(null);
   const progress = usePlayOnce(strip, seconds);
-  const tool: Record<Side, Tool> = { pipe0: "pipe0", them };
+  const tool: Record<Side, Tool | undefined> = { pipe0: "pipe0", them };
 
   return (
     <div className="border-t border-[var(--rule)]">
@@ -138,8 +140,12 @@ export function Versus({
                   type.subheading,
                 )}
               >
-                <Mark tool={tool[which]} className="size-7 shrink-0" />
-                <Named tool={tool[which]} />
+                {tool[which] && (
+                  <>
+                    <Mark tool={tool[which]} className="size-7 shrink-0" />
+                    <Named tool={tool[which]} />
+                  </>
+                )}
                 {names?.[which]}
               </th>
             ))}
@@ -174,10 +180,16 @@ export function Versus({
                     {/* Below desktop width the column heads scroll out of
                         sight long before the last row, so each answer
                         carries its tool's mark. */}
-                    <Mark
-                      tool={tool[which]}
-                      className="mb-2 size-4 lg:hidden"
-                    />
+                    {tool[which] ? (
+                      <Mark
+                        tool={tool[which]}
+                        className="mb-2 size-4 lg:hidden"
+                      />
+                    ) : (
+                      <p className={cn("mb-1 lg:hidden", type.small)}>
+                        {names?.[which]}
+                      </p>
+                    )}
                     <p
                       className={cn(
                         "max-w-[34ch] text-pretty max-sm:text-[16px]",

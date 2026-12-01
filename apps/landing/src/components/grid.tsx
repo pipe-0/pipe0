@@ -159,38 +159,29 @@ export const dotsStyle = {
   backgroundSize: "8px 8px",
 } as const;
 
-/* Everything pipe0 is compared against is one grey: a neutral with a trace
-   of the brand's indigo in it, strong enough to read as a bar and not as an
-   empty track. */
+/* Everything pipe0 is compared against is hatched in one grey, as it is in
+   the blueprint figures. */
 const compared = {
-  background: "linear-gradient(180deg, #a3a9bd 0%, #8a91a8 60%)",
-  border: "1px solid #747c95",
-  boxShadow:
-    "inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.08), 0 1px 2px rgba(14,17,23,0.1)",
+  background:
+    "repeating-linear-gradient(135deg, #8a91a8 0 1px, #fff 1px 6px)",
+  border: "1px solid #8a91a8",
 } as const;
 
 /**
- * Bar fills for comparison charts, in the glossy button language (top
- * highlight, darker edge, soft vertical gradient). Two colours only: indigo
- * for pipe0, grey for everything else. Colour on this site means "pipe0" or
+ * Bar fills for comparison charts drawn in HTML, in the manner of the
+ * blueprint charts (components/charts/paper-bars.tsx): flat indigo for
+ * pipe0, hatching for everything else. Colour on this site means "pipe0" or
  * "you can press this"; a chart that used yellow and coral for the others
- * was louder than its own message. Inline styles, like `dotsStyle`, so they
- * don't depend on globals.css.
+ * was louder than its own message. Until 2026-12-01 these were glossy, like
+ * the buttons. Inline styles, like `dotsStyle`, so they don't depend on
+ * globals.css.
  */
 export const barSkin = {
-  win: {
-    background: "linear-gradient(180deg, #5f6ae8 0%, #3b49e0 60%)",
-    border: "1px solid #2c37b0",
-    boxShadow:
-      "inset 0 1px 0 rgba(255,255,255,0.34), inset 0 -1px 0 rgba(0,0,0,0.12), 0 1px 2px rgba(14,17,23,0.18)",
-  },
+  win: { background: "#3b49e0", border: "1px solid #3b49e0" },
   lose: compared,
   /* Kept as its own key for the charts that mark their weakest row; it is
-     the same grey, and the bar's length says the rest. */
+     the same hatching, and the bar's length says the rest. */
   worst: compared,
-  /* The far end of a range ("25 to 100¢"): flat and pale, behind the solid
-     bar that marks where the range starts. */
-  range: { background: "hsl(228 16% 87%)" },
 } as const;
 
 /** Standard cell padding. */
@@ -482,7 +473,7 @@ export const buttonSkin = {
   inversePrimary:
     "border-white/80 bg-[linear-gradient(180deg,#ffffff_0%,#eef0fb_100%)] text-[#1c2333] shadow-[inset_0_-1px_0_rgba(28,35,80,0.08),0_1px_2px_rgba(10,14,60,0.35)] hover:bg-[linear-gradient(180deg,#f6f7fd_0%,#e4e7f8_100%)]",
   inverseSecondary:
-    "border-white/30 bg-white/[0.07] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] hover:border-white/50 hover:bg-white/[0.12] hover:text-white",
+    "border-white/35 bg-[linear-gradient(180deg,#4652d8_0%,#3a46c8_100%)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_1px_2px_rgba(10,14,60,0.35)] hover:border-white/55 hover:bg-[linear-gradient(180deg,#505ce0_0%,#4450d2_100%)] hover:text-white",
 } as const;
 
 const ButtonAnchor = forwardRef<

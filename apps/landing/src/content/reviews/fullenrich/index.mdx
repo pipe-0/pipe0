@@ -1,165 +1,118 @@
 ---
 title: "FullEnrich review (2026): a simple waterfall for emails and phones"
-description: "FullEnrich is the simplest way to buy emails and mobile numbers
-  from a waterfall: upload a list and pay only for results. It is the weaker
-  choice if you want to see or choose the providers, need more than contact
-  data, or buy mobiles at volume at 10 credits each. Pick it when you want
-  waterfall coverage without building one."
+description: "FullEnrich finds work emails, personal emails, and mobile numbers
+  through a waterfall of data providers. FullEnrich picks the providers and
+  their order. You upload a list and pay only for results. A mobile number
+  costs 10 credits, which is 35 to 58 cents."
 tool:
   name: FullEnrich
   url: https://fullenrich.com
   logo: /media/reviews/logos/fullenrich.png
   category: Waterfall enrichment
-verdict: "The simplest way to buy emails and mobile numbers from a
-  waterfall: upload a list, pay per result found, done. You can't see or
-  change the providers, and a mobile number costs 10 credits."
+verdict: "The simplest way to buy emails and mobile numbers from a waterfall:
+  upload a list, pay per result found. FullEnrich picks the providers, and a
+  mobile number costs 10 credits."
+compare: /compare/pipe0-vs-fullenrich
+sourcesChecked: 2026-12-01
+sources:
+  - title: FullEnrich pricing
+    url: https://fullenrich.com/pricing
+  - title: FullEnrich
+    url: https://fullenrich.com
+  - title: FullEnrich waterfall enrichment
+    url: https://fullenrich.com/waterfall-enrichment
+  - title: FullEnrich integrations
+    url: https://fullenrich.com/integrations
+  - title: FullEnrich trust center
+    url: https://fullenrich.com/trust
+  - title: FullEnrich careers
+    url: https://fullenrich.com/careers
+  - title: FullEnrich API docs, rate limit
+    url: https://docs.fullenrich.com/api/v2/general/ratelimit.md
+  - title: FullEnrich API docs, credits
+    url: https://docs.fullenrich.com/api/v2/general/credit.md
+  - title: FullEnrich API docs, providers
+    url: https://docs.fullenrich.com/api/v2/providers/overview.md
+  - title: FullEnrich MCP server
+    url: https://help.fullenrich.com/en/articles/14190120-mcp-server
+  - title: "Tech.eu: FullEnrich raises $2M seed"
+    url: https://tech.eu/2025/02/18/fullenrich-raises-2m-seed-for-customer-data-aggregation/
+  - title: "Startup Rise: FullEnrich's founders and first seed round (2025)"
+    url: https://startuprise.co.uk/fullenrich-secures-1-9-mn-in-first-seed-funding/
+  - title: FullEnrich manifesto
+    url: https://fullenrich.com/manifesto
+  - title: "Anymail Finder: 14 email finders on 5,000 contacts (June 2026)"
+    url: https://anymailfinder.com/email-finder-benchmark
+  - title: "Dropcontact: 15 email finders on 20,000 contacts (February 2026)"
+    url: https://www.dropcontact.com/the-best-email-finder
 scores:
   easeOfUse:
     score: 4.5
-    why: "Upload a CSV or connect HubSpot and get emails and phones back.
-      Nothing to configure, unlimited users on every plan."
+    why: "Upload a CSV or connect HubSpot. Nothing to configure. Unlimited
+      users on every plan."
   dataQuality:
     score: 4
-    why: "A waterfall of 20+ providers with email and phone verification.
-      We haven't benchmarked it, and the order of providers is hidden."
+    why: "Found the most emails of 14 tools in one outside test. We haven't
+      benchmarked it, and the order is hidden."
   pricingValue:
     score: 3.5
-    why: "From $29 for 500 credits and misses are free, but a mobile number
-      costs 10 credits, about 35 to 58 cents depending on the plan."
+    why: "From $29 for 500 credits. Misses are free. A mobile number costs
+      35 to 58 cents."
   agentAccess:
     score: 4
-    why: "A documented async API with webhooks, batches of 100, and an MCP
-      server with OAuth. 60 requests a minute."
+    why: "An async API with webhooks and an MCP server, both included from
+      the free trial up."
 bestFor:
-  - "Sales teams that need emails and mobiles for a list, quickly"
-  - "HubSpot users who want enrichment without a new tool"
-  - "Anyone who wants waterfall coverage without building one"
+  - "You need emails and mobiles for a list, quickly"
+  - "You use HubSpot and want enrichment without a new tool"
+  - "You want waterfall coverage without building a waterfall"
 skipIf:
-  - "You want to see or choose the providers in the waterfall"
-  - "You need company data, signals, or enrichment beyond contacts"
+  - "You want to see which provider answered, or set the order yourself"
+  - "Your workflow needs more than contact data"
   - "Mobile numbers at volume are your main cost"
-pros:
-  - title: "Waterfall coverage, no setup"
-    body: "Each contact goes through 20+ providers, including Hunter, Wiza,
-      ContactOut, and Snov, until one answers. You don't manage any of
-      them."
-  - title: "Only pay for what it finds"
-    body: "Not-found results and landlines cost nothing, and re-enriching
-      the same contact within three months is free."
-  - title: "Verification built in"
-    body: "Emails pass syntax, MX, and SMTP checks, including catch-all
-      verification, and phones are checked for landlines and dead numbers."
-  - title: "Agent-ready"
-    body: "An async API with signed webhooks, an MCP server for Claude and
-      other clients, and a CLI, all included from the free trial up."
-cons:
-  - title: "A closed waterfall"
-    body: "You can't see which provider answered or reorder them. When a
-      result is wrong, there is nothing to tune."
-  - title: "Mobile numbers are expensive"
-    body: "A mobile costs 10 credits and a personal email 3. On the
-      smallest plan that is about 58 cents per mobile found."
-  - title: "Contacts only"
-    body: "Emails, phones, and basic profiles. No company signals, custom
-      enrichment, or scheduled syncs beyond HubSpot."
-  - title: "No browser extension"
-    body: "FullEnrich retired its Chrome extension, so enrichment from
-      LinkedIn runs through lists or integrations."
 pricing:
-  asOf: 2026-10-08
+  asOf: 2026-12-01
   source: https://fullenrich.com/pricing
   startingAt: 29
   startingAtNote: "for 500 credits a month on Pro"
   freePlan: true
-  plans:
-    - name: Free trial
-      price: "$0"
-      includes: "50 credits, no card."
-    - name: Pro monthly
-      price: "$29 to $3,500"
-      includes: "500 credits for $29, 1,000 for $55, 5,000 for $255, 10,000
-        for $499, 100,000 for $3,500. Unlimited users."
-    - name: Pro annual
-      price: "From $26/mo"
-      includes: "About 10% cheaper, credits from 3.2 to 5.2 cents each."
-    - name: Enterprise
-      price: "Custom"
-      includes: "Custom volume and terms."
-  notes:
-    - "A work email costs 1 credit, a personal email 3, a mobile number 10,
-      and a reverse email lookup 1."
-    - "Not-found results and landlines are free; a catch-all email costs a
-      credit."
-    - "Unused credits roll over for 3 months on monthly plans and 12 months
-      on annual plans."
-facts:
-  - label: Company
-    value: "Founded in Paris, headquartered in San Francisco"
-    source: https://fullenrich.com/careers
-  - label: CEO
-    value: "Benjamin Douablin"
-    source: https://tech.eu/2025/02/18/fullenrich-raises-2m-seed-for-customer-data-aggregation/
-  - label: Funding
-    value: "$2M seed, February 2025"
-    source: https://tech.eu/2025/02/18/fullenrich-raises-2m-seed-for-customer-data-aggregation/
-  - label: Waterfall
-    value: "20+ providers"
-    source: https://fullenrich.com
-  - label: API
-    value: "Async batches of 100, webhooks"
-    source: https://docs.fullenrich.com/api/v2/general/ratelimit.md
-  - label: MCP server
-    value: "mcp.fullenrich.com, OAuth"
-    source: https://fullenrich.com/integrations
-  - label: Compliance
-    value: "SOC 2 Type II, GDPR, CCPA"
-    source: https://fullenrich.com/trust
-alternatives:
-  - name: pipe0
-    href: /compare/pipe0-vs-fullenrich
-    why: "You want a waterfall you can see and reorder, plus company data and
-      100+ enrichments, at about 7x the cost efficiency."
-  - name: Surfe
-    href: /reviews/surfe
-    why: "You also want a LinkedIn and CRM extension, and the mobile
-      coverage that led our benchmark."
-  - name: Wiza
-    href: /reviews/wiza
-    why: "You export lists from LinkedIn Sales Navigator and want emails and
-      phones on them."
-  - name: Clay
-    href: /reviews/clay
-    why: "You want to build your own waterfall and custom enrichment logic
-      in a table."
-compare: /compare/pipe0-vs-fullenrich
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-08
+updated: 2026-12-01
 faq:
   - q: "How much does FullEnrich cost?"
     a: "Pro plans start at $29 a month for 500 credits and go up to $3,500
-      for 100,000. A work email costs 1 credit and a mobile number 10, and
-      results that aren't found are free. There is a free trial with 50
+      for 100,000. A work email costs 1 credit and a mobile number 10.
+      Results that aren't found are free. There is a free trial with 50
       credits."
   - q: "How does FullEnrich's waterfall work?"
-    a: "Each contact goes through 20+ data providers in turn until one finds
-      the email or phone number, and the result is verified before it comes
-      back. FullEnrich doesn't show which provider answered or let you
-      change the order."
+    a: "Each contact goes through several data providers in turn until one
+      finds the email or phone number. FullEnrich picks the order by the
+      contact's location and industry. It doesn't publish the order, and a
+      result doesn't say which provider found it."
+  - q: "How good is FullEnrich's data?"
+    a: "We haven't benchmarked it. In an outside test of 14 email finders on
+      5,000 contacts, FullEnrich found a valid email for 87%, the most of any
+      tool. About 4% of the emails it returned failed verification. Anymail
+      Finder ran the test, and it sells an email finder itself."
   - q: "Does FullEnrich have an API and an MCP server?"
-    a: "Yes. The API takes batches of up to 100 contacts and returns results
-      by signed webhook, at 60 requests a minute. The MCP server at
-      mcp.fullenrich.com signs in with OAuth."
+    a: "Yes. An agent can enrich contacts through either. Enrichment is
+      asynchronous, and results come back by webhook. Both are included from
+      the free trial up."
   - q: "Does FullEnrich have a Chrome extension?"
-    a: "Not anymore. FullEnrich retired its Chrome extension; enrichment now
-      runs through CSV uploads, HubSpot, Zapier, Make, n8n, Clay, the API, or
-      MCP."
+    a: "Not anymore. FullEnrich retired its Chrome extension. Enrichment now
+      runs through CSV uploads, HubSpot, automation tools, the API, or MCP."
+  - q: "Is FullEnrich GDPR compliant?"
+    a: "FullEnrich complies with GDPR and CCPA and holds a SOC
+      2 Type II report. It was founded in Paris and is headquartered in San
+      Francisco."
   - q: "FullEnrich or pipe0: what's the difference?"
     a: "Both run waterfalls and charge only for results found. FullEnrich
-      focuses on emails and phones with a fixed, hidden provider order.
-      pipe0 lets you see and reorder the waterfall and adds company data,
-      100+ enrichments, and sheets that run on schedules."
+      focuses on emails and phones, and it picks the providers and their
+      order for you. pipe0 lets you see and reorder the waterfall. It adds
+      company data, 100+ enrichments, and sheets that run on schedules."
 ---
 
 {/*
@@ -184,66 +137,296 @@ FACT BASE (checked 2026-10-08 on primary sources unless marked):
   CCPA (fullenrich.com/trust).
 - "~7x as cost effective" is pipe0's approved claim vs waterfall providers
   (evidence.md section D). No pipe0 benchmark of FullEnrich.
+
+REVISION OF 2026-12-01:
+- Moved to the single-file format: the frontmatter is the record, the body
+  is the page (sections, passages, notes, two-column tables). What `facts`,
+  `pros`, `cons`, `pricing.plans`, `pricing.notes` and `alternatives` held
+  is in the body now. There is still no pipe0 benchmark of FullEnrich, so
+  the page has no "Data quality" section and no test numbers.
+- Kept consistent with the comparison page
+  (src/routes/_landing/compare/pipe0-vs-fullenrich.tsx, facts checked
+  November 2026): FullEnrich picks providers and order per contact by
+  location and industry; the order is not published; a result does not say
+  which provider found it; work email 3.5 to 5.8 cents, mobile 35 to 58
+  cents; phone check covers line status and, in North America, the owner's
+  name; Zapier, Make and n8n nodes.
+- FullEnrich's own pages, read 2026-12-01. pricing.md (last_updated
+  2026-07-07): every price and credit cost above unchanged; Pro now lists
+  "People & company search: 800M people, 50M companies, 30+ filters each"
+  and "Live company & person enrichment", so the old con "contacts only,
+  no company signals, custom enrichment or scheduled syncs beyond HubSpot"
+  is written as what FullEnrich is built for, not as a list of what it
+  lacks; BYOK is Enterprise. Homepage: "We select vendors based on your
+  leads' location". Waterfall page: "The provider sequence is optimized
+  based on the contact's geography and industry"; "syntax check, MX record
+  validation, and SMTP handshake"; "Every number is checked with the carrier
+  network"; "Individual providers can be enabled or disabled based on your
+  compliance requirements". Pricing FAQ: owner-name match in the US and
+  Canada. docs credit.md: catch-all emails cost 1 credit; re-enriching the
+  same contact within 3 months costs 0 credits. docs ratelimit.md: 60 calls
+  a minute, 100 contacts in one bulk. Providers doc: BYOK keys are placed in
+  the waterfall by zone and priority, and a value found with your own key
+  carries `byok_provider`. Careers: "Founded in Paris and headquartered in
+  San Francisco". Trust: SOC 2 Type II.
+- Not re-read: the retired Chrome extension (secondhand, see above; the
+  integrations page lists no extension), "30 to 90 seconds per contact",
+  the CLI.
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claim as evidence,
+less detail, the company's story with the founders' photos):
+- Still no benchmark of our own. The page now has a "Data quality" section
+  built on outside tests, read on 2026-12-01. None is neutral; what each
+  sells is said on the page.
+  - Anymail Finder (sells an email finder; FullEnrich's homepage names it
+    as one of its providers, still on 2026-12-01), published June 23, 2026,
+    data collected June 19: 5,000 B2B decision makers from LinkedIn Sales
+    Navigator (about 2,570 US, 810 each UK, France, Germany), 14 email
+    finders, every returned email checked by BounceBan, ZeroBounce and
+    MillionVerifier (2 of 3 must agree; BounceBan decides on catch-all
+    domains). FullEnrich: coverage 87.1% (first), false positives 4.0% of
+    contacts, accuracy 95.7% (fourth), estimated bounce 4.3%. Anymail
+    Finder itself: 86.4%, 0.9%, 98.9%. Dataset public.
+    anymailfinder.com/email-finder-benchmark
+  - Dropcontact (sells an email finder; the study is led by its founder),
+    "Email Finder Benchmark 2025", updated February 2026: 20,000 contacts
+    given as first name, last name and company name, 15 tools, a real email
+    sent to every address found, domains checked by hand against the
+    company. FullEnrich: 9,765 raw emails (57.0% of the 17,132 contacts for
+    which any tool found one), 349 hard bounces (3.6%), 1,146 "completely
+    inconsistent domains" (11.7%), 8,270 usable (48.3%). 8,270 of 9,765 is
+    85%, the second bar. Dropcontact ranks itself first (54.9% usable).
+    dropcontact.com/the-best-email-finder
+  - Surfe (a competing waterfall), "Surfe head-to-head test, March 2026":
+    1,000 "harder-to-find" profiles, find rate only (a value was returned),
+    nothing verified. Email: Surfe 67.9%, FullEnrich 66.9%. Mobile: Surfe
+    65.7%, FullEnrich 57.9%. The weakest method of the three; on the page in
+    one sentence because it is the only mobile figure.
+    surfe.com/vs/fullenrich
+- Vendor claim off the page: the provider count as a reason for quality
+  ("20+ providers" in the description, the FAQ, the data quality score and
+  the "What we tested" note). It stays once in the body, as "FullEnrich
+  says".
+- Vendor claim off the page: "every result verified before it comes back"
+  and "The result is verified before it comes back". The checks are now
+  described as what FullEnrich says it does.
+- Vendor claim off the page: "FullEnrich runs a further check on catch-all
+  domains."
+- Vendor claim off the page: the quote "We select vendors based on your
+  leads' location so you always get the best find rate."
+- Vendor claim off the page: "Customers: mostly sales teams that want
+  contact data without building anything" (Company table).
+- Detail off the page: batches of up to 100 contacts, 60 requests a minute,
+  signed (HMAC) webhooks.
+- Detail off the page: the MCP server address (mcp.fullenrich.com), OAuth
+  sign-in, "works with Claude and other clients", the CLI.
+- Detail off the page: the integration list (Zapier, Make, n8n, Clay).
+  HubSpot stays.
+- Detail off the page: the middle Pro tiers (1,000 credits $55, 5,000 $255,
+  10,000 $499) and the annual credit price (3.2 to 5.2 cents, from $26 a
+  month).
+- Detail off the page: reverse email lookup 1 credit; the same contact again
+  is free within three months.
+- The Company section is gone. Founders, Paris, San Francisco and the seed
+  round are in the story passage. Compliance (SOC 2 Type II, GDPR, CCPA, as
+  FullEnrich states) moved to the FAQ.
+- Company story. Founders: Benjamin Douablin (CEO), Jean-Luc Manceron (CTO)
+  and Gregoire Demoge (CPO, written with accents on the page), each named
+  "Co-founder" on fullenrich.com/authors/<name>. "Founded in 2024 by ...
+  Jean-Luc Manceron, Gregoire Demoge, and Benjamin Douablin", built "after
+  facing their own data enrichment problems while growing their previous
+  startup" (Startup Rise, February 19, 2025); "Founded in January 2024"
+  (press release as printed by Retail Tech Innovation Hub, February 19,
+  2025). Some profile sites say 2023. $2M seed, February 18, 2025, led by
+  Flex Capital (Tech.eu). "Founded in Paris and headquartered in San
+  Francisco" (careers page). "We do not try to own all the data"
+  (fullenrich.com/manifesto). The press release's revenue and customer
+  claims are not used.
+- Photo: fullenrich.com/careers, the portrait beside "Benjamin Douablin, CEO
+  and Co-founder" (256 px), saved as
+  public/media/reviews/people/fullenrich-benjamin-douablin.webp. His author
+  page has a smaller copy (192 px). No first-party photo of Manceron or
+  Demoge was found: their author pages have none. So the figure shows one
+  founder and the text names all three.
+- Taken off the page after the second pass: Surfe's own comparison
+  (surfe.com/vs/fullenrich, March 2026: 1,000 "harder-to-find" profiles,
+  mobile found for FullEnrich 57.9%, Surfe 65.7%, nothing verified). It is a
+  competitor's sales page with no check of the answers, so it is a vendor's
+  claim, not a test.
 */}
 
-## What is FullEnrich?
+<Section title="How FullEnrich works.">
 
-FullEnrich does one thing: you give it people, and it gives you their work
-emails, personal emails, and mobile numbers. Behind that sits a waterfall of
-20+ data providers, Hunter, Wiza, ContactOut, and Snov among them, tried one
-after another until one finds an answer. Founded in Paris and now based in
-San Francisco, it raised a $2 million seed round in 2025 and sells mostly to
-sales teams that want contact data without building anything.
+<Passage
+  title="What is FullEnrich?"
+  figure="OneSource"
+  shows="A square stands for everyone you are looking for, with a dot for each person. One provider's dataset is a circle inside the square. The people inside the circle are found. The people outside it stay missing, however often you ask."
+>
 
-You upload a CSV, connect HubSpot, or call the API. Every email is checked
-for syntax, mail server, and mailbox before it comes back, and phone numbers
-are checked for landlines and numbers that no longer work.
+FullEnrich does one thing. You give it people. It gives you their work
+emails, personal emails, and mobile numbers.
 
-## Why the waterfall matters
+Behind that sits a [waterfall](/blog/what-is-waterfall-enrichment). A single
+database answers from one dataset. Where it is thin, you get nothing. A
+waterfall asks the next provider instead, so coverage grows with every source
+behind it.
 
-A single database answers from one dataset, and where it is thin you get
-nothing. A waterfall asks the next provider instead, so coverage grows with
-every source behind it. FullEnrich sells exactly that coverage, packaged so
-you never see the providers.
+**You never manage the providers.** There are 20+ behind it, Hunter and Wiza
+among them.
 
-That packaging is the trade-off. You can't tell which provider answered, and
-you can't change the order. When a result is wrong, or a provider is slow or
-expensive, there is nothing to adjust. We haven't benchmarked FullEnrich, so
-we can't say how its hidden order compares with an open one.
+You upload a CSV, connect HubSpot, or call the API. FullEnrich also has a
+people and company search.
 
-## What it costs
+</Passage>
 
-Pro plans start at $29 a month for 500 credits and drop to 3.5 cents a credit
-at 100,000. A work email costs 1 credit, a personal email 3, and a mobile
-number 10. Results that aren't found cost nothing, landlines are free, and
-re-enriching the same contact within three months is free too. Unused
-credits roll over for three months on monthly plans.
+<Passage
+  title="Who is behind FullEnrich?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Photo: FullEnrich", people: [{ name: "Benjamin Douablin", role: "Co-founder, CEO", photo: "/media/reviews/people/fullenrich-benjamin-douablin.webp" }] }}
+  dated="Looked up on December 1, 2026."
+  shows="A photograph of Benjamin Douablin, FullEnrich's CEO and one of its three founders."
+>
 
-The mobile price is where it adds up. At 10 credits each, a mobile number
-costs about 58 cents on the smallest plan and 35 cents at the largest.
+Benjamin Douablin, Jean-Luc Manceron, and Grégoire Démogé started FullEnrich
+in Paris in 2024. They had struggled to enrich contact data at their previous
+startup.
 
-## FullEnrich for developers and agents
+Their answer was to own no data. FullEnrich connects other providers and
+sells the result as one product.
 
-The API takes batches of up to 100 contacts and sends results back by signed
-webhook, typically within 30 to 90 seconds per contact, at 60 requests a
-minute. The MCP server at `mcp.fullenrich.com` signs in with OAuth, and
-there is a CLI. All of it is included from the free trial up.
+In February 2025 it raised a **$2 million** seed round. It is now
+headquartered in San Francisco. Douablin is CEO.
 
-## FullEnrich vs pipe0
+</Passage>
+
+<Passage
+  title="Who picks the providers?"
+  figure="Embedded"
+  seconds={6}
+  shows="A closed box with three dashed chains of providers inside. A contact goes in. The box marks where the contact is, then runs one of the three chains. An answer comes out. Which chains exist, and which one ran, is not shown."
+>
+
+**FullEnrich does.** This is called an embedded waterfall: the waterfall
+comes built into the product, as a closed box.
+
+FullEnrich picks the providers and their order for each contact. It goes by
+location and industry.
+
+The closed box is the trade-off. **The order is not published, and a result
+does not say which provider found it.** When a result is wrong, or a provider
+is slow or expensive, there is nothing to adjust.
+
+</Passage>
+
+<Passage
+  title="What is checked before you get it?"
+  figure="Checks"
+  seconds={6}
+  shows="Three email addresses pass three checks in a row: syntax, domain, and mailbox. One comes out valid. One comes out invalid. The third sits on a catch-all domain, where the mailbox check cannot confirm it."
+>
+
+FullEnrich checks every email three ways before it returns it: the syntax, the
+mail server, and the mailbox. A catch-all domain accepts mail for any address,
+so a mailbox check cannot confirm it.
+
+For phone numbers, it takes out landlines and dead numbers. In the US and
+Canada, it also matches the owner's name against your contact.
+
+</Passage>
+
+<Note title="FullEnrich for developers and agents">
+
+An agent can enrich contacts through the API or the MCP server. Both are
+included from the free trial up.
+
+Enrichment is asynchronous. You send contacts, and results come back by
+webhook. A contact typically takes 30 to 90 seconds.
+
+FullEnrich retired its Chrome extension. Enrichment from LinkedIn runs
+through lists or integrations.
+
+</Note>
+
+<Note title="FullEnrich and pipe0">
 
 pipe0 runs waterfalls too, and also bills only for results found. The
-differences are what you can see and what else you get. A pipe0 waterfall is
-curated and visible: you can see which provider answered and reorder them.
-It sits next to company data, 100+ enrichments, and sheets that run on
-schedules, and we measure it as about 7x as cost effective as waterfall
-providers. Test that on your own list; the
-[full comparison](/compare/pipe0-vs-fullenrich) has the details.
+difference is what you can see and what else you get. A pipe0 waterfall is
+open: you see which provider answered, and you can reorder them. It sits next
+to company data, 100+ enrichments, and sheets that run on schedules.
 
-## Who should buy FullEnrich
+We measure pipe0 as about 7x as cost effective as waterfall providers. Test
+that on your own list. The [full comparison](/compare/pipe0-vs-fullenrich)
+has the details.
 
-Buy FullEnrich if you need emails and mobile numbers for a list, you want
-waterfall coverage without building one, and you don't need to know where
-each answer came from.
+</Note>
 
-Look elsewhere if you want to control the waterfall, if mobile numbers at
-volume are your biggest cost, or if your needs go beyond contact details.
+</Section>
+
+<Section title="Data quality.">
+
+<Passage
+  title="How good is FullEnrich's data?"
+  figure="Bars"
+  seconds={5}
+  data={{ unit: "%", rows: [{ label: "Anymail Finder, 5,000 contacts", value: 96, tone: "tool" }, { label: "Dropcontact, 20,000 contacts", value: 85, tone: "tool" }] }}
+  dated="Outside tests dated between February and June 2026. We have not run FullEnrich through our own benchmark."
+  shows="Two bars on one scale: the share of the emails FullEnrich returned that held up in two outside tests. 96% passed three verifiers in Anymail Finder's test of 5,000 contacts. 85% were usable in Dropcontact's test of 20,000 contacts, which sent a real email to every address."
+>
+
+FullEnrich finds a lot.
+[Anymail Finder](https://anymailfinder.com/email-finder-benchmark) ran 5,000
+contacts through 14 email finders. **FullEnrich found a valid email for 87%,
+the most of the 14.** Three verifiers checked every address it returned, and
+about 4% failed.
+
+[Dropcontact](https://www.dropcontact.com/the-best-email-finder) gave 15
+tools 20,000 names and companies. It sent a real email to every address
+found. Of FullEnrich's 9,765 emails, 349 bounced, and 1,146 sat at a domain
+that did not match the company.
+
+Neither tester is neutral. Both sell an email finder of their own, and each
+came out well in its own test.
+
+</Passage>
+
+<Note title="What we tested">
+
+We haven't benchmarked FullEnrich. The data quality score rests on the
+outside tests above.
+
+</Note>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free trial | $0. 50 credits, no card. |
+| Pro | $29 a month for 500 credits, up to $3,500 for 100,000. About 10% cheaper billed annually. Unlimited users. |
+| Enterprise | Custom volume and terms |
+| Work email | 1 credit, which is 3.5 to 5.8 cents. A personal email costs 3 credits. |
+| Mobile number | 10 credits. That is about 58 cents on the smallest plan and 35 cents on the largest. |
+| Misses | Free. Landlines are free too. A catch-all email costs a credit. |
+| Unused credits | They roll over for 3 months on monthly plans and 12 months on annual plans. |
+
+<Note title="Mobile numbers are where it adds up">
+
+A work email is cheap. A mobile number costs ten times as much. If you buy
+mobile numbers at volume, they will be most of your bill.
+
+</Note>
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0](/compare/pipe0-vs-fullenrich) | You want a waterfall you can see and reorder, plus company data and 100+ enrichments, at about 7x the cost efficiency. |
+| [Surfe](/reviews/surfe) | You also want a LinkedIn and CRM extension, and the mobile coverage that led our benchmark. |
+| [Wiza](/reviews/wiza) | You export lists from LinkedIn Sales Navigator and want emails and phones on them. |
+| [Clay](/reviews/clay) | You want to build your own waterfall and custom enrichment logic in a table. |
+
+</Section>

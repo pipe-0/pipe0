@@ -1,249 +1,110 @@
 ---
 title: "Surfe review (2026): the highest contact coverage we measured"
-description: "Surfe has the best contact data we measured, first in every test
-  with 96% mobile coverage, because it is a waterfall of 15+ providers behind
-  one API. It is the weaker choice for live products that need sub-second
-  answers, and per-user credits get expensive for large teams. Pick it when
-  coverage matters more than speed."
+description: "Surfe finds work emails and mobile numbers through a waterfall of
+  data providers. Surfe picks the providers and their order for each person. It
+  was first in all four of our tests, with 96% mobile coverage. Lookups take
+  seconds, and plan credits are per user."
 tool:
   name: Surfe
   url: https://www.surfe.com
   logo: /media/reviews/logos/surfe.png
   category: Waterfall enrichment
-verdict: "The best contact data we have measured: first in every test we ran,
-  with 96% mobile coverage, from a LinkedIn and CRM tool that is easy to
-  start. Slow, async lookups and per-user credits are the price."
+verdict: "The best contact data we have measured: first in every test, with 96%
+  mobile coverage. Lookups take seconds, Surfe picks the providers, and plan
+  credits are per user."
 relationship: supplier
+sourcesChecked: 2026-12-01
+sources:
+  - title: Surfe pricing
+    url: https://www.surfe.com/pricing
+  - title: Surfe API and MCP
+    url: https://www.surfe.com/api-mcp
+  - title: Surfe waterfall enrichment
+    url: https://www.surfe.com/waterfall-data-enrichment-technology/
+  - title: Surfe help center, the Surfe cascade
+    url: https://support.surfe.com/hc/en-gb/articles/35706448914706
+  - title: Surfe help center, API credits and quotas
+    url: https://support.surfe.com/hc/en-gb/articles/35706476769298
+  - title: Surfe help center, email and mobile credits
+    url: https://support.surfe.com/hc/en-gb/articles/35706478373266
+  - title: Surfe help center, extra credits
+    url: https://support.surfe.com/hc/en-gb/articles/35706458338450
+  - title: Surfe API docs
+    url: https://developers.surfe.com
+  - title: Surfe MCP server docs
+    url: https://developers.surfe.com/mcp
+  - title: About Surfe
+    url: https://www.surfe.com/about-us
+  - title: "TechCrunch: Surfe brings your CRM data to LinkedIn (2022)"
+    url: https://techcrunch.com/2022/11/04/surfe-brings-your-crm-data-to-linkedin-and-vice-versa/
+  - title: "Pipedrive help center: data enrichment, powered by Surfe"
+    url: https://support.pipedrive.com/en/article/data-enrichment
 scores:
   easeOfUse:
     score: 4.5
-    why: "A Chrome extension that enriches LinkedIn profiles straight into
-      HubSpot, Salesforce, or Pipedrive. A rep is productive on day one."
+    why: "A Chrome extension enriches LinkedIn profiles into HubSpot,
+      Salesforce, or Pipedrive. Reps start on day one."
   dataQuality:
     score: 5
-    why: "First in all four of our benchmark tests, including 96% mobile
-      coverage with the highest agreement of any high-coverage provider."
+    why: "First in all four of our tests. 96% mobile coverage, with high
+      agreement."
   pricingValue:
     score: 3.5
-    why: "Misses are free and the API bills one credit per result found.
-      Allowances are per user and reset monthly, and top-up prices aren't
-      published."
+    why: "Misses are free. Plan allowances are per user and reset every
+      month."
   agentAccess:
     score: 4.5
-    why: "A clean, well-documented API: batches of 10,000 people, webhooks
-      instead of polling, 50,000 enrichments a day, and an MCP server on the
-      same key."
+    why: "A documented API built for volume, with webhooks, and an MCP
+      server in beta."
 bestFor:
-  - "Sales teams that prospect on LinkedIn and live in a CRM"
-  - "Anyone who needs mobile numbers at the highest coverage available"
-  - "Developers who want one waterfall API instead of fifteen contracts"
+  - "Your sales team prospects on LinkedIn and lives in a CRM"
+  - "You need mobile numbers at the highest coverage available"
+  - "You want one waterfall API instead of twenty contracts"
 skipIf:
   - "You need sub-second lookups in a live product"
   - "Your team is large and few people need data"
   - "You want to choose and order the providers yourself without BYOK"
-pros:
-  - title: "The highest coverage in our benchmark"
-    body: "Surfe found a mobile number for 96% of 150 profiles and a work
-      email for 69% of 120, first among nine providers both times. It also
-      led on personal email and on finding a LinkedIn URL from an email."
-  - title: "A waterfall behind one API"
-    body: "Each lookup runs through 15+ providers, from Findymail and Hunter
-      to People Data Labs and ContactOut, then validation. You get the
-      coverage of a waterfall with one key and one bill."
-  - title: "Misses are free"
-    body: "Emails and phone numbers cost a credit only when Surfe finds one.
-      The reverse lookup reserves 10 credits and refunds them on a miss."
-  - title: "Built into the tools reps use"
-    body: "The Chrome extension enriches LinkedIn profiles into HubSpot,
-      Salesforce, Pipedrive, or Copper, and Surfe is Pipedrive's official
-      data enrichment provider."
-cons:
-  - title: "Slow, asynchronous lookups"
-    body: "Every enrichment is a job you poll or receive by webhook, and each
-      lookup can run through several providers. Expect seconds per person,
-      not milliseconds."
-  - title: "Small allowances per user"
-    body: "Essential includes 150 email and 50 mobile credits per user a
-      month. Credits reset on the billing date and don't roll over, and
-      purchased top-ups expire after three months."
-  - title: "API access is unclear on paper"
-    body: "The pricing page lists the API under Enterprise, while the
-      developer docs let any account create a key. Surfe says it is still
-      aligning API quotas with its plans."
-  - title: "Personal email is opt-in"
-    body: "Personal addresses cost 2 credits and must be enabled by Surfe
-      support for your account. Until then, asking for one returns a work
-      address instead of an error."
 pricing:
-  asOf: 2026-10-06
+  asOf: 2026-12-01
   source: https://www.surfe.com/pricing
   startingAt: 39
   startingAtNote: "per user for Essential, billed annually ($49 billed
     monthly)"
   freePlan: true
-  plans:
-    - name: Free
-      price: "$0"
-      includes: "20 email and 5 mobile credits a month, 1 contact a day added
-        to the CRM."
-    - name: Essential
-      price: "$39/user/mo annual, $49 monthly"
-      includes: "150 email and 50 mobile credits per user a month, 1,000
-        search results a week."
-    - name: Pro
-      price: "$79/user/mo annual, $89 monthly"
-      includes: "1,000 email and 100 mobile credits per user a month, 10,000
-        search results a day, lookalikes and list builder."
-    - name: Enterprise
-      price: "Custom"
-      includes: "Custom credits, unlimited search, SSO and SCIM, and API search
-        and waterfall enrichment."
-  notes:
-    - "A work email costs 1 email credit and a mobile number 1 mobile credit,
-      charged only when found. A personal email costs 2 credits; a LinkedIn
-      URL from an email costs 10 search credits, refunded on a miss."
-    - "Plan credits belong to each user and reset on the billing date. Only
-      purchased top-ups are pooled across the team, and they expire after
-      three months. Top-up prices are shown only in the app."
-    - "The Surfe for CRM connector is a separate module at $29 a month."
-facts:
-  - label: Founders
-    value: "David Chevalier (CEO) and Romain Ginestou"
-    source: https://www.surfe.com/about-us
-  - label: Offices
-    value: "New York, Paris, and Barcelona"
-    source: https://www.surfe.com/about-us
-  - label: Users
-    value: "50,000+"
-    source: https://www.surfe.com/pricing
-  - label: Data providers
-    value: "15+, including Findymail, Hunter and Wiza"
-    source: https://support.surfe.com/hc/en-gb/articles/35706448914706
-  - label: CRMs
-    value: "HubSpot, Salesforce, Pipedrive, and Copper"
-    source: https://www.surfe.com/pricing
-  - label: API
-    value: "Async, batches of up to 10,000"
-    source: https://developers.surfe.com
-  - label: MCP server
-    value: "Beta, at mcp.eu.surfe.com"
-    source: https://developers.surfe.com/mcp
-  - label: Compliance
-    value: "GDPR, CCPA, ISO 27001"
-    source: https://www.surfe.com/pricing
-benchmark:
-  period: "August and September 2026"
-  rows:
-    - test: "LinkedIn URL to mobile"
-      run: 20260804T202803Z-237d
-      n: 150
-      coverage: 96
-      agreement: 74
-      latency: "4.4 s"
-      waterfall:
-        providers: [Wiza, Surfe, Crustdata]
-        coverage: 96.7
-    - test: "LinkedIn URL to work email"
-      run: 20260814T095606Z-9ef2
-      n: 120
-      coverage: 69.2
-      waterfall:
-        providers: [Wiza, Amplemarket, Crustdata, Surfe]
-        coverage: 84.2
-    - test: "LinkedIn URL to personal email"
-      run: 20260902T151427Z-0e5f
-      n: 100
-      coverage: 50
-      agreement: 81
-      waterfall:
-        providers: [Wiza, Mixrank, Forager, LeadMagic]
-        coverage: 75
-        added: 4
-    - test: "Email to LinkedIn URL"
-      dataset: signups
-      run: 20260902T162611Z-cde5
-      n: 100
-      coverage: 25
-      agreement: 87
-      latency: "4.4 s"
-      waterfall:
-        providers: [Mixrank, Surfe, Crustdata]
-        coverage: 29
-  notes:
-    - "The personal email and reverse lookup waterfalls leave out Aviato,
-      part of pipe0's default for both, which returned no person data on our
-      account in October 2026."
-  agreement:
-    test: "LinkedIn URL to mobile"
-    run: 20260804T202803Z-237d
-    unit: "mobile number"
-    conclusion: "Surfe's data accuracy is above average."
-    pairs:
-      - provider: Prospeo
-        tier: Low-cost
-        compared: 48
-        agreed: 47
-      - provider: Wiza
-        tier: Low-cost
-        compared: 98
-        agreed: 73
-      - provider: Fiber
-        compared: 97
-        agreed: 71
-  latency:
-    test: "LinkedIn URL to mobile"
-    run: 20260804T202803Z-237d
-    seconds: 4.4
-    others:
-      - provider: Wiza
-        tier: Low-cost
-        seconds: 3
-      - provider: Crustdata
-        seconds: 0.9
-alternatives:
-  - name: pipe0
-    href: /enrichment-api
-    why: "You want Surfe's coverage inside a larger waterfall you can see and
-      reorder, billed per result with no per-user credits."
-  - name: Crustdata
-    href: /reviews/crustdata
-    why: "You need live company and people data for an agent or a product,
-      with contact data as a secondary need."
-  - name: FullEnrich
-    href: /compare/pipe0-vs-fullenrich
-    why: "You want a flat price per email and phone from a waterfall, without
-      a CRM extension or per-user plans."
-  - name: Apollo
-    href: /reviews/apollo
-    why: "You want contact data and sequences in one tool and your market is
-      mostly US tech."
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-06
+updated: 2026-12-01
 faq:
   - q: "Is Surfe's data good?"
     a: "In our benchmark it was the best we have measured. Surfe found a
       mobile number for 96% of 150 LinkedIn profiles and a work email for 69%
-      of 120, first among nine providers both times. Its mobile numbers
+      of 120. It was first among nine providers both times. Its mobile numbers
       matched other providers 74% of the time, the best of the high-coverage
       providers."
   - q: "How much does Surfe cost?"
     a: "Surfe has a free plan. Essential costs $39 per user a month billed
-      annually or $49 monthly, Pro $79 or $89, and Enterprise is custom.
-      Credits are per user and reset monthly. Prices as of October 2026."
+      annually, or $49 monthly. Pro costs $79 or $89. Enterprise is custom.
+      Plan credits are per user and reset monthly. Prices as of December
+      2026."
   - q: "Why does Surfe find so many phone numbers?"
-    a: "Surfe is a waterfall. Each lookup runs through 15+ data providers in
-      a fixed order, so a miss in one source gets checked against the next.
-      A single database can't match that coverage."
+    a: "Surfe is a waterfall. A lookup goes through several data providers
+      one after another, so a miss in one source gets checked against the
+      next. A single database can't match that coverage."
+  - q: "Can I choose the providers in Surfe's waterfall?"
+    a: "No. Surfe chooses the providers and their order for each lookup.
+      Surfe weighs the person's region, their seniority, and whether
+      you asked for an email or a mobile number. On the Pro plan you can add
+      your own provider keys."
   - q: "Does Surfe have an API and an MCP server?"
-    a: "Yes. The API at developers.surfe.com runs asynchronous enrichment
-      jobs with webhooks, up to 10,000 people per batch and 10 requests a
-      second. The MCP server is in beta and uses the same API key."
+    a: "Yes. An agent can search for people and companies and enrich
+      contacts through either. Enrichment runs as asynchronous jobs, and a
+      webhook delivers each result. The MCP server is in beta."
   - q: "Is Surfe GDPR compliant?"
-    a: "Surfe states that it is GDPR and CCPA compliant and ISO 27001
-      certified. It is based in Europe, with offices in Paris and Barcelona
-      as well as New York."
+    a: "Surfe is GDPR and CCPA compliant, and ISO 27001 and
+      SOC 2 certified. It is based in Europe, with offices in Paris and
+      Barcelona as well as New York."
   - q: "Surfe or Apollo: which should I choose?"
     a: "Choose Surfe if contact coverage matters most, especially mobile
       numbers, and your reps work from LinkedIn into a CRM. Choose Apollo if
@@ -297,90 +158,360 @@ FACT BASE (checked 2026-10-06 on primary sources unless marked):
   (2026-10-17: it doesn't sell phone data to third parties); mobile
   agreement pairs from 237d perPair: Prospeo 47/48, Wiza 73/98, Fiber
   71/97.
+
+REVISION OF 2026-12-01:
+- Moved to the single-file format: the frontmatter is the record, the body
+  is the page (sections, passages, notes, two-column tables). What `facts`,
+  `pros`, `cons`, `pricing.plans`, `pricing.notes`, `alternatives` and
+  `benchmark` held is in the body now. No benchmark number was added or
+  changed.
+- Benchmark record, from the old frontmatter (period August and September
+  2026): LinkedIn URL to mobile, run 20260804T202803Z-237d, n 150, coverage
+  96, agreement 74, latency 4.4 s, pipe0 default waterfall Wiza > Surfe >
+  Crustdata 96.7. LinkedIn URL to work email, run 20260814T095606Z-9ef2, n
+  120, coverage 69.2, waterfall Wiza > Amplemarket > Crustdata > Surfe 84.2.
+  LinkedIn URL to personal email, run 20260902T151427Z-0e5f, n 100, coverage
+  50, agreement 81, waterfall Wiza > Mixrank > Forager > LeadMagic 75, added
+  4. Email to LinkedIn URL (signups), run 20260902T162611Z-cde5, n 100,
+  coverage 25, agreement 87, latency 4.4 s, waterfall Mixrank > Surfe >
+  Crustdata 29. The personal email and reverse lookup waterfalls leave out
+  Aviato, part of pipe0's default for both, which returned no person data on
+  our account in October 2026. Agreement tiers: Prospeo and Wiza low-cost,
+  Fiber untiered. Latency others: Wiza 3 s (low-cost), Crustdata 0.9 s.
+- Surfe's own pages, read 2026-12-01. Pricing page: plan prices unchanged;
+  search allowance now 400 a month on Free, 4,000 on Essential, 300,000 on
+  Pro, unlimited on Enterprise; "API & MCP" listed from Essential (API
+  "Limited" on Free), so the old "API under Enterprise" finding is gone;
+  "Bring your own API key for enrichment" on Pro and Enterprise; "Waterfall
+  enrichment (20+ providers)" (was 15+); credits per action: work email 1,
+  personal email 2 "through the API", reverse email lookup 5 "charged only
+  on a match" (was 10 search credits refunded on a miss; help article
+  35706476769298 of 2026-10-02 still says 10), mobile number 10 with
+  landlines free (a pack of 100 credits is "up to 100 emails or 10
+  mobiles"); credit packs from 100 to 200,000 credits, one-off or monthly,
+  prices now public (shown in euros to us, so no pack price on the page);
+  "One shared team balance"; GDPR, CCPA, ISO 27001 and now SOC 2.
+- How the order is chosen (surfe.com/waterfall-data-enrichment-technology
+  and /blog/what-is-waterfall-enrichment): "checks providers in a sequence
+  tuned to the input, weighing region, seniority, and whether you asked for
+  an email or a mobile". Florian, 2026-12-01: Surfe is an embedded
+  waterfall, you cannot choose the sequence; it looks at the LinkedIn URL,
+  resolves the person and their location, then runs a waterfall for that
+  case; it has search and good coverage across most regions.
+- Help center cascade article 35706448914706 (updated 2026-10-27, read
+  through the help center API): emails Findymail > Hunter > Prospeo >
+  Icypeas > RocketReach > Wiza > Dropcontact, ZeroBounce validates; mobile
+  Upcell (US-only) > Prospeo > PeopleDataLabs (US-only) > Forager > Wiza >
+  RocketReach > Cleon1 > ContactOut > Datagma; personal email LeadMagic >
+  Wiza > RocketReach (API only); reverse lookup Findymail > RocketReach >
+  Forager (API only). In the side panel a logo shows which provider found a
+  result. Article 35706478373266: "You also have the option to connect your
+  own providers, and Surfe can prioritize their use"; extra credits expire
+  three months after purchase and are shared.
+- API page (surfe.com/api-mcp): 1.4B+ people profiles, 55M+ company
+  profiles; search filters job title, seniority, department, company,
+  location; 10,000 people per job; 10 requests a second, bursts of 20;
+  50,000 people enrichments a day. MCP docs: beta, mcp.eu.surfe.com/mcp,
+  same key as the REST API.
+- Not re-read: that personal email has to be enabled by support and returns
+  a work address until then (kept from 2026-10-06).
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claim as evidence,
+less detail, the company's story with the founders' photos):
+- Data quality rests on our own benchmark only. No outside test was added
+  and no benchmark number or score was touched.
+- Vendor claim off the page: "50,000+ users" (pricing page).
+- Vendor claim off the page: "1.4B+ people profiles, 55M+ company profiles"
+  (surfe.com/api-mcp).
+- Vendor claim off the page: "ZeroBounce checks every address before it
+  comes back" (help center cascade article).
+- Vendor claim off the page: the provider count as a reason for quality
+  ("20+ providers" in the description, the FAQ and the Company table). It
+  stays once in the body, as "Surfe says".
+- Vendor claim off the page: "it supplies data to HubSpot's prospecting
+  agent" (Surfe's own blog post "Surfe Selected as a Data Provider for
+  HubSpot's New Prospecting Agent"; not confirmed on a HubSpot page).
+- Kept, because the other side confirms it: "Pipedrive's data enrichment is
+  powered by Surfe (by Growster SAS), a third-party sales prospecting
+  platform" (support.pipedrive.com/en/article/data-enrichment, read
+  2026-12-01). The page no longer says "official enrichment provider".
+- Detail off the page: the named providers in each chain (cascade article,
+  see above). The page says seven for work emails and nine for mobiles.
+- Detail off the page: 10,000 people per job; 10 requests a second with
+  bursts of 20. Kept: 50,000 enrichments a day.
+- Detail off the page: the MCP server address (mcp.eu.surfe.com) and its
+  clients (Claude, Cursor).
+- Detail off the page: search allowances per plan (400 a month on Free,
+  4,000 on Essential, 300,000 on Pro, unlimited on Enterprise); 1 contact a
+  day added to the CRM on Free; dynamic lists on Pro; SSO and SCIM on
+  Enterprise.
+- Detail off the page: personal email 2 credits through the API, enabled by
+  support, a work address until then; LinkedIn profile from an email 5
+  credits, charged only on a match; landlines free.
+- Detail off the page: CRM connector at $29 a month (from 2026-10-06, not
+  re-read; surfe.com/vs/fullenrich, verified by Surfe on 2026-11-17, says CRM
+  sync is included on every plan, so the row may be stale).
+- The Company section is gone. Founders and offices are in the story
+  passage. Compliance (GDPR, CCPA, ISO 27001, SOC 2, as Surfe states) stays
+  in the FAQ.
+- Company story. "Paris, est. 2020" (a T-shirt pictured on
+  surfe.com/about-us; profile sites also say 2020). Founders David Chevalier,
+  CEO, and Romain Ginestou, COO (about-us; older profiles call Ginestou CTO).
+  "Originally named Leadjet", a browser extension that syncs LinkedIn and
+  CRMs, 4 million euros seed led by 360 Capital (TechCrunch, Romain Dillet,
+  November 4, 2022). Renamed in 2022: Surfe's post "Leadjet is now Surfe" by
+  David Chevalier carries a 2026 date and no rename date, the TechCrunch
+  piece of November 2022 already uses the new name. No later round found.
+  Offices in Paris, Barcelona and New York (about-us).
+- Photos: surfe.com/blog/author/david-chevalier and
+  surfe.com/blog/author/romain-ginestou, the author portraits (660 px), saved
+  as public/media/reviews/people/surfe-david-chevalier.webp and
+  surfe-romain-ginestou.webp. The about page has only a joint photo of the
+  two.
+- Not used: Surfe's own head-to-head test against FullEnrich (March 2026,
+  1,000 profiles, surfe.com/vs/fullenrich). On this page it would be the
+  vendor's word.
 */}
 
-## What is Surfe?
+<Section title="How Surfe works.">
 
-Surfe started as a Chrome extension that moves LinkedIn profiles into a CRM,
-and that is still how most of its 50,000+ users meet it. Open a profile, and
-Surfe shows the person's work email and mobile number, checks whether they
-are already in HubSpot or Salesforce, and adds them with one click. Around
-that it has grown a web app, people and company search, an API, and an MCP
-server.
+<Passage
+  title="What is Surfe?"
+  figure="Tradeoff"
+  seconds={6}
+  shows="Two requests start at the same time. The upper one asks a single provider and is back at once, with six of ten people found. The lower one passes three providers in a row. It takes longer and comes back with nine of ten."
+>
 
-David Chevalier and Romain Ginestou run it from offices in Paris, Barcelona,
-and New York. It is Pipedrive's official enrichment provider and supplies
-data to HubSpot's prospecting agent, which says something about how other
-software companies rate its data.
+Surfe finds work emails and mobile numbers for people. Sales reps use it as a
+Chrome extension that moves LinkedIn profiles into a CRM. Around it Surfe has
+built a web app, a search, an API, and an MCP server.
 
-## Why its coverage is so high
+**Surfe is not a database.** It is a
+[waterfall](/blog/what-is-waterfall-enrichment): it asks several data
+providers for the same thing, one after another, and stops at the first
+answer. Surfe has 20+ providers. You get one key and one bill.
 
-Surfe is not a database. It is a waterfall. Each email lookup runs through
-Findymail, LeadMagic, Hunter, RocketReach, Prospeo, Wiza, and DropContact in
-that order, and every address is checked by ZeroBounce before it comes back.
-Mobile numbers go through a different chain of nine providers, including
-People Data Labs, ContactOut, and Datagma. A source that misses hands the
-person to the next one.
+That is why Surfe finds more than a single database. It is also why a lookup
+takes seconds.
 
-That design shows in our benchmark. We ran the same 150 LinkedIn profiles
-through nine providers, and Surfe found a mobile number for 144 of them,
-96%. Surfe's numbers also matched
-what other providers returned 74% of the time, the highest agreement of any
-provider above 50% coverage. It led the work email test too, and finding a
-LinkedIn profile from an email address.
+</Passage>
 
-On personal email it tied for first, with an address for half the profiles
-and 81% agreement with the other providers. Finding the LinkedIn profile
-behind an email address is the hardest test we run, and Surfe led that one
-too, at 25% with 87% agreement.
+<Passage
+  title="Who is behind Surfe?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Photos: Surfe", people: [{ name: "David Chevalier", role: "Co-founder, CEO", photo: "/media/reviews/people/surfe-david-chevalier.webp" }, { name: "Romain Ginestou", role: "Co-founder, COO", photo: "/media/reviews/people/surfe-romain-ginestou.webp" }] }}
+  dated="Looked up on December 1, 2026."
+  shows="Photographs of Surfe's two founders, David Chevalier and Romain Ginestou."
+>
 
-## Where it falls short
+David Chevalier and Romain Ginestou started the company in Paris in 2020. It
+was called Leadjet then. It was a browser extension that copied LinkedIn
+profiles into a CRM.
 
-Speed is the first trade-off. Every Surfe enrichment is an asynchronous job:
-you submit people, then poll or wait for a webhook. Phone numbers came back
-in a median of 4.4 seconds in our test, and email lookups take longer. That
-is fine for a list or a CRM sync. It is too slow for anything a user waits
-on.
+In 2022 it took the name Surfe and raised **€4 million**. Since then it has
+grown from a CRM tool into a data company. The waterfall, the search, and the
+API were built around the extension.
 
-Pricing is the second. Credits come per user: 150 emails and 50 mobile
-numbers a month on Essential, 1,000 and 100 on Pro. They reset on the
-billing date, and top-ups expire after three months, at a price Surfe shows
-only inside the app. A team where one person runs enrichment for everyone
-ends up buying seats for credits.
+Surfe has offices in Paris, Barcelona, and New York. Pipedrive's built-in
+data enrichment runs on Surfe.
 
-## Surfe for developers and agents
+</Passage>
 
-The API is documented and built for volume: batches of up to 10,000 people,
-10 requests a second, and up to 50,000 enrichments a day, with webhooks so
-you don't have to poll. Misses are free on every path we tested. The MCP
-server, still in beta, gives Claude, Cursor, and other clients the same
-search and enrichment tools with the same key.
+<Passage
+  title="Who picks the providers?"
+  figure="Embedded"
+  seconds={6}
+  shows="A closed box with three dashed chains of providers inside. A person goes in. The box marks where the person is, then runs one of the three chains. An answer comes out. The other two chains stay dashed: which chain runs is the box's choice."
+>
 
-What is unclear is which plan you need. The pricing page lists API access
-under Enterprise. The developer docs let any account create a key, and
-Surfe's own help center says it is still aligning API quotas with its
-Essential and Pro plans. Ask before you build on it.
+**Surfe does. You cannot choose the sequence.** This is called an embedded
+waterfall: the waterfall comes built into a product, as a closed box.
 
-## Surfe and pipe0
+Surfe typically starts from the LinkedIn URL. It works out who the person is
+and where they are. Then it runs a chain of providers made for that case.
+Surfe weighs region, seniority, and whether you asked for an email or a mobile
+number.
+
+The chain for work emails has seven providers. The one for mobile numbers has
+nine. Two of the nine only run for people in the US.
+
+</Passage>
+
+<Passage
+  title="Search and regions"
+  figure="Query"
+  shows="A block of records. One condition marks a band of rows. A second condition marks a band of columns. The records that lie in both bands are the answer."
+>
+
+Surfe also has search. You filter people by job title, seniority, department,
+company, and location. You filter companies by industry, size, location,
+funding, and hiring.
+
+**Surfe's coverage is good in most regions.** The chain changes with the
+person's location, so a provider that is strong in one region is asked first
+there.
+
+</Passage>
+
+<Note title="Built into the tools reps use">
+
+Open a LinkedIn profile, and the extension shows the person's work email and
+mobile number. It checks whether they are already in your CRM and adds them
+with one click. It works with HubSpot, Salesforce, Pipedrive, and Copper. For
+a salesperson, it is the easiest way we know to get the best contact data we
+have measured.
+
+</Note>
+
+<Note title="Surfe for developers and agents">
+
+An agent can search for people and companies and enrich contacts, through
+the API or the MCP server. The MCP server is in beta.
+
+The API is documented and built for volume. The limit is 50,000 enrichments
+a day. Every enrichment is asynchronous, and a webhook delivers each result,
+so you don't have to poll. Misses were free on every path we tested.
+
+Check which plan you need. The pricing page includes the API and MCP from
+Essential, and a limited version on Free. Surfe is still aligning API search
+quotas with its plans. Ask before you build on it.
+
+</Note>
+
+<Note title="Surfe and pipe0">
 
 We buy data from Surfe. In pipe0's default mobile waterfall it runs second,
-after Wiza: Wiza answers most profiles more cheaply, and Surfe finds the
-numbers Wiza misses. It is also in our work email and role-finding
-waterfalls. We put it there because of the benchmark above, and the scores
-on this page come from the same numbers.
+after Wiza. Wiza answers most profiles more cheaply, and Surfe finds the
+numbers Wiza misses. Surfe is also in our work email and role-finding
+waterfalls. We put it there because of the benchmark below. The scores on
+this page come from the same numbers.
 
 If you want Surfe's data without its per-user credits, pipe0 is one way to
-get it: you pay per result found, and Surfe sits inside a waterfall you can
+get it. You pay per result found, and Surfe sits inside a waterfall you can
 see and reorder.
 
-## Who should buy Surfe
+</Note>
 
-Buy Surfe if your reps prospect on LinkedIn and work in HubSpot, Salesforce,
-or Pipedrive, and mobile coverage matters to your pipeline. It is the
-easiest way we know to put the best contact data we have measured in front
-of a salesperson.
+</Section>
 
-Look elsewhere if you need answers in under a second, if a few people do
-the enrichment for a large team, or if you want to choose the providers
-yourself. Then an API waterfall, or [Crustdata](/reviews/crustdata) for
-company data, is the better fit.
+<Section title="Data quality.">
+
+<Passage
+  title="Coverage"
+  figure="Share"
+  dated="Tested in August 2026."
+  data={{ parts: [{ label: "Mobile numbers", hit: 144, of: 150 }, { label: "Work emails", hit: 83, of: 120 }] }}
+  shows="Two blocks of a hundred cells, one cell for each percent of the people we looked up. In the first, 96 cells are filled: Surfe found a mobile number for 144 of 150 people. In the second, 69 are filled: a work email for 83 of 120."
+>
+
+Coverage means how often a tool finds an answer. We ran the same LinkedIn
+profiles through nine providers.
+
+Surfe found a mobile number for **144 of 150 people**, 96%. It found a work
+email for **83 of 120**, 69%. Surfe was first among the nine both times.
+
+pipe0's default waterfall ran on the same people. It found a mobile number
+for 96.7% and a work email for 84.2%. Surfe is one of its providers in both.
+
+</Passage>
+
+<Passage
+  title="Personal emails and reverse lookup"
+  figure="Share"
+  dated="Tested in September 2026."
+  data={{ parts: [{ label: "Personal emails", hit: 50, of: 100 }, { label: "LinkedIn profiles", hit: 25, of: 100 }] }}
+  shows="Two blocks of a hundred cells. In the first, 50 cells are filled: Surfe found a personal email for 50 of 100 people. In the second, 25 are filled: from an email address, it found the LinkedIn profile for 25 of 100 people."
+>
+
+Surfe found a personal email for **50 of 100 people**. It tied for first.
+pipe0's default waterfall found 75% on the same people. Surfe found 4 people
+that waterfall missed.
+
+Finding the LinkedIn profile behind an email address is the hardest test we
+run. Surfe led that one too, with **25 of 100**. pipe0's waterfall found 29%.
+Surfe is one of its providers.
+
+Both pipe0 waterfalls ran without Aviato, which is part of pipe0's default
+for these two lookups.
+
+</Passage>
+
+<Passage
+  title="Accuracy"
+  figure="Share"
+  dated="Tested in August 2026."
+  data={{ parts: [{ label: "Same as Prospeo", hit: 47, of: 48 }, { label: "Same as Wiza", hit: 73, of: 98 }] }}
+  shows="Two blocks of a hundred cells. They show how often Surfe and another provider returned the same mobile number for the same person. With Prospeo, 47 of 48 numbers matched. With Wiza, 73 of 98 matched."
+>
+
+Accuracy means how many of the answers are right. We measure it by agreement:
+when two providers find a mobile number for the same person, is it the same
+number?
+
+Surfe and Prospeo agreed on **47 of 48 people**. Surfe and Wiza agreed on 73
+of 98. Both are low-cost providers. Surfe and Fiber agreed on 71 of 97.
+
+Across all providers, Surfe's mobile numbers matched 74% of the time. That is
+the highest of any provider above 50% coverage. Its personal emails matched
+81% of the time, and its LinkedIn profiles 87%.
+
+**Surfe's data accuracy is above average.**
+
+</Passage>
+
+<Passage
+  title="Speed"
+  figure="Bars"
+  dated="Tested in August 2026."
+  data={{ unit: " s", rows: [{ label: "Surfe", value: 4.4, tone: "tool" }, { label: "Wiza", value: 3 }, { label: "Crustdata", value: 0.9 }] }}
+  shows="Three bars on one scale: the median time to return a mobile number. Surfe took 4.4 seconds, Wiza 3 seconds, and Crustdata 0.9 seconds."
+>
+
+Speed is the price of a waterfall. Every Surfe enrichment is an asynchronous
+job. You submit people. Then you poll, or you wait for a webhook. One lookup
+can run through several providers.
+
+Mobile numbers came back in a median of **4.4 seconds** in our test. Wiza
+took 3 seconds on the same profiles and Crustdata 0.9. Email lookups take
+longer. Expect seconds per person, not milliseconds.
+
+That is fine for a list or a CRM sync. It is too slow for anything a user
+waits on.
+
+</Passage>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free | $0. 20 work emails and 5 mobile numbers a month. |
+| Essential | $39 per user a month billed annually, $49 billed monthly. 150 work emails and 50 mobile numbers per user a month. |
+| Pro | $79 per user a month billed annually, $89 billed monthly. 1,000 work emails and 100 mobile numbers per user a month, and your own provider keys. |
+| Enterprise | Custom |
+| A result | A work email costs 1 credit. A mobile number is one of your plan's mobile numbers, or 10 credits from a pack. Surfe charges only when it finds one. |
+| Plan credits | They belong to each user. They reset on the billing date and don't roll over. |
+| Extra credits | Packs from 100 credits, shared by the whole team. Purchased credits expire after three months. |
+
+<Note title="Credits come per user">
+
+The allowances are small: 150 emails and 50 mobile numbers a month on
+Essential. A team where one person runs enrichment for everyone ends up
+buying seats for credits.
+
+</Note>
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0](/enrichment-api) | You want Surfe's coverage inside a larger waterfall you can see and reorder, billed per result with no per-user credits. |
+| [Crustdata](/reviews/crustdata) | You need live company and people data for an agent or a product, with contact data as a secondary need. |
+| [FullEnrich](/compare/pipe0-vs-fullenrich) | You want a flat price per email and phone from a waterfall, without a CRM extension or per-user plans. |
+| [Apollo](/reviews/apollo) | You want contact data and sequences in one tool and your market is mostly US tech. |
+
+</Section>

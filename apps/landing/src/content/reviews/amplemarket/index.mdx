@@ -1,10 +1,9 @@
 ---
 title: "Amplemarket review (2026): premium contact data inside a sales platform"
-description: "We reviewed Amplemarket's data only, not its sales platform. It
-  was second of ten at finding the LinkedIn profile behind an email,
-  answered work email lookups in half a second, and found tech stacks
-  nearly as broad as BuiltWith's. The data comes with a platform
-  subscription from $600 a month."
+description: "Amplemarket is a sales platform with its own contact data. We
+  reviewed the data only. It was second of ten at finding the LinkedIn profile
+  behind an email, and it answered work email lookups in half a second. The
+  data comes with a platform subscription from $600 a month."
 tool:
   name: Amplemarket
   url: https://www.amplemarket.com
@@ -17,212 +16,82 @@ relationship: supplier
 disclosure: "pipe0 buys data from Amplemarket and runs it in several of its
   waterfalls. We reviewed only Amplemarket's data, not its sales platform.
   The scores come from our own benchmark, not from that relationship."
-scope:
-  summary: "Amplemarket is an AI sales platform: prospecting data,
-    multichannel sequences, a shared inbox, a dialer and its Duo AI agents.
-    We reviewed one part of it, the people and company data behind the API,
-    as a source for enrichment."
-  tested:
-    - "Finding work emails from LinkedIn profiles"
-    - "Finding the LinkedIn profile behind an email address"
-    - "Tech-stack data on 10 SaaS and 10 e-commerce websites"
-  notTested:
-    - "Sequences, the inbox, the dialer and deliverability tools"
-    - "Duo AI agents, intent signals and job change alerts"
+sourcesChecked: 2026-12-01
+sources:
+  - title: Amplemarket homepage
+    url: https://www.amplemarket.com
+  - title: About Amplemarket
+    url: https://www.amplemarket.com/about
+  - title: Amplemarket funding announcement
+    url: https://www.amplemarket.com/funding
+  - title: "TechCrunch: Amplemarket raises $12M (2022)"
+    url: https://techcrunch.com/2022/04/06/amplemarket-nabs-12m-to-ramp-up-sales-enablement-using-ai
+  - title: Amplemarket pricing
+    url: https://www.amplemarket.com/pricing
+  - title: Amplemarket API quickstart
+    url: https://docs.amplemarket.com/guides/quickstart
+  - title: Amplemarket API introduction
+    url: https://docs.amplemarket.com/api-reference/introduction
+  - title: Amplemarket single person enrichment
+    url: https://docs.amplemarket.com/api-reference/people-enrichment/single-person-enrichment
 scores:
   easeOfUse:
     score: 4.2
-    why: "One API key and one fast, synchronous request per person. People
-      search is narrow: few include and exclude options, and a 20-value cap
-      per filter the docs don't state."
+    why: "One API key and one fast request per person. People search is
+      narrow: at most 20 values per filter."
   dataQuality:
     score: 4
-    why: "Accurate when it answers, with 76 to 84% agreement on work emails,
-      but it leads no test: fourth of nine on work emails, second on reverse
-      lookups behind Surfe."
+    why: "Accurate when it answers. Fourth of nine on work emails, second on
+      reverse lookups behind Surfe."
   pricingValue:
     score: null
-    why: "Not scored. Amplemarket doesn't sell its data on its own; it comes
-      with a platform subscription from $600 a month, so there is no data
-      price to judge."
+    why: "Not scored. Amplemarket sells its data only with a platform
+      subscription from $600 a month."
   agentAccess:
     score: 4.4
-    why: "A fast, synchronous REST API on every account, with email answers
-      in half a second, batches of 10,000 people, 500 requests a minute and
-      an MCP server for Claude and ChatGPT."
+    why: "A fast REST API on every account, and an MCP server. A work email
+      came back in half a second."
 bestFor:
-  - "Sales teams that want data and outreach in one platform"
-  - "Waterfalls that need fast, well-agreed work emails"
-  - "Resolving email addresses to LinkedIn profiles"
+  - "You want data and outreach in one platform"
+  - "Your waterfall needs fast work emails that agree with other sources"
+  - "You need to turn email addresses into LinkedIn profiles"
 skipIf:
   - "You only need data and don't want a sales platform contract"
   - "You need a few hundred lookups a month, not thousands"
   - "You filter on a company's current tech stack without checking it"
-pros:
-  - title: "Reliable reverse lookups"
-    body: "It found the LinkedIn profile behind 22 of 100 signup emails,
-      second of ten, and agreed with the other providers 94% of the time."
-  - title: "Fast email answers"
-    body: "Work email lookups returned in a median of 0.5 seconds, against
-      5.6 for Wiza and 10.7 for Surfe on the same profiles."
-  - title: "Back-office tech data"
-    body: "Its company data lists tools a website doesn't show, like
-      NetSuite, Okta and Workday, next to HubSpot and Klaviyo."
-cons:
-  - title: "Data is sold with the platform"
-    body: "There is no data-only plan. You buy seats in a sales platform,
-      with an annual term, to get the data."
-  - title: "Undated tech stacks"
-    body: "Technologies come without detection dates, so it listed
-      conflicting shop platforms for 3 of 10 online stores."
-  - title: "Narrow search filters"
-    body: "People search takes at most 20 values per filter, a limit the docs
-      don't state, and offers few exclude options, which rules out more
-      complex prospecting queries."
-  - title: "Mid-pack on work email coverage"
-    body: "It found a work email for 56% of 120 LinkedIn profiles, fourth of
-      nine providers."
 pricing:
-  asOf: 2026-10-17
+  asOf: 2026-12-01
   source: https://www.amplemarket.com/pricing
   startingAt: 600
   startingAtNote: "for Startup with two users, on an annual term"
   freePlan: false
-  plans:
-    - name: Startup
-      price: "$600/mo, annual term"
-      includes: "2 users, 27,000 contacts, 13,500 email and 600 phone credits
-        per user a year."
-    - name: Growth
-      price: "Custom"
-      includes: "4 users, 140,000 contacts, 35,000 email and 5,000 phone
-        credits per user a year."
-    - name: Elite
-      price: "Custom"
-      includes: "10 users, 400,000 contacts, 40,000 email and 9,600 phone
-        credits per user a year."
-  notes:
-    - "Through the API, finding a person costs 0.5 email credits, at most
-      once a day, revealing an email 1 email credit and revealing a phone
-      number 1 phone credit."
-    - "Every plan starts with a free trial. Extra users are sold at a price
-      the pricing page doesn't show."
-facts:
-  - label: What it is
-    value: "AI sales platform with its own contact data"
-    source: https://www.amplemarket.com
-  - label: Founded
-    value: "2019, by João Batalha (CEO) and co-founders"
-    source: https://www.amplemarket.com/funding
-  - label: Funding
-    value: "$12M seed and Series A, 2022"
-    source: https://www.amplemarket.com/funding
-  - label: API
-    value: "REST, on every account"
-    source: https://docs.amplemarket.com/guides/quickstart
-  - label: Rate limits
-    value: "500 requests a minute, 350 for people lookups"
-    source: https://docs.amplemarket.com/api-reference/introduction
-  - label: Batch enrichment
-    value: "Up to 10,000 people or companies per request"
-    source: https://docs.amplemarket.com/api-reference/introduction
-  - label: MCP
-    value: "For Claude and ChatGPT"
-    source: https://www.amplemarket.com/pricing
-alternatives:
-  - name: Surfe
-    href: /reviews/surfe
-    why: "You want the highest work email coverage we measured, with
-      per-user plans from $39 a month instead of a platform contract."
-  - name: Wiza
-    href: /reviews/wiza
-    why: "You want low-cost work emails and mobile numbers from LinkedIn
-      profiles, paid by credit."
-  - name: BuiltWith
-    href: /reviews/builtwith
-    why: "You need a company's current tech stack, with detection dates."
-benchmark:
-  period: "August and September 2026"
-  rows:
-    - test: "LinkedIn URL to work email"
-      run: 20260814T095606Z-9ef2
-      n: 120
-      coverage: 55.8
-      agreement: 65
-      latency: "0.5 s"
-      waterfall:
-        providers: [Wiza, Amplemarket, Crustdata, Surfe]
-        coverage: 84.2
-    - test: "Email to LinkedIn URL"
-      dataset: signups
-      run: 20260902T162611Z-cde5
-      n: 100
-      coverage: 22
-      agreement: 94
-      waterfall:
-        providers: [Mixrank, Surfe, Crustdata]
-        coverage: 29
-        added: 1
-  notes:
-    - "The reverse lookup waterfall leaves out Aviato, part of pipe0's
-      default, which returned no person data on our account in October
-      2026."
-  agreement:
-    test: "LinkedIn URL to work email"
-    run: 20260814T095606Z-9ef2
-    unit: "work email"
-    conclusion: "Amplemarket's data accuracy is above average."
-    pairs:
-      - provider: Prospeo
-        tier: Low-cost
-        compared: 45
-        agreed: 38
-      - provider: Wiza
-        tier: Low-cost
-        compared: 55
-        agreed: 42
-      - provider: Surfe
-        tier: Premium
-        compared: 61
-        agreed: 50
-  latency:
-    test: "LinkedIn URL to work email"
-    run: 20260814T095606Z-9ef2
-    seconds: 0.5
-    others:
-      - provider: Wiza
-        tier: Low-cost
-        seconds: 5.6
-      - provider: Surfe
-        tier: Premium
-        seconds: 10.7
 authors:
   - name: Florian
     title: Founder
 date: 2026-10-17
+updated: 2026-12-01
 faq:
   - q: "Is Amplemarket's data accurate?"
-    a: "Amplemarket's data accuracy is above average. Its work emails
-      matched Surfe's 50 times out of 61 and Prospeo's 38 out of 45, and it
-      was second of ten at finding the LinkedIn profile behind a signup
-      email, agreeing with the other providers 94% of the time."
+    a: "Amplemarket's data accuracy is above average. Its work emails matched
+      Surfe's 50 times out of 61 and Prospeo's 38 out of 45. It was second of
+      ten at finding the LinkedIn profile behind a signup email, and it agreed
+      with the other providers 94% of the time."
   - q: "How much does Amplemarket cost?"
-    a: "The Startup plan costs $600 a month on an annual term and includes
-      two users, 13,500 email credits and 600 phone credits per user a year.
+    a: "The Startup plan costs $600 a month on an annual term. It includes two
+      users, and 13,500 email credits and 600 phone credits per user a year.
       Growth and Elite are priced on request."
   - q: "Can I buy Amplemarket's data without the sales platform?"
     a: "Not from Amplemarket. Its data comes with a platform subscription.
-      pipe0 runs Amplemarket's data in its waterfalls and company
-      enrichment, billed per result."
+      pipe0 runs Amplemarket's data in its waterfalls and company enrichment,
+      billed per result."
   - q: "Does Amplemarket have an API?"
-    a: "Yes. Every account can create an API key under Settings > API. It
-      covers people and company search, enrichment, email validation, lead
-      lists and sequences, at 500 requests a minute."
+    a: "Yes. Every account can create an API key. It covers people and
+      company search, enrichment, email validation, lead lists and
+      sequences."
   - q: "Is Amplemarket good for tech-stack data?"
-    a: "For coverage, yes: it found a technology in 78 to 79% of prospecting
-      categories on 20 websites, close to BuiltWith. Its list has no
-      detection dates, so check a store's shop platform before you filter
-      on it."
+    a: "For coverage, yes. It found a technology in 78 to 79% of prospecting
+      categories on 20 websites, close to BuiltWith. Its list has no detection
+      dates, so check a store's shop platform before you filter on it."
 ---
 
 {/*
@@ -251,80 +120,290 @@ reports runs/waterfall/<path>/<run>.json, bench.db read-only, 2026-10-17):
   lead:enroll:amplemarket@1. Deprecated in the mobile waterfall.
 - Prices: amplemarket.com/pricing, 2026-10-17 (Startup $600/mo annual term,
   2 users). API credit costs: docs single-person-enrichment page.
+
+FACT BASE, REVISION OF 2026-12-01:
+- Moved to the single-file format. The frontmatter is the record, the body
+  is the page. What facts, pros, cons, pricing.plans, pricing.notes,
+  alternatives, benchmark and scope held is now in the body.
+- Run ids, formerly in the frontmatter: LinkedIn URL to work email
+  20260814T095606Z-9ef2 (n=120, coverage 55.8, agreement 65, p50 0.5 s;
+  Wiza 5.6 s, Surfe 10.7 s; waterfall Wiza > Amplemarket > Crustdata >
+  Surfe 84.2). Email to LinkedIn URL 20260902T162611Z-cde5 (signups, n=100,
+  coverage 22, agreement 94; waterfall Mixrank > Surfe > Crustdata 29,
+  Amplemarket added 1).
+- Method note, formerly on the page: the reverse lookup waterfall leaves out
+  Aviato, part of pipe0's default, which returned no person data on our
+  account in October 2026.
+- Still no phone or mobile test numbers on the page. The phone credits in
+  the price list are Amplemarket's plan terms from its pricing page.
+- Amplemarket's pages re-read 2026-12-01 (homepage, funding, pricing, API
+  quickstart, API introduction, single person enrichment): nothing the
+  review says has changed. The API introduction also lists /people/search
+  at 300 requests a minute.
+
+REVISION OF 2026-12-01, SECOND PASS (Florian: no vendor claims as evidence,
+less detail, the company's story with the founders):
+- No vendor claim about data quality stood on the page. Every quality
+  statement rests on our benchmark. Nothing removed under this heading.
+- Detail off the page, still true on 2026-12-01: the API key is created
+  under Settings > API.
+- Detail off the page: batches take up to 10,000 people or companies.
+- Detail off the page: 500 requests a minute, 350 for people lookups (also
+  out of the agent access reason line and the API question in the FAQ).
+- Detail off the page: the MCP server is listed "for Claude and ChatGPT" on
+  the pricing page. Kept: Amplemarket lists an MCP server.
+- Price list detail off the page: contacts per plan (Startup 27,000, Growth
+  140,000, Elite 400,000); finding a person through the API is charged "at
+  most once a day"; extra users are sold at a price the pricing page doesn't
+  show.
+- Price list rows folded: finding a person, revealing an email and
+  revealing a phone number are one row, "A result".
+- Company story, read 2026-12-01. amplemarket.com/about: João Batalha "CEO
+  & Founder", Luís Batalha "CPO & Founder", Mica Oliveira "CRO & Founder".
+  amplemarket.com/funding (João Batalha, April 6, 2022): "$12M in
+  back-to-back Seed and Series A investment rounds co-led by Comcast
+  Ventures and Armilar Venture Partners"; "Luis, Mica, and I ... had to
+  learn sales the hard way. We are entrepreneurs with a scientific
+  background"; "The solutions out there were scattered"; "The launch of
+  Amplemarket was towards the end 2019". TechCrunch, April 6, 2022:
+  "launched in 2019 by MIT alumnus João Batalha", his brother Luís, and
+  Micael Oliveira; from Portugal, studied engineering and physics; helped
+  create Fermat's Library; "based in San Francisco and Portugal". The
+  location is TechCrunch's from 2022; Amplemarket's own pages state none.
+  No later funding round found.
+- Photos: amplemarket.com/about, the three founder portraits (632 x 800
+  px, alt texts "João Batalha, CEO & Co-founder at Amplemarket", "Luís
+  Batalha, CPO & Co-founder at Amplemarket", "Micael Oliveira, CRO &
+  Co-founder at Amplemarket"), saved as
+  public/media/reviews/people/amplemarket-joao-batalha.webp,
+  amplemarket-luis-batalha.webp and amplemarket-micael-oliveira.webp.
 */}
 
-## What is Amplemarket?
+<Section title="How Amplemarket works.">
 
-Amplemarket is a sales platform. Reps use it to find prospects, write and
-send multichannel sequences, call from a built-in dialer and work replies
-in one inbox, with AI agents it calls Duo doing much of the research and
-writing. João Batalha and his co-founders launched it at the end of 2019,
-and it raised $12 million in 2022.
+<Passage
+  title="What is Amplemarket?"
+  figure="OneSource"
+  shows="A square stands for everyone you look for, with a dot for each person. A circle inside the square is one provider's dataset, here Amplemarket's. The dots inside the circle are found. The dots outside it stay missing."
+>
 
-Under all of that sits its own people and company data: work emails,
-LinkedIn profiles, firmographics and tech stacks. That data
-is what this review covers. We didn't test the sequences, the inbox, the
-dialer or the AI agents, and the scores say nothing about them.
+Amplemarket is an AI sales platform. Reps use it to find prospects, write
+and send multichannel sequences, call from a built-in dialer and work
+replies in one shared inbox. AI agents it calls Duo do much of the research
+and writing.
 
-## How good is Amplemarket's data?
+Under all of that sits **its own people and company data**: work emails,
+LinkedIn profiles, firmographics and tech stacks. That data is what this
+review covers.
 
-Amplemarket's data accuracy is above average. It was second of ten on the
-hardest test we run, finding the LinkedIn profile behind a signup email
-address, and its answers there agreed with the other providers 94% of the
+</Passage>
+
+<Passage
+  title="Who is behind Amplemarket?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Photos: Amplemarket", people: [{ name: "João Batalha", role: "Co-founder, CEO", photo: "/media/reviews/people/amplemarket-joao-batalha.webp" }, { name: "Luís Batalha", role: "Co-founder, CPO", photo: "/media/reviews/people/amplemarket-luis-batalha.webp" }, { name: "Micael Oliveira", role: "Co-founder, CRO", photo: "/media/reviews/people/amplemarket-micael-oliveira.webp" }] }}
+  dated="Looked up on December 1, 2026."
+  shows="Photographs of Amplemarket's three founders: João Batalha, Luís Batalha and Micael Oliveira."
+>
+
+João Batalha, his brother Luís and Micael Oliveira launched Amplemarket at
+the end of 2019. The three come from Portugal and studied engineering and
+physics.
+
+They had to learn sales themselves, and found the tools for it scattered.
+So they built one system for finding prospects and reaching them. The data
+is one part of it.
+
+Amplemarket raised **$12 million** in 2022, in a seed round and a Series A.
+João Batalha runs it as CEO. It is based in San Francisco and Portugal.
+
+</Passage>
+
+<Passage
+  title="Single provider or waterfall?"
+  figure="Tradeoff"
+  seconds={6}
+  shows="Two ways to ask for a contact. In the upper one, a call goes to one provider and is back at once, and six of ten people are found. In the lower one, a call passes down a waterfall of three providers and takes longer, and nine of ten are found. The counts illustrate the principle. They are not test results."
+>
+
+Amplemarket's data is a single provider. One company answers every lookup
+from one dataset. It alone decides how accurate the data is and how often it
+is refreshed.
+
+A single provider answers very fast. Amplemarket returned work emails in
+**half a second**.
+
+A [waterfall](/blog/what-is-waterfall-enrichment) asks several providers in
+a row and stops at the first answer. That takes longer. But a single
+provider tends to find **far fewer people**. In our benchmarks, coverage and
+accuracy are much higher with a waterfall. It is a trade-off, mainly for
+speed.
+
+Amplemarket works best as one source in a waterfall. It is fast, and its
+answers agree with other providers.
+
+</Passage>
+
+<Note title="What we tested">
+
+We reviewed one part of Amplemarket: the people and company data behind the
+API, as a source for enrichment.
+
+We tested three jobs: finding work emails from LinkedIn profiles, finding
+the LinkedIn profile behind an email address, and tech-stack data on 10 SaaS
+and 10 e-commerce websites.
+
+We didn't test the sequences, the inbox, the dialer, the deliverability
+tools, the Duo AI agents, intent signals or job change alerts. The scores
+say nothing about them.
+
+</Note>
+
+<Note title="Amplemarket for developers and agents">
+
+The API is on every account. One request finds a person by LinkedIn URL,
+email, or name and company. It reveals their email and phone number if you
+ask. The answer comes back in the same request.
+
+The API also covers people and company search, email validation, lead lists
+and sequences. Amplemarket has an MCP server too.
+
+People search is narrow. It takes at most 20 values per filter, and it offers
+few include and exclude options. That rules out more complex prospecting
+queries.
+
+</Note>
+
+<Note title="Amplemarket and pipe0">
+
+We buy data from Amplemarket. It runs second in pipe0's default work email
+waterfall, after Wiza. It runs first in the waterfalls that find people by
+job title and look up a company's funding. Its company data and job openings
+are pipe0 pipes of their own. We put it there because of the benchmark
+below. The scores on this page come from the same numbers.
+
+If you want Amplemarket's data without a platform contract, pipe0 is one way
+to get it. You pay per result, and Amplemarket sits inside waterfalls you
+can see and reorder.
+
+</Note>
+
+</Section>
+
+<Section title="Data quality.">
+
+<Passage
+  title="Coverage"
+  figure="Share"
+  data={{ parts: [{ label: "LinkedIn profiles found", hit: 22, of: 100 }, { label: "Work emails found", hit: 67, of: 120 }] }}
+  dated="Tested in August and September 2026."
+  shows="Two blocks of one hundred cells. The first is filled by the share of signup emails for which Amplemarket found the LinkedIn profile: 22 of 100. The second is filled by the share of LinkedIn profiles for which it found a work email: 67 of 120."
+>
+
+Coverage means how often a tool finds an answer. Amplemarket did best on the
+hardest test we run: finding the LinkedIn profile behind a signup email. It
+found **22 of 100**, second of ten providers. Only Surfe found more.
+
+pipe0's waterfall for that lookup found 29 of 100. It asks Mixrank, Surfe
+and Crustdata. Amplemarket found one person that waterfall missed.
+
+From 120 LinkedIn profiles, Amplemarket found a work email for **56%**,
+fourth of nine providers. That is solid, not leading. pipe0's default work
+email waterfall found an address for 84% of the same profiles. It asks Wiza
+first, then Amplemarket, Crustdata and Surfe.
+
+</Passage>
+
+<Passage
+  title="Accuracy"
+  figure="Share"
+  data={{ parts: [{ label: "Matches Surfe", hit: 50, of: 61 }, { label: "Matches Prospeo", hit: 38, of: 45 }] }}
+  dated="Tested in August and September 2026."
+  shows="Two blocks of one hundred cells. The first is filled by the share of people for whom Amplemarket and Surfe returned the same work email: 50 of 61. The second shows the same for Amplemarket and Prospeo: 38 of 45."
+>
+
+**Amplemarket's data accuracy is above average.**
+
+We compare providers. When two of them return a work email for the same
+person, is it the same one? Amplemarket matched Surfe's address **50 times
+out of 61**. It matched Prospeo's 38 times out of 45 and Wiza's 42 times out
+of 55. That is 76 to 84% agreement. Across all providers in the work email
+test, its answers agreed 65% of the time.
+
+On reverse lookups its answers agreed with the other providers 94% of the
 time.
 
-On work emails it found an address for 56% of 120 LinkedIn profiles, fourth
-of nine, and answered in half a second. When it did find one, it matched
-Surfe's address 50 times out of 61. pipe0's default work email waterfall,
-which runs Amplemarket second after Wiza, found an address for 84% of the
-same profiles.
+</Passage>
 
-Its company data is broad too. On 20 websites it found a CRM, payment,
-email or pixel tool in as many categories as BuiltWith, plus back-office
-software a website doesn't show.
+<Passage
+  title="Speed"
+  figure="Bars"
+  data={{ unit: " s", rows: [{ label: "Amplemarket", value: 0.5, tone: "tool" }, { label: "Wiza", value: 5.6 }, { label: "Surfe", value: 10.7 }] }}
+  dated="Tested in August 2026."
+  shows="Three bars on one scale: the median time one work email lookup took. Amplemarket 0.5 seconds, Wiza 5.6 and Surfe 10.7."
+>
+
+Amplemarket is fast. A work email lookup returned in a median of **0.5
+seconds**.
+
+On the same profiles Wiza took 5.6 seconds and Surfe 10.7.
+
+</Passage>
+
+<Passage
+  title="Tech stacks"
+  figure="Detect"
+  seconds={6}
+  dated="Tested on October 17, 2026."
+  shows="A web page is read from top to bottom. The tools found in it are listed beside it. This is how a company's tech stack is read from its website."
+>
+
+Amplemarket's company data is broad too. On 20 websites it found a
+technology in **78 to 79%** of prospecting categories, such as CRM, payment,
+email and pixel tools. That is close to BuiltWith.
+
+It also lists back-office software a website doesn't show, like NetSuite,
+Okta and Workday, next to HubSpot and Klaviyo.
+
+The list has no detection dates. A shop platform a store left years ago
+looks the same as the one it runs today. Amplemarket listed conflicting shop
+platforms for **3 of 10 online stores**. Check before you filter on it.
+
+</Passage>
 
 <TechBenchmark highlight="amplemarket" />
 
-The list has no detection dates, so a shop platform a store left years ago
-looks the same as the one it runs today. Check before you filter on it.
+</Section>
 
-## Where it falls short
+<Section title="Pricing.">
 
-Price, for anyone who only wants the data. Amplemarket doesn't sell data on
-its own: you buy a sales platform, from $600 a month on an annual term for
-two users. If your team already lives in Amplemarket, the data comes with
-it. If you just need enrichment, you pay for a lot of software you won't
-use.
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Startup | $600 a month on an annual term. 2 users, and 13,500 email and 600 phone credits per user a year. |
+| Growth | Custom price. 4 users, and 35,000 email and 5,000 phone credits per user a year. |
+| Elite | Custom price. 10 users, and 40,000 email and 9,600 phone credits per user a year. |
+| A result | Revealing an email costs 1 email credit. Revealing a phone number costs 1 phone credit. Finding a person through the API costs 0.5 email credits. |
+| Free trial | Every plan starts with one. |
+| Data on its own | Not sold. You buy seats in a sales platform, on an annual term, to get the data. |
 
-Coverage on work emails is the other. Fourth of nine is solid, not
-leading, which is why it works best as one source in a waterfall.
+<Note title="Sold with the platform">
 
-## Amplemarket for developers and agents
+Amplemarket doesn't sell its data on its own. You buy a sales platform, from
+$600 a month on an annual term for two users. If your team already lives in
+Amplemarket, the data comes with it. If you only need enrichment, you pay
+for a lot of software you won't use.
 
-The API is on every account: create a key under Settings > API. One
-request finds a person by LinkedIn URL, email, or name and company, and
-reveals their email and phone number if you ask. Batches take up to 10,000
-people or companies, and the limit is 500 requests a minute. Amplemarket
-also lists an MCP server for Claude and ChatGPT on its pricing page.
+</Note>
 
-## Amplemarket and pipe0
+</Section>
 
-We buy data from Amplemarket. It runs second in pipe0's default work email
-waterfall, after Wiza, and first in the waterfalls that find people by job
-title and look up a company's funding. Its company data and job openings
-are pipe0 pipes of their own. We put it there because of the benchmark
-above, and the scores on this page come from the same numbers.
+<Section title="Alternatives.">
 
-If you want Amplemarket's data without a platform contract, pipe0 is one
-way to get it: you pay per result, and Amplemarket sits inside waterfalls
-you can see and reorder.
+| Alternative | Pick it when |
+| --- | --- |
+| [Surfe](/reviews/surfe) | You want the highest work email coverage we measured, with per-user plans from $39 a month instead of a platform contract. |
+| [Wiza](/reviews/wiza) | You want low-cost work emails and mobile numbers from LinkedIn profiles, paid by credit. |
+| [BuiltWith](/reviews/builtwith) | You need a company's current tech stack, with detection dates. |
 
-## Who should buy Amplemarket
-
-Buy Amplemarket if you want prospecting data and outreach in one platform,
-and your reps will use both. The data inside it is accurate and fast, though
-not the most complete we have measured.
-
-Look elsewhere if you only need data. [Surfe](/reviews/surfe) has higher
-work email coverage on per-user plans, and an API waterfall gives you
-Amplemarket's data next to other sources, billed per result.
+</Section>

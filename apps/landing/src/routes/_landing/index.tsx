@@ -1,5 +1,6 @@
 import { seo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
+import { FilmHero, FilmSky } from "@/components/landing/film-hero";
 import { HeroMorph } from "@/components/landing/hero-morph";
 import { KnifeLoop } from "@/components/landing/knife-loop";
 import { LandingFaq, faqItems } from "@/components/landing/landing-faq";
@@ -14,7 +15,6 @@ import {
   Band,
   GridCtas,
   HeroActions,
-  panel,
   SectionHead,
   type,
 } from "@/components/grid";
@@ -196,25 +196,25 @@ function Home() {
               under it is the explanation, so the hero is kept short: its
               padding follows the screen's height, and gives the film the
               rest of the first screen. ===== */}
-      <Band className="sm:border-b-0" inner="sm:border-x-0" marks={false}>
-        <div className="flex flex-col items-center px-6 pb-[clamp(2rem,5svh,3.5rem)] pt-[clamp(2rem,5.5svh,4rem)] text-center sm:px-10 lg:px-12">
-          {/* The claim, with the knife living in it: its tools are agents,
-              and they flip out one by one (app/knife-loop.tsx). Two lines
-              from sm. On a phone the first wraps once more, and the knife
-              stays with its word: "The Swiss / Army knife / for agentic
-              GTM." */}
-          <h1 className="text-balance text-[9.4vw] font-medium leading-[1.06] tracking-[-0.045em] text-foreground sm:text-[clamp(40px,4.4vw,62px)]">
+      {/* The claim, with the knife living in it: its tools are agents, and
+          they flip out one by one (knife-loop.tsx). Two lines from sm. On a
+          phone the first wraps once more, and the knife stays with its word:
+          "The Swiss / Army knife / for agentic GTM." */}
+      <FilmHero
+        title={
+          <>
             The Swiss{" "}
             <span className="whitespace-nowrap">
               Army <KnifeLoop className="align-[-0.2em]" /> knife
             </span>
             <br /> for agentic GTM.
-          </h1>
-          <HeroActions className="mt-8">
-            <GridCtas className="justify-center" />
-          </HeroActions>
-        </div>
-      </Band>
+          </>
+        }
+      >
+        <HeroActions className="mt-8">
+          <GridCtas className="justify-center" />
+        </HeroActions>
+      </FilmHero>
 
       {/* ===== Product film — the one saturated surface near the top, and
               nothing on it but the film. Below 2xl the sky runs edge to
@@ -233,17 +233,9 @@ function Home() {
               Not on phones: its type is unreadable that small, and the
               headline already carries a picture. The page goes straight
               from the hero to who uses it. ===== */}
-      <section className="relative max-sm:hidden">
-        <div className={panel}>
-          <div
-            className="hero-sky pointer-events-none absolute inset-0 z-0"
-            aria-hidden
-          />
-          <div className="relative z-10 flex items-center px-4 py-[clamp(2.5rem,6svh,5rem)] [--film-max:clamp(1200px,calc((100svh_-_35rem)_*_2.4),1400px)] sm:px-10">
-            <HeroMorph />
-          </div>
-        </div>
-      </section>
+      <FilmSky>
+        <HeroMorph />
+      </FilmSky>
 
       {/* ===== Customers — one cell per mark. This is where the page's
               grid begins, and it begins gradually: no rule and no crosses

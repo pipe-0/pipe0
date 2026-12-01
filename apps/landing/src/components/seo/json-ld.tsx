@@ -199,21 +199,11 @@ export function softwareReviewJsonLd(opts: {
   rating: number;
   tool: { name: string; url: string; category: string; image?: string };
   price: number;
-  pros: string[];
-  cons: string[];
   authors: Record<string, unknown>[];
   datePublished: string;
   dateModified: string;
 }) {
   const absolute = `${getBaseUrl()}${opts.url}`;
-  const notes = (items: string[]) => ({
-    "@type": "ItemList",
-    itemListElement: items.map((name, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name,
-    })),
-  });
   return {
     "@context": "https://schema.org",
     "@type": "Review",
@@ -243,8 +233,6 @@ export function softwareReviewJsonLd(opts: {
       bestRating: "5",
       worstRating: "1",
     },
-    positiveNotes: notes(opts.pros),
-    negativeNotes: notes(opts.cons),
     author: opts.authors,
     publisher: { "@id": ORG_ID },
     datePublished: opts.datePublished,
