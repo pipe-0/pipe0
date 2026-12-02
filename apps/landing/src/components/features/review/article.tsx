@@ -1,0 +1,138 @@
+import type { ComponentProps } from "react";
+import {
+  FirstAnswer,
+  Loop,
+  Vessels,
+  Weight,
+  type Shown,
+} from "@/components/features/compare/agent-stages";
+import type { Competitor } from "@/lib/compare/pages";
+import { Sealed, Stored } from "@/components/features/compare/figures";
+import {
+  Bars,
+  Checks,
+  Clean,
+  Columns,
+  Detect,
+  Embedded,
+  Index,
+  OneSource,
+  People,
+  Pipeline,
+  Query,
+  Share,
+  Tradeoff,
+} from "@/components/features/review/figures";
+import { findings } from "@/components/features/review/findings";
+import {
+  Anchor,
+  Key,
+  Note,
+  onPaper,
+  Passage,
+  Section,
+  type Drawn,
+} from "@/components/features/review/passage";
+import {
+  Ads,
+  Breaks,
+  Finish,
+  Found,
+  Growing,
+  OneToken,
+  Pieces,
+  Relay,
+  TeamMap,
+  Wrong,
+} from "@/components/features/review/treg-figures";
+import {
+  Contract,
+  Models,
+  Overflows,
+  ProxyTool,
+  TableTool,
+} from "@/components/features/mcp-page/figures";
+import { ListBenchmark } from "@/components/reviews/list-benchmark-charts";
+import { TechBenchmark } from "@/components/reviews/tech-benchmark-charts";
+
+/**
+ * The parts a page written as an article is drawn with: the reviews
+ * (/reviews/<tool>) and the posts set like them (/blog/clay-alternatives).
+ * The page's MDX is all its text, as `<Section>`s of `<Passage>`s, notes
+ * and tables; a passage names its figure from the list below. How to write
+ * one is in this folder's README.md.
+ */
+
+/** A comparison page's figure, with the other tool named in the passage's
+ *  `data` (`data={{ them: "Deepline" }}`). Clay when it names none. */
+const versus = (Figure: (props: Shown) => ReturnType<typeof Loop>) =>
+  function Versus({ progress, data }: Drawn & { data?: unknown }) {
+    const them = (data as { them?: Competitor } | undefined)?.them ?? "Clay";
+    return <Figure progress={progress} them={them} />;
+  };
+
+/** The figures a passage can ask for by name. */
+export const figures = {
+  // Principles, for any review.
+  Columns,
+  Checks,
+  Clean,
+  Detect,
+  Embedded,
+  Index,
+  OneSource,
+  People,
+  Pipeline,
+  Query,
+  Tradeoff,
+  // Measurements, drawn from the passage's `data`.
+  Bars,
+  Share,
+  // Drawn for the Treg review.
+  Ads,
+  Breaks,
+  Finish,
+  Found,
+  Growing,
+  OneToken,
+  Pieces,
+  Relay,
+  TeamMap,
+  Wrong,
+  // From the comparison pages: the other tool's mark in a corner.
+  FirstAnswer: versus(FirstAnswer),
+  Loop: versus(Loop),
+  Sealed: versus(Sealed),
+  Stored: versus(Stored),
+  Vessels: versus(Vessels),
+  Weight: versus(Weight),
+  // From the product pages (/mcp). They bring their own sheet and play
+  // themselves.
+  Contract: onPaper(() => <Contract />, 24),
+  Models: onPaper(Models, 20),
+  Overflows: onPaper(Overflows, 20),
+  ProxyTool: onPaper(ProxyTool, 16),
+  TableTool: onPaper(TableTool, 16),
+};
+
+/** What such a page's MDX is drawn with. */
+export const articleParts = {
+  Section,
+  Note,
+  Passage: ({
+    figure,
+    ...passage
+  }: Omit<ComponentProps<typeof Passage>, "figure"> & {
+    figure: keyof typeof figures;
+  }) => {
+    const Figure = figures[figure];
+    if (!Figure)
+      throw new Error(`A passage asks for an unknown figure: ${figure}`);
+    return <Passage {...passage} figure={Figure} />;
+  },
+  strong: Key,
+  a: Anchor,
+  ...findings,
+  ListBenchmark,
+  TechBenchmark,
+};

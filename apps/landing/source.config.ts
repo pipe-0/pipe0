@@ -78,11 +78,15 @@ export const legal = defineCollections({
   async: true,
 });
 
-/** Word-count estimate from the raw MDX. A reader reads one tab of a code example. */
+/** Word-count estimate from the raw MDX. A reader reads one tab of a code
+ *  example, and neither the editorial notes in MDX comments nor what a
+ *  component's tag is written with. */
 function readingMinutes(source: string) {
   const words = source
     .replace(/^---[\s\S]*?---/, "")
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
     .replace(/<\/Tab>[\s\S]*?<\/Tabs>/g, "")
+    .replace(/<\/?[A-Z][^>]*>/g, "")
     .split(/\s+/)
     .filter(Boolean).length;
   return Math.max(1, Math.round(words / 220));
@@ -117,6 +121,13 @@ export const blog = defineCollections({
      */
     cover: z.string().optional(),
     /**
+     * A short film that plays once on the post's page in place of the
+     * cover and stops on its last frame, which is the cover. The index,
+     * the feed and the Open Graph image keep showing `cover`. `poster` is
+     * the film's first frame, shown while it loads.
+     */
+    coverFilm: z.object({ src: z.string(), poster: z.string() }).optional(),
+    /**
      * One to three sentences shown in a TL;DR card between the cover and
      * the body. Also emitted as the BlogPosting `abstract` for answer
      * engines. Omit on posts that don't have one; nothing renders.
@@ -137,6 +148,15 @@ export const blog = defineCollections({
      * one so they don't compete in search.
      */
     canonicalUrl: z.string().optional(),
+    /**
+     * The pages a comparison or pricing post's facts are taken from, each
+     * one backing something the post says. Printed after the body.
+     */
+    sources: z
+      .array(z.object({ title: z.string(), url: z.url() }))
+      .optional(),
+    /** The day the sources were read. */
+    sourcesChecked: z.iso.date().or(z.date()).optional(),
   }),
   async: true,
   // Feeds the /blog/<slug>.md twin served to answer engines and agents.

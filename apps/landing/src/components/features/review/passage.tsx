@@ -23,6 +23,7 @@ import {
 import {
   caption,
   H,
+  Plate,
   usePlayOnce,
   W,
 } from "@/components/features/compare/blueprint";
@@ -130,6 +131,95 @@ function Notes({ children }: { children: ReactNode[] }) {
 export type Drawn = { progress: MotionValue<number> };
 
 /**
+ * A drawing that brings its own sheet and plays itself: the figures of the
+ * product pages (charts/drafting.tsx, features/mcp-page). Marked so a
+ * passage sets it on its paper instead of drawing a plate for it. `rows`
+ * is its sheet's height in cells.
+ */
+export type OnPaper = (() => ReactNode) & { onPaper: true; rows: number };
+
+/** Marks a drafting figure for use in a passage. */
+export function onPaper(Drawing: () => ReactNode, rows: number): OnPaper {
+  return Object.assign(() => <Drawing />, { onPaper: true as const, rows });
+}
+
+const isOnPaper = (figure: unknown): figure is OnPaper =>
+  typeof figure === "function" && "onPaper" in figure;
+
+/* A drafting sheet's stronger lines start two cells in. The passage's
+   paper is set to the same lines, and the sheet stands four cells down, on
+   one of them, so the two are one paper. */
+const SHEET_PHASE = 2;
+const SHEET_TOP = 4;
+
+type Figure = ((props: Drawn & { data?: unknown }) => ReactNode) | OnPaper;
+
+/** A length in cells, as a share of a sheet's width. */
+const cells = (count: number) => `${(count / W) * 100}%`;
+
+/**
+ * A sheet of blueprint paper with one figure on it: the right half of a
+ * passage, and of a card set like one (blog/explainers.tsx). It fills the
+ * box it is in. The figure plays once, when the reader gets to it, and
+ * then it is still.
+ *
+ * In a passage the figure starts at the top. With `rows`, the paper's
+ * height in cells, it stands in the middle of that height instead.
+ */
+export function Paper({
+  figure: Figure,
+  data,
+  shows,
+  seconds = 5,
+  rows,
+}: {
+  figure: Figure;
+  data?: unknown;
+  shows: string;
+  seconds?: number;
+  rows?: number;
+}) {
+  const sheet = useRef<HTMLElement>(null);
+  const progress = usePlayOnce(sheet, seconds);
+
+  if (isOnPaper(Figure)) {
+    const air = rows ? (rows - Figure.rows) / 2 : undefined;
+    return (
+      <div className="relative">
+        <Plate phase={SHEET_PHASE}>{null}</Plate>
+        <div
+          className="relative"
+          style={{
+            paddingTop: cells(air ?? SHEET_TOP),
+            paddingBottom: cells(air ?? 2),
+          }}
+        >
+          <Figure />
+        </div>
+      </div>
+    );
+  }
+
+  const drawn = (
+    <figure ref={sheet} className="relative flex-1">
+      <figcaption className={caption}>{shows}</figcaption>
+      <div style={{ aspectRatio: `${W} / ${H}` }} />
+      <Figure progress={progress} data={data} />
+    </figure>
+  );
+  if (!rows) return drawn;
+  // The figure's own paper starts with the figure. The paper above it is a
+  // plate of its own, on the same lines.
+  return (
+    <div className="relative flex flex-col">
+      <Plate>{null}</Plate>
+      <div style={{ paddingTop: cells((rows - H) / 2) }} />
+      {drawn}
+    </div>
+  );
+}
+
+/**
  * One point of a review, set like a page of an article: the words on the
  * left half, and the right half a sheet of blueprint paper with one figure
  * on it. Stacked, the right halves make one long sheet beside the text.
@@ -139,14 +229,12 @@ export type Drawn = { progress: MotionValue<number> };
  * a review explains one tool, in plain paragraphs. Under the text it can
  * say when its facts were looked up, for anything that may have changed
  * since.
- *
- * The figure plays once, when the reader gets to it, and then it is still.
  */
 export function Passage({
   title,
   dated,
-  seconds = 5,
-  figure: Figure,
+  seconds,
+  figure,
   data,
   shows,
   children,
@@ -157,7 +245,7 @@ export function Passage({
   dated?: string;
   /** How long the figure takes to play. Five seconds unless said. */
   seconds?: number;
-  figure: (props: Drawn & { data?: unknown }) => ReactNode;
+  figure: Figure;
   /** The numbers a figure draws, for the ones that draw a measurement. */
   data?: unknown;
   /** What the figure shows and what it stands for, in a sentence or two.
@@ -167,9 +255,6 @@ export function Passage({
    *  turns on are marked with `Key`. */
   children: ReactNode;
 }) {
-  const sheet = useRef<HTMLElement>(null);
-  const progress = usePlayOnce(sheet, seconds);
-
   return (
     <section className="lg:grid lg:grid-cols-2">
       <div className="px-6 pb-10 pt-12 sm:px-10 lg:px-12 lg:py-16">
@@ -183,11 +268,7 @@ export function Passage({
           </p>
         )}
       </div>
-      <figure ref={sheet} className="relative">
-        <figcaption className={caption}>{shows}</figcaption>
-        <div style={{ aspectRatio: `${W} / ${H}` }} />
-        <Figure progress={progress} data={data} />
-      </figure>
+      <Paper figure={figure} data={data} shows={shows} seconds={seconds} />
     </section>
   );
 }

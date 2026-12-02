@@ -1,5 +1,7 @@
 import {
   animate,
+  hover,
+  inView,
   motion,
   useInView,
   useMotionValue,
@@ -10,6 +12,7 @@ import {
 } from "motion/react";
 import {
   useEffect,
+  useId,
   useRef,
   type CSSProperties,
   type ReactNode,
@@ -118,6 +121,55 @@ export function usePlayOnce(
   return progress;
 }
 
+/**
+ * The run of a small drawing on a card, from 0 to 1 over `seconds`. With a
+ * mouse the card shows the drawing's last frame, and the drawing plays each
+ * time the pointer comes onto the card. Nothing hovers on a touch screen:
+ * there it plays once, when the card reaches the middle of the screen, as a
+ * figure does, and a card on the right waits for the one on its left. With
+ * reduced motion it shows its last frame.
+ */
+export function usePlayOnHover(
+  ref: RefObject<HTMLElement | null>,
+  seconds: number,
+) {
+  const progress = useMotionValue(1);
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    const card = ref.current;
+    if (!card || reduced) return;
+    let run: AnimationPlaybackControls | undefined;
+    const play = (delay = 0) => {
+      run?.stop();
+      progress.set(0);
+      run = animate(progress, 1, { duration: seconds, ease: "linear", delay });
+    };
+    let leave: VoidFunction;
+    if (window.matchMedia("(hover: hover)").matches) {
+      leave = hover(card, () => play());
+    } else {
+      const { top, left } = card.getBoundingClientRect();
+      // Not read yet: it comes onto the screen at its first frame.
+      if (top > window.innerHeight) progress.set(0);
+      leave = inView(
+        card,
+        () => {
+          play(left > window.innerWidth / 2 ? seconds : 0);
+          leave();
+        },
+        { margin: "-40% 0px -40% 0px" },
+      );
+    }
+    return () => {
+      leave();
+      run?.stop();
+    };
+  }, [ref, reduced, progress, seconds]);
+
+  return progress;
+}
+
 export const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 /** How far `p` has come from `from` to `to`, as 0 to 1. */
 export const span = (p: number, from: number, to: number) =>
@@ -172,41 +224,101 @@ function rules(width: number, height: number, from: number, phase: number) {
   return found;
 }
 
+type Box = { x: number; y: number; width: number; height: number };
+
 /** The paper's grid for an SVG whose units are cells. `open` leaves out
  *  the line on the left edge, for paper that joins something with a line
- *  of its own there. `phase` is the cell the stronger lines start on. */
+ *  of its own there. `phase` is the cell the stronger lines start on.
+ *  `fade` is the box the paper fades out in, from its middle to its edges.
+ *
+ *  Its lines are one pixel at every size of the paper. A line drawn
+ *  thinner than a pixel is left out by browsers that do not smooth it. */
 export function Grid({
   width,
   height,
   open,
   phase = 0,
+  fade,
 }: {
   width: number;
   height: number;
   open?: boolean;
   phase?: number;
+  fade?: Box;
 }) {
+  const id = useId();
   const { minor, major } = rules(width, height, open ? 1 : 0, phase);
-  return (
-    <g shapeRendering="crispEdges" strokeWidth={0.0425}>
-      <path d={minor} stroke="hsl(228 26% 93.5%)" />
-      <path d={major} stroke="hsl(228 22% 88%)" />
+  const lines = (
+    <g shapeRendering="crispEdges" strokeWidth={1}>
+      <path
+        d={minor}
+        stroke="hsl(228 26% 93.5%)"
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
+        d={major}
+        stroke="hsl(228 22% 88%)"
+        vectorEffect="non-scaling-stroke"
+      />
     </g>
+  );
+  if (!fade) return lines;
+  return (
+    <>
+      <radialGradient id={id}>
+        <stop offset="0.4" stopColor="#fff" />
+        <stop offset="1" stopColor="#fff" stopOpacity="0" />
+      </radialGradient>
+      <mask id={`${id}-mask`}>
+        <rect {...fade} fill={`url(#${id})`} />
+      </mask>
+      <g mask={`url(#${id}-mask)`}>{lines}</g>
+    </>
   );
 }
 
 /**
  * A full sheet: the grid, the figure drawn on it, and anything that has to
  * keep its size on every screen (marks, the few words of a chart) laid
- * over it at a cell's position.
+ * over it at a cell's position. It fills the box it is in.
+ *
+ * With `cells` it shows that many cells of the sheet's width, around its
+ * middle column: fewer than a sheet has makes the drawing larger. `middle`
+ * is then the row of the drawing held at the middle of the box, whatever
+ * the box's height is.
  */
 export function Plate({
   children,
   over,
+  phase,
+  cells,
+  middle = H / 2,
 }: {
   children: ReactNode;
   over?: ReactNode;
+  /** The cell the stronger lines start on, to meet a drafting sheet
+   *  (charts/drafting.tsx) that stands on this paper. */
+  phase?: number;
+  cells?: number;
+  middle?: number;
 }) {
+  if (cells)
+    return (
+      // Two rows around the middle are the view, so the width alone sets
+      // the size. The paper goes on above and below them.
+      <svg
+        viewBox={`${(W - cells) / 2} ${middle - 1} ${cells} 2`}
+        preserveAspectRatio="xMidYMid meet"
+        fill="none"
+        aria-hidden
+        className="absolute inset-0 size-full bg-[var(--well)]"
+      >
+        <g transform={`translate(0 ${-DEEP / 2})`}>
+          <Grid width={W} height={DEEP} phase={phase} />
+        </g>
+        {children}
+      </svg>
+    );
   return (
     <>
       <svg
@@ -216,7 +328,7 @@ export function Plate({
         aria-hidden
         className="absolute inset-0 size-full bg-[var(--well)]"
       >
-        <Grid width={W} height={DEEP} />
+        <Grid width={W} height={DEEP} phase={phase} />
         {children}
       </svg>
       {over && (
@@ -242,49 +354,77 @@ export const STRIP = 12;
  * A strip of the same paper, at the same cell size as a full sheet: the
  * band over a comparison's columns. From desktop up it is `cells` wide;
  * below that it shows its first 28 cells, a full sheet's width, so a
- * figure keeps its size against the grid on every screen.
+ * figure keeps its size against the grid on every screen. `rows` makes it
+ * taller than a strip is, for the top of a card.
  *
- * Its `caption` says in words what the drawing shows.
+ * A drawing is made for those first 28 cells. On a strip wider than that,
+ * `place` moves it from desktop up: to the middle, or to the last 28 cells
+ * when something else stands on the first ones.
+ *
+ * `faded` paper has no ground and no edges: the drawing stands in white
+ * space. Its `caption` says in words what the drawing shows.
  */
 export function Strip({
   ref,
   cells,
+  rows = STRIP,
+  place = "start",
+  faded,
   caption: shows,
   className,
   children,
 }: {
   ref?: Ref<HTMLElement>;
   cells: number;
+  rows?: number;
+  place?: "start" | "middle" | "end";
+  faded?: boolean;
   caption: string;
   className?: string;
   /** The drawing, in cells, as SVG. */
   children: ReactNode;
 }) {
-  const across = Math.max(cells, W);
+  const over = place === "start" ? 0 : (cells - W) / (place === "end" ? 1 : 2);
   return (
     <figure
       ref={ref}
       className={cn(
-        "relative aspect-[var(--phone)] overflow-hidden bg-[var(--well)] lg:aspect-[var(--desk)]",
+        "relative aspect-[var(--phone)] overflow-hidden lg:aspect-[var(--desk)]",
+        !faded && "bg-[var(--well)]",
         className,
       )}
       style={
         {
-          "--phone": `${W} / ${STRIP}`,
-          "--desk": `${cells} / ${STRIP}`,
+          "--phone": `${W} / ${rows}`,
+          "--desk": `${cells} / ${rows}`,
         } as CSSProperties
       }
     >
       <figcaption className={caption}>{shows}</figcaption>
       <svg
-        viewBox={`0 0 ${across} ${STRIP}`}
+        viewBox={`0 0 ${cells} ${rows}`}
         preserveAspectRatio="xMinYMin slice"
         fill="none"
         aria-hidden
         className="absolute inset-0 size-full"
       >
-        <Grid width={across} height={STRIP} open />
-        {children}
+        <Grid
+          width={cells}
+          height={rows}
+          open
+          fade={faded ? { x: 0, y: 0, width: cells, height: rows } : undefined}
+        />
+        {over ? (
+          // In an SVG a pixel is a unit of the drawing: a cell.
+          <g
+            className="lg:[translate:var(--over)]"
+            style={{ "--over": `${over}px` } as CSSProperties}
+          >
+            {children}
+          </g>
+        ) : (
+          children
+        )}
       </svg>
     </figure>
   );

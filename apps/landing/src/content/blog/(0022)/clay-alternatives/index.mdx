@@ -1,105 +1,563 @@
 ---
-title: The Best Clay Alternatives for Data Enrichment (2026)
+title: "Clay Alternatives: How They Work and Where They Break"
 date: 2026-07-22
-updated: 2026-10-11
+updated: 2026-12-02
 category: Sales data
-cover: /media/blog/covers/clay-alternatives.jpg
+cover: /media/blog/covers/clay-alternatives-film.jpg
+coverFilm:
+    src: /media/blog/films/clay-alternatives.mp4
+    poster: /media/blog/films/clay-alternatives-first.jpg
 tags:
     - data enrichment
     - sales automation
-excerpt: "Seven Clay alternatives compared on data quality, price, and how well they work with AI agents, plus when Clay is still the right pick."
+    - AI agents
+excerpt: "The four kinds of Clay alternative, how each one works, where each gets slow with AI agents, and nine tools compared side by side."
+description: "Clay is a table-based GTM orchestrator. Pricing changes and issues around scale and reliability make users search for alternatives. Whichever tool you choose, this post will help you make a better decision. Keep reading."
 faq:
-    - q: "What is the best Clay alternative?"
-      a: "For most teams, pipe0. It does what Clay does, sheets that enrich people and companies across 50+ providers, and lets the AI agents you already use build and run them. If you only need emails and phone numbers, FullEnrich is a focused option. If you want prospecting and outreach in one tool, look at Apollo."
-    - q: "Is there a cheaper alternative to Clay?"
-      a: "Yes. pipe0 is on average 6 to 12 times more cost-efficient than Clay, with plans from $49 a month. Clay starts at $185 a month."
-    - q: "Which Clay alternative has the best data quality?"
-      a: "pipe0 rates highest at 9 out of 10, followed by FullEnrich at 8. Clay and Ocean.io rate 7, Persana AI 6, and Apollo and ZoomInfo 5."
+    - q: "What is a Clay alternative?"
+      a: "A tool that does Clay's job: build a list of companies or people and enrich it step by step. There are four kinds. Table-first tools copy Clay's table-based data model. Agent-first tools give the data to an AI agent directly. Workflow-first tools run every record through one workflow. pipe0 runs all of them from one engine. This approach is called the universal engine."
+    - q: "Why do Clay-style tools struggle to integrate with AI agents?"
+      a: "The table lives on the tool's server, outside the agent's context. The agent reads it, changes it and reads it again to check that no one changed it during the turn. Large tables don't fit into its context at all. Every tool built on Clay's table has this problem, not only Clay."
     - q: "Does Clay have an API?"
-      a: "Clay's API is a remote control for the Clay workspace. It triggers tables, functions, and workflows that live in Clay, but it isn't a data API you can build a product or a data sync on. pipe0 offers a stateless data API and an MCP server on the same engine as its sheets."
-    - q: "Can AI agents like Claude Code use a Clay alternative?"
-      a: "Yes. pipe0 connects to Claude Code, ChatGPT, Cursor, and other MCP clients, and the agent can answer data questions directly or build a sheet, enrich it, and schedule it. Clay's agents can't build tables through Clay's official tools."
+      a: "Yes, but it is a remote control for the Clay workspace. It runs functions and workflows built in Clay and reads tables. It can't build a table, and it is not an API that takes a record and returns the enriched record in the same call."
+    - q: "Which Clay alternative has the most rows per table?"
+      a: "Clay stops at 50,000 rows. Floqer allows 500,000 on self-serve plans, and pipe0 holds 2 million. Databar, Bitscale on Enterprise and Loopster's top plan advertise unlimited rows, although it is extremely unlikely that the promise of unlimited rows holds in reality. Load a list of your own size before you rely on a listed limit."
+    - q: "Are Treg, Monid and Deepline Clay alternatives?"
+      a: "Yes, of the agent-first kind. Treg and Monid give an agent one key for thousands of data APIs, and Deepline runs workflows the agent writes. They fetch data fast. None keeps a table your team builds in, so the agent assembles the workflow each time."
+    - q: "Why are Apollo and ZoomInfo not on the list?"
+      a: "They are databases first. Apollo's lists take AI research columns but none that call outside data providers. ZoomInfo's GTM Studio adds a table with provider columns, but it is in early access with no public price. Both replace a data source more than they replace Clay."
 authors:
     - name: Florian
       title: Founder
+sourcesChecked: 2026-12-02
+sources:
+    - title: Clay API and CLI
+      url: https://university.clay.com/docs/clay-api-cli
+    - title: Floqer pricing
+      url: https://www.floqer.com/pricing
+    - title: Floqer API reference
+      url: https://www.floqer.com/docs/openapi.json
+    - title: Bitscale pricing
+      url: https://www.bitscale.ai/pricing
+    - title: Bitscale Tools API
+      url: https://docs.bitscale.ai/api-reference/tools/overview
+    - title: Oxygen pricing
+      url: https://oxygen-agent.com/pricing
+    - title: Oxygen vs Clay
+      url: https://oxygen-agent.com/compare/oxygen-vs-clay
+    - title: Databar pricing
+      url: https://databar.ai/pricing
+    - title: Databar single enrichment API
+      url: https://docs.databar.ai/api-reference/endpoint/enrichments-run
+    - title: Loopster pricing
+      url: https://loopster.ai/pricing
+    - title: Loopster fair use policy
+      url: https://loopster.ai/fair-use
+    - title: Loopster capability API
+      url: https://docs.loopster.ai/api-reference/v1/endpoints/run-capability
+    - title: Treg docs
+      url: https://treg.to/docs
+    - title: Monid
+      url: https://monid.ai
+    - title: Deepline Plays
+      url: https://deepline.com/docs/plays/plays-overview.md
+    - title: Deepline database access
+      url: https://deepline.com/docs/database-access.md
+    - title: Apollo lists
+      url: https://docs.apollo.io/reference/lists
+    - title: Ocean.io API
+      url: https://www.ocean.io/api.txt
+    - title: Clay pricing
+      url: https://www.clay.com/pricing
+    - title: Clay trust center
+      url: https://trust.clay.com
+    - title: Freckle CLI announcement
+      url: https://freckle.io/blog/cli-announcment
+    - title: Cargo models
+      url: https://docs.getcargo.ai/models/overview.md
+    - title: Cargo pricing
+      url: https://www.getcargo.ai/pricing
+    - title: Floqer concepts
+      url: https://floqer.com/docs/concepts.txt
+    - title: Treg pricing
+      url: https://treg.to/pricing
+    - title: Monid terms
+      url: https://monid.ai/legal/terms
+    - title: Deepline pricing
+      url: https://deepline.com/pricing
+    - title: Landbase datasets
+      url: https://www.landbase.com/landbase-datasets
+    - title: Orthogonal catalog
+      url: https://www.orthogonal.com/catalog
+    - title: ZoomInfo release notes
+      url: https://www.zoominfo.com/release-notes-hub
+    - title: Zapier on data enrichment tools
+      url: https://zapier.com/blog/data-enrichment-tools/
 ---
 
-[Clay](https://clay.com) made spreadsheet enrichment mainstream. Teams now
-leave it for three reasons: the bill grows faster than the list, tables cap at
-50,000 rows, and the agents they already use, like Claude Code or Codex, can't
-build in it.
+{/*
+FACT BASE, read on 2026-12-02 from the vendors' own pages unless marked.
 
-The last reason is the one that will matter most. An agent needs a medium it
-can read and change on its own. Clay was built for people clicking, and
-data-only APIs hand the agent data but leave the building to you. Keep that in
-mind as you read the list.
+Florian's thesis: Clay alternatives come in kinds, and the kind decides how
+a tool behaves with an AI agent. Table first shares Clay's data model: a
+table where every enrichment is a column, normalized (table > row > cell),
+living outside the agent's context and too large to fit into it. Agent
+first (Treg, Monid) is a fast proxy that leaves composition to the agent.
+Workflow first (Cargo, Floqer) keeps the workflow apart from the data.
+pipe0 hands the agent a contract and is table first and agent first at once.
 
-## Quick comparison
+The comparison table. A cell follows the facts below; where Florian's view
+and a vendor's page differ, the cell says "Partly" and the difference is
+listed here.
+- Visual tables. Freckle "Partly": it sells tables, but since May 2026 the
+  web app is "largely a review and observability layer" (llms.txt). Cargo
+  "Partly": data sits in warehouse models you browse, not in a table you
+  build column by column.
+- MCP or CLI. All of them have one. Bitscale "Partly": its MCP docs say
+  "currently available to beta users and enterprise customers". Freckle
+  "Yes" although its MCP server is in open beta (November 2026) and its
+  CLI was announced as a beta: the CLI is the product now.
+- Stateless enrichment API. Florian: the table tools have no real one. The
+  pages: Bitscale's Tools API runs one enrichment on one record, "No grid
+  needed", answered within 25 s; Oxygen's find/run returns a work email in
+  the same call; Databar runs a single enrichment as a task you poll (kept
+  24 h); Loopster runs a capability without a table, polled, and inputs
+  "land in a hidden table". Hence "Partly" for those four. Freckle sells an
+  HTTP API from Build and publishes no docs: "Partly" is a guess. Cargo
+  "Partly": a workflow has to exist as a tool first. Floqer "No": its one
+  synchronous call is a web research agent. Clay "No": functions built in
+  the app, 202 and poll. Treg, Monid, Deepline "Yes": one provider tool per
+  call.
+- Fast data extraction and fast workflow execution describe an AI agent
+  doing the work. Run by us: Clay, Oxygen (upload only), Treg (2026-10-17),
+  Deepline (20 records: 17 s against about 145 s a phone number). For the
+  others the two rows follow from the kind, in Florian's words: table tools
+  are slow at both; Treg and Monid are fast at getting data and slow at
+  running a workflow; workflows are easy for an agent to assemble and hard
+  to change for one cell.
+- Built for scale. Rows per table: Clay 50,000 on every plan. Bitscale
+  50,000 Free, 100,000 Growth and Booster, unlimited Enterprise. Oxygen
+  lists 100,000 Free, 1M at $49, 2M at $99, 3M from $199; Florian's test
+  (December 2026): a CSV of 200,000 rows, about 70 MB, did not upload (rate
+  limit), so "No". Databar "∞ rows per table". Loopster 50K, 200K,
+  unlimited on the $1,299 plan. Freckle "unlimited rows in tables". Floqer
+  500,000 self-serve, 5,000,000 Enterprise; Florian counts it with the
+  tools that are not built for scale, its page says otherwise: "Partly".
+  Cargo: BigQuery or Snowflake underneath. pipe0 2,000,000.
+- Pricing adjusts at scale: the price per credit falls on larger plans.
+  Clay data credits $0.05 to $0.0425. Bitscale $0.0233 to $0.0160. Oxygen
+  $0.0100 flat to $199, then a 5 to 15% bonus: "Partly". Databar $0.0198 to
+  $0.0099. Loopster a flat fee, so a record costs less the more you run.
+  Freckle $0.099 to $0.0174 (from the
+  pricing slider's script). Floqer $0.0135 on every tier. Cargo $0.08 to
+  $0.0556. Treg and Monid: provider list price, no tiers documented.
+  Deepline: "Credits cost the same on every plan." pipe0 $0.035 to $0.029,
+  plus high-volume tiers per operation.
+- Fairly priced is OUR JUDGEMENT and Florian's to set. Basis: the month's
+  bill for 1,000 work emails and 1,000 mobiles on published prices
+  (2026-11-25): pipe0 $130, Deepline $78 to $363, Floqer $99 to $499,
+  Freckle $259, Databar $299, Bitscale $349, Clay $350, Cargo $410 to $880.
+  Under about $300 "Yes", a range across it "Partly", above it "No". Treg
+  and Monid charge the provider's price with no markup, Loopster a flat fee
+  that includes its own contact data: "Yes". Oxygen: no basket price, the
+  cell is a guess.
+- Enterprise compliance: a SOC 2 Type II report, by the vendor's own
+  statement. Clay (plus ISO 27001), Bitscale, Freckle, Floqer, Cargo,
+  Deepline. Databar: "In progress" on its trust center. Nothing found for
+  Oxygen, Loopster, Treg, Monid. pipe0 holds none (DPA 8.3).
+- Proprietary data. Clay: "Clay's proprietary GTM database". Loopster:
+  "our own database of 750M+ contacts". Bitscale: an internal dataset,
+  partly "whitelabelled". Cargo: "a managed B2B dataset", ownership not
+  stated. The others claim none.
 
-| Tool | Best for | Data quality | Price |
-|---|---|---|---|
-| pipe0 | Clay-style sheets your own agents can build and run | 9/10 | From $49/mo, 6–12x cheaper than Clay |
-| Apollo.io | Prospecting and outreach in one tool | 5/10 | From $49 per seat/mo |
-| ZoomInfo | Enterprise teams that want the biggest US database | 5/10 | Annual contract |
-| FullEnrich | Finding emails and phone numbers, nothing else | 8/10 | From €55/mo |
-| Ocean.io | Finding lookalike companies | 7/10 | From $250/mo |
-| Persana AI | Agent-driven prospecting | 6/10 | From $85/mo |
-| n8n | Building your own automation, data not included | n/a | From €20/mo |
-| Clay | Teams whose playbooks already live in Clay | 7/10 | From $185/mo |
+Left out, and why.
+- Oxygen, Databar and Monid: Florian took them out of the comparison on
+  2026-12-02 and had them listed with the tools left out. No reason given,
+  so the page describes them and gives none. Their facts above stay for
+  when they come back.
+- Cursor has been Grok Build since 2026-11-30 and keeps Cursor's logo
+  (grok.com, "Cursor is now Grok Build"). The agent cards name it Grok.
+- Apollo: lists with added fields and AI research columns, no columns that
+  call outside providers; its waterfall is a team-wide setting.
+- ZoomInfo: GTM Studio (filed under GTM One since October 2026) is a column
+  grid with ZoomInfo data, AI columns, formulas, 25 connector columns and a
+  waterfall. "Early access", no price. So it IS moving onto Clay's model;
+  the page says so.
+- Ocean.io: lookalike search, a results table you export, bundled
+  enrichment, and since 2026 a step-based workflow builder.
+- Landbase: its own database (800M+ people), contact data through 20+
+  providers, CLI and MCP, no documented public API, "every workflow writes
+  a new dataset and does not change its input". Personal $49, Business
+  $499.
+- Orthogonal (orthogonal.com): "Data and APIs for agents", 110 APIs, pay
+  per call, MCP, CLI and REST, no table. The same kind as Treg and Monid.
+  No test of ours exists.
+- n8n, Zapier: general automation, you connect your own account with each
+  data vendor. Zapier: "Zapier isn't an enrichment database".
 
-![Data quality comparison, out of 10: pipe0 9, FullEnrich 8, Clay 7, Ocean.io 7, Persana AI 6, Apollo.io 5, ZoomInfo 5.](/media/blog/charts/clay-alternatives-data-quality.svg)
+Other facts.
+- Workflow first. Cargo keeps data in models (warehouse tables) and runs
+  workflows over them as plays, one run per record that changes; failed
+  runs can be retried from a node onward, no single-node run. Floqer:
+  "Creates a new empty workflow with a main sheet"; its Run Action API
+  reruns one action for chosen rows without the steps after it, so the
+  "redo one cell" limit is weaker for Floqer, and the page says so. Clay
+  Audiences (June 2026): a data layer apart from tables.
+- Loopster: by the HeyReach team. Contact data from its own database is in
+  the flat fee; lookups that fall through go to 50+ vendors "at cost".
+- Treg: relays calls unchanged; "no markup". Our Treg review has the test
+  of its routed lookups. Monid: "It routes to the cheapest one that does
+  the job" (marketing page); its docs describe the agent choosing.
+- Deepline: Plays are TypeScript workflows the agent writes and publishes;
+  a run returns an id and is polled; the org's Postgres database is queried
+  with SQL, up to 1,000 rows a request.
+- Chart of rows per table: Bitscale and Loopster are shown at the plans
+  below their "unlimited" tier; the sentence after the chart says so.
+- Founder photos are from the companies' own pages. Databar's (David
+  Abaev) sits before his byline with a placeholder alt text: CHECK it is
+  him. No photo found for Floqer, Treg or Monid.
+*/}
 
-## pipe0
+Clay made one idea popular: a list is a table, and every enrichment is a
+column. Some of its competitors have copied this data model. Others found
+their own flavor.
 
-pipe0 does what Clay does, sheets that enrich people and companies across 50+
-providers, and makes all of it something an agent can operate. Ask Claude Code
-or ChatGPT a data question and get an answer back. Describe a play, and the
-agent builds a sheet you can see, change, and schedule. Sheets hold 2 million
-rows, every change can be undone, and the same engine is a
-[REST API](/docs) and an [MCP server](/docs/sheets/ai-agents). On average it
-runs 6–12x cheaper than Clay. The [pipe0 vs Clay](/compare/pipe0-vs-clay) page
-has the side-by-side.
+This post groups Clay alternatives into four kinds.
 
-<YoutubeEmbed
-  href="https://www.youtube-nocookie.com/embed/zFNhJiC2laQ?rel=0"
-  title="Clay.com vs pipe0: The Data Enrichment Frontier Has Moved"
-/>
+Instead of focusing on each tool in detail, we zoom in on the mechanisms
+powering each tool. This will give you a robust framework to assess any Clay
+alternative, even the ones not named in this post.
 
-## Apollo.io
+For every kind we look at how it works, where it gets slow, and which tools
+belong to it. [All nine tools side by side](#compared) are at the end.
 
-![Apollo.io: "Grow revenue with one connected GTM system"](/media/blog/brands/apollo.svg)
+<Contrast>
+<Side title="Table first" art="table" href="#table-first" tools={["pipe0", "Clay", "Bitscale", "Loopster", "Freckle"]}>
+A table you build one column at a time, the way Clay works. Easy to see and
+to shape. Slow for AI agents, and a table has a size ceiling.
+</Side>
+<Side title="Agent first" art="agent" href="#agent-first" tools={["pipe0", "Treg", "Deepline"]}>
+Your AI agent calls the data providers directly. No visual interface. You
+work inside your agent window. Fast at fetching data. The agent builds every
+workflow from scratch.
+</Side>
+<Side title="Workflow first" art="workflow" href="#workflow-first" tools={["Cargo", "Floqer"]}>
+You build a workflow once, and every record runs through it. This scales
+well. But the processed data is a flat list. Changing a single cell or row is
+hard.
+</Side>
+<Side title="Universal engine" art="engine" href="#universal-engine" tools={["pipe0"]}>
+One contract behind the table, API, and agent. This is table first and agent
+first at once. pipe0 coined this approach.
+</Side>
+</Contrast>
 
-Apollo bundles a contact database, sequencing, and a dialer into one per-seat
-product. If you want one tool to find and email prospects, it covers more of
-the funnel than Clay. Its data comes from one source, Apollo's own database,
-so coverage thins outside the US and outside common titles.
+## Understanding table-first Clay alternatives [#table-first]
 
-## ZoomInfo
+<Figure art="table" />
 
-![ZoomInfo: "The AI platform for go-to-market teams"](/media/blog/brands/zoominfo.svg)
+[Clay](/reviews/clay)'s data model is built around a table. The table
+allows you to visualize data and work incrementally. Each row is a company or
+a person. Each enrichment is a column. One column finds a work email, the
+next scores the company. A column fills cell by cell, row by row, or all at
+once.
 
-ZoomInfo is the enterprise incumbent: deep US coverage, org charts, intent
-data, and the compliance answers procurement asks for. It's a database, not a
-flexible enrichment table, so teams pair it with other tools rather than
-replace Clay with it. Reconsidering ZoomInfo itself? See
-[ZoomInfo alternatives](/blog/zoominfo-alternatives).
+All table-first alternatives use roughly the same data model.
 
-## Four more, quickly
+<Figure name="TableTool" title="Where it breaks for agents" id="table-first-agents" tools={["Grok", "Claude", "Codex"]} shows="The agent goes from its context to a table on a server and back, one row a trip, and is worn out before it is through.">
+The table is stored on the tool's server, not in the agent's context. The
+agent reads a part of it, makes a change, and reads it again to check the
+result.
 
-- [FullEnrich](https://fullenrich.com) finds emails and phone numbers across
-  many vendors, and does nothing else. A focused swap if contact details are
-  all you use Clay for.
-- [Ocean.io](https://www.ocean.io) finds lookalikes of companies you've won.
-  It complements a Clay-style tool more than it replaces one.
-- [Persana AI](https://persana.ai) lets its own agents build and enrich
-  lists. It's joining forces with Rox, so check where it's heading.
-- [n8n](https://n8n.io) is automation without data. Pair it with an
-  enrichment API like pipe0 and skip the provider plumbing.
+Every round trip takes time. A large table doesn't fit into the agent's
+context. **Somewhere in this loop, agents get confused. They break or slow
+down.**
+</Figure>
 
-## When Clay is still the right pick
+Most table-based Clay alternatives don't offer an API. Tables are extremely
+and even simple changes require a full workflow.
 
-Clay has the largest template library and community in the category, more
-integrations than anyone, and an ecosystem of agencies that know it well. If
-your team runs on prebuilt playbooks and clicks through them by hand, stay.
-If you want your own agents to build and run the work, need more than 50,000
-rows, or want a smaller bill, [try pipe0](https://pipe0.com).
+Clay suffers from this problem. Instead of a stateless enrichment API, it
+offers a remote control for its tables and workflows.
+
+Via the API, you can add rows, run a column, wait, and read the result.
+
+A stateless API, in contrast, returns data without needing to operate a
+table.
+
+### Row limits
+
+Most table-based Clay alternatives have row limits. Cells are complex
+objects, and storing them takes a lot of space. In Clay's case, 50,000 rows
+take roughly 3 GB of database storage.
+
+Offering no row limits means providing infinite database storage.
+
+<Chart>
+
+| Tool | Rows per table |
+| --- | --- |
+| pipe0 | 2,000,000 |
+| Loopster | 200,000 |
+| Bitscale | 100,000 |
+| Clay | 50,000 |
+
+</Chart>
+
+Bitscale and Loopster claim to remove the limit on their top plans.
+However, we were not able to validate this. Similar tools that claimed
+unlimited rows broke after 50,000 rows in our testing.
+
+<Tool name="pipe0 sheets" id="pipe0-sheets" art="contract">
+A pipe0 sheet is a table in the cloud, like Clay's. It has columns,
+schedules, signals and a full history. A sheet holds up to 2 million rows.
+
+An AI agent builds a sheet from a contract and doesn't have to read it.
+[Universal engine](#universal-engine) explains how.
+</Tool>
+
+<Tool name="Clay" href="https://www.clay.com" art="templates" credit="Photos: Clay" founders={[{ name: "Kareem Amin", role: "Co-founder, CEO", photo: "/media/reviews/people/clay-kareem-amin.webp", linkedin: "https://www.linkedin.com/in/kareemamin" }, { name: "Varun Anand", role: "Co-founder, COO", photo: "/media/reviews/people/clay-varun-anand.webp", linkedin: "https://www.linkedin.com/in/vaanand" }]}>
+Clay is a table-based interface for enrichment. It has the largest template
+library and the most integrations. It is enterprise ready, with SOC 2 Type
+II and ISO 27001 reports.
+
+Clay is well known and has a large community with events. A table holds up
+to 50,000 rows.
+</Tool>
+
+<Tool name="Bitscale" href="https://www.bitscale.ai" art="embedded" credit="Photos: Bitscale" founders={[{ name: "Sanket Goyal", role: "Co-founder, CEO", photo: "/media/reviews/people/bitscale-sanket-goyal.webp", linkedin: "https://www.linkedin.com/in/sanket-goyal11" }, { name: "Abhinay Kumar", role: "Co-founder", photo: "/media/reviews/people/bitscale-abhinay-kumar.webp", linkedin: "https://www.linkedin.com/in/abhinaykumar27" }]}>
+Bitscale is a table-based tool that runs inside Salesforce and HubSpot. It
+calls its tables grids. A grid holds 100,000 rows on the $349 plan and
+unlimited rows on Enterprise.
+
+Its API runs one enrichment on one record without a grid. It answers within
+25 seconds.
+</Tool>
+
+<Tool name="Loopster" href="https://loopster.ai" art="database" credit="Photo: Loopster" founders={[{ name: "Nick Velkovski", role: "Co-founder, CEO", photo: "/media/reviews/people/loopster-nick-velkovski.webp" }]}>
+Loopster is a table-based tool from the team behind HeyReach. It has its own
+contact database. Plans are a flat fee from $179 a month and include that
+data. Emails are free on every plan.
+
+Lookups that go to outside vendors are charged at cost.
+</Tool>
+
+<Tool name="Freckle" href="https://freckle.io" art="terminal" credit="Photo: Freckle" founders={[{ name: "Nathan Merzvinskis", role: "Founder, CEO", photo: "/media/reviews/people/freckle-nathan-merzvinskis.webp", linkedin: "https://www.linkedin.com/in/nathan-merzvinskis" }]}>
+Freckle started as a table-based tool and still sells unlimited tables.
+Since May 2026 it is built for the terminal first.
+
+A coding agent runs its waterfalls and workflows from a command line. The
+web app is mostly for review.
+</Tool>
+
+### Notable table-based tools beyond this list [#table-first-left-out]
+
+Databar and Oxygen are table-first tools too. Apollo, Ocean.io and ZoomInfo
+show results in a table, but they are databases first.
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Apollo](/reviews/apollo) | A contact database with sequences. Its lists take AI research columns, but none that call outside data providers. |
+| [Databar](https://databar.ai) | A spreadsheet connected to 160+ data providers. Calls on your own provider keys cost no credits. A single enrichment runs without a table, as a task you poll. |
+| [Ocean.io](https://www.ocean.io) | Finds companies that look like your best customers, in its own database. You can't add enrichment columns of your own to the results. |
+| [Oxygen](https://oxygen-agent.com) | A CRM, tables, sequences and AI agents in one product. Its pricing lists tables of 1 million rows from $49 a month. In our test, a CSV of 200,000 rows didn't upload. |
+| [ZoomInfo](/reviews/zoominfo) | An enterprise database. Its GTM Studio adds a table with provider columns, still in early access and without a public price. |
+
+</ToolTable>
+
+## Understanding agent-first Clay alternatives [#agent-first]
+
+<Figure art="agent" />
+
+An agent-first tool has no table. It gives an AI agent one key for
+thousands of data APIs and passes each call through unchanged. The agent
+calls a provider, reads the answer, and decides on the next call.
+
+A single lookup is fast. Nothing sits between the agent and the provider.
+
+<Figure name="ProxyTool" seconds={8} title="Where it breaks for agents" id="agent-first-agents" tools={["Grok", "Claude", "Codex"]} shows="The agent sends single calls to providers. Each answer comes back in its own shape, and the agent works out how it fits the next one.">
+Agent-first alternatives answer requests with raw data in the provider's own
+shape. To combine two lookups, the agent reads the JSON, picks the field it
+needs, and passes it to the next call.
+
+The agent puts the workflow together itself, and repeats this on every run.
+On large lists, the answers no longer fit into the agent's context. Runs get
+slower and less predictable.
+</Figure>
+
+Since you're working in your agent window, there is no table to share with
+your team. Every visualization requires custom code that your agent writes.
+
+What's more, schedules, signals, and webhooks need complex workarounds.
+
+Besides simple relays, most agent-first Clay alternatives offer a few managed
+functions. The most popular functions are waterfall enrichments for emails
+and phone numbers.
+
+Some of these tools pick providers by price. A waterfall stops at the first
+answer, so a cheap wrong answer ends the search before a better provider is
+asked. More in [cheapest-first waterfalls](/blog/cheapest-first-waterfall).
+
+<Tool name="pipe0 API and MCP server" id="pipe0-api" art="blocks">
+pipe0 has an API and an MCP server. You send a record and get it back
+enriched in the same call.
+
+A workflow is built from blocks with fixed inputs and outputs. The output of
+one block fits the input of the next.
+</Tool>
+
+<Tool name="Treg" href="https://treg.to" art="gateway">
+Treg is a gateway to thousands of data APIs. An agent gets one key and one
+prepaid balance. Calls are passed through unchanged, at the providers' own
+prices.
+
+Its lookups ask cheaper providers first. Our [Treg review](/reviews/treg)
+has the test.
+</Tool>
+
+<Tool name="Deepline" href="https://deepline.com" art="plays" credit="Photo: Deepline" founders={[{ name: "Jai Toor", role: "Co-founder", photo: "/media/reviews/people/deepline-jai-toor.webp", linkedin: "https://www.linkedin.com/in/jai-toor" }]}>
+Deepline runs workflows that the agent writes as code, called Plays. The
+agent publishes a Play, and Deepline runs it outside the agent's context.
+
+Results are stored in a database. The agent queries it with SQL.
+</Tool>
+
+### Notable agent-first tools beyond this list [#agent-first-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Monid](https://monid.ai) | A gateway like Treg: one key, one balance, thousands of tools, pay as you go. Monid says it routes each request to the cheapest provider that does the job. |
+| [Landbase](/compare/pipe0-vs-landbase) | A database of people and companies built for agents. An agent searches Landbase's own data, so it replaces a database more than it replaces Clay. |
+| [Orthogonal](https://www.orthogonal.com) | A gateway like Treg and Monid: one key and one balance for about 110 APIs. |
+
+</ToolTable>
+
+## Understanding workflow-first Clay alternatives [#workflow-first]
+
+<Figure art="workflow" />
+
+A workflow-first tool scales by removing the intelligence from the table.
+The workflow is the only state. Records run through its steps, and what
+comes out at the other end is rendered as a flat table or passed to a
+database.
+
+With the intelligence removed from the table, the complexity is gone.
+
+This data model is not new. Zapier, Make, and n8n have used the same one for
+years. Workflow-first Clay alternatives are little more than repackaged
+versions of these established tools with managed provider credentials
+attached.
+
+An AI agent can write a whole workflow in one go. Clay has moved in this
+direction with Audiences, a data layer apart from its tables and Workflows.
+
+<Figure name="Pipeline" seconds={7} title="Where it breaks for agents" id="workflow-first-agents" tools={["Grok", "Claude", "Codex"]} shows="Records run through a workflow of three steps and land as rows in the data. One row then needs a single step again and takes a dashed detour through a workflow of its own.">
+A workflow runs records, not cells. Say a row has ten enrichments and two
+of them need to run again. The agent builds a second workflow for that
+change, or reruns the row from one step onward.
+
+Working cell by cell, as in a table, takes more steps.
+</Figure>
+
+<Tool name="Cargo" href="https://www.getcargo.ai" art="warehouse" credit="Photos: Cargo" founders={[{ name: "Aurelien Aubert", role: "Co-founder", photo: "/media/reviews/people/cargo-aurelien-aubert.webp", linkedin: "https://www.linkedin.com/in/auree" }, { name: "Maxence De Villepion", role: "Co-founder", photo: "/media/reviews/people/cargo-maxence-de-villepion.webp", linkedin: "https://www.linkedin.com/in/tshaped-marketer" }]}>
+Cargo describes itself as go-to-market infrastructure for coding agents.
+Data is stored in models, which are tables in your own warehouse. A play
+runs a workflow over a model, one run per record that changes.
+
+A failed run can be retried from the step that failed. A single step can't
+be run for one record.
+</Tool>
+
+<Tool name="Floqer" href="https://www.floqer.com" art="around" founders={[{ name: "Shivam Mahajan", role: "Co-founder, CEO", linkedin: "https://www.linkedin.com/in/shivammahajan1" }, { name: "Zaaheda Islam", role: "Co-founder, CTO", linkedin: "https://www.linkedin.com/in/zaaheda-islam" }]}>
+Floqer builds a workflow around a sheet. The workflow is one chain of
+actions (called Floq), and every row runs through it. A table holds 500,000
+rows on self-serve plans and 5 million on Enterprise.
+
+Plans start at $49 a month and include unlimited seats. The API reruns one
+action for chosen rows without running the steps after it.
+</Tool>
+
+### Notable workflow-first tools beyond this list [#workflow-first-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [n8n](https://n8n.io) | General workflow automation. You connect your own account with every data provider, and there is no waterfall built in. |
+| [Zapier](https://zapier.com) | Moves data between thousands of apps. It has no enrichment data of its own. |
+
+</ToolTable>
+
+## Understanding the universal engine [#universal-engine]
+
+<Figure art="engine" />
+
+A universal engine runs a table, an API, and an agent from one data model.
+pipe0 is built this way. Its data model is a contract: what each column is,
+which block fills it, and what comes out.
+
+<Figure name="Contract" title="Why it works for agents" id="universal-engine-agents" tools={["Grok", "Claude", "Codex"]} shows="A slim contract in the agent's context, its cells connected by lines to the columns of a large table outside. The table fills while the agent works with the contract alone.">
+Tables and workflows are defined as contracts that fit into the agent's
+context. To fetch or modify data, the agent creates or modifies contracts on
+the fly.
+
+It never needs to look at the data at all. Even complex operations require
+only one round trip.
+
+This approach is agent first and table first while avoiding the limitations
+of both.
+</Figure>
+
+Alternatives that use the universal engine have:
+
+- **Full stateless enrichment APIs.** You send a record and get it back
+  enriched in the same call.
+- **Enrichment that works inside your agent window.** Blocks have fixed
+  inputs and outputs, so the agent chains them into any workflow.
+- **Tables that scale.** A sheet keeps the list, with schedules, signals and a
+  full history.
+
+<Tool name="pipe0" art="uses" founders={[{ name: "Florian Martens", role: "Founder", photo: "https://imagedelivery.net/3B3AWuP94-S3Ro5eEac6JA/9a5da7c5-b8e7-44fb-5070-f2b1c8842e00/catalogpreview", linkedin: "https://www.linkedin.com/in/florian-martens-86b224b4/" }]}>
+pipe0 is a universal engine for enrichment. Agents build and run workflows
+through its API and MCP server. A sheet keeps a list when it should stay.
+
+On average, pipe0 costs 6 to 12 times less than Clay. It is younger than
+Clay and has fewer templates. The
+[comparison with Clay](/compare/pipe0-vs-clay) has the details.
+</Tool>
+
+## All nine tools side by side [#compared]
+
+Eleven questions, and what each tool answers.
+
+<Matrix>
+
+| | pipe0 | Clay | Bitscale | Loopster | Freckle | Treg | Deepline | Cargo | Floqer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kind | Universal engine | Table first | Table first | Table first | Table first | Agent first | Agent first | Workflow first | Workflow first |
+| Interface | | | | | | | | | |
+| Visual tables | Yes | Yes | Yes | Yes | Partly | No | No | Partly | Yes |
+| MCP or CLI for agents | Yes | Yes | Partly | Yes | Yes | Yes | Yes | Yes | Yes |
+| Stateless enrichment API | Yes | No | Partly | Partly | Partly | Yes | Yes | Partly | No |
+| With an AI agent | | | | | | | | | |
+| Fast data extraction | Yes | No | No | No | Partly | Yes | Partly | Partly | No |
+| Fast workflow execution | Yes | No | No | No | Partly | No | No | Partly | Partly |
+| Scale and price | | | | | | | | | |
+| Built for scale | Yes | No | Partly | Partly | Partly | Yes | Yes | Yes | Partly |
+| Pricing adjusts at scale | Yes | Yes | Yes | Yes | Yes | No | No | Yes | No |
+| Fairly priced | Yes | No | No | Yes | Yes | Yes | Partly | No | Partly |
+| Enterprise compliance (SOC 2) | No | Yes | Yes | No | Yes | No | Yes | Yes | Yes |
+| Data | | | | | | | | | |
+| Proprietary data | No | Yes | Partly | Yes | No | No | No | Partly | No |
+| Multi-provider data | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+
+</Matrix>
+
+The two speed rows describe an AI agent doing the work. Where we haven't run
+a tool ourselves, they follow from how its kind works. Fairly priced is our
+judgement, from each tool's published prices for work emails and mobile
+numbers.

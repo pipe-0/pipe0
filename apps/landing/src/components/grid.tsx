@@ -184,6 +184,62 @@ export const barSkin = {
   worst: compared,
 } as const;
 
+/**
+ * One answer in a comparison of yes and no: a check, a dash, and between
+ * the two a wave for "in part". pipe0's own answers are indigo, everybody
+ * else's are ink. `small` is the size for a table of many answers; without
+ * it the mark is the size the homepage sets beside a kind of tool.
+ */
+export function Tick({
+  state,
+  ours,
+  small,
+}: {
+  state: "yes" | "partly" | "no";
+  ours?: boolean;
+  small?: boolean;
+}) {
+  if (state === "no")
+    return (
+      <span
+        role="img"
+        aria-label="No"
+        className={cn(
+          "block h-[2px] bg-[var(--rule-strong)]",
+          small ? "w-3.5" : "w-5",
+        )}
+      />
+    );
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={cn(
+        small ? "size-5" : "size-7",
+        state === "partly"
+          ? "text-[var(--mark)]"
+          : ours
+            ? "text-primary"
+            : "text-foreground/70",
+      )}
+      role="img"
+      aria-label={state === "yes" ? "Yes" : "In part"}
+    >
+      <path
+        d={
+          state === "yes"
+            ? "M5 12.5l4.5 4.5L19 7"
+            : "M5 13.5c2.4-3.6 4.6-3.6 7-1.5s4.6 2.1 7-1.5"
+        }
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /** Standard cell padding. */
 export const pad = "px-6 py-10 sm:px-10 sm:py-12 lg:px-12";
 

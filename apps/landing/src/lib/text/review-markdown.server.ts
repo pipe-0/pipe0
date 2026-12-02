@@ -22,7 +22,7 @@ function cell(value: string) {
 }
 
 /** One attribute of a component tag, as written in the MDX. */
-const attribute = (attributes: string, name: string) =>
+export const attribute = (attributes: string, name: string) =>
   attributes.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
 
 /**
@@ -30,7 +30,7 @@ const attribute = (attributes: string, name: string) =>
  * components. As markdown they are headings again, and a passage's figure
  * is the sentence that describes it.
  */
-function passagesAsMarkdown(text: string) {
+export function passagesAsMarkdown(text: string) {
   return text
     .replace(
       /<Section\b[^>]*?\btitle="([^"]*)"[^>]*>([\s\S]*?)<\/Section>/g,

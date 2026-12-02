@@ -26,7 +26,7 @@ const REVIEW_LINK_LIMIT = 10;
 
 const siteFrame = getRouteApi("__root__");
 
-function reviewGroup(reviews: { name: string; url: string }[]): FooterGroup[] {
+function reviewGroup(reviews: { name: string; url: string; logo?: string }[]): FooterGroup[] {
   if (reviews.length === 0) return [];
   return [
     {
@@ -35,6 +35,7 @@ function reviewGroup(reviews: { name: string; url: string }[]): FooterGroup[] {
         ...reviews.slice(0, REVIEW_LINK_LIMIT).map((r) => ({
           label: `${r.name} review`,
           href: r.url,
+          logo: r.logo,
         })),
         { label: "All tool reviews", href: "/reviews" },
       ],
@@ -45,7 +46,7 @@ function reviewGroup(reviews: { name: string; url: string }[]): FooterGroup[] {
 /* Columns hold stacked groups (Ferndesk pattern): tall lists sit at the
    edges, short groups stack in the middle so column heights stay level. */
 const footerColumns = (
-  reviews: { name: string; url: string }[],
+  reviews: { name: string; url: string; logo?: string }[],
 ): FooterGroup[][] => [
   [
     {

@@ -489,15 +489,33 @@ div[style*="--callout-color"] p:not([class*="font-medium"]) {
   margin-top: 0.85em;
   margin-bottom: 0.85em;
 }
+/* Three clear steps under the title (44px): a section, a subsection, the
+   text (17px). Until 2026-12-02 a section was 23px and a subsection 18px,
+   and a long post read as one level. */
 .blog-prose h2 {
-  margin-top: 84px;
-  font-size: 23px;
+  margin-top: 96px;
+  font-size: 26px;
   font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 .blog-prose h3 {
-  margin-top: 48px;
-  font-size: 18px;
+  margin-top: 56px;
+  font-size: 20px;
   font-weight: 600;
+  line-height: 1.25;
+}
+@media (min-width: 640px) {
+  .blog-prose h2 {
+    font-size: 30px;
+  }
+  .blog-prose h3 {
+    font-size: 21px;
+  }
+}
+/* A figure that opens a section belongs to its heading. */
+.blog-prose :is(h2, h3) + figure {
+  margin-top: 28px;
 }
 .blog-prose :is(img, video) {
   width: 100%;

@@ -1,5 +1,5 @@
 import { motion, useTransform, type MotionValue } from "motion/react";
-import { useId, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { Spark } from "@/components/features/compare/agent-stages";
 import {
   caption,
@@ -71,7 +71,6 @@ export function Sheet({
 }) {
   const ref = useRef<HTMLElement>(null);
   const progress = usePlayOnce(ref, seconds);
-  const fade = useId();
   return (
     <figure
       ref={ref}
@@ -83,22 +82,13 @@ export function Sheet({
     >
       <figcaption className={caption}>{shows}</figcaption>
       <svg viewBox={`0 0 ${w} ${h}`} fill="none" aria-hidden className="block w-full">
-        {faded ? (
-          <>
-            <radialGradient id={fade}>
-              <stop offset="0.4" stopColor="#fff" />
-              <stop offset="1" stopColor="#fff" stopOpacity="0" />
-            </radialGradient>
-            <mask id={`${fade}-mask`}>
-              <rect width={w} height={h} fill={`url(#${fade})`} />
-            </mask>
-            <g mask={`url(#${fade}-mask)`}>
-              <Grid width={w} height={h} open phase={PHASE} />
-            </g>
-          </>
-        ) : (
-          <Grid width={w} height={h} open phase={PHASE} />
-        )}
+        <Grid
+          width={w}
+          height={h}
+          open
+          phase={PHASE}
+          fade={faded ? { x: 0, y: 0, width: w, height: h } : undefined}
+        />
         {children(progress)}
       </svg>
       {over && (

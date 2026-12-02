@@ -340,10 +340,12 @@ function Errand({ progress, index }: Drawn & { index: number }) {
   );
 }
 
-export function Pieces({ progress }: Drawn) {
+export function Pieces({ progress, data }: Drawn & { data?: unknown }) {
   const dizzy = useAppear(progress, 0.88, 0.96);
+  // Without a gate it is any agent calling providers directly, not Treg.
+  const direct = (data as { direct?: boolean } | undefined)?.direct === true;
   return (
-    <Plate over={<Whose />}>
+    <Plate over={direct ? undefined : <Whose />}>
       <path
         d={`M5.4 ${AGENT.y}H${GATE.x}${branches}`}
         stroke={GREY}
@@ -371,7 +373,16 @@ export function Pieces({ progress }: Drawn) {
       {routes.map((_, index) => (
         <Errand key={index} progress={progress} index={index} />
       ))}
-      <Gate y={4} height={12} />
+      {direct ? (
+        // No gate to pass: the line runs straight on.
+        <path
+          d={`M${GATE.x} ${AGENT.y}h${GATE.w}`}
+          stroke={GREY}
+          strokeWidth={LINE}
+        />
+      ) : (
+        <Gate y={4} height={12} />
+      )}
       <Agent dizzy={dizzy} />
     </Plate>
   );

@@ -5,46 +5,13 @@ import type { ComponentProps, ReactNode } from "react";
 import { formatDate, lastRevised } from "@/components/blog/blog-utils";
 import { Questions } from "@/components/features/compare/questions";
 import { Sources } from "@/components/features/compare/sources";
-import {
-  Bars,
-  Checks,
-  Clean,
-  Columns,
-  Detect,
-  Embedded,
-  Index,
-  OneSource,
-  People,
-  Query,
-  Share,
-  Tradeoff,
-} from "@/components/features/review/figures";
-import { findings, Fit } from "@/components/features/review/findings";
+import { articleParts } from "@/components/features/review/article";
+import { Fit } from "@/components/features/review/findings";
 import { Disclosure, ReviewHero } from "@/components/features/review/hero";
-import {
-  Anchor,
-  Key,
-  Note,
-  Passage,
-  Section,
-} from "@/components/features/review/passage";
 import { Ratings } from "@/components/features/review/ratings";
-import {
-  Ads,
-  Breaks,
-  Finish,
-  Found,
-  Growing,
-  OneToken,
-  Pieces,
-  Relay,
-  TeamMap,
-  Wrong,
-} from "@/components/features/review/treg-figures";
 import { Band, SectionHead } from "@/components/grid";
 import { Image } from "@/components/image";
 import { CloseBand } from "@/components/landing-shell";
-import { ListBenchmark } from "@/components/reviews/list-benchmark-charts";
 import { ToolLogo } from "@/components/reviews/review-parts";
 import {
   CRITERIA,
@@ -52,7 +19,6 @@ import {
   formatScore,
   overallScore,
 } from "@/components/reviews/review-utils";
-import { TechBenchmark } from "@/components/reviews/tech-benchmark-charts";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -86,66 +52,15 @@ import { getBaseUrl } from "@/lib/utils";
  * A review is still a page of its own: which sections it has, what its
  * passages say and which figure stands beside each is decided in its file.
  * A figure only one review needs is drawn for it and added to `figures`
- * below (Treg's are in review/treg-figures.tsx).
+ * to `figures` in components/features/review/article.tsx.
  */
 
 /* ---- The text --------------------------------------------------------- */
 
-/** The figures a passage can ask for by name. */
-const figures = {
-  // Principles, for any review.
-  Columns,
-  Checks,
-  Clean,
-  Detect,
-  Embedded,
-  Index,
-  OneSource,
-  People,
-  Query,
-  Tradeoff,
-  // Measurements, drawn from the passage's `data`.
-  Bars,
-  Share,
-  // Drawn for the Treg review.
-  Ads,
-  Breaks,
-  Finish,
-  Found,
-  Growing,
-  OneToken,
-  Pieces,
-  Relay,
-  TeamMap,
-  Wrong,
-};
-
-/** What a review's MDX is drawn with. */
-const parts = {
-  Section,
-  Note,
-  Passage: ({
-    figure,
-    ...passage
-  }: Omit<ComponentProps<typeof Passage>, "figure"> & {
-    figure: keyof typeof figures;
-  }) => {
-    const Figure = figures[figure];
-    if (!Figure)
-      throw new Error(`A passage asks for an unknown figure: ${figure}`);
-    return <Passage {...passage} figure={Figure} />;
-  },
-  strong: Key,
-  a: Anchor,
-  ...findings,
-  ListBenchmark,
-  TechBenchmark,
-};
-
 const content = browserCollections.reviews.createClientLoader({
   id: "review",
   component({ default: Text }) {
-    return <Text components={parts} />;
+    return <Text components={articleParts} />;
   },
 });
 

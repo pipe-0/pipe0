@@ -1,4 +1,4 @@
-import { Brackets, Cell, Cells, dotsStyle } from "@/components/grid";
+import { Brackets, Cell, Cells, dotsStyle, Tick } from "@/components/grid";
 import { NearVideo } from "@/components/loop-video";
 import { Image } from "@/components/image";
 
@@ -207,29 +207,7 @@ export function LandingPaths() {
 function Mark({ on, ours }: { on: boolean; ours: boolean }) {
   return (
     <span role="cell" className="flex justify-center">
-      {on ? (
-        <svg
-          viewBox="0 0 24 24"
-          className={ours ? "size-7 text-primary" : "size-7 text-foreground/70"}
-          role="img"
-          aria-label="Yes"
-        >
-          <path
-            d="M5 12.5l4.5 4.5L19 7"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      ) : (
-        <span
-          role="img"
-          aria-label="No"
-          className="block h-[2px] w-5 bg-[var(--rule-strong)]"
-        />
-      )}
+      <Tick state={on ? "yes" : "no"} ours={ours} />
     </span>
   );
 }

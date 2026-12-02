@@ -76,6 +76,10 @@ export function reviewPage(slug: string) {
 /** Footer links, A to Z. */
 export function reviewLinks() {
   return sortedReviews()
-    .map((review) => ({ name: review.data.tool.name, url: review.url }))
+    .map((review) => ({
+      name: review.data.tool.name,
+      url: review.url,
+      logo: review.data.tool.logo,
+    }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }

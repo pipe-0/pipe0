@@ -1102,3 +1102,138 @@ export function People({ progress, data }: Fed) {
     </Plate>
   );
 }
+
+/* ---- Workflow and data apart -------------------------------------------- */
+
+/* A workflow of three steps on a line, and the data it writes to on the
+   right. Three records run through every step, one after another, and land
+   as rows. Then one row needs a single step again: it can't go back into
+   the middle of the workflow, so it takes a detour, drawn in dashes,
+   through a workflow of its own under the main one. */
+const FLOW = { y: 7, from: 3, to: 19 };
+const STEPS = [6.5, 10.5, 14.5];
+const STORE = { x: 19, y: 4, w: 6, h: 6.5 };
+const ROWS = [5, 6.75, 8.5];
+const DETOUR: [number, number][] = [
+  [22, STORE.y + STORE.h],
+  [22, 14],
+  [12.5, 14],
+];
+const DETOUR_PATH = `M${DETOUR.map((p) => p.join(" ")).join("L")}`;
+
+function Record({ progress, index }: Drawn & { index: number }) {
+  const from = 0.04 + index * 0.13;
+  const x = useTransform(
+    progress,
+    (p) => FLOW.from + (FLOW.to - FLOW.from) * ease(span(p, from, from + 0.28)),
+  );
+  const opacity = useTransform(progress, (p) =>
+    p < from ? 0 : p < from + 0.28 ? 1 : 0,
+  );
+  const landed = useAppear(progress, from + 0.27, from + 0.32);
+  return (
+    <>
+      <motion.circle cy={FLOW.y} r={0.34} fill={INK} style={{ x, opacity }} />
+      <motion.rect
+        x={STORE.x + 0.6}
+        y={ROWS[index]}
+        width={STORE.w - 1.2}
+        height={1.1}
+        fill={INK}
+        fillOpacity={0.16}
+        stroke={INK}
+        strokeWidth={LINE}
+        style={{ opacity: landed }}
+      />
+    </>
+  );
+}
+
+export function Pipeline({ progress }: Drawn) {
+  const seen = useAppear(progress, 0.6, 0.66);
+  // Along the detour and back, as a share of its length.
+  const along = useTransform(progress, (p) =>
+    p < 0.66 ? 0 : p < 0.82 ? span(p, 0.66, 0.82) : 1 - span(p, 0.86, 0.98),
+  );
+  const at = (f: number) => {
+    // Down from the data, then along to the step.
+    const a = 14 - (STORE.y + STORE.h);
+    const b = 22 - 12.5;
+    const d = f * (a + b);
+    return d <= a
+      ? { x: 22, y: STORE.y + STORE.h + d }
+      : { x: 22 - (d - a), y: 14 };
+  };
+  const dx = useTransform(along, (f) => at(f).x);
+  const dy = useTransform(along, (f) => at(f).y);
+  const moving = useTransform(progress, (p) => (p > 0.66 && p < 0.98 ? 1 : 0));
+  return (
+    <Plate
+      over={
+        <>
+          <Word x={STEPS[0] - 1} y={9.4}>
+            workflow
+          </Word>
+          <Word x={STORE.x} y={STORE.y + STORE.h + 0.6}>
+            data
+          </Word>
+        </>
+      }
+    >
+      <path
+        d={`M${FLOW.from} ${FLOW.y}H${FLOW.to}`}
+        stroke={GREY}
+        strokeWidth={LINE}
+      />
+      {STEPS.map((x) => (
+        <rect
+          key={x}
+          x={x - 1}
+          y={FLOW.y - 1}
+          width={2}
+          height={2}
+          fill="#fff"
+          stroke={INK}
+          strokeWidth={LINE}
+        />
+      ))}
+      <rect
+        x={STORE.x}
+        y={STORE.y}
+        width={STORE.w}
+        height={STORE.h}
+        fill="#fff"
+        stroke={INK}
+        strokeWidth={LINE}
+      />
+      {ROWS.map((_, index) => (
+        <Record key={index} progress={progress} index={index} />
+      ))}
+      <motion.g style={{ opacity: seen }}>
+        <path
+          d={DETOUR_PATH}
+          stroke={GREY}
+          strokeWidth={LINE}
+          strokeDasharray="0.3 0.25"
+        />
+        <rect
+          x={10.5}
+          y={13}
+          width={2}
+          height={2}
+          fill="#fff"
+          stroke={INK}
+          strokeWidth={LINE}
+          strokeDasharray="0.3 0.25"
+        />
+      </motion.g>
+      <motion.circle
+        r={0.34}
+        fill={INK}
+        cx={dx}
+        cy={dy}
+        style={{ opacity: moving }}
+      />
+    </Plate>
+  );
+}
