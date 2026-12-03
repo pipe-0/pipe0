@@ -1,0 +1,674 @@
+---
+title: "Best Waterfall Enrichment APIs for 2027 and Beyond"
+date: 2026-12-02
+category: Sales data
+cover: /media/blog/covers/best-waterfall-enrichment-apis-film.jpg
+coverFilm:
+    src: /media/blog/films/best-waterfall-enrichment-apis.mp4
+    poster: /media/blog/films/best-waterfall-enrichment-apis-first.jpg
+tags:
+    - API
+    - waterfalls
+    - AI agents
+excerpt: "Every waterfall API takes a person and returns an email. Who orders the providers, when the answer arrives, and what a miss costs is what differs."
+description: "Five waterfall enrichment APIs in three kinds: who orders the providers, sync or webhook, which provider answered, and what an email or mobile costs."
+faq:
+    - q: "Who offers real-time waterfall enrichment via API?"
+      a: "Real time means the answer comes back in the same call. pipe0's sync endpoint waits up to 3 minutes for up to 100 records, and Treg's routed lookups answer one record a call. FullEnrich, BetterContact and Surfe are asynchronous: a request returns an id, and the results arrive at your webhook, contact by contact if you ask. FullEnrich puts a contact at 30 to 90 seconds."
+    - q: "What is the best waterfall enrichment API for AI agents?"
+      a: "An agent works best with an API that answers in the same call, names the provider that answered, and has an MCP server. pipe0 and Treg answer in the same call and name the provider, and pipe0 also takes the provider order and up to 100 records in one request. Embedded waterfalls return an id and post the results to a webhook, which an agent in a chat window can't receive, so it polls."
+    - q: "Can I test a waterfall enrichment API for free?"
+      a: "Yes. FullEnrich gives 50 free credits, and its docs list test contacts that cost nothing. Surfe's free plan includes 20 work emails and 5 mobile numbers a month, with limited API access. Treg starts new accounts with $1 of credit. pipe0 gives 20 free credits and has a sandbox that returns mock data in the real shape at no cost."
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+sourcesChecked: 2026-12-02
+sources:
+    - title: FullEnrich pricing
+      url: https://fullenrich.com/pricing
+      group: FullEnrich
+    - title: FullEnrich webhooks
+      url: https://docs.fullenrich.com/api/v2/general/webhooks
+      group: FullEnrich
+    - title: FullEnrich credits
+      url: https://docs.fullenrich.com/api/v2/general/credit
+      group: FullEnrich
+    - title: FullEnrich rate limits and volume
+      url: https://docs.fullenrich.com/api/v2/implement-in-product/volume
+      group: FullEnrich
+    - title: FullEnrich on enrichment time
+      url: https://docs.fullenrich.com/api/v2/implement-in-product/quality-over-speed
+      group: FullEnrich
+    - title: FullEnrich bring your own key
+      url: https://docs.fullenrich.com/api/v2/providers/overview
+      group: FullEnrich
+    - title: BetterContact pricing
+      url: https://bettercontact.rocks/pricing
+      group: BetterContact
+    - title: BetterContact enrich leads API
+      url: https://doc.bettercontact.rocks/api-reference/endpoint/create
+      group: BetterContact
+    - title: BetterContact credits
+      url: https://doc.bettercontact.rocks/api-reference/credits
+      group: BetterContact
+    - title: BetterContact webhooks
+      url: https://doc.bettercontact.rocks/api-reference/webhooks
+      group: BetterContact
+    - title: Surfe pricing
+      url: https://www.surfe.com/pricing
+      group: Surfe
+    - title: Surfe enrich people API
+      url: https://developers.surfe.com/public-015-create-people-bulk-enrichment
+      group: Surfe
+    - title: Surfe enrichment results
+      url: https://developers.surfe.com/public-016-get-bulk-enrichment
+      group: Surfe
+    - title: Surfe webhooks
+      url: https://developers.surfe.com/webhooks
+      group: Surfe
+    - title: Treg guide for agents
+      url: https://treg.to/llms.txt
+      group: Treg
+    - title: Treg skill reference
+      url: https://treg.to/skill.md
+      group: Treg
+    - title: Treg pricing
+      url: https://treg.to/pricing
+      group: Treg
+    - title: Monid guide for agents
+      url: https://monid.ai/llms.txt
+      group: Monid
+    - title: Monid run endpoint
+      url: https://monid.ai/docs/api-reference/runs/start-an-endpoint-run
+      group: Monid
+    - title: Deepline pricing
+      url: https://deepline.com/pricing
+      group: Deepline
+    - title: Apollo data waterfall API
+      url: https://docs.apollo.io/docs/enrich-phone-and-email-using-data-waterfall
+      group: Apollo
+    - title: Lusha data waterfall
+      url: https://docs.lusha.com/user-guide/lushas-api/data-waterfall
+      group: Lusha
+    - title: Clay API and CLI
+      url: https://university.clay.com/docs/clay-api-cli
+      group: Clay
+    - title: Floqer concepts
+      url: https://floqer.com/docs/concepts.txt
+      group: Floqer
+    - title: pipe0 waterfall pipes
+      url: https://pipe0.com/docs/pipes/concepts
+      group: pipe0
+    - title: pipe0 sync and async runs
+      url: https://pipe0.com/docs/concepts
+      group: pipe0
+    - title: pipe0 response object
+      url: https://pipe0.com/docs/pipes/response-object
+      group: pipe0
+    - title: pipe0 rate limits
+      url: https://pipe0.com/docs/rate-limits
+      group: pipe0
+    - title: Treg review
+      url: https://pipe0.com/reviews/treg
+      group: pipe0
+---
+
+{/*
+FACT BASE, read on 2026-12-02 from the vendors' own pages unless marked.
+
+Reader: a developer or agent builder who wants to call a waterfall from code.
+Search Console questions (0 clicks so far): cheapest waterfall API for work
+emails, where to buy access, real-time waterfall via API, best for B2B contact
+data, best for AI agents, waterfall vs single-source API. First page for
+"waterfall enrichment api" is explainers and listicles; none reads the APIs.
+Sisters, linked and not repeated: (0029) best-waterfall-enrichment-tools
+(buyer view), (0063) best-data-enrichment-apis (all kinds of enrichment API),
+(0028), (0052), (0054).
+
+The argument. From outside every waterfall API is "send a person, get an
+email". What differs: who orders the providers and whether a request can
+change it; whether the answer comes back in the same call; whether the
+response names the provider; batch size; what a miss costs; checks before
+return; MCP. The kinds follow who orders the chain: the vendor (embedded),
+the gateway by price (routed), you (open).
+
+Our numbers (evidence.md).
+- Work email, LinkedIn URL, run 9ef2 (and 27b0, d3c3), n=120: best single
+  provider Wiza 65.8% (79); pipe0 default waterfall Wiza, Amplemarket,
+  Crustdata, Surfe 84.2% (101). Caveats stated on the page: resolvability
+  filter, waterfall figure is a union of per-provider results.
+- Treg live test 2026-10-17 (/reviews/treg): mobile for 94 of 97, 12 of the
+  94 unusable. Email lookups: 56 of 120 within 1.1 s ("almost half ... about
+  one second"), 12 over 80 s ("one in ten"), 7 at our 120 s limit.
+- pipe0 standard price (evidence H): about 3 cents an email, about 10 cents a
+  mobile. Plans from $49 (evidence C). 20 free credits (docs/billing).
+
+Treg: is it a waterfall? Yes, through its routed tools; it goes in the
+comparison as its own kind.
+- treg.to/docs (2026-12-02): "Choosing is yours — treg compares, but it does
+  not route between providers automatically and does not fail over." This is
+  about the /call/ relay of a named provider endpoint.
+- treg.to/llms.txt: "call the routed `treg.<capability>` tool rather than a
+  provider you remember: treg picks the provider, falls back when one fails
+  or misses, and bills only the answer it returns."
+- treg.to/skill.md: "treg picks the provider (the team's own key first, then
+  the cheapest per hit), moves on when one fails or misses"; "POST what you
+  know about the subject, e.g. {full_name, domain} ... or {linkedin_url}.
+  The answer is {output, raw, _treg: {served_by, tried, charged_micro}}, with
+  X-Treg-Served-By naming the provider."; "An error or a miss falls through
+  to the next provider, cheapest first, within X-Treg-Route-Max-Cost
+  (default $1 per call). A miss can be billed"; "X-Treg-Route-Waterfall: 0
+  stops at the first miss"; "An asynchronous provider is polled for up to 60
+  seconds. If it is still running you get HTTP 202"; "on a routed call it
+  also bounds the whole waterfall, $1 by default"; "Send X-Treg-Route-Verify:
+  true on treg.people.email.find ... to check each hit in the same call, as
+  its own small charge"; "never re-send the same find: every hit is billed,
+  repeats included"; X-Treg-Route-Prefer names providers to ask; an admin can
+  pin a job to one provider. Matrix: order "Partly" (price decides, own keys
+  first, prefer/pin headers), names provider "Yes", same call "Yes", 1 record
+  a call, misses free "Partly", checked "Partly" (opt-in, extra charge).
+- The docs-page sentence and the agent guide disagree; the post follows what
+  the routed endpoint does, as our Treg review already does. Florian: say if
+  Treg should rather sit with the gateways only.
+
+Monid: has a REST API (POST /v1/run: "Send provider, endpoint and an input";
+"Poll this route to follow an asynchronous run"), MCP, CLI. llms.txt: "Monid
+finds the right endpoint, routes the call, and meters it under one balance",
+"pooled rate limits and automatic failover" (failover when a provider
+throttles or is down, mechanics not described). No endpoint that chains
+providers for one lookup is documented; its email tutorial says "an email
+lookup your AI agent runs, cheapest source first". So: beyond this list, in
+the routed tail, as a gateway where the agent writes the chain.
+
+Embedded APIs.
+- FullEnrich: POST /contact/enrich/bulk, "up to 100 contacts in bulk"; "The
+  Enrich API and Reverse Email Lookup are asynchronous"; webhook_url "when
+  the entire batch is finished"; webhook_events.contact_finished fires
+  "immediately after each individual contact is enriched"; polling: "don't
+  poll more than once every 5-10 minutes"; "Most enrichments complete within
+  30 to 90 seconds per contact (average is 56s)"; 60 requests a minute, queue
+  of 100 concurrent enrichments; credits "only consumed when we actually find
+  a result", work email 1, personal 3, mobile 10; re-enriching a contact
+  within 3 months costs 0 credits, but "we do not deduplicate contacts within
+  the same bulk"; BYOK "in beta and is enabled on request", keys placed
+  zone front/back/auto with a priority, values found carry byok_provider (so
+  attribution and order "Partly"; the docs' example key is a provider we
+  don't name). Signed webhooks (X-Signature-SHA1). Pricing: Pro $29 for 500
+  credits to $3,500 for 100,000, so 3.5 to 5.8 cents an email, 35 to 58
+  cents a mobile; 50 free credits; API and MCP on every plan. Phone checks:
+  format and carrier, in service, mobile, belongs to the prospect.
+- BetterContact: POST /async, "between 1 and 100 leads", "This endpoint is
+  asynchronous", 201 with id; webhook "Sent once, when the whole request
+  reaches terminated", or per lead with push_contact_individually;
+  webhooks carry "no signature header and no authentication"; "Submissions
+  are not idempotent: retrying a POST that had actually succeeded enriches
+  the same leads twice and consumes credits twice"; credits "per valid data
+  point returned, not per API call and not per provider tried"; 100 requests
+  a minute (Starter), 200 (Pro). No provider in the result fields. Pricing:
+  Starter $15 for 200 credits, Pro $49 for 1,000; email 1 credit, mobile 10:
+  4.9 to 7.5 cents an email, 49 to 75 cents a mobile on these two plans. No
+  MCP server in its docs index. Founders as in (0029): "Founded by Roman Hipp
+  and Fredrick Bonnand" (its blog); the card spells Frédéric Bonnand as other
+  sources do. CHECK the spelling. No photos on its site.
+- Surfe: POST /v2/people/enrich, 1 to 10,000 people, "Starts an asynchronous
+  bulk enrichment job"; webhook event person.enrichment.completed per person
+  and person.batch-enrichment.completed; "It does not guarantee exactly-once
+  delivery"; email credit per email found, mobile credit per valid mobile;
+  results: emails[].validationStatus, mobilePhones[].confidenceScore; the
+  only provider named is in toolErrors (an error with your own key), so no
+  attribution. 10 requests a second. Pricing: Essential $49 a user a month
+  billed monthly with 150 work emails and 50 mobiles; Pro $89 with BYOK;
+  Free 20 emails and 5 mobiles, "Limited" API and MCP. Order "Partly" (BYOK
+  on Pro, our Surfe review: Surfe can prioritize own keys).
+
+Open: pipe0 (docs in this repo, schema from the catalog). POST
+/v1/pipes/run/sync waits up to 3 minutes, then 408 with the run id;
+/v1/pipes/run returns an id to poll; at most 100 input objects a request;
+config.providers runs in array order, reorder or remove per request; only the
+provider that returns a result is billed, no_result costs nothing;
+config.widgets.enabled adds widgets.waterfall with attempted_providers and
+successful_provider; pipe.connector uses your own provider key, falling back
+to pipe0's managed one. person:workemail:profileurl:waterfall@1: input
+profile_url (company_domain optional), outputs work_email and
+email_validation_status, config allow_catch_all_emails and
+allow_risky_emails; providers enum includes wiza, amplemarket, surfe,
+crustdata (default order wiza, amplemarket, surfe, crustdata). No API
+webhook documented, so the page claims none. 2,000 requests a minute.
+
+Left out, described from today's sister fact bases ((0029), (0063), (0022)):
+Apollo (run_waterfall_email/phone, webhook_url, "Other data sources may
+consume credits for a lookup even when they don't find"), Lusha ("Lusha
+checks its own data first", "Lusha determines the query order", "credits are
+charged only on a match"), Deepline ("Managed waterfalls may pass through
+costs for an attempted lookup"), Clay (API runs functions built in the app,
+1 to 100 items, 202, poll), Floqer (waterfall actions in order you set,
+reorder through the API, own keys). Waterfall.io left out on Florian's
+word. Prospeo never named (also not as FullEnrich's BYOK example).
+
+Drawings. Kinds: embedded and open (exact), routed (drawn for this post:
+a gateway, providers over price bars, cheapest first, the answer back
+through the gate). Tools: FullEnrich webhook, BetterContact validated
+(both from (0063), exact), Surfe stream (drawn for this post: one long
+request, each row posted when done), Treg gateway, pipe0 order. Framed:
+Tradeoff (single source vs waterfall), Embedded, Finish (our Treg test),
+Contract.
+*/}
+
+A waterfall enrichment API asks data providers for a work email or a mobile
+number one after another, stops at the first answer, and returns it. From
+your code, they all look alike. You send a person and get an email back.
+
+What differs sits behind the call. Who puts the providers in order, and can
+a request change it? Does the answer come back in the same call, or minutes
+later at a webhook? Does it say which provider found it? What does a miss
+cost? The answers decide how much code you write around the call, and how an
+AI agent works with it.
+
+This post sorts waterfall APIs into three kinds by who orders the chain. For
+each kind we look at what a call involves and which APIs belong to it.
+[All five APIs side by side](#compared) are at the end.
+
+<Contrast>
+<Side title="Embedded waterfall APIs" art="embedded" href="#embedded" tools={["FullEnrich", "BetterContact", "Surfe"]}>
+The vendor runs the chain and picks the order for each contact. You send a
+batch, and the results arrive later at your webhook. One price per value
+found.
+</Side>
+<Side title="Routed waterfalls" art="routed" href="#routed" tools={["Treg"]}>
+A gateway asks your own keys first, then the cheapest provider per hit. One
+record a call, answered in the same call, with the provider named.
+</Side>
+<Side title="Open waterfall APIs" art="open" href="#open" tools={["pipe0"]}>
+You send the provider order with the request. The answer comes back in the
+same call and names the provider that found it.
+</Side>
+</Contrast>
+
+## Waterfall or single-source API [#single-source]
+
+A single-source API answers from one provider's dataset. When the person
+isn't in it, you get nothing. A waterfall API asks the next provider instead,
+so it finds more people.
+
+<Figure name="Tradeoff" title="What a waterfall adds" id="single-source-adds" shows="Two requests start at the same time. The upper one asks a single provider and is back at once, with six of ten people found. The lower one passes three providers in a row. It takes longer and comes back with nine of ten.">
+On 120 LinkedIn profiles, the best single-source provider found a work
+email for 65.8% of them. A waterfall over four providers found 84.2%.
+
+The profiles passed a resolvability filter, so both rates run high, and the
+waterfall's figure combines the four providers' results. The gap is the
+point.
+</Figure>
+
+The extra providers cost little, because a miss is free at almost every API
+in this post. They cost time: each provider that misses adds a round trip
+before the next one is asked.
+
+A waterfall finds more answers. It doesn't make an answer more accurate. The
+provider that answers first decides that, which is why
+[the order of the chain](/blog/cheapest-first-waterfall) matters as much as
+its length.
+
+## Understanding embedded waterfall APIs [#embedded]
+
+<Figure art="embedded" />
+
+An embedded waterfall API is a product built around one chain that the
+vendor runs. You send a person, and a work email or a mobile number comes
+back. You pay one price per value found, whichever provider found it.
+
+The vendor picks the providers and their order for each contact, usually by
+country and industry. Each value is checked before it counts: the email's
+mail server and mailbox, the mobile number's carrier and line.
+
+Asking provider after provider, and checking each answer, takes time.
+FullEnrich puts a contact at 30 to 90 seconds. So these APIs are
+asynchronous. A request carries a batch of contacts and returns an id, and
+the results come later.
+
+```bash title="BetterContact: a request returns an id, not an answer"
+curl -X POST https://app.bettercontact.rocks/api/v2/async \
+  -H "X-API-Key: $BETTERCONTACT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "enrich_email_address": true,
+    "webhook": "https://example.com/hooks/bettercontact",
+    "data": [
+      { "first_name": "Jane", "last_name": "Doe", "company_domain": "acme.com" }
+    ]
+  }'
+
+# 201 { "success": true, "id": "your-request-id", "message": "Processing..." }
+```
+
+<Figure name="Embedded" seconds={6} title="What a call involves" id="embedded-call" tools={["Grok", "Claude", "Codex"]} shows="A closed box with three dashed chains of providers inside. A person goes in. The box works out where the person is, then runs one of the three chains. An answer comes out. Which chain ran is not shown.">
+Waiting. The results arrive at your webhook when the batch is done, or one
+contact at a time if you ask for that.
+
+An AI agent in a chat window has no address a webhook can reach, so it
+polls. FullEnrich asks callers to poll no more than once every 5 to 10
+minutes. The answer doesn't say which provider found it.
+</Figure>
+
+Retries need care. BetterContact's docs warn that a retried request that had
+already gone through "enriches the same leads twice and consumes credits
+twice." FullEnrich doesn't charge again for a contact it enriched in the
+last three months, unless the contact appears twice in one batch. Surfe
+delivers a webhook at least once, so one result can arrive twice.
+
+In return, the vendor owns the chain. You never maintain a provider list,
+and every value that comes back has been checked.
+
+<Tool name="FullEnrich" href="https://fullenrich.com" art="webhook" credit="Photo: FullEnrich" founders={[{ name: "Benjamin Douablin", role: "Co-founder, CEO", photo: "/media/reviews/people/fullenrich-benjamin-douablin.webp" }]}>
+[FullEnrich](/reviews/fullenrich) finds work emails, personal emails and
+mobile numbers through 20+ providers. A request takes 100 contacts. The
+results go to your webhook for the whole batch, or for each contact as it
+finishes.
+
+Your own provider keys can run before its chain or after it, and a value
+they find carries the provider's name; this is in beta. A work email costs
+3.5 to 5.8 cents and a mobile number 35 to 58 cents. It has an MCP server.
+</Tool>
+
+<Tool name="BetterContact" href="https://bettercontact.rocks" art="validated" founders={[{ name: "Frédéric Bonnand", role: "Co-founder" }, { name: "Roman Hipp", role: "Co-founder" }]}>
+BetterContact finds work emails and mobile numbers and charges only for data
+that passes its checks. An undeliverable email costs nothing.
+
+A request takes 100 leads and returns an id. Results come by webhook or by
+polling. Plans start at $15 a month for 200 credits, so a work email costs
+7.5 cents.
+</Tool>
+
+<Tool name="Surfe" href="https://www.surfe.com" art="stream" credit="Photos: Surfe" founders={[{ name: "David Chevalier", role: "Co-founder, CEO", photo: "/media/reviews/people/surfe-david-chevalier.webp" }, { name: "Romain Ginestou", role: "Co-founder, COO", photo: "/media/reviews/people/surfe-romain-ginestou.webp" }]}>
+[Surfe](/reviews/surfe) is best known for its browser extension. Its API
+takes up to 10,000 people in one request and sends each person to your
+webhook as soon as they are done.
+
+Each email comes with a validation status and each mobile number with a
+confidence score. Essential costs $49 a user a month, with 150 work emails
+and 50 mobile numbers. It has an MCP server.
+</Tool>
+
+### Notable embedded waterfall APIs beyond this list [#embedded-left-out]
+
+Two contact databases run a waterfall from their API too. Their own data
+always answers first.
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Apollo](/reviews/apollo) | Its enrichment API can run the team's waterfall. Some outside sources bill a miss. |
+| [Lusha](https://www.lusha.com) | Its API asks Lusha's data first, then other providers in an order Lusha sets. Misses are free. |
+
+</ToolTable>
+
+## Understanding routed waterfalls [#routed]
+
+<Figure art="routed" />
+
+A gateway holds the keys to many providers and gives you one key and one
+balance. Most calls go to the provider you name and come back as that
+provider sent them. For a few common jobs, a gateway can also run a
+waterfall behind one routed endpoint.
+
+Treg does this for emails and phone numbers. Its routed lookups ask your
+team's own provider keys first, then the cheapest provider per hit, and move
+on when one fails or finds nothing. The answer comes back in the same call
+and names the provider that served it and every provider tried.
+
+```text title="Treg: the shape of a routed answer, from its agent guide"
+{ output, raw, _treg: { served_by, tried, charged_micro } }
+```
+
+<Figure name="Finish" seconds={6} title="What a call involves" id="routed-call" tools={["Treg"]} shows="Twenty dots, one for every six of the 120 email lookups in our test, placed by how long each took on a line from zero to two minutes. Ten sit at about one second. The others spread across the sheet, and the last one reaches the two-minute limit without an answer.">
+One record a call, and a wait that depends on where the answer is. When the
+first provider answers, the call is back in about a second.
+
+In our test of 120 email lookups through Treg, that happened almost half the
+time. One in ten took more than 80 seconds, and 7 hit our two-minute limit.
+</Figure>
+
+Price decides the order. The first provider that answers ends the chain,
+right or wrong, so the cheapest provider with an answer is the one you get.
+[Why the first provider decides accuracy](/blog/cheapest-first-waterfall)
+has our benchmark on that order.
+
+A miss can cost money. Some providers bill every call, so a lookup that ends
+with nothing can still be charged. Treg caps what one routed call may spend
+at $1, or lower if you send a limit in a header.
+
+<Tool name="Treg" href="https://treg.to" art="gateway">
+[Treg](/reviews/treg) gives an agent one key and a prepaid balance for
+4,300+ tools, each at the provider's own price. Its routed lookups for
+emails and phone numbers run the waterfall described above.
+
+A header checks each hit before it returns, as a small extra charge. In our
+test in October 2026, Treg found a mobile number for 94 of 97 people, and 12
+of the 94 were unusable.
+</Tool>
+
+### Notable gateways beyond this list [#routed-left-out]
+
+These gateways reach many providers too. A chain of providers is a loop your
+agent or your code writes.
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Monid](https://monid.ai) | One key and one balance for 4,300+ tools. A run calls one provider, and you poll it. |
+| [Deepline](/compare/pipe0-vs-deepline) | Runs workflows the agent writes as code. A managed waterfall may bill an attempted lookup. |
+
+</ToolTable>
+
+## Understanding open waterfall APIs [#open]
+
+<Figure art="open" />
+
+An open waterfall API takes the order from you. You send the providers you
+want, in the order you want, with each request, or leave them out and get a
+default order. The response names the provider that answered, and you pay
+that provider's price.
+
+That makes the chain something you can test and change. When one provider's
+answers turn out wrong on your list, you move it down or drop it in the next
+request. Nothing else changes.
+
+Here is a work email from a LinkedIn URL, with three providers in an order of
+your choosing:
+
+<Tabs items={["pipe0 SDK", "Python", "cURL"]} defaultIndex={2}>
+<Tab value="pipe0 SDK">
+
+```typescript
+import { Pipe0 } from "@pipe0/client";
+
+const pipe0 = new Pipe0({ apiKey: process.env.PIPE0_API_KEY });
+
+const result = await pipe0.pipes.pipe({
+  config: { environment: "sandbox", widgets: { enabled: true } },
+  pipes: [
+    {
+      pipe_id: "person:workemail:profileurl:waterfall@1",
+      config: {
+        providers: [
+          { provider: "wiza" },
+          { provider: "amplemarket" },
+          { provider: "surfe" },
+        ],
+      },
+    },
+  ],
+  input: [
+    {
+      id: "1",
+      profile_url: "https://www.linkedin.com/in/jane-doe",
+    },
+  ],
+});
+console.log(result);
+```
+
+</Tab>
+<Tab value="Python">
+
+```python
+import requests
+
+response = requests.post(
+    "https://api.pipe0.com/v1/pipes/run/sync",
+    headers={"Authorization": f"Bearer {API_KEY}"},
+    json={
+        "config": {"environment": "sandbox", "widgets": {"enabled": True}},
+        "pipes": [
+            {
+                "pipe_id": "person:workemail:profileurl:waterfall@1",
+                "config": {
+                    "providers": [
+                        {"provider": "wiza"},
+                        {"provider": "amplemarket"},
+                        {"provider": "surfe"},
+                    ]
+                },
+            }
+        ],
+        "input": [
+            {
+                "id": "1",
+                "profile_url": "https://www.linkedin.com/in/jane-doe",
+            },
+        ],
+    },
+)
+print(response.json())
+```
+
+</Tab>
+<Tab value="cURL">
+
+```bash
+curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "config": { "environment": "sandbox", "widgets": { "enabled": true } },
+  "pipes": [
+    {
+      "pipe_id": "person:workemail:profileurl:waterfall@1",
+      "config": {
+        "providers": [
+          { "provider": "wiza" },
+          { "provider": "amplemarket" },
+          { "provider": "surfe" }
+        ]
+      }
+    }
+  ],
+  "input": [
+    {
+      "id": "1",
+      "profile_url": "https://www.linkedin.com/in/jane-doe"
+    }
+  ]
+}'
+```
+
+</Tab>
+</Tabs>
+
+In the sandbox the call returns mock data in the real shape and costs
+nothing. Remove the `environment` line for real data. With `widgets`
+enabled, the `work_email` field lists the providers tried and the one that
+answered, and `email_validation_status` says how the address checked out.
+
+The sync endpoint waits up to 3 minutes. A bigger job goes to
+`/v1/pipes/run`, which returns an id to poll;
+[sync or async](/docs/concepts) explains when to use which.
+
+<Figure name="Contract" title="What a call involves" id="open-call" tools={["Grok", "Claude", "Codex"]} shows="A slim contract in the agent's context, its cells connected by lines to the columns of a large table outside. The table fills while the agent works with the contract alone.">
+One request declares the job: the pipe, the provider order and up to 100
+records. Each field comes back with a status: completed, no result, or
+failed, and why.
+
+An agent writes the request once and never handles a provider's own answer
+format. The same pipe runs from the MCP server and in a sheet.
+</Figure>
+
+The order is yours to get right, which takes a test on your own list. A good
+default helps: pipe0's comes from its benchmark, and the
+[waterfall pipes docs](/docs/pipes/concepts) list it for every pipe.
+
+<Tool name="pipe0" art="order" founders={[{ name: "Florian Martens", role: "Founder", photo: "https://imagedelivery.net/3B3AWuP94-S3Ro5eEac6JA/9a5da7c5-b8e7-44fb-5070-f2b1c8842e00/catalogpreview", linkedin: "https://www.linkedin.com/in/florian-martens-86b224b4/" }]}>
+pipe0 runs waterfalls for work emails, personal emails, mobile numbers and
+company data, through an API, an MCP server and sheets. A request reorders
+or trims the providers, and your own provider key can stand in for pipe0's.
+
+Misses are free. As standard, a work email costs about 3 cents and a mobile
+number about 10 cents. Plans start at $49 a month.
+</Tool>
+
+### Notable open waterfalls beyond this list [#open-left-out]
+
+Table tools run open waterfalls too, set up in the app rather than sent with
+the request.
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Clay](/reviews/clay) | A waterfall is a table column in your order. The API starts functions built in the app; you poll. |
+| [Floqer](https://www.floqer.com) | Waterfall actions ask providers in your order, set in the app or through its API. |
+
+</ToolTable>
+
+## What a found email or mobile costs [#cost]
+
+Every API here bills a value found, not a lookup, except where a provider
+behind Treg bills every call. So the price to compare is the price of an
+answer.
+
+| API | Work email | Mobile number | Entry plan |
+| --- | --- | --- | --- |
+| pipe0 | About 3 cents | About 10 cents | $49 a month |
+| FullEnrich | 3.5 to 5.8 cents | 35 to 58 cents | $29 a month |
+| BetterContact | 4.9 to 7.5 cents | 49 to 75 cents | $15 a month |
+| Surfe | 150 in the plan | 50 in the plan | $49 a user a month |
+| Treg | The provider's price | The provider's price | Prepaid, from $10 |
+
+FullEnrich and BetterContact charge the same for every value, whichever
+provider found it. pipe0 and Treg charge the price of the provider that
+answered, so a record a cheap provider can answer costs less. Surfe's plan
+counts emails and mobile numbers per user a month.
+
+For a single email at the lowest price, a single provider with a free miss
+can cost less again. [Data enrichment APIs](/blog/best-data-enrichment-apis)
+compares those.
+
+## All five APIs side by side [#compared]
+
+<Matrix>
+
+| | pipe0 | FullEnrich | BetterContact | Surfe | Treg |
+| --- | --- | --- | --- | --- | --- |
+| Kind | Open | Embedded | Embedded | Embedded | Routed |
+| The chain | | | | | |
+| You set the provider order | Yes | Partly | No | Partly | Partly |
+| The response names the provider | Yes | Partly | No | No | Yes |
+| The call | | | | | |
+| Answer in the same call | Yes | No | No | No | Yes |
+| Records per request | 100 | 100 | 100 | 10,000 | 1 |
+| Billing | | | | | |
+| Misses are free | Yes | Yes | Yes | Yes | Partly |
+| Data | | | | | |
+| Emails checked before they return | Yes | Yes | Yes | Yes | Partly |
+| Agents | | | | | |
+| MCP server | Yes | Yes | No | Yes | Yes |
+
+</Matrix>
+
+FullEnrich places your own provider keys before or after its chain and names
+them in the result; the rest of the chain is its own. Surfe lets Pro users
+add their own keys. Treg orders by price after your own keys, and a header
+can ask for a provider. Treg checks a hit only when asked, at a small extra
+charge.

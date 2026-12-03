@@ -1,66 +1,533 @@
 ---
-title: Data Enrichment in Claude Code with the pipe0 MCP Server
+title: "Claude Code Data Enrichment: Setup and How It Works"
 date: 2026-07-22
+updated: 2026-12-02
 category: Sales data
-cover: /media/blog/covers/data-enrichment-claude-code.jpg
+cover: /media/blog/covers/data-enrichment-claude-code-film.jpg
+coverFilm:
+    src: /media/blog/films/data-enrichment-claude-code.mp4
+    poster: /media/blog/films/data-enrichment-claude-code-first.jpg
 tags:
     - data enrichment
     - MCP
     - AI agents
-excerpt: "Connect a data enrichment MCP server to Claude Code and let the agent build prospect lists, find work emails, and schedule refreshes."
+excerpt: "The four ways to give Claude Code enrichment data, what each one does with a list of 5,000 rows, and how to set one up with one command and a sign-in."
 authors:
     - name: Florian
       title: Founder
 ---
 
-Sales automation is becoming something you describe. Gone are the days of using complex UIs. Agents like Claude Code can use MCP servers for data enrichment, prospecting, CRM enrichment, lead routing, and intent signal detection.
+{/*
+FACT BASE, read on 2026-12-02.
 
-This post demonstrates how to do data enrichment with [pipe0](https://pipe0.com), our data enrichment MCP server, and Claude Code. It works the same in any MCP client.
+The lens. Four ways to give Claude Code enrichment, sorted by where the rows
+go and who puts the job together: single-source MCP servers (one provider's
+data, a call per record or small batch, every answer in the context),
+gateways (one key for many providers' APIs, the agent composes), CLIs (a
+program on your machine operating the vendor's server), declared jobs (the
+agent declares the job, the server runs it). Vocabulary as in
+/blog/best-data-enrichment-apis (gateways, declared jobs) and
+/blog/clay-cli (CLIs as a second client for a remote service).
 
-## Connect the server
+Claude Code (code.claude.com/docs/en/mcp):
+- Add a remote server: claude mcp add --transport http <name> <url>.
+  Local scope is the default; --scope user adds it to every project.
+- OAuth: run /mcp, then follow the steps in the browser.
+- MCP output: warning above 10,000 tokens; default maximum 25,000
+  (MAX_MCP_OUTPUT_TOKENS). Over the limit, Claude Code saves the result to a
+  file and replaces it in the conversation with the file path. A text
+  result over 50,000 characters is also saved to a file.
 
-```bash title="Claude Code"
+Single-source servers.
+- Apollo (docs.apollo.io/docs/apollo-mcp): the table lists 57 actions
+  across prospecting, enrichment, CRM objects and sequences, hence "more
+  than 50". "Enrichment actions consume credits"; people search does not,
+  company search does. Free accounts registered with a personal email
+  can't "use people or company search and enrichment actions". Founders
+  and photos from our Apollo review (apollo.io/about).
+- ZoomInfo (docs.gtm.ai/docs/connect-to-zoominfo-mcp, available-mcp-tools):
+  "A ZoomInfo license (GTM.ai self-serve or Enterprise) is required." 19
+  tools; Enrich Companies and Enrich Contacts take "up to 25"; intent and
+  scoops (search and enrich), Enrich News. Founder and photo from our
+  ZoomInfo review.
+- Amplemarket, Crustdata, AI Ark: from the /blog/best-mcp-servers-gtm fact
+  base, read the same day.
+
+Gateways.
+- Treg (treg.to, treg.to/docs): "4,300+ endpoints · 140+ providers", "one
+  credential", prepaid balance "at the provider's own rate", "+ $0.000
+  markup"; "does not route between providers automatically and does not
+  fail over"; the agent "picks on evidence" (success rate, speed). MCP at
+  treg.to/mcp and a CLI installed with curl. No founder data: no card
+  founders, as in /blog/clay-alternatives.
+- Monid (monid.ai): "one key and one balance, paid per call", "4,300+ tools
+  from 110+ providers", each endpoint shows its price (monid inspect)
+  before monid run; npm CLI and an MCP server. Its page no longer says it
+  routes to the cheapest provider: not repeated here (/blog/clay-
+  alternatives still says so).
+- Orthogonal (orthogonal.com): "Data and APIs for agents", "110 APIs",
+  "Pay for the calls you make", "MCP, the API, or your terminal".
+
+CLIs.
+- Deepline (deepline.com/docs): npm install -g deepline, then deepline
+  setup; MCP at code.deepline.com/api/v2/mcp. A Play is "a
+  default-exported TypeScript function" Deepline runs; "An accepted result
+  ends the search for that record"; the org's PostgreSQL database, "one
+  bounded SQL statement... up to 1,000 returned rows per request".
+- Freckle (freckle.io/llms.txt, blog/cli-announcment, May 28, 2026): "built
+  CLI-first", "the web app is largely a review and observability layer";
+  workflows run through Claude Code and Codex. No MCP server on its pages.
+- Clay CLI: /blog/clay-cli fact base (searches, functions, workflows;
+  tables read-only).
+- ZoomInfo GTM CLI (docs.gtm.ai/docs/zoominfo-cli): "uses the same hosted
+  backend as the ZoomInfo API and MCP server", sharing "authentication,
+  data access, and credits".
+- Landbase (landbase.com/docs/landbase-cli): "Only if you are comfortable
+  with that access, ask it to auto-approve landbase-cli* in your user
+  settings." Hence "some vendors' guides suggest" auto-approving.
+- Cloud agents reinstall and sign in per sandbox: Florian's argument in
+  /blog/clay-cli.
+
+Declared jobs.
+- Databar (docs.databar.ai/mcp-server): the agent creates tables, adds
+  columns, configures enrichments and adds waterfalls; headless waterfalls.
+  A table-first tool (/blog/best-mcp-servers-gtm), listed under declared
+  jobs because the rows run on Databar's side; the sentence says the job
+  is built one call at a time.
+
+pipe0, from docs/sdks/mcp.mdx, docs/sheets/*.mdx and the live MCP server:
+- Server URL https://api.pipe0.com/v1/mcp; /mcp > pipe0 > Authenticate; MCP
+  token for clients without OAuth. Tools named here (list_pipes,
+  run_pipes_oneshot, run_effects, verify_outcome) are in the docs' tool
+  list and on the live server.
+- run_pipes_oneshot: "up to 100 input records" (live tool description and
+  closed oneshot-tools.ts). docs/sheets/stateless.mdx still says 80: flagged.
+- Waterfall providers run in array order; reorder or remove them in
+  config.providers (docs/pipes/concepts): "open waterfalls".
+- Sheets: 2,000,000 rows (limits.mdx). Re-running a finished sheet costs
+  nothing; cell statuses completed / no_result / skipped / failed
+  (concepts.mdx). CSV export, CRM write-back (export.mdx). Schedules and
+  emailed reports (schedules.mdx, reports.mdx).
+- Pipe and search IDs checked with list_pipes / list_searches:
+  person:workemail:profileurl:waterfall@1 (profile_url -> work_email),
+  person:mobile:profileurl:waterfall@1 (profile_url -> mobile),
+  companies:hubspot@1 (search, free on your connection),
+  company:overview@3 (industry, headcount), object:update:hubspot@1
+  (ignore_blank_values defaults to true; no pipe0 credits).
+- /v1/pipes/run/sync: fewer than 10 records advised, at most 100 per
+  request; async /v1/pipes/run for larger batches (docs/api/pipes).
+
+Our numbers (brain evidence.md):
+- Section I: every completed run with 5,000+ results between 2026-11-12
+  and 2026-11-25 was started by an agent as one effect run; largest
+  100,672 results, 2 enrichment columns, 553 minutes, started from MCP.
+  Wording: "runs on pipe0 sheets".
+- Section H: Florian's standard, an email about 3 cents, a phone number
+  about 10 cents.
+
+Drawings. Kinds: database, agent, remote, engine (kind-art.tsx). Framed:
+Overflows, ProxyTool, Installed (drawn for this post, mcp-page/figures.tsx:
+a program dropped into your machine reaches its files and keys, then calls
+the vendor), Models. Tools: sequence (Apollo), batch (ZoomInfo), gateway
+(Treg), plays (Deepline), terminal (Freckle), contract (pipe0).
+*/}
+
+To enrich data from Claude Code, connect an enrichment MCP server or API and
+ask for what you need in plain words. Setup takes a minute with any of them;
+[with pipe0](#setup) it is one command and a browser sign-in.
+
+What decides whether it works on a real list is how the tool moves the data.
+One row works with anything. A list of 5,000 rows is where agents slow down,
+lose count, and start writing files.
+
+This post sorts the ways to give Claude Code enrichment into four kinds, by
+where the rows go and who puts the job together. That gives you a way to
+judge any enrichment tool for Claude Code, including the ones not named
+here.
+
+<Contrast>
+<Side title="Single-source servers" art="database" href="#single-source" tools={["Apollo", "ZoomInfo", "Amplemarket", "Crustdata"]}>
+One data provider's MCP server. Each call looks up a record, or a small
+batch, in that provider's data. Simple to start. On a list, every answer
+lands in the agent's context.
+</Side>
+<Side title="Gateways" art="agent" href="#gateways" tools={["Treg", "Monid", "Orthogonal"]}>
+One key for the APIs of many providers. The agent picks a provider for each
+call and puts the answers together itself.
+</Side>
+<Side title="CLIs" art="remote" href="#cli" tools={["Deepline", "Freckle", "Clay"]}>
+A program on your machine that Claude Code runs in its shell. The data stays
+on the vendor's server, and every step is a command.
+</Side>
+<Side title="Declared jobs" art="engine" href="#declared-job" tools={["pipe0"]}>
+The agent declares the whole job in one request. The server runs it and
+keeps the rows. What comes back is a count.
+</Side>
+</Contrast>
+
+## Understanding single-source MCP servers [#single-source]
+
+<Figure art="database" />
+
+Most enrichment MCP servers belong to one data provider. The server turns
+the provider's API into tools, about one per endpoint: search people, enrich
+a contact, find a phone number. Each call looks up a record, or a small
+batch, in that provider's own data.
+
+For a list, the agent loops. It sends a row, reads the answer, copies the
+field it needs into the next call, and moves on. 2,000 contacts with two
+enrichments become 4,000 calls, each one read by the agent before the next.
+
+<Figure name="Overflows" title="Where it breaks for agents" id="single-source-agents" tools={["Claude"]} shows="A list stands in the agent's context. It gets longer until it runs out of the bottom, and wider until it runs out of the side. What is outside does not count, and the agent is dizzy.">
+The context is the agent's working memory, and every answer it reads takes
+up a part of it. Claude Code caps a single MCP result at 25,000 tokens by
+default. A larger result goes to a file, and the agent gets the path.
+
+From there the agent works from files. It writes scripts to read them,
+merges the answers, and keeps its own count of which rows are done. On a
+long list, that is where runs stall or stop halfway.
+</Figure>
+
+The result ends up where the loop left it: a file on your laptop, with no
+record of which rows failed and nothing your team can open.
+
+One provider also finds only the people in its own dataset. A contact it
+doesn't hold comes back empty, however often you ask.
+[Waterfall enrichment](/blog/what-is-waterfall-enrichment) closes that gap
+by asking the next provider.
+
+<Tool name="Apollo" href="https://www.apollo.io" art="sequence" credit="Photos: Apollo" founders={[{ name: "Tim Zheng", role: "Co-founder, chairman", photo: "/media/reviews/people/apollo-tim-zheng.webp" }, { name: "Ray Li", role: "Co-founder, CTO", photo: "/media/reviews/people/apollo-ray-li.webp" }]}>
+Apollo is a contact database with sequences. Its MCP server has more than
+50 actions across search, enrichment, Apollo's own CRM, and outreach, so an
+agent can go from a search to a sequence in one place.
+
+Enrichment uses Apollo credits. Free accounts registered with a personal
+email address can't search or enrich over MCP.
+</Tool>
+
+<Tool name="ZoomInfo" href="https://www.zoominfo.com" art="batch" credit="Photo: ZoomInfo" founders={[{ name: "Henry Schuck", role: "Founder, CEO", photo: "/media/reviews/people/zoominfo-henry-schuck.webp" }]}>
+ZoomInfo is an enterprise database of companies and contacts. Its MCP
+server needs a ZoomInfo license and has 19 tools, for search, enrichment,
+intent signals, and news.
+
+An enrichment call takes up to 25 contacts or companies. A list of 5,000
+takes 200 calls, and every answer comes back into the agent's context.
+</Tool>
+
+### Notable single-source servers beyond this list [#single-source-left-out]
+
+<ToolTable>
+
+| Server | What it is |
+| --- | --- |
+| [Amplemarket](/reviews/amplemarket) | Search, enrichment, lead lists, and sequences over Amplemarket's data. An enrichment call costs 0.5 credits. |
+| [Crustdata](/reviews/crustdata) | Company, people, job, and web data, with batch tools for a list. Priced by usage. |
+| [AI Ark](/reviews/ai-ark) | People and company search, and email and mobile finders, at the API's credit prices. |
+
+</ToolTable>
+
+## Understanding gateways [#gateways]
+
+<Figure art="agent" />
+
+A gateway puts the APIs of many providers behind one key and one balance.
+The agent searches the catalog, picks a provider for each call, and pays
+that provider's price. Each call is passed through as it is.
+
+Nothing sits between the agent and the provider, so a single lookup is
+fast. One account opens thousands of endpoints, and Claude Code can try a
+new data source without a new contract.
+
+<Figure name="ProxyTool" seconds={8} title="Where it breaks for agents" id="gateways-agents" tools={["Claude"]} shows="The agent sends single calls to providers. Each answer comes back in its own shape, and the agent works out how it fits the next one.">
+Each answer comes back in the provider's own shape. To chain two lookups,
+the agent reads the JSON, picks the field it needs, and passes it to the
+next call.
+
+A waterfall is a loop the agent writes itself: ask one provider, and on a
+miss, ask the next. It writes that loop again in every conversation.
+</Figure>
+
+On a list, a gateway has the same limit as a single-source server. Every
+call is one the agent makes, and every answer lands in its context.
+
+<Tool name="Treg" href="https://treg.to" art="gateway">
+Treg is a gateway to more than 4,300 endpoints at 140 providers, with one
+credential and one prepaid balance. Calls cost the provider's own rate,
+with no markup.
+
+When several providers do the same job, Treg shows their success rate and
+speed, and the agent picks. It doesn't fail over to the next provider on a
+miss. Treg has an MCP server and a CLI.
+</Tool>
+
+### Notable gateways beyond this list [#gateways-left-out]
+
+<ToolTable>
+
+| Gateway | What it is |
+| --- | --- |
+| [Monid](https://monid.ai) | One key and one balance for 4,300+ tools from 110 providers, paid per call. |
+| [Orthogonal](https://www.orthogonal.com) | About 110 data APIs behind one account, paid per call. MCP, API, or CLI. |
+
+</ToolTable>
+
+## Understanding CLIs [#cli]
+
+<Figure art="remote" />
+
+A CLI is a program you install. Claude Code runs it in its shell, one
+command at a time, and reads what it prints. Many GTM vendors ship one,
+often next to an MCP server: Clay, ZoomInfo, Treg, Deepline, and Freckle all
+have one.
+
+The data stays on the vendor's server. The CLI is a second client for it,
+like the API and the MCP server.
+
+A command can write a long answer to a file instead of the chat, which keeps
+it out of the context. Claude Code gets the same from a short script that
+calls an API.
+
+<Figure name="Installed" title="Where it breaks for agents" id="cli-agents" tools={["Claude"]} shows="A machine holds an agent, two files and two keys. A command line program drops in beside the agent, and lines go out from it to every file and key: it runs with your permissions. Then it calls the vendor's server outside the machine.">
+A CLI runs with your user's permissions. It can read your files, your shell
+environment, and the tokens other tools left behind.
+
+Some vendors' guides suggest you auto-approve the CLI's commands, so the
+prompts stop. From then on, Claude Code runs any future version of that
+program without asking you.
+</Figure>
+
+Claude Code on the web and other cloud agents don't run on your laptop. They
+install the CLI and sign in again in each new sandbox.
+[Clay CLI: what it does and why it's an anti-pattern](/blog/clay-cli) has the
+whole argument.
+
+<Tool name="Deepline" href="https://deepline.com" art="plays" credit="Photo: Deepline" founders={[{ name: "Jai Toor", role: "Co-founder", photo: "/media/reviews/people/deepline-jai-toor.webp", linkedin: "https://www.linkedin.com/in/jai-toor" }]}>
+Deepline is a CLI and an MCP server for GTM enrichment. Work on a list is a
+Play: a TypeScript function the agent writes and Deepline runs, outside the
+agent's context.
+
+Its waterfalls are Plays that stop at the first accepted answer. Results are
+kept in a Postgres database the agent queries with SQL.
+</Tool>
+
+<Tool name="Freckle" href="https://freckle.io" art="terminal" credit="Photo: Freckle" founders={[{ name: "Nathan Merzvinskis", role: "Founder, CEO", photo: "/media/reviews/people/freckle-nathan-merzvinskis.webp", linkedin: "https://www.linkedin.com/in/nathan-merzvinskis" }]}>
+Freckle started as a table-based tool. Since May 2026 it is built for the
+terminal first: Claude Code or Codex runs its waterfalls and workflows from
+the command line.
+
+The web app is mostly for reviewing what the agent did.
+</Tool>
+
+### Notable CLIs beyond this list [#cli-left-out]
+
+<ToolTable>
+
+| CLI | What it is |
+| --- | --- |
+| [Clay](/blog/clay-cli) | A remote control for a Clay workspace: searches, functions, and workflows. Tables are read-only. |
+| [ZoomInfo](/reviews/zoominfo) | The GTM CLI, on the same backend and credits as ZoomInfo's API and MCP server. |
+| [Landbase](/compare/pipe0-vs-landbase) | A CLI and an MCP server over Landbase's own database of people and companies. |
+
+</ToolTable>
+
+## Understanding declared jobs [#declared-job]
+
+<Figure art="engine" />
+
+A declared job turns the loop around. The agent says which records, which
+enrichments, and in what order, in one request, and the server runs it. The
+rows never pass through the agent. What comes back is a count: how many
+cells completed, how many found nothing, and how many failed.
+
+<Figure name="Models" title="Why it works for agents" id="declared-job-agents" tools={["Claude"]} shows="The agent's context holds the list in small. The list itself stands outside and gets longer and wider, past the edges of the paper. The context stays as it was, and the agent is fine.">
+The agent holds the definition of the list, not the list. The definition is
+the same size for 50 rows and for 500,000.
+
+A failed row is a cell with a status, so the agent repairs it by running
+again. Rows that already finished are left alone.
+</Figure>
+
+The job runs on the server, so it doesn't need your laptop or the
+conversation to stay open. A list that should stay becomes a table your
+team can open, with a schedule if it should run again.
+
+From November 12 to 25, 2026, every run on pipe0 sheets with 5,000 results
+or more was started by an agent, as one call. The largest returned 100,672
+results across two enrichment columns, started from an MCP client.
+
+<Tool name="pipe0" art="contract" founders={[{ name: "Florian Martens", role: "Founder", photo: "https://imagedelivery.net/3B3AWuP94-S3Ro5eEac6JA/9a5da7c5-b8e7-44fb-5070-f2b1c8842e00/catalogpreview", linkedin: "https://www.linkedin.com/in/florian-martens-86b224b4/" }]}>
+pipe0 runs declared jobs behind an MCP server and an API. Its email and
+phone lookups are open waterfalls: you can see and change the order of the
+providers.
+
+A list lives in a sheet of up to 2 million rows. Each cell shows whether it
+completed, found nothing, or failed, and running a finished sheet again
+costs nothing.
+</Tool>
+
+### Notable declared-job tools beyond this list [#declared-job-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Databar](https://databar.ai) | Over MCP, an agent builds a table with waterfalls, call by call, and Databar runs it. |
+
+</ToolTable>
+
+## Set up enrichment in Claude Code [#setup]
+
+### Add the server
+
+Run this in your terminal:
+
+```bash title="Terminal"
 claude mcp add --transport http pipe0 https://api.pipe0.com/v1/mcp
 ```
 
-Claude Code opens the OAuth sign-in on first use. No API key handling; the [MCP server docs](/docs/sdks/mcp) cover ChatGPT, Cursor, and other clients.
+The server is added to the current project. Add `--scope user` to have it
+in every project.
 
-## One prompt, one working list
+### Sign in
 
-Here is a real workflow that is now possible:
+Start Claude Code, run `/mcp`, select pipe0, and choose Authenticate. A
+browser window opens; sign in to pipe0 and approve access. There's no API
+key to paste and no provider accounts to open: 50+ data providers come with
+the sign-in. A client that can't sign in through the browser connects with
+an [MCP token](/docs/sdks/mcp#clients-without-oauth) instead.
 
-```text title="Prompt"
-Find 50 Head of Engineering prospects at robotics companies in the U.S.,
-enrich them with work emails, and drop every prospect where the email enrichment finds no result.
-```
-
-While you watch the agent, you may notice a few interesting things. The agent does not guess the payloads. It calls `list_searches` to pick a prospecting source and `get_search_schema` for the exact filter shape. The run itself checks the payload before anything is billed: an unknown filter key or a value the provider does not recognize comes back as a named error, and the agent fixes it and resends. Then it fetches the list, runs the search, adds a work email enrichment (a waterfall across several providers that only bills the one that returns a result), and filters the misses.
-
-If you run as is, the result is either JSON or a CSV file. Try adding
+### Ask for one record
 
 ```text title="Prompt"
-Add the results to a sheet.
+Find the work email for https://www.linkedin.com/in/jane-doe
 ```
 
-... to your prompt.
+The agent searches the catalog with `list_pipes`, picks
+`person:workemail:profileurl:waterfall@1`, and runs it. Anything that spends
+credits asks you to confirm first.
 
-The result will now be written to a pipe0 [sheet](/docs/sheets).
+That pipe is a waterfall: the server asks one provider after another until
+one finds the email. A miss costs nothing. As a standard, a work email costs
+about 3 cents and a mobile number about 10. To ask a different provider
+first, say so in the prompt; [waterfall enrichment in Claude
+Code](/blog/waterfall-enrichment-mcp-claude-code) shows how the order works.
 
-## Why an MCP server beats pasting CSVs into chat
-
-A chat model with a CSV in its context window will happily hallucinate an email address. An agent with enrichment tools cannot.
-
-## Schedule it and walk away
-
-The same tool surface manages schedules:
+### Enrich a list [#list]
 
 ```text title="Prompt"
-Refresh this search every Monday at 8am Berlin time and
-email me a report of new prospects.
+Put these 2,000 LinkedIn URLs in a pipe0 sheet and add a work email and a
+mobile number for each.
 ```
 
-That becomes a cron schedule on the pipe0 sheet plus a versioned, emailed [report](/docs/sheets/reports). The agent set it up, but it runs without the agent.
+The agent creates the sheet, declares the columns with `run_effects`, and
+checks the result with `verify_outcome`. Your team opens the sheet in the
+browser. You can export it as a CSV, put it on a
+[schedule](/docs/sheets/schedules), or have a report emailed every Monday.
 
-## Try it
+### Run it from a script [#script]
 
-For more examples read [Claude Code for sales prospecting](/blog/claude-code-sales-prospecting); to see what else you could connect, browse [the best MCP servers for GTM teams](/blog/best-mcp-servers-gtm).
+Claude Code is also a coding agent, so it can write the script instead.
+The request is the same declared job, sent to the API:
+
+<Tabs items={["pipe0 SDK", "Python", "cURL"]} defaultIndex={2}>
+<Tab value="pipe0 SDK">
+
+```typescript
+import { Pipe0 } from "@pipe0/client";
+
+const pipe0 = new Pipe0({ apiKey: process.env.PIPE0_API_KEY });
+
+const result = await pipe0.pipes.pipe({
+  pipes: [
+    { pipe_id: "person:workemail:profileurl:waterfall@1" },
+    { pipe_id: "person:mobile:profileurl:waterfall@1" },
+  ],
+  input: [
+    {
+      id: "1",
+      profile_url: "https://www.linkedin.com/in/jane-doe",
+    },
+  ],
+});
+console.log(result);
+```
+
+</Tab>
+<Tab value="Python">
+
+```python
+import requests
+
+response = requests.post(
+    "https://api.pipe0.com/v1/pipes/run/sync",
+    headers={"Authorization": f"Bearer {API_KEY}"},
+    json={
+        "pipes": [
+            {"pipe_id": "person:workemail:profileurl:waterfall@1"},
+            {"pipe_id": "person:mobile:profileurl:waterfall@1"},
+        ],
+        "input": [
+            {
+                "id": "1",
+                "profile_url": "https://www.linkedin.com/in/jane-doe",
+            },
+        ],
+    },
+)
+print(response.json())
+```
+
+</Tab>
+<Tab value="cURL">
+
+```bash
+curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "pipes": [
+    { "pipe_id": "person:workemail:profileurl:waterfall@1" },
+    { "pipe_id": "person:mobile:profileurl:waterfall@1" }
+  ],
+  "input": [
+    {
+      "id": "1",
+      "profile_url": "https://www.linkedin.com/in/jane-doe"
+    }
+  ]
+}'
+```
+
+</Tab>
+</Tabs>
+
+The sync endpoint suits a handful of records. For batches, the script sends
+up to 100 records a request to the async `/v1/pipes/run` endpoint and polls
+for the result. Either way the rows land in a file on your disk, not in the
+agent's context.
+
+### Enrich your CRM [#crm]
+
+CRM enrichment is the same declared job with a read at the start and a
+write at the end. Connect HubSpot, Salesforce, or Attio to pipe0 once,
+through the [connections](/docs/connections) page in the dashboard. Then:
+
+```text title="Prompt"
+Pull our HubSpot companies that have no industry into a sheet, add industry
+and headcount, and write both back to HubSpot.
+```
+
+```text title="What the agent declares"
+companies:hubspot@1 -> company:overview@3 -> object:update:hubspot@1
+```
+
+The HubSpot search and the write run on your own connection and cost no
+pipe0 credits. Blank results are skipped by default, so a company the
+enrichment found nothing for keeps what the CRM already had. A write that
+fails halfway is finished without writing anything twice
+([export and CRM sync](/docs/sheets/export)).
+
+For a whole prospecting session, from search to a scheduled list, see
+[Claude Code for sales prospecting](/blog/claude-code-sales-prospecting).
+For the other servers you could connect, see
+[the best MCP servers for GTM teams](/blog/best-mcp-servers-gtm).

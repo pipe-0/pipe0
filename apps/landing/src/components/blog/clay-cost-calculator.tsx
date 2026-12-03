@@ -89,7 +89,7 @@ type Estimate =
       total: number;
     };
 
-function estimate(input: {
+export function estimate(input: {
   records: number;
   creditsPerRecord: number;
   actionsPerRecord: number;

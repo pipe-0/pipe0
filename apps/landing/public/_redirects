@@ -13,6 +13,11 @@
 /blog/clay-vs-pipe0   /compare/pipe0-vs-clay 308
 /blog/clay-vs-pipe0-2 /compare/pipe0-vs-clay 308
 
+# Three posts answered "Clay alternatives"; the audience posts were folded into
+# the one organised by how the tools work (decided 2026-11-25, done 2026-12).
+/blog/clay-alternatives-for-agencies   /blog/clay-alternatives 308
+/blog/clay-alternatives-ai-first-teams /blog/clay-alternatives 308
+
 # Integration pages moved under /docs/sdks/integrations (2026-10). The Vercel AI
 # SDK and TanStack AI pages were removed afterwards, so their URLs point at the
 # integrations overview.

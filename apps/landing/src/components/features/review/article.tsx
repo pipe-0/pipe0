@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 import {
   FirstAnswer,
   Loop,
+  Sieves,
   Vessels,
   Weight,
   type Shown,
@@ -46,7 +47,14 @@ import {
   Wrong,
 } from "@/components/features/review/treg-figures";
 import {
+  BillSteps,
+  Meters,
+  RecordRange,
+  WhoAnswers,
+} from "@/components/features/review/clay-pricing-figures";
+import {
   Contract,
+  Installed,
   Models,
   Overflows,
   ProxyTool,
@@ -99,6 +107,11 @@ export const figures = {
   Relay,
   TeamMap,
   Wrong,
+  // Drawn for the Clay pricing post: how the bill is built.
+  BillSteps,
+  Meters,
+  RecordRange,
+  WhoAnswers,
   // From the comparison pages: the other tool's mark in a corner.
   FirstAnswer: versus(FirstAnswer),
   Loop: versus(Loop),
@@ -106,9 +119,14 @@ export const figures = {
   Stored: versus(Stored),
   Vessels: versus(Vessels),
   Weight: versus(Weight),
+  // Two of them without the marks, for a post that explains a waterfall:
+  // the order decides the answer, and overlapping providers add nothing.
+  Order: ({ progress }: Drawn) => <FirstAnswer progress={progress} />,
+  Sieves: ({ progress }: Drawn) => <Sieves progress={progress} />,
   // From the product pages (/mcp). They bring their own sheet and play
   // themselves.
   Contract: onPaper(() => <Contract />, 24),
+  Installed: onPaper(Installed, 20),
   Models: onPaper(Models, 20),
   Overflows: onPaper(Overflows, 20),
   ProxyTool: onPaper(ProxyTool, 16),

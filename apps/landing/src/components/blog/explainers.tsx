@@ -74,6 +74,8 @@ const box = cn(radius.card, "border border-[var(--rule)] bg-white");
    gets the first letter of its name. */
 const logos: Record<string, string> = {
   pipe0: "/logo-small-dark.svg",
+  "pipe0 API and MCP server": "/logo-small-dark.svg",
+  "pipe0 sheets": "/logo-small-dark.svg",
   Clay: "/media/reviews/logos/clay.png",
   Floqer: "/media/reviews/logos/floqer.png",
   Bitscale: "/media/reviews/logos/bitscale.png",
@@ -92,6 +94,51 @@ const logos: Record<string, string> = {
   Orthogonal: "/media/reviews/logos/orthogonal.png",
   n8n: "/media/website/logos/replaced-n8n.png",
   Zapier: "/media/website/logos/replaced-zapier.png",
+  "AI Ark": "/media/reviews/logos/ai-ark.png",
+  Amplemarket: "/media/reviews/logos/amplemarket.png",
+  Attio: "/media/reviews/logos/attio.png",
+  Allegrow: "/media/reviews/logos/allegrow.png",
+  BounceBan: "/media/reviews/logos/bounceban.png",
+  BetterContact: "/media/website/logos/replaced-bettercontact.png",
+  Bouncer: "/media/reviews/logos/bouncer.png",
+  BuiltWith: "/media/reviews/logos/builtwith.png",
+  Clearbit: "/media/reviews/logos/clearbit.png",
+  Clearout: "/media/reviews/logos/clearout.png",
+  Cognism: "/media/reviews/logos/cognism.png",
+  Crustdata: "/media/reviews/logos/crustdata.png",
+  DataForSEO: "/media/reviews/logos/dataforseo.png",
+  DeBounce: "/media/reviews/logos/debounce.png",
+  Emailable: "/media/reviews/logos/emailable.png",
+  Exa: "/media/reviews/logos/exa.png",
+  Fiber: "/media/reviews/logos/fiber.png",
+  Findymail: "/media/reviews/logos/findymail.png",
+  Forager: "/media/reviews/logos/forager.png",
+  FullEnrich: "/media/reviews/logos/fullenrich.png",
+  Hightouch: "/media/website/logos/replaced-hightouch.png",
+  HubSpot: "/media/reviews/logos/hubspot.png",
+  Hunter: "/media/reviews/logos/hunter.png",
+  Icypeas: "/media/reviews/logos/icypeas.png",
+  Instantly: "/media/reviews/logos/instantly.png",
+  Kickbox: "/media/reviews/logos/kickbox.png",
+  LeadIQ: "/media/reviews/logos/leadiq.png",
+  LeadMagic: "/media/reviews/logos/leadmagic.png",
+  lemlist: "/media/reviews/logos/lemlist.png",
+  Lusha: "/media/website/logos/replaced-lusha.png",
+  MillionVerifier: "/media/reviews/logos/millionverifier.png",
+  MixRank: "/media/reviews/logos/mixrank.png",
+  NeverBounce: "/media/reviews/logos/neverbounce.png",
+  Parallel: "/media/reviews/logos/parallel.png",
+  Pipedrive: "/media/reviews/logos/pipedrive.png",
+  Salesforce: "/media/reviews/logos/salesforce.svg",
+  Scrubby: "/media/reviews/logos/scrubby.png",
+  Surfe: "/media/reviews/logos/surfe.png",
+  Tomba: "/media/reviews/logos/tomba.png",
+  Twenty: "/media/reviews/logos/twenty.png",
+  UpLead: "/media/reviews/logos/uplead.png",
+  "Waterfall.io": "/media/reviews/logos/waterfall-io.png",
+  Wiza: "/media/reviews/logos/wiza.png",
+  "People Data Labs": "/media/reviews/logos/peopledatalabs.png",
+  ZeroBounce: "/media/reviews/logos/zerobounce.png",
   // The agents a post names, as on /mcp. Cursor has been Grok Build since
   // November 2026 and kept its mark.
   Grok: "/media/website/logos/agent-cursor.svg",
@@ -347,7 +394,11 @@ export function Figure({
 export function Contrast({ children }: { children: ReactNode }) {
   return (
     <figure className="not-prose my-12">
-      <div className="grid gap-6 md:grid-cols-2">{children}</div>
+      {/* An odd card out stands in the middle of its row, not under the
+          first column with a hole beside it. */}
+      <div className="grid gap-6 md:grid-cols-4 md:[&>*]:col-span-2 md:[&>*:last-child:nth-child(odd)]:col-start-2">
+        {children}
+      </div>
     </figure>
   );
 }
@@ -379,14 +430,16 @@ export function Side({
   const inside = (
     <>
       {art && <KindArt art={art} card={card} />}
-      <div className="flex-1 border-t border-[var(--rule)] px-8 pb-9 pt-8">
+      {/* The paper is as high on every card, so the rule under it is at one
+          height across a row; the tools stand at the foot, also level. */}
+      <div className="flex flex-1 flex-col border-t border-[var(--rule)] px-8 pb-9 pt-8">
         <p className={cn("!m-0", type.subheading)}>{title}</p>
         {/* A div: MDX hands the text over as a paragraph. */}
         <div className={cn("mt-2.5 flex flex-col gap-2 [&>p]:!m-0", type.body)}>
           {children}
         </div>
         {tools && (
-          <div className="mt-8">
+          <div className="mt-auto pt-8">
             <ToolList tools={tools} plain={!!href} />
           </div>
         )}

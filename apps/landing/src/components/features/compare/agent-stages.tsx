@@ -838,11 +838,15 @@ function Dot({
   );
 }
 
-export function Sieves({ progress, them }: Shown) {
+/** A figure of the sieves. Without `them` it has no marks, for a post that
+ *  explains a waterfall and compares no tools. */
+type Sifting = Omit<Shown, "them"> & { them?: Tool };
+
+export function Sieves({ progress, them }: Sifting) {
   return (
     <Plate
       over={
-        <>
+        them && <>
           <Pin x={LONG.x + SIEVE.width / 2} y={1.5}>
             <Mark tool={them} className={pinned} />
           </Pin>
@@ -876,11 +880,11 @@ const CAREFUL: Stack = { x: 16, step: 4, lines: [[1, 2], [0, 2], [0, 1], []] };
 const eager = drawn(EAGER);
 const careful = drawn(CAREFUL);
 
-export function FirstAnswer({ progress, them }: Shown) {
+export function FirstAnswer({ progress, them }: Sifting) {
   return (
     <Plate
       over={
-        <>
+        them && <>
           <Pin x={EAGER.x + SIEVE.width / 2} y={1.5}>
             <Mark tool={them} className={pinned} />
           </Pin>

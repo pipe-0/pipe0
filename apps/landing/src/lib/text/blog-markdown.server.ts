@@ -8,6 +8,16 @@ import { attribute, passagesAsMarkdown } from "./review-markdown.server";
    indented paragraph as code. */
 const flush = (text: string) => text.replace(/^[ \t]+/gm, "").trim();
 
+/* The same, for code: only the indent every line shares goes, so the code
+   keeps its own. */
+const dedent = (text: string) => {
+  const lines = text.replace(/^\n+|\s+$/g, "").split("\n");
+  const indent = Math.min(
+    ...lines.filter((line) => line.trim()).map((line) => line.search(/\S/)),
+  );
+  return lines.map((line) => line.slice(indent)).join("\n");
+};
+
 /** The strings an attribute's list or objects hold under one key:
  *  `people={[{ name: "A" }]}` comes back as text with its quotes as codes. */
 const strings = (value = "", key?: string) =>
@@ -78,6 +88,16 @@ export function explainersAsMarkdown(text: string) {
             .join("\n\n");
         },
       )
+      // Code in tabs, one language each: the language names its block.
+      .replace(
+        /[ \t]*<Tab\b([^>]*)>([\s\S]*?)<\/Tab>/g,
+        (_, attributes: string, inner: string) =>
+          `**${attribute(attributes, "value")}**\n\n${dedent(inner)}`,
+      )
+      .replace(/[ \t]*<\/?Tabs\b[^>]*>\n?/g, "")
+      // A widget with no text of its own (a calculator) says nothing in
+      // markdown.
+      .replace(/^[ \t]*<[A-Z]\w*\b[^>]*\/>[ \t]*\n?/gm, "")
   );
 }
 

@@ -1,72 +1,622 @@
 ---
-title: The Best Waterfall Enrichment Tools (2026)
+title: "Best Waterfall Enrichment Tools (2026): How They Work"
 date: 2026-07-23
+updated: 2026-12-02
 category: Sales data
-cover: /media/blog/covers/best-waterfall-enrichment-tools.jpg
+cover: /media/blog/covers/best-waterfall-enrichment-tools-film.jpg
+coverFilm:
+    src: /media/blog/films/best-waterfall-enrichment-tools.mp4
+    poster: /media/blog/films/best-waterfall-enrichment-tools-first.jpg
 tags:
     - data enrichment
     - waterfalls
-excerpt: "pipe0, FullEnrich, BetterContact, and Clay compared: sources, billing models, verification, and where each waterfall tool fits."
+excerpt: "A waterfall is as good as the providers it asks and their order. Nine waterfall enrichment tools in four kinds, and what decides each one's results."
+faq:
+    - q: "Who offers waterfall enrichment with match rate guarantees?"
+      a: "None of the tools compared here guarantees a match rate. What they promise is billing: FullEnrich, BetterContact, Surfe, Clay and pipe0 charge nothing when nothing is found, and BetterContact charges only for results that pass its validation. Some gateway and database lookups bill every attempt, found or not."
+    - q: "FullEnrich vs Waterfall.io: which is better?"
+      a: "They are built for different buyers. FullEnrich is a self-serve embedded waterfall for emails and mobile numbers, from $29 a month, with 1 credit per email and 10 per mobile. Waterfall.io is a B2B data API that aggregates 30+ data vendors, with usage-based pricing it does not publish. Run the same 100 records through both before you decide."
+    - q: "What is the cheapest waterfall enrichment tool?"
+      a: "Compare the price of a result found, not the plan price. A plan from $15 a month says little when a mobile number costs 10 credits. At FullEnrich that is 35 to 58 cents a mobile number, whichever provider found it. In pipe0 a mobile number costs about 10 cents as standard and a work email about 3 cents, because the price follows the provider that answered."
 authors:
     - name: Florian
       title: Founder
+sourcesChecked: 2026-12-02
+sources:
+    - title: FullEnrich pricing
+      url: https://fullenrich.com/pricing
+      group: FullEnrich
+    - title: FullEnrich waterfall enrichment
+      url: https://fullenrich.com/waterfall-enrichment
+      group: FullEnrich
+    - title: BetterContact
+      url: https://bettercontact.rocks
+      group: BetterContact
+    - title: BetterContact pricing
+      url: https://bettercontact.rocks/pricing
+      group: BetterContact
+    - title: Surfe
+      url: https://www.surfe.com
+      group: Surfe
+    - title: Surfe pricing
+      url: https://www.surfe.com/pricing
+      group: Surfe
+    - title: Waterfall.io
+      url: https://www.waterfall.io
+      group: Waterfall.io
+    - title: lemlist waterfall enrichment
+      url: https://www.lemlist.com/smart-enrichment
+      group: lemlist
+    - title: Clay pricing
+      url: https://www.clay.com/pricing
+      group: Clay
+    - title: Clay guide to waterfall enrichment
+      url: https://clay.com/guides/waterfall-enrichment
+      group: Clay
+    - title: Clay API and CLI
+      url: https://university.clay.com/docs/clay-api-cli
+      group: Clay
+    - title: Floqer concepts
+      url: https://floqer.com/docs/concepts.txt
+      group: Floqer
+    - title: Freckle guide for agents
+      url: https://freckle.io/llms.txt
+      group: Freckle
+    - title: Treg docs
+      url: https://treg.to/docs
+      group: Treg
+    - title: Treg pricing
+      url: https://treg.to/pricing
+      group: Treg
+    - title: Treg phone number providers
+      url: https://treg.to/use-cases/find-phone-numbers
+      group: Treg
+    - title: Deepline pricing
+      url: https://deepline.com/pricing
+      group: Deepline
+    - title: Monid
+      url: https://monid.ai
+      group: Monid
+    - title: Orthogonal catalog
+      url: https://www.orthogonal.com/catalog
+      group: Orthogonal
+    - title: Apollo waterfall enrichment
+      url: https://www.apollo.io/product/waterfall
+      group: Apollo
+    - title: Apollo data waterfall API
+      url: https://docs.apollo.io/docs/enrich-phone-and-email-using-data-waterfall
+      group: Apollo
+    - title: ZoomInfo data enrichment
+      url: https://www.zoominfo.com/solutions/data-enrichment-orchestration
+      group: ZoomInfo
+    - title: ZoomInfo GTM Studio waterfall
+      url: https://pipeline.zoominfo.com/operations/gtm-studio-waterfall-enrichment
+      group: ZoomInfo
+    - title: Lusha data waterfall
+      url: https://docs.lusha.com/user-guide/lushas-api/data-waterfall
+      group: Lusha
+    - title: pipe0 waterfall pipes
+      url: https://pipe0.com/docs/pipes/concepts
+      group: pipe0
+    - title: pipe0 billing
+      url: https://pipe0.com/docs/billing
+      group: pipe0
+    - title: Surfe review
+      url: https://pipe0.com/reviews/surfe
+      group: pipe0
+    - title: Treg review
+      url: https://pipe0.com/reviews/treg
+      group: pipe0
 ---
 
-Waterfall enrichment tools query data providers in order and stop at the first hit. If that concept is new to you, start with [What is waterfall enrichment?](/blog/what-is-waterfall-enrichment)
+{/*
+FACT BASE, read on 2026-12-02 from the vendors' own pages unless marked.
 
-In this blog post, we compare the waterfall tools teams actually shortlist in 2026. pipe0 is our product, so read our take on it with that in mind. 
+The argument. A waterfall raises coverage, not accuracy. Three things decide
+its result: which datasets are in the chain (providers resell the same few
+datasets, so coverage stops growing), which provider answers first (it ends
+the chain, right or wrong), and what you pay for (a flat price per found
+value, the price of the provider that answered, or every call). The kinds
+follow who decides the first two: the vendor (embedded), you (open), your
+agent (gateway), or the database that keeps the first place (databases
+with a waterfall). The fourth kind was added on 2026-12-02 because Apollo,
+ZoomInfo and Lusha all run waterfalls now and all ask their own data first.
 
-## Quick comparison
+Our numbers (evidence.md, provider benchmark; profile rows passed one
+vendor's resolvability filter, so absolute rates run high):
+- Phones, run 20260804T202803Z-237d, n=150: three cheap providers found 62
+  numbers together; Amplemarket or Crustdata also found 61 of them; premium
+  found 80 numbers the cheap three missed. Surfe alone 96%; all nine
+  providers 97.3%. pipe0 default mobile waterfall 96.7% (Surfe review).
+- Work email agreement with Amplemarket/Crustdata, run 9ef2, n=120: Mixrank
+  (one of the cheapest) 13 agreed, 33 disagreed (33 of 46); Hunter 17
+  agreed, 3 disagreed (3 of 20). Mixrank is not named on the page (gain
+  framing). Prospeo is not named anywhere (never recommended), also not in
+  the Lusha and lemlist rows, whose provider lists include it.
+- pipe0's default work-email waterfall: Wiza, Amplemarket, Crustdata,
+  Surfe (evidence.md, 2026-10-11 and 2026-10-17). Surfe is last.
+- Treg, live test 2026-10-17 (Treg review): mobile found for 94 of 97, 12
+  of the 94 unusable (invalid, no country code, landlines).
+- Deepline, 20-record test, September 2026 (evidence.md B): 12 of 20
+  mobiles, 41 cents a mobile, measured from balance changes.
+- pipe0 standard price (Florian, 2026-11-25, evidence.md H): about 3 cents
+  an email, about 10 cents a mobile. Plans from $49 a month (evidence C).
+  Only waterfall allowed to serve Amplemarket data.
 
-| Tool | Data | Sources | Pricing |
-|---|---|---|---|
-| pipe0 | Emails, phones, company data, 100+ enrichments | 50+ curated providers | Usage-based, from $49/mo, 20 free credits |
-| FullEnrich | Emails and mobile numbers | 20+ vendors | From $29/mo, 50 free leads |
-| BetterContact | Emails and mobile numbers | 20+ providers | Credits, 50 free, pay for valid data only |
-| Clay | Full GTM workflow platform | 200+ vendors (their claim) | Seat and credit plans |
+Vendors.
+- FullEnrich: Pro from $29 a month for 500 credits, up to $3,500 for
+  100,000 (so 3.5 to 5.8 cents a credit); work email 1 credit, personal 3,
+  mobile 10; "No data found = no charge"; landlines free; 50 free credits;
+  "20+ sources"; BYOK on Enterprise only; REST API and MCP server on Free
+  and Pro. Waterfall page: sequence "optimized based on the contact's
+  geography and industry"; "triple verification: syntax check, MX record
+  validation, and SMTP handshake"; "Three independent engines must agree.
+  One disagreement removes the email." Founder photo and role from our
+  FullEnrich review.
+- BetterContact: Starter $15 a month for 200 credits, Pro $49 for 1,000;
+  email 1 credit, mobile 10; "Credits are only charged when valid data is
+  actually found." "20+ providers". Its algorithm sets the order per lead
+  from geography, industry, seniority. Checks: syntax, MX, SMTP and
+  catch-all for emails; carrier, HLR and live ping for mobiles (the page
+  says both "4-layer" and "5-layer", so no count on our page). "28 native
+  integrations including Clay, HubSpot and Zapier" and a REST API. No MCP on
+  its site; Zapier, Composio and Scalekit offer connectors: matrix "Partly".
+  Founders: "Founded by Roman Hipp and Fredrick Bonnand" (BetterContact's
+  own blog, b2b-contact-database post); other sources spell him Frédéric
+  Bonnand, which the card uses. CHECK the spelling. No photos found on its
+  site, so initials.
+- Surfe: Essential $49 a user a month billed monthly ($39 annually), with
+  150 work emails and 50 mobile numbers per user a month; email 1 credit,
+  mobile 10; "Nothing found, nothing charged"; "Waterfall enrichment (20+
+  providers)"; API and MCP; Chrome extension "reveals verified contacts on
+  the profiles you browse and syncs them to your CRM in one click". Our
+  review: Surfe picks providers and order per lookup (region, seniority,
+  email or mobile); on Pro you can add your own provider keys and Surfe can
+  prioritize them: matrix order "Partly". pipe0 uses Surfe as a provider.
+- Waterfall.io: "aggregates 30+ different data vendors"; usage-based, no
+  prices published; REST API; SOC 2 Type II.
+- lemlist: "waterfall enrichment finds and verifies email addresses across
+  multiple data sources"; "Pay only for found emails"; $5 per 100 verified
+  emails found.
+- Clay: Launch $185 a month and Growth $495 billed monthly (FAQ; plan
+  headers show $167 and $446, the annual rate; the "$60/mo" figures are the
+  Actions add-on); "150+ providers"; "Run multi-provider waterfalls" on
+  every plan including Free; "If an enrichment returns no result, you're
+  not charged Data Credits or Actions"; own API keys on all plans; up to
+  50,000 rows per table on Launch. MCP for Reps set up by an admin.
+- Floqer (concepts.txt): waterfall actions "run a list of providers in order
+  until one hits"; reorder through the API; own keys per provider.
+- Freckle (llms.txt): "Waterfall enrichments across 40+ data providers"; the
+  agent designs the workflow, "choosing providers, ordering waterfalls";
+  Free plan includes waterfall enrichments; BYO keys from Build.
+- Treg: treg.to/docs: "Choosing is yours — treg compares, but it does not
+  route between providers automatically and does not fail over." The phone
+  page: Treg "does not choose for you", it hands the agent a comparison and
+  the agent picks. CONFLICT: treg.to/llms.txt still describes routed
+  treg.<capability> tools that "pick the provider, fall back when one fails
+  or misses". The page follows the docs and the brief (the agent composes
+  the order); matrix order "Yes". Pricing: "New teams start with $1.00 of
+  free credit"; "no markup"; "On per-success tools, a miss settles at
+  $0.00. On per-call tools, every call costs regardless of what comes back."
+  Catalog: "4,300+ tools across 140+ providers" (llms.txt). Phone page: a
+  call "settles at the catalog rate whether or not a number came back" for
+  every phone provider but LeadMagic. No founder named anywhere.
+- Deepline: Solo $0 a month plus usage; Team $395; "Deepline Plays test
+  every provider to find the cheapest way to each GTM result, with the most
+  coverage"; work email from $0.013, mobile from $0.065; "Managed
+  waterfalls may pass through costs for an attempted lookup"; no
+  provider-access fee on a BYOK miss: matrix misses "Partly". MCP:
+  clay-alternatives fact base.
+- Monid: "4,300+ tools from 110+ providers behind one key and one balance,
+  paid per call"; each endpoint lists its own price, shown before the call.
+- Orthogonal: clay-alternatives fact base ("Data and APIs for agents", 110
+  APIs, pay per call).
+- Apollo: apollo.io/product/waterfall: "Apollo enriches every record with
+  its own data first ... moves to your chosen data partners in the order
+  that you set", "20+ partners". Help center (via search, the page blocks
+  fetches): Apollo always sits in the first spot and can't be moved;
+  admins set the team's lineup. API docs: credit use depends on "the
+  sources attempted"; "Other data sources may consume credits for a lookup
+  even when they don't find an email address or phone number": matrix
+  misses "Partly", price follows the answering source "Yes". Basic $49 a
+  seat billed annually, $65 monthly: matrix "Partly". MCP: "Apollo MCP"
+  (zoominfo-alternatives fact base). Founders: our Apollo review.
+- ZoomInfo: solutions/data-enrichment-orchestration: "Cascading provider
+  rules with our own data first", "40+ vendors". GTM Studio waterfall
+  (pipeline.zoominfo.com): "evaluates all 25+ vendors simultaneously" and
+  picks the "best match"; "Vendor prioritization is handled by the
+  system"; run "for free", "without manual configuration or additional
+  cost"; walkthrough covers business email. The two pages give 25+ and 40+,
+  so the page names no count. Matrix order "No", misses "Yes" (no extra
+  credits), price per answering provider "No" ("You pay for the record").
+  Teams packages from $3,000 a year; self-serve GTM.ai tier starts free
+  (zoominfo-alternatives fact base), whether the waterfall is in it is not
+  stated: matrix "Partly". MCP since March 2026 (compare research
+  2026-11-30). Founder: our ZoomInfo review.
+- Lusha (docs): "Lusha checks its own data first", then "your enabled
+  third-party providers"; "Lusha determines the query order"; "credits are
+  charged only on a match"; on all paid plans.
+- pipe0: docs/pipes/concepts: providers run in array order, reorder or
+  remove entries per request, only the provider that returns a result is
+  billed. docs/pipes/response-object: widgets.waterfall names the
+  successful provider. MCP server and API (docs).
 
-Match rates depend less on how many providers a waterfall has than on which
-ones it asks, and in what order:
+Matrix "Self-serve plan under $50 a month": pipe0 $49, FullEnrich $29,
+BetterContact $15, Surfe $49 a user, Treg pay per call, Deepline $0 plus
+usage: Yes. Clay $185: No. Apollo $49 annually only, ZoomInfo free tier
+without a stated waterfall: Partly.
 
-![Mobile numbers found from LinkedIn profiles: pipe0 waterfall 94%, traditional waterfall 72%, two cheap providers 36%.](/media/blog/charts/waterfall-match-rates.svg)
+Drawings. Kinds: embedded, open, agent, and fallback (drawn for this
+post: a database first, outside providers after) in kind-art.tsx. Tools:
+FullEnrich "checks", BetterContact "host", Clay "column", Apollo "pinned",
+ZoomInfo "parallel" (drawn for this post); Surfe "sidebar", pipe0 "order"
+(drawn for zoominfo-alternatives, exact here); Treg "gateway", Deepline
+"plays" (clay-alternatives); pipe0 MCP server "chain" (drawn for this post:
+one call, the chain runs behind it; pipe0 is in two kinds, as in
+clay-alternatives). Framed figures: OneSource (results), Embedded,
+Tradeoff, ProxyTool (gateways), FirstAnswer with Apollo (databases).
+*/}
 
-A traditional waterfall asks the cheapest provider first. Why that costs
-coverage is in [this post on cheapest-first waterfalls](/blog/cheapest-first-waterfall).
+A waterfall asks data providers for a work email or a mobile number one
+after another and stops at the first answer. What separates the tools is
+who picks the providers, who picks the order, and what a miss costs. Those
+choices decide how much a waterfall finds and how often it's right. The
+provider count on the homepage decides very little.
 
-## pipe0
+Below are the four kinds of tool, sorted by who makes those choices, and
+the mechanism behind them, so you can judge tools not named here too.
+[All nine tools side by side](#compared) are at the end.
 
-pipe0 runs waterfalls as part of a larger enrichment engine: 100+ enrichments and searches, with waterfall pipes for work emails, personal emails, phone numbers, and company data.
+<Contrast>
+<Side title="Embedded waterfalls" art="embedded" href="#embedded" tools={["FullEnrich", "BetterContact", "Surfe"]}>
+The vendor runs the chain behind one price per result. You send a person and
+get an email or a phone number back. Simple to buy. You can't see or change
+the chain.
+</Side>
+<Side title="Open waterfalls" art="open" href="#open" tools={["pipe0", "Clay"]}>
+You see the providers, set their order, and pay the provider that answered.
+More control. The order becomes your decision.
+</Side>
+<Side title="Agent gateways" art="agent" href="#gateways" tools={["pipe0", "Treg", "Deepline"]}>
+One key to many providers' APIs, called by your AI agent. Fast to start.
+Your agent builds the chain on every run, and some calls bill a miss.
+</Side>
+<Side title="Databases with a waterfall" art="fallback" href="#databases" tools={["Apollo", "ZoomInfo"]}>
+A contact database that asks outside providers when its own data has
+nothing. No second contract if you already pay for it. The database always
+answers first.
+</Side>
+</Contrast>
 
-A few things are different about our approach.
+## What decides a waterfall's results [#results]
 
-We curate providers instead of chaining as many as possible. A provider only joins a waterfall when it adds unique coverage, and we negotiate custom rates with providers that have strong datasets. pipe0 is also the only waterfall allowed to serve [Amplemarket](https://amplemarket.com) data. In our pricing comparisons this comes out to roughly 7x as cost effective as traditional waterfall providers; run your own list and check.
+A waterfall raises coverage: the share of your list it finds an answer for.
+It doesn't make an answer more accurate. Three things decide how well it
+does both.
 
-You get a full waterfall UI: see the providers in every chain, reorder them, remove them, or bring your own API keys. And the waterfalls run everywhere the engine runs: in [sheets](/docs/sheets) that hold up to 2M rows, through the [API](/docs), or driven by AI agents over [MCP](/docs/sdks/mcp).
+### The datasets in the chain [#datasets]
 
-Billing is on success only. A provider that returns nothing bills nothing.
+Most contact data providers don't collect their own data. They buy it from
+a handful of large datasets and resell it. Two providers that resell the
+same dataset find the same people.
 
-## FullEnrich
+<Figure name="OneSource" title="Why more providers stop helping" id="results-datasets" shows="A square stands for everyone you are looking for, with a dot for each person. One provider's dataset is a circle inside the square. The people inside the circle are found. The people outside it stay missing, however often you ask.">
+A provider finds the people inside its dataset. Asking a second provider
+helps only if its dataset reaches people the first one can't.
 
-FullEnrich is a focused waterfall product for emails and mobile numbers. It aggregates 20+ vendors, advertises a find rate above 80%, and puts extra work into phone numbers: mobile first, landlines free, with ownership validation for US and Canada numbers.
+On 150 LinkedIn profiles, three cheap providers found 62 mobile numbers
+between them. Two premium providers, Amplemarket and Crustdata, had found 61
+of those 62, plus 80 that the cheap three missed.
+</Figure>
 
-Pricing starts at $29/mo and there are 50 free leads to test with. If your entire problem is "get me emails and mobiles for this list" and you want the smallest possible tool, FullEnrich is a fair pick. There is no table product or workflow layer around it.
+A provider earns its place in a chain by finding data nobody else in it has.
+That is why coverage flattens after four or five well-chosen providers, and
+why a waterfall of twenty mostly asks the same datasets twenty times. More on
+this in [long waterfalls](/blog/long-waterfalls).
 
-We wrote a detailed comparison: [pipe0 vs FullEnrich](/compare/pipe0-vs-fullenrich).
+### The provider that answers first [#first-answer]
 
-## BetterContact
+A waterfall stops at the first answer. A miss passes the question down the
+chain for free. A wrong answer ends it, and the right one two providers
+further down is never asked for.
 
-BetterContact also aggregates 20+ providers for emails and mobile numbers. Its pitch is verification: four validation layers, and you are only charged when the data is valid. An algorithm picks the provider order per contact.
+In our work email benchmark, one of the cheapest sources gave a different
+address from the premium providers on 33 of the 46 rows where both
+answered. Hunter differed on 3 of 20.
 
-It runs inside other tools too, including Clay. Like FullEnrich it is a single-purpose product: the waterfall is the whole thing, and your lists live somewhere else.
+So the first slot needs a provider that is cheap, agrees with premium data
+on a real list, and returns nothing when it isn't sure. Ordering by price
+alone skips the second test.
+[Why the first provider decides accuracy](/blog/cheapest-first-waterfall)
+has the full benchmark.
 
-## Clay
+### What you pay for [#billing]
 
-Clay is not a waterfall tool so much as a workflow platform with waterfalls inside. You build tables, and enrichment columns can cascade across what Clay describes as 200+ vendors.
+There are three ways to bill a waterfall.
 
-If you want the full platform around the waterfall, Clay is the established option, with the largest template community in the category. The waterfall itself is not separable from the platform: there is no public API to run one from your own code. We compare the two in detail in [pipe0 vs Clay](/compare/pipe0-vs-clay).
+- One flat price per value found. An email or a mobile number costs the
+  same whichever provider found it, so easy records cost as much as hard
+  ones. Embedded waterfalls bill this way.
+- The price of the provider that answered. Cheap providers find the easy
+  records early, and those cost less. Open waterfalls bill this way.
+- Every call. Some providers bill a lookup whether or not it found
+  anything, and a long chain then costs money on every miss. You meet them
+  through gateways and some databases.
 
-## Which one should you pick?
+## Understanding embedded waterfalls [#embedded]
 
-Run the same 200 rows through your finalists and count three things: found emails, valid phones, and cost per found record. Vendor find-rate claims do not survive contact with a real list, ours included.
+<Figure art="embedded" />
 
-As a rough guide: FullEnrich or BetterContact if you want a small single-purpose tool. Clay if you want the whole workflow platform and its ecosystem. pipe0 if you want curated waterfalls plus the sheet, the API, and the agents on one engine.
+An embedded waterfall is a product built around one chain that the vendor
+runs for you. You upload a list or call an API. A person goes in, an email
+or a mobile number comes out, and you pay one price per value found.
+
+<Figure name="Embedded" title="What decides the result" id="embedded-result" shows="A closed box with three dashed chains of providers inside. A contact goes in. The box marks where the contact is, then runs one of the three chains. An answer comes out. Which chains exist, and which one ran, is not shown.">
+The vendor does. The chain is a closed box: its order isn't published, and
+a result doesn't say which provider found it.
+
+When an answer is wrong, or a provider is slow, there is nothing for you to
+adjust. You trust the vendor's chain or you test it.
+</Figure>
+
+The three tools below charge 1 credit for a work email and 10 for a mobile
+number, whichever provider found it. A miss costs nothing at all three.
+
+An embedded waterfall also works as one provider in a longer chain. Put it
+last in an open waterfall, and cheaper providers answer the easy records
+before it. pipe0's default work email waterfall asks Surfe last.
+
+<Tool name="FullEnrich" href="https://fullenrich.com" art="checks" credit="Photo: FullEnrich" founders={[{ name: "Benjamin Douablin", role: "Co-founder, CEO", photo: "/media/reviews/people/fullenrich-benjamin-douablin.webp" }]}>
+FullEnrich finds work emails, personal emails and mobile numbers through 20+
+providers, in an order set for each contact by location and industry. Every
+email passes three checks before it comes back: syntax, mail server and
+mailbox.
+
+Pro starts at $29 a month for 500 credits, so a mobile number costs 35 to 58
+cents. Landlines come back free. It has an API and an MCP server.
+</Tool>
+
+<Tool name="BetterContact" href="https://bettercontact.rocks" art="host" founders={[{ name: "Frédéric Bonnand", role: "Co-founder" }, { name: "Roman Hipp", role: "Co-founder" }]}>
+BetterContact finds emails and mobile numbers through 20+ providers, in an
+order built for each contact from geography, industry and seniority. It
+works inside other tools, with 28 native integrations, Clay and HubSpot
+among them.
+
+Every result is validated before it counts, and credits are charged only
+for valid data. Plans start at $15 a month for 200 credits.
+</Tool>
+
+<Tool name="Surfe" href="https://www.surfe.com" art="sidebar" credit="Photos: Surfe" founders={[{ name: "David Chevalier", role: "Co-founder, CEO", photo: "/media/reviews/people/surfe-david-chevalier.webp" }, { name: "Romain Ginestou", role: "Co-founder, COO", photo: "/media/reviews/people/surfe-romain-ginestou.webp" }]}>
+Surfe's browser extension shows a person's email and mobile number on the
+profile you're looking at and saves them to your CRM. Its waterfall picks
+from 20+ providers for each person by region, seniority and what you asked
+for.
+
+In our benchmark it was first among nine providers, with a mobile number for
+96% of 150 LinkedIn profiles. Essential costs $49 a user a month. It has an
+API and an MCP server.
+</Tool>
+
+### Notable embedded waterfalls beyond this list [#embedded-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Waterfall.io](https://www.waterfall.io) | A B2B data API over 30+ data vendors. Usage-based pricing, not published. |
+| [lemlist](https://www.lemlist.com/smart-enrichment) | An outreach tool with an email waterfall built in. It charges only for verified emails it finds. |
+
+</ToolTable>
+
+## Understanding open waterfalls [#open]
+
+<Figure art="open" />
+
+An open waterfall shows you the chain. You see which providers it asks, in
+what order, and which one answered. You can reorder them or drop one, and
+you pay the price of the provider that found the value.
+
+<Figure name="Tradeoff" title="What decides the result" id="open-result" shows="Two requests start at the same time. The upper one asks a single provider and is back at once, with six of ten people found. The lower one passes three providers in a row. It takes longer and comes back with nine of ten.">
+You do. Every provider you add can find more people, and every one adds a
+round trip to wait for.
+
+On 150 LinkedIn profiles, the best single provider found 96% of mobile
+numbers. All nine providers together found 97.3%. The profiles passed a
+resolvability filter, so the rates run high; the flat curve is the point.
+</Figure>
+
+Control moves the work to you. Someone has to decide which provider goes
+first and when the chain is long enough, ideally from a test on your own
+list. A good open waterfall ships a default order that was benchmarked, and
+lets you change it per request.
+
+<Tool name="pipe0" art="order" founders={[{ name: "Florian Martens", role: "Founder", photo: "https://imagedelivery.net/3B3AWuP94-S3Ro5eEac6JA/9a5da7c5-b8e7-44fb-5070-f2b1c8842e00/catalogpreview", linkedin: "https://www.linkedin.com/in/florian-martens-86b224b4/" }]}>
+pipe0 runs waterfalls for work emails, personal emails, mobile numbers and
+company data, each with a default order from our benchmark. You can
+[reorder or remove providers](/docs/pipes/concepts) in any request, and the
+response names the provider that answered.
+
+Misses are free. As standard, a mobile number costs about 10 cents and a
+work email about 3 cents; plans start at $49 a month. pipe0 is the only
+waterfall allowed to serve Amplemarket data.
+</Tool>
+
+<Tool name="Clay" href="https://www.clay.com" art="column" credit="Photos: Clay" founders={[{ name: "Kareem Amin", role: "Co-founder, CEO", photo: "/media/reviews/people/clay-kareem-amin.webp", linkedin: "https://www.linkedin.com/in/kareemamin" }, { name: "Varun Anand", role: "Co-founder, COO", photo: "/media/reviews/people/clay-varun-anand.webp", linkedin: "https://www.linkedin.com/in/vaanand" }]}>
+Clay is a table-based tool for enrichment. A waterfall is a column that
+asks providers in the order you set, out of 150+, and it's on every plan,
+Free included.
+
+Clay charges only for the provider that returns the match, and you can bring
+your own API keys. Plans start at $185 a month. The
+[comparison with pipe0](/compare/pipe0-vs-clay) has the details.
+</Tool>
+
+### Notable open waterfalls beyond this list [#open-left-out]
+
+Most tools built on Clay's table run open waterfalls too.
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Floqer](https://www.floqer.com) | A workflow builder around a sheet. Its waterfall actions ask providers in the order you set, through the app or its API, on its keys or yours. |
+| [Freckle](https://freckle.io) | A table-based tool now run from a coding agent's terminal. The agent picks the providers and orders the waterfall, out of 40+. |
+
+</ToolTable>
+
+## Understanding agent gateways [#gateways]
+
+<Figure art="agent" />
+
+An agent gateway gives an AI agent one key and one balance for many data
+providers' APIs. It passes each call to the provider and returns the answer
+as the provider sent it.
+
+There is no chain until the agent builds one. The agent calls a provider,
+reads the answer, and decides whether to ask the next.
+
+<Figure name="ProxyTool" seconds={8} title="What decides the result" id="gateways-result" tools={["Grok", "Claude", "Codex"]} shows="The agent sends single calls to providers. Each answer comes back in its own shape, and the agent works out how it fits the next one.">
+Your agent does, on every run. It picks the providers and their order, and
+it has to tell a wrong answer from a right one before it stops asking.
+
+An agent told to save money asks the cheapest providers first, and the
+first answer ends the chain.
+</Figure>
+
+A gateway is the fastest way to give an agent many providers. More on
+running them from an agent in
+[waterfalls in Claude Code](/blog/waterfall-enrichment-mcp-claude-code).
+
+<Tool name="pipe0 MCP server" id="pipe0-mcp" art="chain">
+pipe0's [MCP server](/mcp) gives an agent each waterfall as one tool. The agent
+calls it once, the chain runs on pipe0's side in the order from our
+benchmark, and the answer comes back in the same call with the provider that
+found it.
+
+The agent can still reorder or drop providers in the call. Misses are free,
+at the same prices as the API.
+</Tool>
+
+<Tool name="Treg" href="https://treg.to" art="gateway">
+Treg gives an agent one key and a prepaid balance for 4,300+ tools, each at
+the provider's own rate with no markup. For a job like finding a mobile
+number, it lists the providers side by side with their success rate, speed
+and price, and the agent picks.
+
+A call to most phone providers is billed whether or not a number came back.
+In our [test](/reviews/treg) in October 2026, Treg found a mobile number for
+94 of 97 people, and 12 of the 94 were unusable.
+</Tool>
+
+<Tool name="Deepline" href="https://deepline.com" art="plays" credit="Photo: Deepline" founders={[{ name: "Jai Toor", role: "Co-founder", photo: "/media/reviews/people/deepline-jai-toor.webp", linkedin: "https://www.linkedin.com/in/jai-toor" }]}>
+Deepline runs workflows that the agent writes as code, called Plays.
+Deepline says its Plays test every provider to find the cheapest way to each
+result.
+
+A work email starts at $0.013 and a mobile number at $0.065. Managed
+waterfalls may bill an attempted lookup. In our test of 20 records, it found
+12 mobile numbers, at 41 cents each. The
+[comparison with pipe0](/compare/pipe0-vs-deepline) has the test.
+</Tool>
+
+### Notable agent gateways beyond this list [#gateways-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Monid](https://monid.ai) | A gateway like Treg: one key and one balance for 4,300+ tools, each call priced before it runs. |
+| [Orthogonal](https://www.orthogonal.com) | A gateway like Treg and Monid: one key and one balance for about 110 APIs. |
+
+</ToolTable>
+
+## Understanding databases with a waterfall [#databases]
+
+<Figure art="fallback" />
+
+A contact database sells its own dataset. Apollo, ZoomInfo and Lusha now run
+a waterfall behind it. A lookup asks the database first, and only what the
+database doesn't hold goes on to outside providers.
+
+The outside providers are picked by you or by the vendor, depending on the
+tool. The database keeps the first place either way, and you pay in its
+credits.
+
+<Figure name="FirstAnswer" data={{ them: "Apollo" }} title="What decides the result" id="databases-result" shows="The same four providers twice. On the left, under Apollo's mark, the provider that always answers stands first, and one of its answers is wrong. On the right, under pipe0's mark, it stands last, behind three providers that return nothing when they are not sure.">
+The database does, because it always answers first. Where it holds a
+record, its record ends the chain, whether the person still has that email
+or not. The outside providers see only the rest.
+
+In an open waterfall, a source that always answers goes last, behind
+providers that return nothing when they aren't sure.
+</Figure>
+
+If you already pay for one of these, its waterfall is the shortest way to
+more coverage.
+
+<Tool name="Apollo" href="https://www.apollo.io" art="pinned" credit="Photos: Apollo" founders={[{ name: "Tim Zheng", role: "Co-founder, chairman", photo: "/media/reviews/people/apollo-tim-zheng.webp" }, { name: "Ray Li", role: "Co-founder, CTO", photo: "/media/reviews/people/apollo-ray-li.webp" }]}>
+Apollo is a contact database with sequences and a dialer. Its waterfall
+asks Apollo's own data first, and no source can be put before it. An admin
+picks the outside partners, out of 20+, and their order for the whole team.
+
+Credits depend on the source that answered, and some sources charge for a
+lookup that finds nothing. Basic costs $49 a seat a month, billed annually.
+</Tool>
+
+<Tool name="ZoomInfo" href="https://www.zoominfo.com" art="parallel" credit="Photo: ZoomInfo" founders={[{ name: "Henry Schuck", role: "Founder, CEO", photo: "/media/reviews/people/zoominfo-henry-schuck.webp" }]}>
+ZoomInfo is an enterprise contact database. Its waterfall asks ZoomInfo's
+own data first. In GTM Studio, empty email fields then go to 25+ outside
+vendors at the same time, and ZoomInfo keeps the best match.
+
+ZoomInfo picks and orders the vendors, and the waterfall costs no extra
+credits. Teams packages start at $3,000 a year.
+</Tool>
+
+### Notable databases with a waterfall beyond this list [#databases-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Lusha](https://www.lusha.com) | A contact database. It asks its own data first, then the providers an admin turned on, in an order Lusha sets. A miss costs nothing. |
+
+</ToolTable>
+
+## How to test a waterfall on your own list [#test]
+
+Vendor find rates don't survive contact with a real list, ours included.
+Run the same 100 records through each finalist; rankings rarely change after
+that. Then count four things:
+
+1. Values found.
+2. How often each tool's answers agree with the others', and check the
+   disagreements by hand.
+3. Cost per value found, misses included.
+4. Time per record.
+
+Use a list you didn't pull from one of the vendors. A list filtered by one
+vendor flatters that vendor and its resellers.
+
+## All nine tools side by side [#compared]
+
+<Matrix>
+
+| | pipe0 | Clay | FullEnrich | BetterContact | Surfe | Treg | Deepline | Apollo | ZoomInfo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kind | Open | Open | Embedded | Embedded | Embedded | Gateway | Gateway | Database | Database |
+| The chain | | | | | | | | | |
+| You set the provider order | Yes | Yes | No | No | Partly | Yes | Yes | Partly | No |
+| Billing | | | | | | | | | |
+| Misses are free | Yes | Yes | Yes | Yes | Yes | Partly | Partly | Partly | Yes |
+| Price follows the provider that answered | Yes | Yes | No | No | No | Yes | Yes | Yes | No |
+| Self-serve plan under $50 a month | Yes | No | Yes | Yes | Yes | Yes | Yes | Partly | Partly |
+| Access | | | | | | | | | |
+| MCP server | Yes | Yes | Yes | Partly | Yes | Yes | Yes | Yes | Yes |
+
+</Matrix>
+
+Surfe lets Pro users add their own provider keys and give them priority.
+Apollo's admins order the outside sources, after Apollo's own data. Apollo's
+$49 plan is billed annually, and ZoomInfo's free tier doesn't say whether
+it includes the waterfall. BetterContact reaches MCP clients through
+third-party connectors.

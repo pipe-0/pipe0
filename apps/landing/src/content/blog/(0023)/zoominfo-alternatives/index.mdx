@@ -1,63 +1,506 @@
 ---
-title: The Best ZoomInfo Alternatives in 2026
+title: "ZoomInfo Alternatives in 2026: Where Their Data Comes From"
 date: 2026-07-22
+updated: 2026-12-02
 category: Sales data
-cover: /media/blog/covers/zoominfo-alternatives.jpg
+cover: /media/blog/covers/zoominfo-alternatives-film.jpg
+coverFilm:
+    src: /media/blog/films/zoominfo-alternatives.mp4
+    poster: /media/blog/films/zoominfo-alternatives-first.jpg
 tags:
     - data enrichment
     - sales automation
-excerpt: "Seven ZoomInfo alternatives compared: coverage, pricing models, EU data, and API access. Why waterfall enrichment often beats any single database."
+excerpt: "ZoomInfo is one database on a yearly package. Its alternatives use one database, a packaged waterfall, or providers you pick, and bill up front or per result."
+description: "ZoomInfo alternatives: Apollo, Cognism, UpLead, LeadIQ, Surfe, FullEnrich, Clay, and pipe0, compared by where their data comes from and how you pay."
+faq:
+    - q: "Which ZoomInfo alternative includes outreach sequencing?"
+      a: "Apollo includes unlimited sequences and a dialer from its Basic plan. Amplemarket bundles its contact data with multichannel sequences, from $600 a month for two users on an annual term. Clay has its own email sequencer. Surfe, FullEnrich, and pipe0 find the data and hand it to the sending tool you already use."
+    - q: "How much does ZoomInfo cost?"
+      a: "ZoomInfo's Teams packages start at $3,000 a year with unlimited users. Enterprise is priced by its sales team. You pay once for a contact or company, and updates to it are free for 12 months. The agreement can't be canceled. The self-serve GTM.ai tier starts free with 1,000 data credits, and more credits list at $0.38."
+    - q: "What is ZoomInfo Lite?"
+      a: "A free version of ZoomInfo with a monthly allowance of credits that don't roll over. If you connect your business email or CRM and contribute contact data, which ZoomInfo calls the Community Edition, you get more credits."
 authors:
     - name: Florian
       title: Founder
+sourcesChecked: 2026-12-02
+sources:
+    - title: ZoomInfo pricing
+      url: https://www.zoominfo.com/pricing
+      group: ZoomInfo
+    - title: GTM.ai pricing
+      url: https://gtm.ai/pricing
+      group: ZoomInfo
+    - title: ZoomInfo license terms
+      url: https://www.zoominfo.com/legal/ltc
+      group: ZoomInfo
+    - title: ZoomInfo waterfall enrichment in GTM Studio
+      url: https://pipeline.zoominfo.com/operations/gtm-studio-waterfall-enrichment
+      group: ZoomInfo
+    - title: ZoomInfo Lite FAQ
+      url: https://www.zoominfo.com/faqs/community-edition
+      group: ZoomInfo
+    - title: ZoomInfo trust center
+      url: https://www.zoominfo.com/trust-center
+      group: ZoomInfo
+    - title: Our ZoomInfo review
+      url: https://pipe0.com/reviews/zoominfo
+      group: ZoomInfo
+    - title: Apollo pricing
+      url: https://www.apollo.io/pricing
+      group: Apollo
+    - title: Apollo waterfall enrichment
+      url: https://www.apollo.io/product/waterfall
+      group: Apollo
+    - title: Our Apollo review
+      url: https://pipe0.com/reviews/apollo
+      group: Apollo
+    - title: Surfe pricing
+      url: https://www.surfe.com/pricing
+      group: Surfe
+    - title: Our Surfe review
+      url: https://pipe0.com/reviews/surfe
+      group: Surfe
+    - title: FullEnrich pricing
+      url: https://fullenrich.com/pricing
+      group: FullEnrich
+    - title: Our FullEnrich review
+      url: https://pipe0.com/reviews/fullenrich
+      group: FullEnrich
+    - title: Clay pricing
+      url: https://www.clay.com/pricing
+      group: Clay
+    - title: Cognism pricing
+      url: https://www.cognism.com/pricing
+      group: Cognism
+    - title: Cognism MCP server
+      url: https://docs.cognism.com/docs/mcp-server
+      group: Cognism
+    - title: Cognism founding announcement
+      url: https://www.cognism.com/blog/cognism-raises-10m-in-series-b-funding
+      group: Cognism
+    - title: BetterContact pricing
+      url: https://bettercontact.rocks/pricing
+      group: Others
+    - title: Waterfall.io
+      url: https://waterfall.io
+      group: Others
+    - title: Floqer pricing
+      url: https://www.floqer.com/pricing
+      group: Others
+    - title: Freckle
+      url: https://freckle.io
+      group: Others
+    - title: Deepline Plays
+      url: https://deepline.com/docs/plays/plays-overview.md
+      group: Others
+    - title: Lusha pricing
+      url: https://www.lusha.com/pricing/
+      group: Others
+    - title: UpLead pricing
+      url: https://www.uplead.com/pricing/
+      group: Others
+    - title: LeadIQ pricing
+      url: https://leadiq.com/pricing
+      group: Others
+    - title: Amplemarket pricing
+      url: https://www.amplemarket.com/pricing
+      group: Others
+    - title: pipe0 pricing
+      url: https://pipe0.com/pricing
+      group: pipe0
 ---
 
-[ZoomInfo](https://zoominfo.com) is still the reference database for US B2B data. It is also an annual contract that many teams struggle to justify, coverage outside the US is uneven, and by the time you export a list the data has often aged. Those three complaints drive most of the searches for an alternative.
+{/*
+FACT BASE, read on 2026-12-02 from the vendors' own pages unless marked.
 
-One thing to settle first: no single vendor wins on coverage everywhere. Every database is strong in some segment and thin elsewhere. That is why the most reliable setup we see is a waterfall: try provider A, fall through to B and C, and pay only when someone returns the data. Keep that in mind while comparing the single-vendor options below.
+The argument: ZoomInfo is one proprietary database. Its alternatives differ
+in where the data comes from (one database, a waterfall a vendor packages,
+a waterfall you assemble) and in how you pay (up front for a year or a
+seat, or per result). The kinds are named "One database", "Packaged
+waterfall" and "Your own waterfall" everywhere.
 
-Disclosure: we build [pipe0](https://pipe0.com), listed first.
+Our numbers (brain evidence.md).
+- Work email from a LinkedIn URL, n=120 (runs 27b0, d3c3, 9ef2): best
+  single provider Surfe 69.2%; pipe0's default waterfall Wiza > Amplemarket
+  > Crustdata > Surfe 84.2% (101/120). Caveats kept here, off the page:
+  profile rows passed one vendor's resolvability filter, so absolute rates
+  run high; waterfall coverage is a union of per-provider results, not a
+  live run.
+- Mobile from a LinkedIn URL, n=150 (run 237d): Surfe 96%, first of the
+  providers tested. Surfe also first on work email (69.2%).
+- pipe0 price per result: Florian's standard, about 3 cents a work email and
+  about 10 cents a mobile (evidence.md H). Plans from $49 a month, 50+
+  providers, sheets up to 2M rows (evidence.md C, F).
+- Outside tests of ZoomInfo's emails (71% to 83% valid, fewer at small
+  companies): from our ZoomInfo review, read there on 2026-12-01. None of
+  the publishers is neutral; both sell email verification.
 
-## Quick comparison
+ZoomInfo.
+- zoominfo.com/pricing: "Teams packages start at $3K per year."
+  Enterprise "Talk to sales." "GTM One has unlimited users, so seats aren't
+  what you buy." Pay by "Credit package" (ZoomInfo credits and Workflow
+  credits, one shared pool, "No overages") or "Unmetered". "Pay for a
+  contact or company once, and it's free to view, update and sync for 12
+  months." Feature list includes "Follow-up emails", "Campaign
+  orchestration", "Conversation intelligence (Chorus)", ad audiences,
+  WebSights.
+  Re-read 2026-12-02: "Starting at $3K per year", "Unlimited seats" on
+  Teams and Enterprise, "every update and re-pull for the next 12 months
+  is free". Our ZoomInfo review (2026-12-01) still says the main plans
+  have no public price and are sold with seats: flagged to Florian.
+- gtm.ai/pricing: "1,000 data credits and 1,000 AI credits at signup, with
+  no credit card required"; data credit $0.38 at the $1,000 tier; top-ups
+  "starting from $20"; "One tier, no contract, no seat fees"; mobile phone
+  data listed under Enterprise.
+- zoominfo.com/legal/ltc 3.1: "The Agreement is not cancellable".
+- GTM Studio waterfall (pipeline.zoominfo.com, updated 06/14/2026): fills
+  contacts "with empty business email fields" from "25+ vendors", unnamed,
+  "Vendor prioritization is handled by the system", no extra credits.
+  Re-read 2026-12-02: "run your own waterfall enrichment across 25+
+  vendors", the engine "automatically optimizes vendor priority", "No
+  vendor prioritization logic to maintain", walkthrough covers the
+  Business Email column only. So: ZoomInfo's vendors, ZoomInfo's order.
+  zoominfo.com/products/gtm-studio: "AI-powered data canvas", "built-in
+  waterfall enrichment". No "early access" on either page today; the only
+  early-access page is for GTM Studio ads (zoominfo.com/solutions/
+  studio-ads-early-access). So the page does not call GTM Studio early
+  access, against the model post's fact base.
+- zoominfo.com/products/engage now redirects to the Salesloft partnership
+  page ("ZoomInfo's data + Salesloft's automation"). Matrix: sequences
+  "Partly" (follow-up emails and campaign orchestration are included).
+- Trust center: ISO 27001, 27701, 27017 and an "AICPA SOC" mark that does
+  not say which report. "SOC 2 Type II" in our review comes from the annual
+  report, so the card names only the ISO certificates.
+- ZoomInfo Lite (zoominfo.com/faqs/community-edition): "a free version of
+  the ZoomInfo platform"; "Credits do not roll over"; Community Edition
+  members connect a business email or CRM, contribute "business contact
+  data" and get "increased monthly credits".
+- How it gathers data (machine-read web pages, contributory network,
+  research analysts): our ZoomInfo review.
 
-| Tool | Best for | Pricing model |
-|---|---|---|
-| pipe0 | Waterfall enrichment as a sheet, an API, and an MCP server | Usage-based credits, from $49/mo |
-| Apollo.io | Database plus outreach in one per-seat tool | Per seat, free tier |
-| Cognism | European coverage and phone-verified mobiles | Annual contract |
-| Lusha | Simple contact lookups for small teams | Credits, free tier |
-| UpLead | Pay-as-you-go verified emails | Credits |
-| LeadIQ | Contact capture inside the sales workflow | Per seat |
-| Clay | Flexible enrichment tables across many providers | Credits, monthly plans |
+Apollo (pricing JSON behind apollo.io/pricing, read 2026-12-02).
+- Basic $49 a seat billed annually, $65 monthly, 2,500 credits a seat a
+  month. Professional $79 / $99. Organization custom, at least 3 seats.
+  Pricing page: "Unused credits expire at the end of each billing cycle and
+  do not carry over." Basic features include "Unlimited Sequences", "US
+  Dialer", "Call Recording", "Waterfall Enrichment", "AI Research"; AI Lead
+  Scoring from Professional.
+- apollo.io/product/waterfall: "Apollo enriches every record with its own
+  data first ... moves to your chosen data partners in the order that you
+  set", "20+ partners". Matrix: choose providers "Partly".
+- MCP: "Apollo MCP" in apollo.io navigation. API: paid plans (our review).
 
-## pipe0
+Surfe. surfe.com/pricing: Essential $49 a user billed monthly, $39 billed
+annually; Free plan; "Waterfall enrichment (20+ providers)" on every plan.
+surfe.com/api-mcp: "Native MCP server". No sequencer. Founded as Leadjet, a
+Chrome extension copying LinkedIn profiles into a CRM (our review).
 
-pipe0 is the waterfall model from the intro, productized. Try several providers per lookup, pay only the one that returned a result, and run it from whichever surface fits: a [spreadsheet UI](/docs/sheets) that holds up to 2 million rows, a [REST API](/docs) for your own product or scripts, and an MCP server so [AI agents like Claude Code and ChatGPT](/docs/sheets/ai-agents) can run enrichment themselves. Failed lookups cost nothing. Plans start at $49/mo with 20 free credits to test coverage on your own list, which is the only benchmark that matters.
+FullEnrich. fullenrich.com/pricing: Pro from $29 a month for 500 credits;
+work email 1 credit, mobile 10; "Waterfall enrichment across 20+ sources";
+"Pay only for found and verified data"; "Every plan includes unlimited
+users"; API and "MCP server" on Pro. Owns no data (our review).
 
-## Apollo.io
+Clay. clay.com/pricing: Launch "starting at $185/mo" (FAQ; $60 of actions
+plus $125 of data credits billed monthly; $167 headline billed annually),
+"up to 50,000 rows per table", "150+ providers", "Clay Sequencer for email"
+from Free, unlimited seats. Clay MCP at clay.com/mcp. API: runs functions
+and workflows built in the app (model post), hence "Partly". Own database:
+"Yes", as in the model post's matrix ("Clay's proprietary GTM database").
 
-The most common ZoomInfo replacement. Apollo pairs a large contact database with sequencing and a dialer at per-seat prices that undercut ZoomInfo by a wide margin. The trade: data quality is more variable, and you are buying an all-in-one platform whether or not you need the outreach half.
+Cognism (now a Tool card). cognism.com/pricing: no prices; Standard and
+Pro, "5 seats included"; "1 credit = 1 revealed contact";
+"phone-verified contact numbers"; Pro adds "on-demand verification";
+"European B2B data for global enterprise growth"; "MCP & API access" on
+Standard. MCP server live September 2026 (docs.cognism.com/docs/
+mcp-server, changelog). No sequences, no waterfall on the page. Founders:
+"Founded in 2016 by James Isilay (CEO) alongside Stjepan Buljat (CTO)"
+(cognism.com blog, Series B). Isilay handed the CEO role to Pete Daffern
+in February 2025 (cognism.com newsroom), so both are listed as
+co-founders. No founder photo on Cognism's own site (the about page
+shows today's leadership only), so the card has none.
 
-## Cognism
+Tails, read 2026-12-02.
+- BetterContact (bettercontact.rocks/pricing): Starter $15 a month for
+  200 credits; "20+ phone data providers"; email 1 credit, mobile 10,
+  verification included; no charge when nothing is found; REST API.
+- Waterfall.io (waterfall.io): "aggregates 30+ different data vendors",
+  one API, usage-based, no public prices.
+- Floqer (floqer.com/pricing): "Multi-provider waterfalls" on every plan,
+  "waterfalls across 100+ enrichment sources and keeps the best result",
+  from $49 a month. Whether you set the order: not stated.
+- Freckle (freckle.io): "Run waterfall enrichments", "Run GTM workflows
+  from your terminal", "Built natively for coding agents like Claude Code
+  & Codex", "Every workflow saved and able to be re-used".
+- Deepline (deepline.com, plays docs): "Your agents write GTM as code.
+  Deepline runs it."; prebuilt Plays include "A waterfall that tries
+  another source after a miss"; "Charged only on a match".
 
-Cognism's pitch is Europe: GDPR-conscious sourcing and phone-verified mobile numbers, where ZoomInfo's coverage is weakest. It sells on annual contracts like ZoomInfo, so it is a vendor swap rather than a pricing-model escape. Shortlist it if EMEA pipeline is where your data pain lives.
+Others.
+- Lusha (lusha.com/pricing): Free 40 credits a month; Starter $49.90 billed
+  monthly; email 1 credit, phone 5.
+- UpLead (uplead.com/pricing): Essentials $99 billed monthly ($74 annually),
+  170 credits a month; 7-day trial with 5 credits; Free, Essentials and
+  Plus are single-user accounts. Its "95%" accuracy claim is not used.
+- LeadIQ (leadiq.com/pricing): Free 1 user, 50 credits; Pro $200 a month,
+  up to 5 users; email 1 credit, phone 10; Chrome extension, CRM
+  enrichment.
+- Amplemarket (amplemarket.com/pricing): Startup $600 a month, annual term,
+  2 users, "Multichannel Sequences", contact data included.
 
-## Lusha
+Dropped from the old post: "Cognism ... GDPR-conscious sourcing" (not on
+its pricing page), "UpLead ... real-time verification at export" (not on
+its page), pipe0 "20 free credits" (not in evidence.md).
+*/}
 
-Lusha is the lightweight option: a browser extension and a simple credit model for looking up contacts one prospect or one small list at a time. Small teams get going in an afternoon. It is not built for bulk enrichment or workflow automation.
+ZoomInfo is one large database of business contacts and companies, with a
+sales platform built around it. It is sold in yearly packages from $3,000,
+and the agreement can't be canceled.
 
-## UpLead
+Its alternatives differ in where the data comes from: one vendor's own
+database, a waterfall that asks many providers for you, or providers you
+pick and order yourself. And in how you pay for it.
 
-UpLead sells verified emails on pay-as-you-go credits with a real-time verification step at export. No contract, decent accuracy, smaller database. A pragmatic pick when your volume is modest and unpredictable.
+The source decides who you find. In our benchmark of 120 LinkedIn profiles,
+the best provider on its own found a work email for 69% of them; a
+waterfall of four providers found 84%.
 
-## LeadIQ
+This post groups ZoomInfo alternatives into three kinds by where their data
+comes from. For each kind we look at how it works, who it misses, and which
+tools belong to it. Once you know the mechanism, you can place any tool,
+including the ones this post doesn't name.
 
-LeadIQ focuses on the moment of capture: an SDR finds a prospect on LinkedIn and LeadIQ writes the enriched contact into the CRM and the sequence. It replaces the workflow around ZoomInfo more than the database itself.
+[Seven tools side by side](#compared) are at the end.
 
-## Clay
+<Contrast>
+<Side title="One database" art="database" href="#one-database" tools={["ZoomInfo", "Apollo", "Cognism"]}>
+One vendor collects the data, and you search it. Quick to start, often with
+outreach built in. Whoever the database misses stays missing.
+</Side>
+<Side title="Packaged waterfall" art="embedded" href="#packaged-waterfall" tools={["Surfe", "FullEnrich"]}>
+One lookup asks 20+ providers in a row until one answers. The vendor picks
+the providers and their order. You pay per result.
+</Side>
+<Side title="Your own waterfall" art="open" href="#own-waterfall" tools={["pipe0", "Clay"]}>
+You choose the providers, their order, and the steps after the lookup. You
+see which provider answered. It takes more setup.
+</Side>
+</Contrast>
 
-Clay is not a database. It is an enrichment table that queries many databases (including some of the above) in waterfalls, the same multi-provider model pipe0 uses. Coverage becomes a function of how many providers you stack rather than one vendor's dataset. Where Clay falls short and who competes with it is its own topic: see our [Clay alternatives](/blog/clay-alternatives) guide and the [pipe0 vs Clay](/compare/pipe0-vs-clay) comparison.
+## Understanding one-database alternatives [#one-database]
 
-## How to choose
+<Figure art="database" />
 
-Run the same 200 rows through your two or three finalists and count found emails, valid phones, and cost per found record. Coverage claims in marketing pages do not survive contact with a real list. If your list is international or your titles are niche, weight the waterfall options; single databases fall off fastest exactly there.
+ZoomInfo's data model is a database. It reads public web pages by machine,
+adds the contacts its users share from their email, and has research
+analysts check records by hand. When you filter by title and company size,
+reveal a contact, and send it to your CRM, every answer comes from that one
+place.
+
+Apollo, Cognism, Lusha, and UpLead work the same way.
+
+<Figure name="OneSource" seconds={5} title="Who gets missed" id="one-database-missed" tools={["ZoomInfo", "Apollo", "Cognism"]} shows="A square stands for everyone you are looking for, with a dot for each person. One circle, a single vendor's database, covers part of the square. The people inside the circle are found. The people outside it stay missing.">
+Every search runs on one database. A database is strongest where its
+sources are: the users who share their contacts, the pages it reads.
+
+**Whoever it misses stays missing.**
+</Figure>
+
+ZoomInfo and Apollo now fill some of those gaps with a waterfall of outside
+providers, behind their own data. Both are listed with the
+[packaged waterfalls](#packaged-waterfall-left-out).
+
+A database also ages. Outside tests in 2026 found 71% to 83% of ZoomInfo's
+emails valid, and fewer at small companies. Verify emails from any database
+before you send.
+
+<Tool name="ZoomInfo" href="https://www.zoominfo.com" art="sources" credit="Photo: ZoomInfo" founders={[{ name: "Henry Schuck", role: "Founder, CEO", photo: "/media/reviews/people/zoominfo-henry-schuck.webp" }]}>
+ZoomInfo is a database with a sales platform around it: intent data, call
+recording, ad audiences, and agents. It holds ISO 27001, 27701, and 27017
+certificates.
+
+Packages start at $3,000 a year with unlimited users. A contact or company
+is paid for once and stays current for 12 months. Our
+[ZoomInfo review](/reviews/zoominfo) has the details.
+</Tool>
+
+<Tool name="Apollo" href="https://www.apollo.io" art="sequence" credit="Photos: Apollo" founders={[{ name: "Tim Zheng", role: "Co-founder, chairman", photo: "/media/reviews/people/apollo-tim-zheng.webp" }, { name: "Ray Li", role: "Co-founder, CTO", photo: "/media/reviews/people/apollo-ray-li.webp" }]}>
+Apollo is a contact database with unlimited sequences, a dialer, and call
+recording in the same app. A small team can search, reveal a contact, and
+send a sequence on the first day.
+
+Basic costs $49 a seat a month billed annually, or $65 billed monthly. The
+[Apollo review](/reviews/apollo) has the outside tests of its data.
+</Tool>
+
+<Tool name="Cognism" href="https://www.cognism.com" art="verified" founders={[{ name: "James Isilay", role: "Co-founder" }, { name: "Stjepan Buljat", role: "Co-founder" }]}>
+Cognism is a contact database built around European data. Its mobile
+numbers are verified by phone, and Pro checks a number again on demand. An
+AI assistant can search it over MCP.
+
+Plans include five seats, and one credit reveals one contact. Prices are
+not published.
+</Tool>
+
+### Notable one-database tools beyond this list [#one-database-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Lusha](https://www.lusha.com) | A contact database with a browser extension and a free plan of 40 credits a month. |
+| [UpLead](https://www.uplead.com) | A self-serve contact database. Essentials costs $99 a month for one user. |
+| [LeadIQ](https://leadiq.com) | Finds emails and mobile numbers from a Chrome extension and writes them to your CRM. |
+| [Amplemarket](/reviews/amplemarket) | A sales platform with its own contact data and multichannel sequences, from $600 a month. |
+
+</ToolTable>
+
+## Understanding packaged waterfalls [#packaged-waterfall]
+
+<Figure art="embedded" />
+
+A packaged waterfall owns little or no data. One lookup goes to a first
+provider and, on a miss, to the next, until one has an answer. A
+[waterfall](/blog/what-is-waterfall-enrichment) raises coverage because
+providers miss different people. Misses cost nothing.
+
+The vendor picks the providers and their order, and sells the result as one
+product.
+
+<Figure name="Embedded" seconds={6} title="Who gets missed" id="packaged-waterfall-missed" tools={["Surfe", "FullEnrich"]} shows="A waterfall drawn as a closed box. A person goes in. The box picks one of its chains of providers and runs it, and an answer comes out. The chains are drawn in dashes, because which providers there are and which ones ran is not yours to see or change.">
+Fewer people are missed: only those no provider in the chain has.
+
+Which providers ran, and in what order, is the vendor's choice. You can't
+put a provider you trust first, or drop one whose answers you don't.
+</Figure>
+
+A waterfall stops at the first answer. So the first provider decides
+accuracy as much as coverage: a wrong answer early ends the search before a
+better provider is asked. More in
+[cheapest-first waterfalls](/blog/cheapest-first-waterfall).
+
+Packaged waterfalls don't send email. The data goes to your CRM or to the
+sending tool you already use.
+
+<Tool name="Surfe" href="https://www.surfe.com" art="sidebar" credit="Photos: Surfe" founders={[{ name: "David Chevalier", role: "Co-founder, CEO", photo: "/media/reviews/people/surfe-david-chevalier.webp" }, { name: "Romain Ginestou", role: "Co-founder, COO", photo: "/media/reviews/people/surfe-romain-ginestou.webp" }]}>
+Surfe started as a Chrome extension that copies LinkedIn profiles into a
+CRM. Its waterfall runs across 20+ providers. In our benchmark it found a
+mobile number for 96% of 150 LinkedIn profiles, the most of any provider we
+tested.
+
+Essential costs $39 a user a month billed annually. The
+[Surfe review](/reviews/surfe) has the test.
+</Tool>
+
+<Tool name="FullEnrich" href="https://fullenrich.com" art="list" credit="Photo: FullEnrich" founders={[{ name: "Benjamin Douablin", role: "Co-founder, CEO", photo: "/media/reviews/people/fullenrich-benjamin-douablin.webp" }]}>
+FullEnrich finds work emails and mobile numbers through a waterfall of 20+
+sources. It owns no data. You upload a list or call its API or MCP server,
+and pay only for data it finds.
+
+Pro starts at $29 a month for 500 credits, with unlimited users. An email
+costs 1 credit, a mobile number 10.
+</Tool>
+
+### Notable packaged waterfalls beyond this list [#packaged-waterfall-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [BetterContact](https://bettercontact.rocks) | A waterfall for work emails and mobile numbers that charges only for valid data. Plans start at $15 a month. |
+| [Waterfall.io](https://waterfall.io) | A waterfall API across 30+ data vendors, priced by usage. |
+| [Apollo](#apollo) | Its waterfall asks 20+ partners after Apollo's own data, in an order you set. |
+| [ZoomInfo](#zoominfo) | GTM Studio fills missing emails from 25+ unnamed vendors after ZoomInfo's own data, in an order its system sets. |
+
+</ToolTable>
+
+## Understanding waterfalls you assemble [#own-waterfall]
+
+<Figure art="open" />
+
+In the third kind you build the waterfall. You pick the providers, put them
+in order, and add steps after the lookup: verify the email, score the
+account, check your CRM. Clay made this popular with a table where every
+step is a column.
+
+<Figure name="Tradeoff" seconds={6} title="Who gets missed" id="own-waterfall-missed" tools={["pipe0", "Clay"]} shows="Above, one source answers at once and finds six of ten people. Below, three sources are asked one after another. The call takes longer, and nine of ten people are found.">
+Only the people no provider you chose has. You decide how far to go: each
+provider you add finds more people, and a longer chain takes longer.
+
+You see which provider answered each row. Test a new one on your own list,
+and keep it only if it finds people the others missed.
+</Figure>
+
+The work moves to you. Someone has to pick the providers, test them on real
+lists, and keep the order current as prices and coverage change, or hand
+that job to an AI agent.
+
+<Tool name="pipe0" art="order" founders={[{ name: "Florian Martens", role: "Founder", photo: "https://imagedelivery.net/3B3AWuP94-S3Ro5eEac6JA/9a5da7c5-b8e7-44fb-5070-f2b1c8842e00/catalogpreview", linkedin: "https://www.linkedin.com/in/florian-martens-86b224b4/" }]}>
+pipe0 runs waterfalls across 50+ named providers, in an order you choose.
+It works from a sheet that holds up to 2 million rows, from an API, or from
+an AI agent over MCP. It has no sequences and no intent data.
+
+Plans start at $49 a month, with no seats. A work email costs about 3 cents
+and a mobile number about 10. The
+[comparison with ZoomInfo](/compare/pipe0-vs-zoominfo) has the details.
+</Tool>
+
+<Tool name="Clay" href="https://www.clay.com" art="templates" credit="Photos: Clay" founders={[{ name: "Kareem Amin", role: "Co-founder, CEO", photo: "/media/reviews/people/clay-kareem-amin.webp", linkedin: "https://www.linkedin.com/in/kareemamin" }, { name: "Varun Anand", role: "Co-founder, COO", photo: "/media/reviews/people/clay-varun-anand.webp", linkedin: "https://www.linkedin.com/in/vaanand" }]}>
+Clay is a table-based interface for enrichment, with 150+ data providers
+and the largest template library. It has its own email sequencer.
+
+A table holds up to 50,000 rows on Launch, which starts at $185 a month.
+[Clay vs ZoomInfo](/blog/clay-vs-zoominfo) compares the two directly.
+</Tool>
+
+### Notable tools for your own waterfall beyond this list [#own-waterfall-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Floqer](https://www.floqer.com) | A workflow around a sheet. Its waterfalls run across 100+ sources and keep the best result. Plans start at $49 a month. |
+| [Freckle](https://freckle.io) | A command line for coding agents like Claude Code and Codex. It runs waterfall enrichments and saves each workflow to run again. |
+| [Deepline](https://deepline.com) | An AI agent writes workflows as code, called Plays, and Deepline runs them. A waterfall is one of them. Lookups are charged on a match. |
+
+</ToolTable>
+
+## How you pay: up front or per result [#how-you-pay]
+
+Some tools charge for access up front: a yearly package, or a seat with
+credits that expire. Others charge for each result found.
+
+Up-front pricing pays off when you use what you bought. A ZoomInfo record
+stays paid for 12 months, so a team that works the same accounts all year,
+calling them, re-checking them, and syncing every update back to the CRM,
+pays for each of them once. An Apollo seat that uses half its credits pays
+double for every contact.
+
+Per-result pricing follows the work. A waterfall bills only the provider
+that answered, so a slow month costs little.
+
+## Seven tools side by side [#compared]
+
+Seven questions, and what each tool answers.
+
+<Matrix>
+
+| | pipe0 | ZoomInfo | Apollo | Cognism | Surfe | FullEnrich | Clay |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Kind | Your own waterfall | One database | One database | One database | Packaged waterfall | Packaged waterfall | Your own waterfall |
+| Data | | | | | | | |
+| Its own database | No | Yes | Yes | Yes | No | No | Yes |
+| Asks outside providers | Yes | Yes | Yes | No | Yes | Yes | Yes |
+| You choose providers and order | Yes | No | Partly | No | No | No | Yes |
+| Work | | | | | | | |
+| Sequences built in | No | Partly | Yes | No | No | No | Yes |
+| Your own enrichment steps | Yes | Yes | Partly | No | No | No | Yes |
+| Access | | | | | | | |
+| API | Yes | Yes | Yes | Yes | Yes | Yes | Partly |
+| MCP server | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+
+</Matrix>
+
+ZoomInfo writes follow-up emails, and multi-step outreach runs through its
+Salesloft partnership. Apollo's own data always answers first, and its AI
+steps run on its own records. Clay's API runs tables and functions built in
+the app.

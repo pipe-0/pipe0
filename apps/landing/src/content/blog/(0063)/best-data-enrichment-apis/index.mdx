@@ -1,63 +1,528 @@
 ---
-title: The Best Data Enrichment APIs (2026)
+title: "Data Enrichment APIs: What You Build and What You Pay"
 date: 2026-10-11
+updated: 2026-12-02
 category: Engineering
-cover: /media/blog/covers/best-data-enrichment-apis.jpg
+cover: /media/blog/covers/best-data-enrichment-apis-film.jpg
+coverFilm:
+    src: /media/blog/films/best-data-enrichment-apis.mp4
+    poster: /media/blog/films/best-data-enrichment-apis-first.jpg
 tags:
     - API
     - data enrichment
-excerpt: "An enrichment API is something you build on when you need to integrate B2B data into a tool or workflow. Eight APIs compared."
-tldr: "Judge an enrichment API like infrastructure: stateless and idempotent calls, versioned contracts, a sandbox, coverage beyond one dataset, and paying only for results. pipe0 checks every box and adds pipes that write to other systems. Single-dataset APIs like People Data Labs and Crustdata are strong in their slice."
+excerpt: "Contact and company enrichment APIs come in four kinds. The kind decides what your code still has to do and what a found email or mobile costs."
 faq:
-    - q: "What is the best data enrichment API?"
-      a: "For most products and data pipelines, pipe0. It is a stateless, idempotent API over 50+ providers, with waterfalls that bill only the provider that answered, a free sandbox, and pipes that can write results back to your CRM. If you need bulk records from one large dataset, People Data Labs is a strong pick."
-    - q: "Why does a waterfall API find more data than a single provider?"
-      a: "Every provider has gaps. A waterfall asks several providers in order and stops at the first answer, so it covers what any one dataset misses. Finding mobile numbers from LinkedIn profiles, pipe0's waterfall found 94%, Crustdata 78%, and LeadMagic 15%."
-    - q: "Does Clay have a data enrichment API?"
-      a: "No. Clay's API is a remote control for the Clay workspace: it triggers tables, functions, and workflows that live in Clay. It isn't a data API you can build a product or a data pipeline on."
-    - q: "How do I test an enrichment API without paying for data?"
-      a: "Use a sandbox. pipe0's sandbox returns mock data in the production shape for free, so your integration and CI tests run without spending credits."
+    - q: "What is the cheapest waterfall enrichment API for work emails?"
+      a: "Compare the price of an email found, not the plan price. Misses are free at all of these. A work email costs about 3 cents in pipe0 as standard, 3.5 to 5.8 cents at FullEnrich depending on the plan, and 7.5 cents at BetterContact on its $15 plan. A single provider such as LeadMagic costs about 2 cents an email, and finds fewer."
+    - q: "Can I get a data enrichment API for free?"
+      a: "You can test most of them for free. People Data Labs gives 100 credits a month with emails and phone numbers hidden, Hunter 50 credits a month, FullEnrich 50 credits once, Treg $1 of credit, and pipe0 20 credits. People Data Labs and pipe0 also have sandboxes that return mock data in the real shape without using credits."
 draft: false
 authors:
     - name: Florian
       title: Founder
+sourcesChecked: 2026-12-02
+sources:
+    - title: People Data Labs pricing
+      url: https://www.peopledatalabs.com/pricing
+      group: People Data Labs
+    - title: People Data Labs bulk enrichment
+      url: https://docs.peopledatalabs.com/docs/bulk-enrichment-api
+      group: People Data Labs
+    - title: People Data Labs sandbox
+      url: https://docs.peopledatalabs.com/docs/sandbox-apis
+      group: People Data Labs
+    - title: Crustdata pricing in credits
+      url: https://docs.crustdata.com/general/pricing
+      group: Crustdata
+    - title: Crustdata person enrichment
+      url: https://docs.crustdata.com/person-docs/enrichment/reference
+      group: Crustdata
+    - title: Apollo people enrichment
+      url: https://docs.apollo.io/reference/people-enrichment
+      group: Apollo
+    - title: Apollo data waterfall
+      url: https://docs.apollo.io/docs/enrich-phone-and-email-using-data-waterfall
+      group: Apollo
+    - title: Hunter pricing
+      url: https://hunter.io/pricing
+      group: Hunter
+    - title: LeadMagic pricing
+      url: https://leadmagic.io/pricing
+      group: LeadMagic
+    - title: ZoomInfo API docs
+      url: https://docs.gtm.ai
+      group: ZoomInfo
+    - title: ZoomInfo waterfall enrichment
+      url: https://www.zoominfo.com/products/waterfall-enrichment
+      group: ZoomInfo
+    - title: Clearbit changelog
+      url: https://clearbit.com/changelog/2025-02-13
+      group: Clearbit
+    - title: Treg docs
+      url: https://treg.to/docs
+      group: Treg
+    - title: Treg pricing
+      url: https://treg.to/pricing
+      group: Treg
+    - title: Orthogonal
+      url: https://www.orthogonal.com
+      group: Orthogonal
+    - title: Monid
+      url: https://monid.ai
+      group: Monid
+    - title: Deepline pricing
+      url: https://deepline.com/pricing
+      group: Deepline
+    - title: FullEnrich pricing
+      url: https://fullenrich.com/pricing
+      group: FullEnrich
+    - title: FullEnrich bulk enrichment API
+      url: https://docs.fullenrich.com/api/v2/contact/enrich/bulk/post
+      group: FullEnrich
+    - title: BetterContact pricing
+      url: https://bettercontact.rocks/pricing
+      group: BetterContact
+    - title: BetterContact enrich leads API
+      url: https://doc.bettercontact.rocks/api-reference/endpoint/create
+      group: BetterContact
+    - title: Surfe pricing
+      url: https://www.surfe.com/pricing
+      group: Surfe
+    - title: Clay API and CLI
+      url: https://university.clay.com/docs/clay-api-cli
+      group: Clay
+    - title: Floqer pricing
+      url: https://www.floqer.com/pricing
+      group: Floqer
+    - title: Bitscale Tools API
+      url: https://docs.bitscale.ai/api-reference/tools/overview
+      group: Bitscale
+    - title: Databar single enrichment API
+      url: https://docs.databar.ai/api-reference/endpoint/enrichments-run
+      group: Databar
+    - title: Freckle CLI announcement
+      url: https://freckle.io/blog/cli-announcment
+      group: Freckle
+    - title: pipe0 request payload
+      url: https://pipe0.com/docs/pipes/request-payload
+      group: pipe0
+    - title: pipe0 waterfall pipes
+      url: https://pipe0.com/docs/pipes/concepts
+      group: pipe0
 ---
 
-An enrichment API is something you build on. Your signup flow, your lead
-scoring, or your warehouse sync.
+{/*
+FACT BASE, read on 2026-12-02 from the vendors' own pages unless marked.
 
-Four things matter:
+Reader: a developer choosing an enrichment API to call from code or from an
+agent (Claude Code). What they type (DataForSEO, Search Console): "enrichment
+API", "data enrichment API", "contact enrichment API", "company enrichment
+API"; questions we already show for: an enrichment API for Claude Code, a data
+API instead of Clay to own the code, the cheapest waterfall API for work
+emails, the best company enrichment API, a free API. The ops buyer's search is
+(0040)/best-data-enrichment-tools; this post links to it and doesn't repeat it.
 
-- A stateless, idempotent contract: send records, get enriched records
-  back. Ask the same question twice, get the same answer.
-- Versioned, typed endpoints, so what your code calls today means the same
-  thing next year.
-- A sandbox. Enrichmnet data is expensive and you don't want to burn credits during testing.
-- Coverage beyond one dataset, billed only when there's a result.
+The argument. Every enrichment API looks the same from outside (POST a
+record, get JSON). What sits behind the endpoint decides what your code still
+does (fallbacks, normalizing, provider order, retries, batching) and what a
+call costs. Four kinds: dataset APIs (one provider's data), gateways (many
+providers' raw APIs, relayed), embedded waterfalls (a vendor-run chain behind
+one endpoint), declared jobs (fixed inputs and outputs, the engine runs the
+providers; the API side of the universal engine in (0022)).
 
-## Quick comparison
+Our numbers (evidence.md A, provider benchmark):
+- Chart: LinkedIn URL to work email, n=120 profiles, run 9ef2 (and 27b0,
+  d3c3 for the waterfall): Wiza 65.8%, Amplemarket 55.8%, Crustdata 50.8%,
+  LeadMagic 27.5%. pipe0's default work-email waterfall (Wiza, Amplemarket,
+  Crustdata, Surfe; the catalog default today orders Surfe before Crustdata,
+  same set) 84.2% (101/120). Caveats: the profiles passed one vendor's
+  resolvability filter, so absolute rates run high; the waterfall figure is a
+  union of per-provider results, not a live run of the pipe. Surfe (69.2%) is
+  evidence.md's best single provider; this post lists Surfe as a waterfall,
+  so the prose names Wiza as the best single-source provider and Surfe apart. Hunter's 19.2% may be
+  an integration bug; not used. Prospeo not named.
+- Treg live test, October 2026 (/reviews/treg, runs a09a and b220): a mobile
+  for 94 of 97 people, 12 of the 94 invalid, without a country code, or
+  landlines. The review attributes this to cheapest-first routing; that claim
+  is not repeated here (see Treg below).
+- pipe0 standard price (Florian, 2026-11-25, evidence.md H): about 3 cents a
+  work email, about 10 cents a mobile. Plans from $49 a month (evidence C).
+  20 free credits (docs/billing). Sheets up to 2M rows. 50+ providers, 100+
+  enrichments and searches (evidence F).
 
-| API | Best for | Data | Price |
-|---|---|---|---|
-| pipe0 | Products and pipelines that need data and automation | 50+ providers, waterfalls | From $49/mo |
-| People Data Labs | Bulk person and company records | One large dataset | From $98/mo |
-| Crustdata | Fresh people and company data | One live dataset | Custom |
-| Apollo | Data inside an outreach tool | One dataset | From $49 per seat/mo |
-| Hunter | Emails from a name and a domain | One dataset | From €49/mo |
-| FullEnrich | Emails and phones | 20+ vendors | From €55/mo |
-| LeadMagic | Cheap emails and mobiles | One dataset | From $99/mo |
-| Clay | Running work inside Clay | 200+ vendors via Clay | From $185/mo |
+pipe0 (docs in this repo): POST /v1/pipes/run/sync and /v1/pipes/run, at
+most 100 input objects a request; config.environment "sandbox" returns mock
+data and costs nothing; config.providers sets which providers run and in what
+order; only the provider that returns a result is billed, no_result costs
+nothing; pipes in one request are ordered by a dependency graph, so one pipe
+reads another's output; widgets.waterfall names the successful provider;
+every field carries a status; /run/sync waits up to 3 minutes, then 408 and
+the run id; the TypeScript SDK's pipeInBatches chunks and paces. Sheets run
+the same pipes with the same providers and prices (docs/sheets). Pipe IDs
+checked against @pipe0/base: person:workemail:profileurl:waterfall@1 and
+person:mobile:profileurl:waterfall@1, input profile_url, outputs work_email
+and mobile.
 
-Every dataset has gaps. A waterfall that asks several providers in order
-fills them:
+Dataset APIs.
+- People Data Labs: Free $0, up to 100 credits a month, "emails, phone, &
+  address data is obfuscated"; Pro "Starting at $98/mo", "as few as 350
+  credits/mo"; Enterprise custom; Data License Feeds; "70MM+ companies".
+  Person enrichment: "We charge per match" (200 match, 404 no match). Bulk:
+  "up to 100 persons in a single request", credits deducted per 200. Sandbox:
+  synthetic data "without consuming credits" for person, bulk person, company
+  enrichment and search. Rate limits 100/min free, 1,000/min paid. Its MCP
+  server (docs.peopledatalabs.com/mcp) searches the documentation, not the
+  data; only community MCP servers wrap the data API: matrix MCP "No".
+- Crustdata: /person/enrich serves the cached dataset, max 25 identifiers a
+  request, unmatched identifiers return empty matches; person enrich 1 to 14
+  credits by add-ons; live person enrich 7 credits; "Live endpoints
+  (real-time retrieval from the web) are enterprise-only and
+  plan-specific"; contact enrich (business email 1, personal email 2, phone
+  2) "Identifiers with no match are not billed"; company enrich 2 credits
+  base per returned match. No dollar price per credit published. MCP server
+  (pricing page, "Crustdata is now live in Claude"). pipe0 uses it as a
+  provider (review relationship: supplier).
+- Apollo: people enrichment "1 credit for demographics or email, plus 8
+  credits if a mobile phone is returned", 0 credits when nothing billable is
+  found; bulk "up to ten people with a single API call"; phone numbers go to
+  a webhook asynchronously.
+- Hunter: Free 50 credits a month; Starter 49 euros monthly for 2,000
+  credits; "1 credit is counted for each email found", "If the email address
+  can't be found, it's free". Email from a name and a domain.
+- LeadMagic: from $99 a month for 5,000 credits; email 1 credit, mobile 5
+  credits; "Charged only when we return a result"; "Every plan includes the
+  API, CLI and MCP server". About 2 cents an email at that plan.
+- ZoomInfo (docs.zoominfo.com redirects to docs.gtm.ai): Enrich Contacts and
+  Enrich Companies, up to 25 records each; MCP section. Price not published.
+- Clearbit: homepage "Clearbit has joined HubSpot!"; changelog 2025-02-13:
+  "Breeze Intelligence offers features similar to Clearbit's free tools".
+  Its help page on buying Clearbit returned 403, so nothing about new
+  subscriptions is said.
 
-![Mobile numbers found from LinkedIn profiles: pipe0 94%, Crustdata 78%, LeadMagic 14.7%.](/media/blog/charts/enrichment-api-mobile-coverage.svg)
+Gateways.
+- Treg docs: "treg compares, but it does not route between providers
+  automatically and does not fail over." "Choosing is yours." "treg injects
+  the credential server-side and relays the answer verbatim." 4,300+
+  catalogued provider endpoints. MCP, CLI, REST. Pricing: "metered per call
+  at the provider's own rate, with no markup"; "$1.00" free; "On
+  per-success tools, a miss settles at $0.00. On per-call tools, every call
+  costs regardless of what comes back"; receipt "Findymail billed all 27
+  calls at list rate, 7 misses included". CONFLICT for Florian: treg.to/
+  llms.txt still describes routed treg.<capability> tools that "pick the
+  provider, fall back when one fails or misses, and bill only the answer".
+  The page follows the docs page, as asked. Records per request: Treg relays
+  each provider's own endpoint, so the matrix says "The provider's".
+- Orthogonal: "Access data and services through one connection", 110 APIs,
+  2,682 endpoints, pay per call, MCP, API, CLI.
+- Monid: "4,300+ tools from 110+ providers", one key and one balance, price
+  shown before each call, MCP, REST, CLI, $1 free.
+- Deepline: Solo $0 a month plus usage, Team $395; work email from $0.013,
+  mobile from $0.065 a result; "Managed waterfalls may pass through costs
+  for an attempted lookup". Plays are workflows the agent writes ((0022)).
 
-## pipe0
+Embedded waterfalls.
+- FullEnrich: Pro $29 a month for 500 credits up to $3,500 for 100,000 (5.8
+  to 3.5 cents a credit); work email 1 credit, personal 3, mobile 10; "No
+  data found = no charge"; 50 free credits; "20+ data sources"; API and MCP
+  on every plan. Bulk API: "up to 100 contacts", returns an enrichment_id,
+  webhook_url "when the entire enrichment is finished"; inputs a LinkedIn URL
+  or first and last name plus company; enrich fields are contact.work_emails,
+  contact.phones, contact.personal_emails (contact data only). The docs say
+  nothing about which source answered; our review: a result doesn't say.
+- BetterContact: Starter $15 a month for 200 credits (7.5 cents a credit);
+  email 1, mobile 10; only charges for valid data; REST API on every plan;
+  "20+ phone data providers".
+- Surfe: Essential about $49 a user a month billed monthly, 150 work emails
+  and 50 mobiles a user a month; "Nothing found, nothing charged";
+  "Waterfall enrichment (20+ providers)"; API and MCP on paid plans. pipe0
+  uses Surfe as a provider.
 
-pipe0 is a stateless, idempotent data API over 50+ providers. Every
-enrichment is a _pipe_ with a versioned ID and fixed inputs and outputs. Here
-is a work email from a LinkedIn URL:
+Clay: developer platform on all plans; the API triggers functions, Claygents
+and workflows; Tables "read-only"; can't create tables, add fields or write
+records; "There are no current plans to support table building from the API
+or CLI."
+
+Added for the kind structure (also read 2026-12-02).
+- Apollo data waterfall: admins "select the data sources your team should
+  use"; runs through the enrichment endpoints with run_waterfall_email /
+  run_waterfall_phone and a webhook_url; "Other data sources may consume
+  credits for a lookup even when they don't find an email address or phone
+  number."
+- ZoomInfo: /products/waterfall-enrichment, "B2B contact enrichment in
+  ZoomInfo GTM Studio that fills missing emails and mobile numbers using
+  intelligent waterfall enrichment". Vendor counts differ across its pages
+  (25+, 40+), so no count on the page.
+- BetterContact API: "Submit up to 100 leads"; "This endpoint is
+  asynchronous"; a request id back, webhook "as soon as the whole batch is
+  done"; "Submissions are not idempotent: retrying a POST that had actually
+  succeeded enriches the same leads twice and consumes credits twice." It
+  also enriches a single lead or company profile. No MCP server in its docs
+  index (llms.txt): matrix "No". No founder on its own pages: card without
+  founders.
+- FullEnrich returns contact fields only (enrich fields above).
+- Founders. People Data Labs: its blog says it was founded in 2015 by Henry
+  Nevue and Sean Thorne; no photos on its site, so names only. Crustdata
+  (three) and FullEnrich (Benjamin Douablin) from our reviews, photos from
+  their own pages. Treg: none found.
+- Table tools left out: Floqer $49 a month, 500,000 rows, "HTTP APIs and
+  webhooks" and an "MCP server to build workflows in Claude, Cursor and
+  Claude Code". Bitscale Tools API: "Run a single Bitscale enrichment tool on
+  one record, with no grid", 200 within 25 s else 202 and poll, "Any paid
+  plan". Databar: a single enrichment returns a task_id you poll; "Task data
+  expires after 24 hours". Freckle: "Freckle's CLI is the Clay-alternative
+  that lets you build GTM workflows straight from the terminal", for coding
+  agents (Claude Code, Codex).
+- Drawings added to blog/tool-art.tsx for this post: live (Crustdata),
+  webhook (FullEnrich), validated (BetterContact). Clearbit logo from
+  clearbit.com/favicon-192.png.
+
+Matrix. "One response shape for every lookup": a dataset API has one schema;
+Treg relays each provider's answer verbatim; FullEnrich and pipe0 return the
+same fields whichever provider answered. "Asks another provider on a miss":
+Treg "No" per its docs (see the conflict above).
+*/}
+
+A data enrichment API takes what you know about a person or a company, such
+as a LinkedIn URL or a domain, and returns what you don't: a work email, a
+mobile number, a headcount, a funding round. You call it from your code or
+from an AI agent like Claude Code.
+
+From the outside, every one of them looks the same. You send a record and get
+JSON back. Behind the endpoint they differ a lot, and that difference decides
+two things: how much code you still write around the call, and what a call
+costs.
+
+This post sorts enrichment APIs into four kinds by what sits behind the
+endpoint. The more an API does there, the less you write. For each kind we
+look at how it works, what your code still does, and which APIs belong to
+it. [All six APIs side by side](#compared) are at the end.
+
+<Contrast>
+<Side title="Dataset APIs" art="database" href="#dataset-apis" tools={["People Data Labs", "Crustdata", "Apollo", "Hunter"]}>
+One provider sells its own data. One schema, one bill. When a person isn't
+in the dataset, finding them elsewhere is your code.
+</Side>
+<Side title="Gateways" art="agent" href="#gateways" tools={["Treg", "Orthogonal", "Monid"]}>
+One key and one balance for many providers' APIs. You or your agent pick the
+provider, read its answer, and decide the next call.
+</Side>
+<Side title="Embedded waterfalls" art="embedded" href="#embedded-waterfalls" tools={["FullEnrich", "BetterContact", "Surfe"]}>
+The vendor asks several providers in turn behind one endpoint. You get an
+email or a phone number back, at one price per value found.
+</Side>
+<Side title="Declared jobs" art="engine" href="#declared-jobs" tools={["pipe0"]}>
+You declare the fields you want. The engine runs the providers, their order
+and the chaining, and the same job runs as a table.
+</Side>
+</Contrast>
+
+## Understanding dataset APIs [#dataset-apis]
+
+<Figure art="database" />
+
+A dataset API sells one provider's own data. People Data Labs, Crustdata,
+Apollo and ZoomInfo each built a database of people and companies, and the
+API is the way into it. One call returns a record in one schema.
+
+For company enrichment (headcount, industry, funding, tech stack), one call
+to a dataset API returns a whole company profile. People Data Labs alone
+lists 70 million companies.
+
+<Figure name="OneSource" title="What your code still does" id="dataset-apis-code" shows="A square holds a dot for every person you look for. A circle inside it stands for one provider's dataset. The dots inside the circle are found. The dots outside it stay missing, however often you ask.">
+Everything outside the dataset. When a person isn't in it, the API returns
+nothing, however often you ask.
+
+Finding them elsewhere means a second vendor, a second schema, code that maps
+one onto the other, and a rule for which one to ask first. That is a
+waterfall, and with a dataset API you write it yourself.
+</Figure>
+
+Contact data is where the gaps show. On 120 LinkedIn profiles, the best
+single-source provider found a work email for 65.8% of them, and Surfe,
+which runs its own waterfall, 69.2%. A waterfall over four providers found
+84.2%. The profiles passed a resolvability filter, so all the
+rates run high; the gap between them is the point.
+
+<Chart>
+
+| Tool | Work emails found |
+| --- | --- |
+| pipe0 | 84.2% |
+| Surfe | 69.2% |
+| Wiza | 65.8% |
+| Amplemarket | 55.8% |
+| Crustdata | 50.8% |
+| LeadMagic | 27.5% |
+
+</Chart>
+
+Dataset APIs bill a match, or a field. People Data Labs charges per profile
+matched. Apollo charges 1 credit for an email and 8 more when it returns a
+mobile number. A miss is free at both.
+
+<Tool name="People Data Labs" href="https://www.peopledatalabs.com" art="database" founders={[{ name: "Sean Thorne", role: "Co-founder" }, { name: "Henry Nevue", role: "Co-founder", linkedin: "https://www.linkedin.com/in/nevue" }]}>
+People Data Labs sells person and company records from its own dataset,
+through APIs and bulk data feeds. One enrichment returns a whole profile, and
+you pay per match. The bulk endpoint takes 100 people a request.
+
+A sandbox returns synthetic records without using credits. Pro starts at $98
+a month. The free plan has 100 credits a month, with emails and phone numbers
+hidden.
+</Tool>
+
+<Tool name="Crustdata" href="https://crustdata.com" art="live" credit="Photos: Crustdata" founders={[{ name: "Abhilash Chowdhary", role: "Co-founder, CEO", photo: "/media/reviews/people/crustdata-abhilash-chowdhary.webp" }, { name: "Manmohit Grewal", role: "Co-founder", photo: "/media/reviews/people/crustdata-manmohit-grewal.webp" }, { name: "Chris Pisarski", role: "Co-founder", photo: "/media/reviews/people/crustdata-chris-pisarski.webp" }]}>
+[Crustdata](/reviews/crustdata) is a people and company data API. Person
+enrichment reads from its cached dataset, 25 profiles a request, from 1
+credit a record. A live lookup from the web costs 7 credits; live endpoints
+are on enterprise plans.
+
+Work emails and phone numbers come from a separate contact endpoint that
+doesn't bill a miss. It has an MCP server. Crustdata publishes no price per
+credit.
+</Tool>
+
+### Notable dataset APIs beyond this list [#dataset-apis-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Apollo](/reviews/apollo) | A contact database with sequences. Its API can run the team's waterfall; some outside sources bill a miss. |
+| [ZoomInfo](/reviews/zoominfo) | An enterprise database with an MCP server. GTM Studio adds a waterfall for emails and mobile numbers. No public price. |
+| [Hunter](/reviews/hunter) | Finds a work email from a name and a domain. 1 credit per email found, 50 free a month. |
+| [LeadMagic](/reviews/leadmagic) | Emails and mobile numbers, billed only when found. From $99 a month, with a CLI and MCP server. |
+| [Clearbit](https://clearbit.com) | Has joined HubSpot, which names Breeze Intelligence as the successor to Clearbit's free tools. |
+
+</ToolTable>
+
+## Understanding gateways [#gateways]
+
+<Figure art="agent" />
+
+A gateway holds the API keys to many providers and gives you one key and one
+balance. Your request goes to the provider you name, and the provider's
+answer comes back unchanged.
+
+It's the quickest way to give Claude Code an email finder, a company API and
+a hundred other tools without signing up to each provider.
+
+<Figure name="ProxyTool" seconds={8} title="What your code still does" id="gateways-code" shows="The agent sends single calls to providers. Each answer comes back in its own shape, and the agent works out how it fits the next one.">
+Everything but the key and the bill. You pick the provider, read its docs,
+map its answer onto your fields, call the next provider on a miss, and retry
+on a rate limit.
+
+Treg's docs put it plainly: it compares providers, but "does not route
+between providers automatically and does not fail over." Choosing is yours.
+</Figure>
+
+When the caller is an agent, it does this work at run time, on every run.
+Each raw answer lands in its context, and on a long list the context fills
+up.
+
+Nothing checks the data on the way through. When we tested Treg in October
+2026, it returned a mobile number for 94 of 97 people. Twelve of the 94 were
+invalid, had no country code, or were landlines.
+
+Billing follows each provider. A provider that bills per success costs
+nothing on a miss. One that bills per call charges every call: on Treg's own
+receipt, Findymail billed 27 calls, 7 misses included.
+
+<Tool name="Treg" href="https://treg.to" art="gateway">
+[Treg](/reviews/treg) gives an agent one key and a prepaid balance for 4,300+
+provider endpoints, each at the provider's own rate with no markup.
+
+It has an MCP server, a CLI and an HTTP API. New accounts get $1 of free
+credit.
+</Tool>
+
+### Notable gateways beyond this list [#gateways-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Orthogonal](https://www.orthogonal.com) | One connection to 110 APIs, paid per call, over MCP, REST or a CLI. |
+| [Monid](https://monid.ai) | 4,300+ tools behind one key and one balance. Each shows its price before it runs. |
+| [Deepline](/compare/pipe0-vs-deepline) | Runs workflows the agent writes as code, called Plays. Managed waterfalls may bill an attempted lookup. |
+
+</ToolTable>
+
+## Understanding embedded waterfalls [#embedded-waterfalls]
+
+<Figure art="embedded" />
+
+An embedded waterfall asks several providers in turn and stops at the first
+answer. The vendor runs the chain behind one endpoint. You send a person and
+get a work email or a mobile number back, in one shape, whichever provider
+found it.
+
+The price is flat: 1 credit for a work email and 10 for a mobile number at
+FullEnrich, BetterContact and Surfe, and nothing for a miss. An easy record
+costs as much as a hard one.
+
+<Figure name="Embedded" seconds={6} title="What your code still does" id="embedded-waterfalls-code" shows="A closed box with three dashed chains of providers inside. A person goes in. The box works out where the person is, then runs one of the three chains. An answer comes out. Which chain ran is not shown.">
+Waiting, mostly. A request takes up to 100 contacts and returns an id. The
+results arrive at your webhook when the whole batch is done.
+
+The chain is the vendor's, and you can't change its order. Safe retries are
+yours to build: BetterContact's docs warn that a retried request that had
+already succeeded "enriches the same leads twice and consumes credits
+twice."
+</Figure>
+
+How the chain's order decides what a waterfall finds, and how often it's
+right, is in
+[the best waterfall enrichment tools](/blog/best-waterfall-enrichment-tools).
+
+<Tool name="FullEnrich" href="https://fullenrich.com" art="webhook" credit="Photo: FullEnrich" founders={[{ name: "Benjamin Douablin", role: "Co-founder, CEO", photo: "/media/reviews/people/fullenrich-benjamin-douablin.webp" }]}>
+[FullEnrich](/reviews/fullenrich) finds work emails, personal emails and
+mobile numbers through 20+ sources. It returns contact data only.
+
+A work email costs 3.5 to 5.8 cents and a mobile number 35 to 58 cents,
+depending on the plan. Pro starts at $29 a month for 500 credits. The API and
+an MCP server are on every plan.
+</Tool>
+
+<Tool name="BetterContact" href="https://bettercontact.rocks" art="validated">
+BetterContact finds emails and mobile numbers through 20+ providers and
+charges only when the data passes its validation. It also enriches a single
+person or company profile.
+
+Plans start at $15 a month for 200 credits, so a work email costs 7.5 cents.
+The REST API is on every plan.
+</Tool>
+
+### Notable embedded waterfalls beyond this list [#embedded-waterfalls-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Surfe](/reviews/surfe) | Emails and mobile numbers through 20+ providers, $49 a user a month, with an API and MCP server. |
+
+</ToolTable>
+
+## Understanding declared jobs [#declared-jobs]
+
+<Figure art="engine" />
+
+A declared job turns the call around. You don't call providers. You name the
+fields you want, each from a block with fixed inputs and outputs, and the
+engine works out the providers, their order and the chaining.
+
+The declaration is short enough for an agent to write in one go, and the
+same declaration runs as a table in the cloud. It's the API side of what we
+call a [universal engine](/blog/clay-alternatives#universal-engine).
+
+<Figure name="Contract" title="What your code still does" id="declared-jobs-code" shows="A slim contract in the agent's context, its cells connected by lines to the columns of a large table outside. The table fills while the agent works with the contract alone.">
+It declares the job and reads the result. Each field comes back with a
+status: completed, no result, or failed, and why.
+
+Above 100 records a request, your code splits the list, or the SDK does it
+for you. No provider's docs or answer format reach your code.
+</Figure>
+
+Here is a work email and a mobile number from a LinkedIn URL, in one request:
 
 <Tabs items={["pipe0 SDK", "Python", "cURL"]} defaultIndex={2}>
 <Tab value="pipe0 SDK">
@@ -68,10 +533,10 @@ import { Pipe0 } from "@pipe0/client";
 const pipe0 = new Pipe0({ apiKey: process.env.PIPE0_API_KEY });
 
 const result = await pipe0.pipes.pipe({
+  config: { environment: "sandbox" },
   pipes: [
-    {
-      pipe_id: "person:workemail:profileurl:waterfall@1",
-    },
+    { pipe_id: "person:workemail:profileurl:waterfall@1" },
+    { pipe_id: "person:mobile:profileurl:waterfall@1" },
   ],
   input: [
     {
@@ -93,10 +558,10 @@ response = requests.post(
     "https://api.pipe0.com/v1/pipes/run/sync",
     headers={"Authorization": f"Bearer {API_KEY}"},
     json={
+        "config": {"environment": "sandbox"},
         "pipes": [
-            {
-                "pipe_id": "person:workemail:profileurl:waterfall@1",
-            },
+            {"pipe_id": "person:workemail:profileurl:waterfall@1"},
+            {"pipe_id": "person:mobile:profileurl:waterfall@1"},
         ],
         "input": [
             {
@@ -117,10 +582,10 @@ curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \
   -H "Authorization: Bearer $API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
+  "config": { "environment": "sandbox" },
   "pipes": [
-    {
-      "pipe_id": "person:workemail:profileurl:waterfall@1"
-    }
+    { "pipe_id": "person:workemail:profileurl:waterfall@1" },
+    { "pipe_id": "person:mobile:profileurl:waterfall@1" }
   ],
   "input": [
     {
@@ -134,56 +599,73 @@ curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \
 </Tab>
 </Tabs>
 
-The waterfall bills only the provider that answered. Its order is yours to
-change: pass a `providers` list in the pipe's config to pick which providers
-it asks, and in what sequence. Set `config.environment` to `"sandbox"` and the
-same call returns mock data for free.
+In the sandbox the call returns mock data in the real shape and costs
+nothing. Remove the `config` line for real data. Each waterfall asks its
+providers in a default order, and a `providers` list in the pipe's config
+[changes or trims it](/docs/pipes/concepts).
 
-Pipes also decide, branch, and write to other systems, so a whole automation
-fits in one request.
+Only the provider that answered is billed, and a miss costs nothing. As
+standard, a work email costs about 3 cents and a mobile number about 10.
 
-## People Data Labs
+From an agent, the same declaration keeps the list out of the context: the
+agent writes the job once and reads the result.
+[Enrichment in Claude Code](/blog/data-enrichment-claude-code) shows the
+setup.
 
-![People Data Labs: "The data you need. The flexibility you want."](/media/blog/brands/peopledatalabs.svg)
+<Tool name="pipe0" art="uses" founders={[{ name: "Florian Martens", role: "Founder", photo: "https://imagedelivery.net/3B3AWuP94-S3Ro5eEac6JA/9a5da7c5-b8e7-44fb-5070-f2b1c8842e00/catalogpreview", linkedin: "https://www.linkedin.com/in/florian-martens-86b224b4/" }]}>
+pipe0 is an enrichment API, an MCP server and sheets on one engine, with
+100+ enrichments and searches over 50+ providers, for people and companies.
+A sheet runs the same pipes as the API and holds up to 2 million rows.
 
-[People Data Labs](https://www.peopledatalabs.com) sells person and company
-records from one large dataset, through APIs and CSV enrichment. It's a good fit
-when you want raw records at volume and plan to build the logic around them
-yourself. Coverage is whatever the one dataset has.
+Plans start at $49 a month. Its catalog is smaller than a gateway's.
+</Tool>
 
-## Crustdata
+## Where Clay and other table tools fit [#table-tools]
 
-![Crustdata: "One live graph of people and companies"](/media/blog/brands/crustdata.svg)
+Clay's API is a remote control for the Clay workspace. It triggers
+functions, Claygents and workflows that live in Clay and reads tables. It
+can't create a table or write a record, and Clay has "no current plans" to
+change that.
 
-[Crustdata](https://crustdata.com) keeps its people and company data fresh
-by re-verifying it continuously, and adds live signals like hiring and
-funding. Pick it when freshness matters more than breadth. It's also one of
-the providers inside pipe0's waterfalls.
+So if you want to own the code and the data, Clay's API isn't an enrichment
+API to build on. The other table tools put an API in front of a table too,
+and a few run a single enrichment without one.
+[Clay vs pipe0 for developers](/blog/clay-vs-pipe0-developers) has the
+details, and [the best data enrichment tools](/blog/best-data-enrichment-tools)
+covers tools for teams that work in a table rather than in code.
 
-## Four more, quickly
+<ToolTable>
 
-- [Apollo](https://www.apollo.io): its API exposes the same database as the
-  app. Useful if your team already lives in Apollo.
-- [Hunter](https://hunter.io): finds and verifies emails from a name and a
-  domain. Simple, well documented, and narrow.
-- [FullEnrich](https://fullenrich.com): an email and phone waterfall over
-  20+ vendors. Requests are asynchronous, with results by webhook.
-- [LeadMagic](https://leadmagic.io): low prices for emails and mobiles, and
-  you only pay for valid results. Coverage is thin on its own.
+| Tool | What it is |
+| --- | --- |
+| [Clay](/reviews/clay) | A table-based tool for enrichment. Its developer platform is on every plan. |
+| [Floqer](https://www.floqer.com) | A workflow around a sheet of up to 500,000 rows, with HTTP APIs and an MCP server. |
+| [Bitscale](https://www.bitscale.ai) | A table-based tool. Its API runs one enrichment on one record without a table. |
+| [Databar](https://databar.ai) | A spreadsheet over many providers. A single enrichment runs without a table, as a task you poll. |
+| [Freckle](https://freckle.io) | Started as a table tool; now a CLI for coding agents such as Claude Code. |
 
-## What about Clay?
+</ToolTable>
 
-Clay's API is a remote control for the Clay workspace. It triggers tables,
-functions, and workflows that live in Clay, but it isn't a data API you can
-build a product on. More in
-[Clay vs pipe0 for developers](/blog/clay-vs-pipe0-developers).
+## All six APIs side by side [#compared]
 
-## How to choose
+<Matrix>
 
-If you need raw records at volume, start with People Data Labs or Crustdata.
-If you only need emails, Hunter or LeadMagic will do. If enrichment is part of
-your product or your pipeline, pick a data API with a waterfall and a
-sandbox, and [start with pipe0](https://pipe0.com).
+| | pipe0 | People Data Labs | Crustdata | Treg | FullEnrich | BetterContact |
+| --- | --- | --- | --- | --- | --- | --- |
+| Kind | Declared jobs | Dataset API | Dataset API | Gateway | Embedded waterfall | Embedded waterfall |
+| What the API does for you | | | | | | |
+| Asks another provider on a miss | Yes | No | No | No | Yes | Yes |
+| One response shape for every lookup | Yes | Yes | Yes | No | Yes | Yes |
+| You pick providers and their order | Yes | No | No | Yes | No | No |
+| Records per request | 100 | 100 | 25 | Varies | 100 | 100 |
+| Cost | | | | | | |
+| Misses are free | Yes | Yes | Yes | Partly | Yes | Yes |
+| Monthly plan from | $49 | $98 | Unlisted | Per call | $29 | $15 |
+| Agents | | | | | | |
+| MCP server | Yes | No | Yes | Yes | Yes | No |
 
-Prospecting for an SDR team is a different job; see
-[the best SDR APIs for lead generation](/blog/best-sdr-apis-lead-generation).
+</Matrix>
+
+Treg passes each call to the provider's own endpoint, so its batch size
+varies with the provider, and a miss is free only where the provider bills
+per success. Crustdata lists credits per call but no price per credit.

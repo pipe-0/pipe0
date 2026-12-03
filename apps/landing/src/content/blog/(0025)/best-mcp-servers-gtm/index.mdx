@@ -1,134 +1,550 @@
 ---
-title: The Best MCP Servers for GTM Engineers and Teams (2026)
+title: "MCP Servers for GTM and CRM Enrichment: How They Work"
 date: 2026-07-23
-updated: 2026-10-11
+updated: 2026-12-02
 category: Sales data
-cover: /media/blog/covers/best-mcp-servers-gtm.jpg
+cover: /media/blog/covers/best-mcp-servers-gtm-film.jpg
+coverFilm:
+    src: /media/blog/films/best-mcp-servers-gtm.mp4
+    poster: /media/blog/films/best-mcp-servers-gtm-first.jpg
 tags:
     - MCP
     - AI agents
     - data enrichment
-excerpt: "The MCP servers worth wiring into Claude Code, Codex, or ChatGPT for GTM work, and the one question that separates them: was the server built for agents, or bolted onto a tool built for people?"
-tldr: "A GTM agent needs three servers: one for data and automation, one for your CRM, and one for web research. For data, pick a server built for agents rather than a remote control for a human UI. pipe0 runs searches, waterfalls, and whole sheets on the same engine as its API, at 6–12x lower cost than Clay."
+excerpt: "How an MCP server is built decides what your agent spends in tokens, whether a list of 5,000 finishes, and whether results stay. The four kinds, compared."
 faq:
-    - q: "What is the best MCP server for GTM engineers?"
-      a: "For data and automation, pipe0. Its MCP server exposes the same engine as its REST API: stateless lookups that answer directly, plus sheets the agent can build, enrich, and schedule. Pair it with your CRM's official server and a web research server like Exa."
-    - q: "Do I need more than one MCP server?"
-      a: "Usually yes. Data, CRM, and web research are different jobs, and no single server does all three well. Two or three servers cover most teams."
+    - q: "Which MCP servers support waterfall enrichment?"
+      a: "pipe0, Deepline and Databar run email and phone waterfalls across several providers. Apollo runs a waterfall over the data sources an admin has set up for the team. Treg lists several providers for the same job but leaves the choice to the caller and does not fail over. ZoomInfo answers from its own data."
     - q: "Does Clay have an MCP server?"
-      a: "Clay offers MCP for Reps, a connection an admin sets up for sellers, with its own functions and per-rep credit budgets. It runs work that lives in the Clay workspace. Agents can't build Clay tables through Clay's official tools."
-    - q: "Is it safe to give an agent CRM write access?"
-      a: "Only with the right controls: OAuth scoping, confirmation before writes and before spending credits, an audit trail, and a way to undo. Test the workflow in a sandbox before it touches production records."
-    - q: "Do these servers work with ChatGPT, Codex, and Claude Code?"
-      a: "Yes. They all speak the same protocol over a hosted URL, so any MCP client can connect. Some also ship as native connectors in Claude and ChatGPT."
+      a: "Yes, two. The Clay MCP reads tables, builds workflows and runs functions; tables are read-only through it. MCP for Reps lets sellers run the functions and workflows an admin has enabled, with a monthly credit budget per rep. Clay says its MCP is for small batches of records and tables are for large-scale work."
 authors:
     - name: Florian
       title: Founder
+sourcesChecked: 2026-12-02
+sources:
+    - title: Apollo MCP
+      url: https://docs.apollo.io/docs/apollo-mcp
+      group: Apollo
+    - title: Apollo waterfall enrichment
+      url: https://docs.apollo.io/docs/enrich-phone-and-email-using-data-waterfall
+      group: Apollo
+    - title: Connect to ZoomInfo MCP
+      url: https://docs.gtm.ai/docs/connect-to-zoominfo-mcp
+      group: ZoomInfo
+    - title: ZoomInfo MCP tools
+      url: https://docs.gtm.ai/docs/available-mcp-tools
+      group: ZoomInfo
+    - title: Amplemarket MCP server
+      url: https://knowledge.amplemarket.com/articles/8022685319-connecting-to-the-amplemarket-mcp-server
+      group: Amplemarket
+    - title: Cognism MCP server
+      url: https://docs.cognism.com/docs/mcp-server
+      group: Cognism
+    - title: Crustdata MCP
+      url: https://docs.crustdata.com/general/mcp
+      group: Crustdata
+    - title: AI Ark MCP
+      url: https://docs.ai-ark.com/docs/mcp
+      group: AI Ark
+    - title: Exa MCP
+      url: https://docs.exa.ai/reference/exa-mcp
+      group: Exa
+    - title: Treg docs
+      url: https://treg.to/docs
+      group: Treg
+    - title: Treg
+      url: https://treg.to
+      group: Treg
+    - title: Deepline MCP setup
+      url: https://deepline.com/docs/mcp/setup
+      group: Deepline
+    - title: Deepline waterfall enrichment
+      url: https://deepline.com/docs/features/waterfall-enrichment
+      group: Deepline
+    - title: Monid
+      url: https://monid.ai
+      group: Monid
+    - title: Orthogonal
+      url: https://www.orthogonal.com
+      group: Orthogonal
+    - title: Clay API, CLI and plugin
+      url: https://university.clay.com/docs/clay-api-cli
+      group: Clay
+    - title: MCP for Reps and the Agent Plugin
+      url: https://university.clay.com/docs/mcp-for-reps-vs-agent-plugin
+      group: Clay
+    - title: Clay MCP in ChatGPT
+      url: https://university.clay.com/docs/clay-mcp-in-chatgpt
+      group: Clay
+    - title: MCP in Clay
+      url: https://university.clay.com/docs/mcp-settings
+      group: Clay
+    - title: Databar MCP server
+      url: https://docs.databar.ai/mcp-server
+      group: Databar
+    - title: Bitscale MCP capabilities
+      url: https://docs.bitscale.ai/mcp-reference/capabilities
+      group: Bitscale
+    - title: Loopster MCP tools
+      url: https://docs.loopster.ai/api-reference/mcp/tools
+      group: Loopster
+    - title: HubSpot MCP server
+      url: https://developers.hubspot.com/mcp
+      group: CRMs
+    - title: Salesforce hosted MCP servers
+      url: https://github.com/forcedotcom/mcp-hosted
+      group: CRMs
+    - title: Attio MCP
+      url: https://attio.com/apps/mcp
+      group: CRMs
+    - title: Pipedrive MCP server
+      url: https://www.pipedrive.com/en/features/mcp-server
+      group: CRMs
+    - title: Twenty MCP
+      url: https://docs.twenty.com/user-guide/ai/capabilities/mcp
+      group: CRMs
+    - title: pipe0 MCP server
+      url: https://pipe0.com/docs/sdks/mcp
+      group: pipe0
+    - title: pipe0 CRM sync
+      url: https://pipe0.com/docs/sheets/export
+      group: pipe0
 ---
 
-A GTM agent in Claude Code, Codex, or ChatGPT is only as good as the servers
-you connect to it. Most setups need three: one for data and automation, one
-for your CRM, and one for web research.
+{/*
+FACT BASE, read on 2026-12-02 from the vendors' own pages unless marked.
 
-The data server is where the choice matters. Some MCP servers were built for
-agents: the agent can find data, enrich it, and build a list that keeps
-running. Others are a remote control for a tool built for people clicking.
-The agent can trigger what a person set up, and stops there.
+The lens. What lands in the agent's context decides token use, speed on
+large lists and whether results persist. Four kinds by what a server puts
+into the context:
+- Database server: one vendor's data as tools, about one per endpoint.
+  Answers land in the context; a record the database lacks comes back
+  empty.
+- Gateway: many vendors behind one key and one balance. Answers land in the
+  context in each vendor's shape; the agent picks and chains.
+- Table server: the list lives in a table on the vendor's server; the agent
+  drives it from outside and reads rows back.
+- Universal engine: the agent declares a contract, the server runs it and
+  returns a status.
+CRM servers are not a fifth kind on the map: they hold the reader's own
+records and find no new data, so they get the CRM enrichment section (how
+they are wired to a data server) instead of a kind section. The map is a
+two-column grid; four kinds fill it.
+Names differ from /blog/clay-alternatives on purpose (there: table first,
+agent first, workflow first): that post sorts products, this one sorts MCP
+servers by what reaches the context. Database server and gateway together
+are what that post calls agent first.
 
-## Quick comparison
+Our own numbers.
+- Largest run on a pipe0 sheet, 2026-11-12 to 2026-11-25: 100,672 results,
+  2 enrichment columns, 553 minutes, started over MCP as one effect run
+  (evidence.md, section I). Say "runs on pipe0 sheets", not customers.
+- 6-12x more cost efficient than Clay (Florian, evidence.md D). Plans from
+  $49 a month (evidence.md C). 50+ providers, 100+ enrichments and searches,
+  sheets up to 2M rows (evidence.md F).
+- pipe0 MCP: OAuth, https://api.pipe0.com/v1/mcp; tools that spend credits
+  or mutate data ask for confirmation on the first call; one-shot runs
+  (run_pipes_oneshot) and sheets, schedules (docs/sdks/mcp). CRM: searches
+  pull HubSpot, Salesforce and Attio objects into a sheet
+  (docs/sheets/add-rows); object:update:hubspot@1, record:update:salesforce@1
+  and record:update:attio@1 write back, each cell records completed or
+  failed (docs/sheets/export). Point-in-time recovery (docs/sheets/recovery).
 
-| Server | Best for | Endpoint | Pricing |
-|---|---|---|---|
-| pipe0 | Data and automation for agents | Hosted, OAuth | From $49/mo |
-| Clay | Teams already running Clay | Admin-enabled MCP for Reps | Clay credits |
-| Apollo | A big database, free to start | `mcp.apollo.io/mcp` | All plans |
-| ZoomInfo | Enterprise ZoomInfo customers | `mcp.zoominfo.com/mcp` | ZoomInfo license |
-| Amplemarket | Prospecting and outreach | `mcp.amplemarket.com/mcp` | Amplemarket plan |
-| Crustdata | Raw B2B data for builders | `install.crustdata.com/mcp` | Usage-based |
-| HubSpot | HubSpot CRM | `mcp.hubspot.com` | Included |
-| Attio | Attio CRM | `mcp.attio.com/mcp` | Included |
-| Exa | Web research | `mcp.exa.ai/mcp` | Usage-based |
+Database servers.
+- Apollo: mcp.apollo.io/mcp, OAuth or X-Api-Key. "around 60 actions" across
+  prospecting, enrichment, CRM (Apollo's own records; no Salesforce or
+  HubSpot named) and outreach (sequences). Search and enrichment consume
+  credits; "Free Apollo accounts registered with a personal email address
+  can't use people or company search and enrichment actions." Validation:
+  10 per request. Recommends "Approval required" for credit actions.
+  Waterfall: in the API it runs over "the data sources configured for your
+  team", set by an admin, results sent to a webhook. Hence "Partly" on many
+  providers and on waterfall. Drawing: `sequence` (contact from the
+  database straight into a sequence), shared with /blog/zoominfo-
+  alternatives' tool set.
+- ZoomInfo: mcp.zoominfo.com/mcp, OAuth. Needs a ZoomInfo license
+  (GTM.ai self-serve or Enterprise); plan, limits and credits apply. 19
+  tools: search and enrich companies and contacts, intent, scoops, news,
+  audiences (read only), account and contact research. Enrich: up to 25
+  records a call. No waterfall, no CRM write, no list save on the tools
+  page. Drawing: `batch` (new, tool-art.tsx).
+- Amplemarket: mcp.amplemarket.com/mcp, OAuth. Searcher, enrichment, lead
+  lists, sequences, workflows. enrich_person/enrich_company 0.5 credits;
+  100 requests a minute per user; searches up to 100 results a page.
+- Cognism: api.cognism.com/api/connect/mcp, OAuth. company_search,
+  people_search, company_match, people_match. Credits: "One per person not
+  revealed before"; nothing else consumes credits. Needs an active account
+  provisioned for API/MCP sign-in.
+- Crustdata: mcp.crustdata.com/mcp. Companies, people and contacts, jobs,
+  social and web; batch tools for a list; usage-based.
+- AI Ark: api.ai-ark.com/v1/mcp?token=<key>. people_search, company_search,
+  email_finder, mobile_phone_finder and more. "The tools cost the same
+  credits as the API endpoints behind them."
+- Exa: mcp.exa.ai/mcp. web_search_exa and web_fetch_exa, keyless at a free
+  rate limit; agent_run for multi-step research, billed by usage.
 
-## pipe0: built for agents
+Gateways.
+- Treg: MCP at treg.to/mcp. 4,300+ endpoints, 140+ providers, one
+  credential, prepaid balance at "the provider's own rate", "$0.000
+  markup". Docs: "treg compares, but it does not route between providers
+  automatically and does not fail over." So waterfall "No". This differs
+  from our Treg review (routed lookups, cheapest first) and from
+  /blog/clay-alternatives ("Its lookups ask cheaper providers first"):
+  raised with Florian. No founder named on Treg's pages: no founders.
+- Deepline: MCP at code.deepline.com/api/v2/mcp, OAuth. Catalog search and
+  contract lookup; Plays are workflows; a waterfall is a Play that tries
+  sources in order, stops at the first accepted result. Results kept in the
+  org's database, queried with SQL. Keeps a table "Partly": a database you
+  query, the web app is for review.
+- pipe0 counts here too: one key for its providers, a chain of blocks per
+  call (drawing `blocks`).
+- Monid (monid.ai): remote MCP at mcp.monid.ai/v1; "4,300+ tools from 110+
+  providers behind one key and one balance"; "Pay as you go from one
+  balance", no subscription. The homepage makes no routing claim today.
+- Orthogonal (orthogonal.com): "Connect through MCP, the API, or your
+  terminal"; mcp.orthogonal.com; "110 APIs · 2,682 endpoints"; "Pay for the
+  calls you make".
 
-Most MCP servers let an agent look things up. pipe0 lets it run the whole
-workflow: search for prospects, enrich them through waterfalls across 50+
-providers, write the results into a sheet, and schedule the refresh.
+Table servers.
+- Clay: the Clay MCP (ChatGPT app "Clay") reads tables, builds Workflows
+  and runs functions "on a single record or in bulk"; "Tables are read-only
+  from ChatGPT". MCP for Reps: admins choose the Functions and workflows a
+  rep can run, monthly credit budget per rep; "cannot browse tables". Clay
+  University: MCP "for reps to act on small batches of records. For large
+  scale operations, use Clay Tables". "Work costs the same credits and
+  actions as the equivalent work done in the Clay app." Matrix: waterfall
+  "Partly" (only as a function someone built), runs a list "Partly" (bulk
+  functions, small batches), keeps a table "Partly" (read-only through MCP).
+- Databar: mcp.databar.ai/mcp, OAuth, "included on the free trial and on
+  every paid plan". "Create, rename, duplicate, clear, export, or dedupe
+  tables"; "add, rename, reorder, or delete columns"; "Search and run
+  headless waterfalls; add table waterfalls and run them with
+  enrichments"; "ask for confirmation at 50 credits or more". 160+ data
+  providers (/blog/clay-alternatives fact base, 2026-12-02). Founder: the
+  about page names none ("Talk to our founders"); a Product Hunt profile
+  says David Abaev is "Building Databar.ai", not confirmed on Databar's own
+  pages, so the card has no founders. Drawing: `builds` (new).
+- Bitscale: MCP docs "Currently available to beta users and enterprise
+  customers". create_grid_v1, add_column_v1 (text, formula, enrichment),
+  run_column_v1, run_grid_v1, get_rows_v1; runs "show a credit estimate
+  before spending anything"; add_rows_v1 max 1,000 per call.
+- Loopster: MCP "Connect AI agents like Claude Code and Cursor directly to
+  your Loopster tables". create_table, create_columns (up to 20 a call),
+  trigger_rows, list_rows (max 500 a page), estimate_trigger_cost,
+  schedules.
 
-The MCP server and the REST API are the same engine. An agent can ask a
-data question and get the answer back in the conversation, with nothing
-stored. When the list starts to matter, it says "put this in a sheet" and
-the same data becomes a table you can open, change, and schedule. 100+
-enrichments and searches, sheets up to 2 million rows, and 6–12x more
-cost-efficient than Clay.
+CRMs.
+- HubSpot: mcp.hubspot.com, OAuth. Reads and writes CRM records incl.
+  custom objects, activities, marketing content. "Writes wait for approval,
+  and every change is logged." Access included with every seat.
+- Salesforce: hosted MCP servers, generally available (forcedotcom/
+  mcp-hosted README); admins enable servers and attach APIs and Flows.
+- Attio: mcp.attio.com/mcp, OAuth; reads and writes contacts, companies,
+  lists, notes, tasks.
+- Pipedrive: "Search deals, contacts, organizations and leads"; "Create and
+  update deals, contacts and activities"; "available on all Pipedrive
+  plans"; OAuth; access follows the user's permissions.
+- Twenty: workspace URL + /mcp, OAuth or API key; find_records,
+  create_records, update_record, delete_records; "MCP connections inherit
+  the permissions of the authenticated user"; self-hosted instances too.
 
-It connects to any MCP client over OAuth. Setup is in the
-[MCP server docs](/docs/sdks/mcp), and the
-[Claude Code walkthrough](/blog/claude-code-sales-prospecting) shows a full
-session.
+Left out on purpose: Freckle (its llms.txt describes a CLI, no MCP server
+found today); People Data Labs (no MCP server on its own pages, only
+community wrappers); Prospeo (never listed).
+*/}
 
-## Clay: a remote control for the workspace
+An MCP server gives an AI agent a set of tools. The agent calls one, reads
+the answer, and decides on the next call. Everything a tool returns lands in
+the agent's context.
 
-Clay's MCP for Reps is a connection an admin sets up for sellers, with its
-own functions and per-rep credit budgets. The Clay plugin for Claude Code and
-Codex doesn't include it. Both run work that already lives in Clay: the
-agent can trigger tables, functions, and workflows, but it can't build a
-table through Clay's official tools. If your team's logic already lives in
-Clay and stays there, connect it. If you want your agent to do the building,
-see
-[Clay alternatives for AI-first teams](/blog/clay-alternatives-ai-first-teams).
+So how a server is built matters as much as the data behind it. It decides
+how many tokens a job burns, whether a list of 5,000 contacts finishes, and
+whether the results are still there tomorrow.
 
-## Apollo: a big database, free to start
+This post sorts GTM servers into four kinds by what they put into the
+agent's context. The kinds give you a way to judge any server, named here or
+not.
 
-Apollo's server works in Claude, ChatGPT, Cursor, Codex, and any MCP client.
-Agents search Apollo's database, enrich contacts, manage sequences, and update
-the CRM. It runs on every plan, though free accounts need a work email for
-search and enrichment. The data is one database, strong in US tech and
-thinner elsewhere. [pipe0 vs Apollo](/compare/pipe0-vs-apollo) covers the
-tradeoff.
+Your CRM's server is a part of its own: it holds your records but finds no
+new data. [CRM enrichment](#crm-enrichment) covers how it works with the
+others, and [all seven servers](#compared) are compared at the end.
 
-## ZoomInfo: for teams that already pay for it
+<Contrast>
+<Side title="Database servers" art="database" href="#database-servers" tools={["Apollo", "ZoomInfo"]}>
+One vendor's database as tools. The agent asks, and the answer comes back
+into its context. A person the database doesn't hold comes back empty.
+</Side>
+<Side title="Gateways" art="agent" href="#gateways" tools={["pipe0", "Treg", "Deepline"]}>
+Many providers behind one key. The agent picks a provider for each call
+and chains the answers itself.
+</Side>
+<Side title="Table servers" art="table" href="#table-servers" tools={["Clay", "Databar"]}>
+The list lives in a table on the vendor's server. The agent drives it from
+outside: add a column, run it, read the rows back.
+</Side>
+<Side title="Universal engine" art="engine" href="#universal-engine" tools={["pipe0"]}>
+The agent declares the job: the columns and the blocks that fill them. The
+server runs it, keeps the result in a table, and returns a status.
+</Side>
+</Contrast>
 
-ZoomInfo's server puts company search, contact discovery, enrichment, and
-intent data inside Claude and ChatGPT. It needs a ZoomInfo license, so it
-makes sense if your company already has one.
+## Understanding database MCP servers [#database-servers]
 
-## Five more, quickly
+<Figure art="database" />
 
-- [Amplemarket](https://www.amplemarket.com) covers the rep motion: find
-  prospects from an ICP description, enrich them, build lists, research
-  accounts. Sequence enrollment isn't available yet.
-- [Crustdata](https://crustdata.com) gives agents live company and people
-  data: headcount, funding, jobs, and web signals. Data infrastructure for
-  teams building their own agent.
-- [HubSpot](https://developers.hubspot.com/mcp) and
-  [Attio](https://attio.com/apps/mcp) give agents read and write access to
-  your CRM, scoped to your own permissions. Almost every GTM setup needs one.
-- [Exa](https://docs.exa.ai/examples/exa-mcp) adds live web search and company
-  research, the context that makes outreach specific ("they announced a
-  Series B last week").
+A database server turns one vendor's API into tools, about one per
+endpoint: search people, enrich a company, validate an email.
+[Apollo](/reviews/apollo)'s server has around 60 of them,
+[ZoomInfo](/reviews/zoominfo)'s 19.
 
-## When the agent is wrong
+Every answer comes from the vendor's own data. A person the database
+doesn't hold comes back empty, and that server has nowhere else to ask.
 
-An agent with MCP access can spend credits and write to your CRM. The real
-failure isn't a wrong answer in chat, it's a wrong action in a system of
-record. Ask three things of any data server:
+<Figure name="Overflows" title="Where it breaks for agents" id="database-servers-agents" tools={["Grok", "Claude", "Codex"]} shows="A list stands in the agent's context. It gets longer until it runs out of the bottom, and wider until it runs out of the side. What is outside does not count, and the agent is dizzy.">
+Each answer lands in the agent's context and stays there. ZoomInfo enriches
+up to 25 contacts a call, so 5,000 contacts take 200 calls.
 
-- Does the agent confirm before it spends money or writes somewhere?
-- Can you see exactly what it did afterward?
-- Can you undo it?
+**Long before the list is done, the answers crowd out the instructions.**
+</Figure>
 
-On pipe0, billable calls ask for confirmation, every run lands in the sheet's
-history, point-in-time recovery undoes mistakes, and a sandbox lets the agent
-rehearse a flow with mock data before anything bills or writes.
+For a question about one account, nothing is quicker. The agent asks, the
+vendor answers, and the answer is in the chat.
 
-## Build your stack
+What stays after the chat depends on the vendor. Apollo saves contacts to
+its own lists. Most servers keep nothing, so the next session starts from
+scratch.
 
-- Starting out: Apollo plus your CRM's server.
-- Enrichment at scale: pipe0 plus your CRM's server, with Exa for
-  research.
-- Enterprise on ZoomInfo: ZoomInfo plus HubSpot or Salesforce, with Exa
-  for research.
+<Tool name="Apollo" href="https://www.apollo.io" art="sequence" credit="Photos: Apollo" founders={[{ name: "Tim Zheng", role: "Co-founder, chairman", photo: "/media/reviews/people/apollo-tim-zheng.webp" }, { name: "Ray Li", role: "Co-founder, CTO", photo: "/media/reviews/people/apollo-ray-li.webp" }]}>
+Apollo is a contact database with sequences. Its MCP server has around 60
+actions for search, enrichment, Apollo's own records and outreach. Search
+and enrichment use credits.
 
-For a ChatGPT setup step by step, see
-[connect ChatGPT to your CRM data](/blog/connect-chatgpt-crm-data).
+Apollo also runs a waterfall over the data sources an admin has set up for
+the team.
+</Tool>
+
+<Tool name="ZoomInfo" href="https://www.zoominfo.com" art="batch" credit="Photo: ZoomInfo" founders={[{ name: "Henry Schuck", role: "Founder, CEO", photo: "/media/reviews/people/zoominfo-henry-schuck.webp" }]}>
+ZoomInfo is an enterprise database with intent data and company news. Its
+MCP server has 19 tools to search, enrich and research companies and
+contacts.
+
+It needs a ZoomInfo license.
+</Tool>
+
+### Notable database servers beyond this list [#database-servers-left-out]
+
+<ToolTable>
+
+| Server | What it is |
+| --- | --- |
+| [Amplemarket](/reviews/amplemarket) | Search, enrichment, lead lists and sequences. An enrichment call costs 0.5 credits. |
+| [Cognism](https://docs.cognism.com/docs/mcp-server) | People and company search and matching. Credits go only to people not revealed before. |
+| [Crustdata](/reviews/crustdata) | Company, people, job and web data, with batch tools for a list. Priced by usage. |
+| [AI Ark](/reviews/ai-ark) | People and company search, email and mobile finders, at the API's credit prices. |
+| [Exa](/reviews/exa) | Web search and page reading, free at a rate limit; research agents are billed by use. |
+
+</ToolTable>
+
+## Understanding MCP gateways [#gateways]
+
+<Figure art="agent" />
+
+A gateway puts many providers behind one key and one balance. The agent
+finds a provider for the job, calls it, and reads the answer. It still makes
+each call itself.
+
+The gain is reach. A person one database misses, the next provider may
+hold, and the agent asks it with the same key.
+
+<Figure name="ProxyTool" seconds={8} title="Where it breaks for agents" id="gateways-agents" tools={["Grok", "Claude", "Codex"]} shows="The agent sends single calls to providers. Each answer comes back in its own shape, and the agent works out how it fits the next one.">
+Each answer comes back in the provider's own shape. To chain two lookups,
+the agent reads the JSON, picks the field it needs, and passes it to the
+next call.
+
+A waterfall across providers becomes a loop the agent writes again in every
+conversation. **The agent assembles the workflow itself, on every run.**
+</Figure>
+
+Gateways differ in how much of that work they take off the agent. Some
+relay each call unchanged. Others run a chain of calls on their own side
+and return one answer.
+
+<Tool name="pipe0 API and MCP server" id="pipe0-api" art="blocks">
+pipe0's MCP server is a gateway too: one key for its providers. The agent
+sends records and gets them back enriched in the same call.
+
+Each call is a chain of blocks with fixed inputs and outputs. A waterfall,
+or a lookup that feeds the next, runs on pipe0's side as one call.
+</Tool>
+
+<Tool name="Treg" href="https://treg.to" art="gateway">
+Treg is a gateway to more than 4,300 endpoints at 140 providers, with one
+credential and one prepaid balance. Calls cost the provider's own rate,
+with no markup.
+
+When several providers do the same job, Treg shows their success rate,
+speed and price, and the agent picks. It doesn't fail over to the next
+provider on a miss.
+</Tool>
+
+<Tool name="Deepline" href="https://deepline.com" art="plays" credit="Photo: Deepline" founders={[{ name: "Jai Toor", role: "Co-founder", photo: "/media/reviews/people/deepline-jai-toor.webp", linkedin: "https://www.linkedin.com/in/jai-toor" }]}>
+Deepline is a CLI and an MCP server for GTM enrichment. Work that runs on a
+list is a Play, a workflow the agent writes as code and Deepline runs.
+
+Its waterfalls are Plays that try providers in order and stop at the first
+accepted answer. Results are kept in a database the agent queries with SQL.
+</Tool>
+
+### Notable gateways beyond this list [#gateways-left-out]
+
+<ToolTable>
+
+| Server | What it is |
+| --- | --- |
+| [Monid](https://monid.ai) | A gateway like Treg: 4,300+ tools from 110+ providers, one balance, pay as you go. |
+| [Orthogonal](https://www.orthogonal.com) | A gateway to 110 APIs over MCP, a REST API or the terminal, paid per call. |
+
+</ToolTable>
+
+## Understanding table MCP servers [#table-servers]
+
+<Figure art="table" />
+
+A table server keeps the list in a table on the vendor's own server. Each
+row is a company or a person, each enrichment a column. The agent works
+that table from outside.
+
+<Figure name="TableTool" title="Where it breaks for agents" id="table-servers-agents" tools={["Grok", "Claude", "Codex"]} shows="The agent goes from its context to a table on a server and back, one row a trip, and is worn out before it is through.">
+The table is stored on the tool's server, not in the agent's context. The
+agent reads a part of it, makes a change, and reads it again to check the
+result.
+
+Every round trip takes time, and a large table doesn't fit into the
+context. **The list outlives the session, but the agent works it step by
+step.**
+</Figure>
+
+The table is the gain. Your team can open the list, sort it and share it,
+and it is still there next week. Clay says its MCP is meant for small
+batches of records, and that large jobs belong in its tables.
+
+<Tool name="Clay" href="https://www.clay.com" art="templates" credit="Photos: Clay" founders={[{ name: "Kareem Amin", role: "Co-founder, CEO", photo: "/media/reviews/people/clay-kareem-amin.webp", linkedin: "https://www.linkedin.com/in/kareemamin" }, { name: "Varun Anand", role: "Co-founder, COO", photo: "/media/reviews/people/clay-varun-anand.webp", linkedin: "https://www.linkedin.com/in/vaanand" }]}>
+Clay is a table-based tool for enrichment, with the largest template library
+and the most integrations. It has two MCP servers. The Clay MCP reads
+tables, builds workflows and runs functions; tables are read-only through
+it.
+
+MCP for Reps lets sellers run the functions an admin has enabled, within a
+monthly credit budget per rep. Work over MCP costs the same credits as in
+the Clay app.
+</Tool>
+
+<Tool name="Databar" href="https://databar.ai" art="builds">
+Databar is a spreadsheet connected to 160+ data providers. Over MCP, an
+agent creates tables, adds columns, and attaches enrichments and waterfalls
+to them. A single enrichment or a waterfall also runs without a table.
+
+A run of 50 credits or more asks for confirmation first. The server comes
+with the free trial and every paid plan.
+</Tool>
+
+### Notable table servers beyond this list [#table-servers-left-out]
+
+<ToolTable>
+
+| Server | What it is |
+| --- | --- |
+| [Bitscale](https://www.bitscale.ai) | Creates grids, adds enrichment columns and runs them. For beta users and enterprise customers. |
+| [Loopster](https://loopster.ai) | Creates tables and columns, runs them and reads rows back, up to 500 a page. |
+
+</ToolTable>
+
+## Understanding the universal engine [#universal-engine]
+
+<Figure art="engine" />
+
+A universal engine gives the agent a contract instead of single calls or a
+remote control. The agent declares the job: the columns a list has, the
+block that fills each one, and when it runs. The server runs it and keeps
+the result.
+
+<Figure name="Contract" title="Why it works for agents" id="universal-engine-agents" tools={["Grok", "Claude", "Codex"]} shows="A slim contract in the agent's context, its cells connected by lines to the columns of a large table outside. The table fills while the agent works with the contract alone.">
+The contract fits into the agent's context; the list doesn't have to. The
+agent writes or changes the contract, and the server fills the table.
+
+A run returns its status, not its rows. The agent reads a sample when it
+wants to check the work.
+</Figure>
+
+A list that should stay becomes a sheet with schedules and a history. The
+largest run on a pipe0 sheet in the second half of November returned
+100,672 results; an agent started it over MCP with one call.
+
+<Tool name="pipe0" art="uses" founders={[{ name: "Florian Martens", role: "Founder", photo: "https://imagedelivery.net/3B3AWuP94-S3Ro5eEac6JA/9a5da7c5-b8e7-44fb-5070-f2b1c8842e00/catalogpreview", linkedin: "https://www.linkedin.com/in/florian-martens-86b224b4/" }]}>
+pipe0 is a universal engine for GTM data. Its MCP server and REST API run on
+the same engine, with 100+ enrichments and searches across 50+ providers. A
+sheet holds up to 2 million rows.
+
+On average, pipe0 costs 6 to 12 times less than Clay, from $49 a month. It
+is younger than Clay and has fewer templates. Connecting it takes one URL:
+the [MCP server docs](/docs/sdks/mcp) cover every client.
+</Tool>
+
+## MCP servers for CRM enrichment [#crm-enrichment]
+
+Your CRM's own server reads and writes records. It doesn't find new data.
+
+<ToolTable>
+
+| Server | What it is |
+| --- | --- |
+| [HubSpot](https://developers.hubspot.com/mcp) | Reads and writes records. Writes wait for approval and are logged. Included with every seat. |
+| [Salesforce](https://github.com/forcedotcom/mcp-hosted) | Hosted MCP servers for an org. Admins choose which APIs and flows each server exposes. |
+| [Attio](https://attio.com/apps/mcp) | Reads and writes contacts, companies, lists, notes and tasks. |
+| [Pipedrive](https://www.pipedrive.com/en/features/mcp-server) | Searches, creates and updates deals, contacts and activities. On every plan. |
+| [Twenty](https://docs.twenty.com/user-guide/ai/capabilities/mcp) | Finds, creates, updates and deletes records, with the signed-in user's permissions. |
+
+</ToolTable>
+
+Enriching a CRM over MCP takes the CRM's server and a data server, wired
+one of two ways.
+
+The first way runs through the agent. It reads contacts from the CRM,
+looks each one up on a data server, and writes the result back, so every
+record crosses its context twice. Fine for a few dozen records.
+
+The second way runs beside the agent. One server reads the CRM, enriches
+the records, and writes them back on its own side. In pipe0, a search pulls
+HubSpot, Salesforce or Attio records into a sheet, pipes fill the new
+columns, and an update pipe writes each row back. Each row's cell shows
+whether its write went through; [CRM sync](/docs/sheets/export) has the
+details.
+
+Before an agent writes to a system of record, check how its servers handle
+three things: asking before they spend credits or write, recording what
+changed, and undoing a mistake. HubSpot holds writes for approval and logs
+every change. pipe0 asks for confirmation on the first call that spends
+credits or changes data, and a sheet can be
+[restored to an earlier point in time](/docs/sheets/recovery).
+
+## All seven servers side by side [#compared]
+
+Four questions, and what each server answers through MCP.
+
+<Matrix>
+
+| | pipe0 | Apollo | ZoomInfo | Treg | Deepline | Clay | Databar |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Kind | Universal engine | Database server | Database server | Gateway | Gateway | Table server | Table server |
+| Data | | | | | | | |
+| Data from many providers | Yes | Partly | No | Yes | Yes | Yes | Yes |
+| Email and phone waterfall | Yes | Partly | No | No | Yes | Partly | Yes |
+| Large lists | | | | | | | |
+| Runs a list without the agent reading each record | Yes | No | No | No | Yes | Partly | Yes |
+| Keeps results in a table your team can open | Yes | Partly | No | No | Partly | Partly | Yes |
+
+</Matrix>
+
+Apollo's waterfall uses the sources an admin sets for the team. Clay runs a
+waterfall over MCP only as a function someone built, and its tables are
+read-only there.

@@ -513,3 +513,102 @@ export function Cloud() {
     </Sheet>
   );
 }
+
+/* ---- A program on your machine ----------------------------------------- */
+
+/* The machine holds the agent, files, and the keys in them. A command line
+   program drops in beside the agent, and lines go out from it to every
+   one of them: it runs with your permissions. Then it calls the vendor's
+   server, outside the machine. */
+
+const MACHINE: Block = { x: 2, y: 2, w: 16, h: 16 };
+const PROGRAM: Block = { x: 8, y: 8, w: 4, h: 4 };
+const VENDOR: Block = { x: 22, y: 6, w: 4, h: 8 };
+/** What the machine holds, two cells square each, and the way from the
+ *  program to it. */
+const HELD: { at: Pt; way: string; secret?: boolean }[] = [
+  { at: [4, 4], way: "M10 8V5H6" },
+  { at: [14, 4], way: "M10 8V5H14" },
+  { at: [14, 14], way: "M10 12V15H14", secret: true },
+  { at: [4, 14], way: "M10 12V15H6", secret: true },
+];
+
+/** A file or a key, and the line the program draws to it. */
+function Reached({
+  progress,
+  at: [x, y],
+  way,
+  secret,
+  from,
+}: Drawn & { at: Pt; way: string; secret?: boolean; from: number }) {
+  const drawn = useAppear(progress, from, from + 0.08);
+  const read = useAppear(progress, from + 0.07, from + 0.11);
+  return (
+    <>
+      <motion.path d={way} stroke={INK} strokeWidth={LINE} style={{ pathLength: drawn }} />
+      <rect x={x} y={y} width={2} height={2} fill="#fff" stroke={INK} strokeWidth={LINE} />
+      {secret ? (
+        <path
+          d={`M${x + 0.45} ${y + 1}a0.35 0.35 0 1 0 0.7 0a0.35 0.35 0 1 0 -0.7 0M${x + 1.15} ${y + 1}H${x + 1.6}V${y + 1.35}`}
+          stroke={INK}
+          strokeWidth={LINE}
+        />
+      ) : (
+        <path
+          d={`M${x + 0.4} ${y + 0.7}H${x + 1.6}M${x + 0.4} ${y + 1.3}H${x + 1.2}`}
+          stroke={INK}
+          strokeOpacity={0.45}
+          strokeWidth={LINE}
+        />
+      )}
+      <motion.rect x={x} y={y} width={2} height={2} fill={INK} fillOpacity={0.14} style={{ opacity: read }} />
+    </>
+  );
+}
+
+function Program({ progress }: Drawn) {
+  const id = useId();
+  const drop = useTransform(progress, (p) => -8 * (1 - ease(span(p, 0.04, 0.2))));
+  const seen = useAppear(progress, 0.04, 0.08);
+  const runs = useAppear(progress, 0.2, 0.26);
+  const out = useAppear(progress, 0.66, 0.78);
+  const cx = useTransform(progress, (p) => 12 + 10 * ease(span(p, 0.78, 0.92)));
+  const calling = useTransform(progress, (p) => (p > 0.78 && p < 0.92 ? 1 : 0));
+  return (
+    <>
+      <defs>
+        <Hatch id={id} colour={GREY} />
+      </defs>
+      <Outline {...MACHINE} />
+      <rect x={VENDOR.x} y={VENDOR.y} width={VENDOR.w} height={VENDOR.h} fill={`url(#${id})`} stroke={GREY} strokeWidth={LINE} />
+      <motion.path d="M5 10H8" stroke={GREY} strokeWidth={LINE} style={{ pathLength: runs }} />
+      {HELD.map((held, i) => (
+        <Reached key={held.way} progress={progress} {...held} from={0.28 + i * 0.09} />
+      ))}
+      <motion.path d={`M12 10H${VENDOR.x}`} stroke={GREY} strokeWidth={LINE} style={{ pathLength: out }} />
+      <motion.circle cy={10} r={0.34} fill={INK} cx={cx} style={{ opacity: calling }} />
+      <motion.g style={{ y: drop, opacity: seen }}>
+        <rect x={PROGRAM.x} y={PROGRAM.y} width={PROGRAM.w} height={PROGRAM.h} fill="#fff" stroke={INK} strokeWidth={LINE * 1.4} />
+        <path d="M9.1 9.2L10 10L9.1 10.8M10.5 10.8H11.2" stroke={INK} strokeWidth={LINE * 1.4} strokeLinecap="square" />
+      </motion.g>
+      <Resting progress={progress} x={4} y={10} />
+    </>
+  );
+}
+
+export function Installed() {
+  return (
+    <Sheet
+      w={28}
+      h={20}
+      seconds={5}
+      words={[
+        ["your machine", 2, 18],
+        ["vendor", 22, 14],
+      ]}
+      shows="A machine holds an agent, two files and two keys. A command line program drops in beside the agent, and lines go out from it to every file and key: it runs with your permissions. Then it calls the vendor's server outside the machine."
+    >
+      {(progress) => <Program progress={progress} />}
+    </Sheet>
+  );
+}

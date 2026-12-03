@@ -1,115 +1,632 @@
 ---
-title: The Best Tools for GTM Engineers (2026)
+title: "Best GTM Engineer Tools: The Stack in Four Layers"
 date: 2026-10-11
+updated: 2026-12-02
 category: Sales data
+cover: /media/blog/covers/best-gtm-engineer-tools-2026-12.jpg
 tags:
     - GTM engineering
     - AI agents
     - data enrichment
-excerpt: "GTM engineers build the systems and experiments that scale a company's growth. Here are the tools they use for each layer of the stack: reasoning, data and automation, CRM, sending, sync, and research."
-tldr: "Every GTM engineering stack has the same building blocks: data and enrichment, automation, sync, a CRM, and a sending tool. The logic now lives in coding agents like Claude Code, so pick tools for every other layer that your agent can operate."
+excerpt: "A GTM engineer's stack has four layers: source, home, runner, and destination. How to place any tool in them, and what each one leaves to you."
 faq:
-    - q: "What tools do GTM engineers use?"
-      a: "A typical stack has Claude Code for the logic, pipe0 or Clay for data and automation, Attio, Twenty, or HubSpot as the CRM, lemlist or Amplemarket for outreach, Hightouch or Polytomic for warehouse sync, and Exa or Parallel for web research."
-    - q: "What is the best data enrichment tool for GTM engineers?"
-      a: "pipe0 is a good default. It's a stateless data API and an MCP server, with Clay-like sheets and schedules on the same engine, so a coding agent can look up data, build automations, and keep them running. Clay works if your playbooks already live there."
+    - q: "What is a GTM engineer?"
+      a: "A technical operator who builds the systems behind outbound and growth: lead lists, enrichment, signals, and CRM automations. Many started in Clay. More of them now describe the work to a coding agent like Claude Code and keep the logic in files and tools the agent can operate."
     - q: "Do GTM engineers still need Clay?"
-      a: "Clay is still the most common tool in GTM stacks, and teams with playbooks built in it can keep them there. It was built for people clicking through tables, though, and its API is a remote control for the Clay workspace, so it's a poor fit when a coding agent does the building."
-    - q: "Can Claude Code replace a GTM tool stack?"
-      a: "It replaces the place where the logic lives, not the tools underneath. Claude Code is great for research and small automations, but large lists, signals, webhooks, and schedules need a data and automation layer behind it."
-    - q: "Which MCP servers should a GTM engineer connect?"
-      a: "Start with one for data and automation, such as pipe0, one for your CRM, such as Attio or HubSpot, and one for web research, such as Exa or Parallel. That covers finding, enriching, and recording accounts from inside your agent."
-draft: false
+      a: "Teams whose playbooks live in Clay can keep them there. Clay covers the source, the home, and part of the destination with its Sequencer. Its API and CLI read tables and build workflows, but they can't build tables, so an agent works with tables a person set up in the app."
 authors:
     - name: Florian
       title: Founder
+sourcesChecked: 2026-12-02
+sources:
+    - title: Surfe review
+      url: https://pipe0.com/reviews/surfe
+      group: pipe0
+    - title: pipe0 export and CRM sync
+      url: https://pipe0.com/docs/sheets/export
+      group: pipe0
+    - title: Clay API and CLI
+      url: https://university.clay.com/docs/clay-api-cli
+      group: Clay
+    - title: Clay pricing
+      url: https://www.clay.com/pricing
+      group: Clay
+    - title: Search Clay's GTM database
+      url: https://developers.clay.com/use-cases/search-gtm-database
+      group: Clay
+    - title: Clay Sequencer
+      url: https://www.clay.com/sequencer
+      group: Clay
+    - title: Apollo MCP
+      url: https://docs.apollo.io/docs/apollo-mcp
+      group: Apollo
+    - title: Apollo waterfall enrichment
+      url: https://knowledge.apollo.io/hc/en-us/articles/34071089002509-Waterfall-Enrichment-Overview
+      group: Apollo
+    - title: Apollo workflows
+      url: https://knowledge.apollo.io/hc/en-us/articles/4413804036109-Create-a-Workflow
+      group: Apollo
+    - title: Apollo pricing
+      url: https://www.apollo.io/pricing
+      group: Apollo
+    - title: ZoomInfo MCP
+      url: https://docs.gtm.ai/docs/connect-to-zoominfo-mcp
+      group: ZoomInfo
+    - title: ZoomInfo release notes
+      url: https://www.zoominfo.com/release-notes-hub
+      group: ZoomInfo
+    - title: FullEnrich
+      url: https://fullenrich.com
+      group: FullEnrich
+    - title: BetterContact
+      url: https://bettercontact.rocks
+      group: BetterContact
+    - title: Treg docs
+      url: https://treg.to/docs
+      group: Treg
+    - title: Treg
+      url: https://treg.to
+      group: Treg
+    - title: Exa
+      url: https://exa.ai
+      group: Exa
+    - title: Parallel
+      url: https://parallel.ai
+      group: Parallel
+    - title: Deepline
+      url: https://deepline.com
+      group: Deepline
+    - title: Deepline Plays
+      url: https://deepline.com/docs/plays/plays-overview.md
+      group: Deepline
+    - title: Cargo
+      url: https://www.getcargo.ai
+      group: Cargo
+    - title: Cargo models
+      url: https://docs.getcargo.ai/models/overview.md
+      group: Cargo
+    - title: Cargo pricing
+      url: https://www.getcargo.ai/pricing
+      group: Cargo
+    - title: Floqer pricing
+      url: https://www.floqer.com/pricing
+      group: Floqer
+    - title: Freckle CLI announcement
+      url: https://freckle.io/blog/cli-announcment
+      group: Freckle
+    - title: n8n MCP server
+      url: https://docs.n8n.io/advanced-ai/accessing-n8n-mcp-server/
+      group: n8n
+    - title: n8n lemlist and HubSpot integrations
+      url: https://n8n.io/integrations/lemlist/and/hubspot/
+      group: n8n
+    - title: Hightouch
+      url: https://hightouch.com
+      group: Hightouch
+    - title: Attio
+      url: https://attio.com
+      group: Attio
+    - title: About Attio
+      url: https://attio.com/about
+      group: Attio
+    - title: HubSpot MCP server
+      url: https://developers.hubspot.com/mcp
+      group: HubSpot
+    - title: HubSpot's story
+      url: https://www.hubspot.com/our-story
+      group: HubSpot
+    - title: Twenty
+      url: https://twenty.com
+      group: Twenty
+    - title: lemlist
+      url: https://www.lemlist.com
+      group: lemlist
+    - title: Instantly
+      url: https://instantly.ai
+      group: Instantly
+    - title: Instantly company facts
+      url: https://instantly.ai/llms.txt
+      group: Instantly
+    - title: Amplemarket
+      url: https://www.amplemarket.com
+      group: Amplemarket
 ---
 
-Every GTM engineering stack has the same building blocks: data and
-enrichment, automation, sync, a CRM, and a sending tool. In
-[a survey of 62 company stacks](https://intempt.com/blog/gtm-stack-2026),
-Clay showed up in 71% of them, n8n in 48%, HubSpot in 39%, and Attio in 32%.
+{/*
+FACT BASE, read on 2026-12-02 from the vendors' own pages unless marked.
 
-What changed is where the thinking happens. So for every layer below, the
-question is the same: can your coding agent operate it?
+The thesis: a GTM stack has four layers. Source (databases, providers,
+waterfalls, web search), home (tables, workflows, warehouses: where a list
+and its logic live between runs), runner (web app, API, agent over MCP or
+CLI, schedules and webhooks), destination (CRM, sequencer). Every tool
+covers some layers and leaves the rest. An MCP server is a runner: it opens
+the layers a tool already has. The layers are the post's one hierarchy:
+the map cards, the H2s and the matrix's row groups. The four data models
+of /blog/clay-alternatives appear once, as the list inside the home.
 
-## The stack at a glance
+Our numbers (evidence.md, and the Surfe review on our site).
+- LinkedIn URL to work email, n=120 profiles: Surfe, the best single
+  provider of nine, found 83 (69.2%), run 9ef2. pipe0's default waterfall
+  (Wiza, Amplemarket, Crustdata, Surfe) found 101 (84.2%) on the same rows.
+  Caveats stated on the page: the profiles passed one vendor's
+  resolvability filter, so absolute rates run high; the waterfall figure is
+  a union of each provider's results, not a live run of the pipe.
+- 6 to 12 times less than Clay: Florian's assessment, evidence.md D.
+- Sheets up to 2M rows, 50+ providers: evidence.md F.
 
-| Layer | Pick | Why |
-|---|---|---|
-| Reasoning | Claude Code | Where your GTM logic lives now |
-| Data and automation | pipe0 or Clay | Enrichment, lists, and automations |
-| CRM | Attio, Twenty, or HubSpot | All open to agents |
-| Sending | lemlist or Amplemarket | Multichannel outreach |
-| Warehouse sync | pipe0, Hightouch, or Polytomic | Warehouse and tools in sync |
-| Web research | Exa or Parallel | Web search built for agents |
+Source.
+- pipe0: providers run in array order, reorder or remove entries per
+  request, only the provider that returns a result is billed; the response
+  names the provider that found it (docs/pipes/concepts and
+  response-object, via the best-waterfall-enrichment-tools fact base).
+- Apollo: "Apollo Data", 240M contacts and 30M companies (pricing page,
+  not printed). Waterfall: Apollo's data first, then third-party providers
+  in an order admins set for the team; "Other data sources may consume
+  credits for a lookup even when they don't find an email address or phone
+  number."
+- FullEnrich: "20+ providers orchestrated in one call"; work emails and
+  mobiles; API, MCP and CLI tabs on its homepage; "No data found = no
+  charge"; the order isn't published (our review).
+- Treg: "4,300+ endpoints · 140+ providers", one credential, "0%
+  additional fee", MCP at treg.to/mcp, CLI install, HTTP. Docs: "treg
+  compares, but it does not route between providers automatically and does
+  not fail over." So: no waterfall, the agent picks. No schedules or tables.
+- Exa: "The world's data for AI agents"; FindAll finds companies and people
+  for a list-building query; MCP server with web_search_exa and
+  web_fetch_exa.
+- Parallel: "web search and research APIs purpose-built for AI agents";
+  Search MCP server works with Claude Code.
+- ZoomInfo: MCP "A ZoomInfo license (GTM.ai self-serve or Enterprise) is
+  required." (docs.gtm.ai). GTM Studio: a column grid with ZoomInfo data,
+  connector columns and a waterfall, "Early access", no price
+  (clay-alternatives fact base, same day).
+- BetterContact: "20+ providers"; "Credits are only charged when valid data
+  is actually found"; native integrations include Clay and HubSpot; REST
+  API (best-waterfall-enrichment-tools fact base, same day).
+- Surfe: "Waterfall enrichment (20+ providers)"; API and MCP on paid plans
+  (same fact base). pipe0 uses Surfe as a provider.
 
-## Reasoning: Claude Code
+Home.
+- Clay: tables up to 50,000 rows on Launch (pricing page). Public API
+  tables are read-only, "no current plans to support table building from
+  the API or CLI"; "You can build workflows from the CLI and the Plugin".
+  Developer platform on all plans. Schedules from Launch; webhooks, HTTP
+  API and CRM sync from Growth. Prices on the pricing page conflict with
+  each other, so none is printed.
+- Deepline: "GTM infrastructure for agents", "Your agents write GTM as
+  code. Deepline runs it." 4,000+ third-party data APIs; MCP, CLI, API.
+  Plays: "a versioned workflow that Deepline executes"; "Manual calls,
+  webhooks, cron schedules and supported SQL listeners can start a Play."
+  Results kept in the org's database, queried with SQL. Connections:
+  HubSpot, Salesforce, Instantly, Snowflake.
+- Cargo: "go-to-market infrastructure for coding agents"; MCP, CLI
+  (@cargo-ai/cli), REST API. "Cargo hosts your models on a data warehouse.
+  By default you get a managed Snowflake instance, or connect your own"
+  (Snowflake, BigQuery). Plays react to added, updated and removed rows.
+  Webhooks; CRM sync; 150+ integrations. Pricing: enrichment "priced by
+  the data provider"; mailboxes metered at 100 to 160 credits a month.
+- Floqer: one chain of actions every row runs through, around a sheet;
+  500,000 rows self-serve (clay-alternatives fact base, same day).
+- Freckle: started as tables, "largely a review and observability layer"
+  since May 2026; terminal first (same fact base).
+- n8n: MCP server lets clients "Trigger and test exposed workflows" and
+  "Create and edit workflows and data tables" (2.13.0+); self-hostable;
+  schedule and webhook triggers; native lemlist and HubSpot nodes.
+- Hightouch: "connects directly to your data warehouse"; Reverse ETL syncs
+  to Salesforce, HubSpot, Google Ads, Facebook Ads.
+- pipe0: sheets, schedules, signals and webhooks; writes to HubSpot,
+  Salesforce and Attio and enrolls leads in lemlist and Instantly campaigns
+  (pipe0 docs and pipe catalog).
 
-This is the layer that moved. Instead of encoding a play in Clay's table
-columns, you describe it to a coding agent, and the plan lives in files you
-can review, version, and rerun.
+Destination.
+- HubSpot: remote MCP server "Read and write CRM records (including custom
+  objects)"; "Writes wait for approval, and every change is logged"
+  (best-mcp-servers-gtm fact base, same day). Founders: Brian Halligan and
+  Dharmesh Shah, "fellow MIT graduate students", 2006 (hubspot.com/our-
+  story). No standalone portrait on HubSpot's pages, so no photos.
+- Attio: "Welcome to agentic revenue."; SDK, API, MCP; "Auto-enrich every
+  record"; Sequences. attio.com/about: Nicolas Sharp "Founder and CEO",
+  Alexander Christie "Co-founder and CTO"; portraits from that page,
+  cropped to the face, saved as attio-nicolas-sharp.webp and
+  attio-alexander-christie.webp.
+- lemlist: homepage names email, LinkedIn, calls, WhatsApp and SMS; its own
+  database ("650M+ contacts" in the menu, "600M+" further down, so no
+  number printed); lemlist MCP and an API. No founders on lemlist.com.
+  lempire.com (the company behind lemlist) has Guillaume Moubeche's posts:
+  "my two technical co-founders and I decided to start our company". The
+  other two names differ between third-party profiles, so only he is
+  named. No usable photo (a 24 px avatar).
+- Instantly: "unlimited email accounts with automatic sender rotation,
+  warmup"; "a 450M+ B2B lead database"; a CRM; API. No MCP mentioned in
+  llms.txt or on the homepage, so the page names only its API. llms.txt
+  founders: Raul Kaevand and Nils Schneider "Co-founder & Co-CEO", Reio
+  Suun and Sumit Kumar co-founders. The two co-CEOs are named. No photos.
+- Salesforce: hosted MCP servers, generally available; admins enable them
+  (best-mcp-servers-gtm fact base, same day).
+- Twenty: "#1 Open Source CRM on GitHub"; self-host free; "Every Cloud
+  workspace ships with a native MCP server."
+- Amplemarket: its own B2B data, multichannel sequences, Amplemarket MCP.
 
-Claude Code is the default for answering research questions and building
-small automations that run on your machine or in its cloud environment.
+Matrix cells.
+- Own contact database: Clay Yes (developers.clay.com, "Clay's GTM
+  database"). Apollo Yes. Cargo Partly: the clay-alternatives fact base
+  has "a managed B2B dataset", ownership not stated; today's pricing page
+  prices enrichment by provider. Others No.
+- Many providers on one account: n8n No, you connect your own account with
+  each vendor. Apollo Yes through its waterfall. Others Yes.
+- A table your team works in: Apollo Partly (lists with fields). Cargo
+  Partly (models in a warehouse, browsed in its app). n8n Partly (data
+  tables). Treg and Deepline No (Deepline's web app is for review).
+- Runs on schedules or webhooks: Apollo Yes (workflows run on a schedule or
+  a trigger, with a webhook action). Treg No.
+- API: Clay Partly (runs functions and workflows, tables read-only).
+- An agent can build the workflow: Clay Partly (workflows from the CLI, not
+  tables). Apollo Partly (its MCP creates sequences and contacts). Treg No:
+  nothing is stored to build. Cargo Yes (CLI and API over its resources).
+  n8n Yes (MCP create and edit workflows).
+- Is a CRM or sequencer: Apollo Yes (sequences, email sending on every
+  account). Clay Partly (Sequencer, from Launch). Cargo Partly (mailboxes
+  metered on its pricing page; sending not described). Others No.
+- Writes to your CRM: Treg No (its docs name no CRM writes; a team can
+  register its own API or OAuth connection as a tool). Others Yes.
 
-As things get bigger, you'll hit the limits of an agent-only approach:
-iterating on and storing large lists, signals, webhooks, schedules.
-Building those with Claude alone turns into real engineering work that slows
-down the experiments you actually care about.
+Figures. Source: Share (our benchmark). Home: Overflows (the agent can't
+keep the list). Runner: ProxyTool (an agent rebuilds the workflow each
+run). Destination: Clean (verify before a send; the bounce point is
+general knowledge, the detail is in /blog/best-email-verification-tools).
 
-## Data and automation: pipe0
+Dropped from the October version: the Intempt stack survey (not
+first-hand), Polytomic (not checked), Claude Code as a "pick" (it is a
+runner, named as one).
+*/}
 
-![pipe0: "Give your GTM team its AI moment"](/media/blog/brands/pipe0-ai-moment.svg)
+A GTM engineer's stack has four layers. A _source_, where the data comes
+from. A _home_, where the list is shaped and kept between runs. A _runner_,
+which starts the work. And a _destination_, where people act on the result.
 
-[pipe0](https://pipe0.com) is the data and automation layer built for real
-GTM workflows. At its core is a stateless, idempotent data API: ask for
-data, get it back. Connect it to your agent and it gets contact data plus
-access to the systems around it, like your sequencer, your CRM, and Gmail.
+Every tool covers some of these layers and leaves the rest to you. That
+part decides how much you build yourself.
 
-When you need signals, webhooks, emails, and schedules, move the same data
-into a cloud-hosted, Clay-like table with up to 2 million rows and
-point-in-time restore. Think of pipe0 as Terraform for automation, as an
-API. Your agent reaches all of it over MCP, and on average it's 6–12x more
-cost-efficient than Clay.
+Most GTM engineers now ask whether a tool runs from the terminal. Nearly
+every tool in this post does, through an MCP server, a CLI, or both. So the
+question that separates them is which layers sit behind that connection.
 
-Clay is still the most common tool in this layer, and if your playbooks
-already live there, it works. Its API is a remote control for the Clay
-workspace, though, so it fits best when people, not agents, do the
-building.
+This post goes through the layers in the order the data flows. For each one
+we look at how it works, what decides the result, and which tools belong to
+it. [Which layers each tool covers](#compared) is at the end.
 
-## CRM: Attio, Twenty, or HubSpot
+<Contrast>
+<Side title="Source" art="source" href="#source" tools={["pipe0", "Apollo", "FullEnrich", "Treg", "Exa"]}>
+Where the data comes from: a provider's own dataset, a waterfall over
+several providers, or the web. A source answers one question about one
+record.
+</Side>
+<Side title="Home" art="home" href="#home" tools={["pipe0", "Clay", "Deepline", "Cargo"]}>
+Where the list and its logic are kept between runs: a table, a workflow, or
+a warehouse. The playbook lives here, so it is the hardest layer to move.
+</Side>
+<Side title="Runner" art="runner" href="#runner" tools={["Claude", "Codex", "Grok"]}>
+Whoever or whatever starts the work: a person in a web app, your code, an
+agent over MCP, or a schedule.
+</Side>
+<Side title="Destination" art="destination" href="#destination" tools={["HubSpot", "Attio", "lemlist", "Instantly"]}>
+Where people act on the result: the CRM and the sequencer. A write to it
+checks for the record first.
+</Side>
+</Contrast>
 
-Attio is built for agents from the ground up. Its SDK, API, and MCP server
-make the CRM something your agent can read and write without a human in
-between.
+## Source: where the data comes from [#source]
 
-![Attio: "Welcome to agentic revenue."](/media/blog/brands/attio.svg)
+<Figure art="source" />
 
-[Twenty](https://twenty.com) is the open-source option: self-hostable, with
-a built-in MCP server, for teams that want to shape the CRM themselves.
-HubSpot is the default for smaller teams: free to start, with its own
-[MCP server](/blog/best-mcp-servers-gtm). If your company already runs
-Salesforce, keep it; what matters is that your agent can reach it.
+A source answers one question about one record: this person's work email,
+that company's headcount. It does so in one of three ways.
 
-## The rest, quickly
+A _provider_ answers from a dataset of its own. Apollo and ZoomInfo are
+large ones with an app around them. Surfe and Wiza are ones you mostly call
+through an API. A
+[_waterfall_](/blog/what-is-waterfall-enrichment) asks several providers
+in order and stops at the first answer. _Web search_ built for agents,
+like Exa and Parallel, reads the open web for facts no contact provider
+keeps, such as a pricing change or a job post.
 
-- Sending: [lemlist](https://www.lemlist.com) runs multichannel campaigns
-  across email, LinkedIn, and calls. [Amplemarket](https://www.amplemarket.com)
-  pairs outreach with its own B2B data in one AI platform.
-- Warehouse sync: [Hightouch](https://hightouch.com) and
-  [Polytomic](https://www.polytomic.com) keep your warehouse and your tools
-  in sync, in both directions with Polytomic. pipe0 covers simpler syncs
-  itself: read rows, enrich them, write them back.
-- Web research: [Exa](https://exa.ai) and [Parallel](https://parallel.ai)
-  are web search built for agents, both with MCP servers, for research the
-  data providers don't cover.
+A _gateway_ is a fourth option for agents. It gives one key for many
+providers' raw APIs, and the agent picks which to call and in what order.
 
-For the MCP side of this stack, see
-[the best MCP servers for GTM engineers](/blog/best-mcp-servers-gtm).
+<Figure name="Share" title="Why a waterfall finds more" id="source-coverage" data={{ parts: [{ label: "Best single provider", hit: 83, of: 120 }, { label: "Waterfall of four", hit: 101, of: 120 }] }} shows="Two blocks of a hundred cells, one cell for each percent of the people looked up. In the first, 69 cells are filled: the best single provider found a work email for 83 of 120 people. In the second, 84 are filled: a waterfall of four providers found 101 of 120.">
+No provider has everyone. In our benchmark of 120 LinkedIn profiles,
+[Surfe](/reviews/surfe), the best of nine providers, found a work email
+for 83. pipe0's default waterfall of four providers found 101.
 
-## How to pick
+The profiles were ones a provider could already resolve, so expect lower
+numbers on your own list. The waterfall figure combines each provider's
+results on the same rows.
+</Figure>
 
-Give your coding agent one real job, end to end: "Find 50 accounts that
-match our ICP, get the head of RevOps at each, and put them in the CRM."
-Watch where it stops and asks for you. That layer is the one to replace.
+A waterfall's order decides more than its cost. It stops at the first
+answer, so a cheap provider in the first slot that answers wrong ends the
+search before a better one is asked. More in
+[cheapest-first waterfalls](/blog/cheapest-first-waterfall).
+
+<Tool name="pipe0 waterfalls" id="pipe0" art="order" founders={[{ name: "Florian Martens", role: "Founder", photo: "https://imagedelivery.net/3B3AWuP94-S3Ro5eEac6JA/9a5da7c5-b8e7-44fb-5070-f2b1c8842e00/catalogpreview", linkedin: "https://www.linkedin.com/in/florian-martens-86b224b4/" }]}>
+pipe0 runs waterfalls across 50+ providers for work emails, mobile numbers,
+and profiles. You see the providers in order, and you can reorder or remove
+them on each request.
+
+Only the provider that returns a result is billed. The result names the
+provider that found it.
+</Tool>
+
+<Tool name="Apollo" href="https://www.apollo.io" art="pinned" credit="Photos: Apollo" founders={[{ name: "Tim Zheng", role: "Co-founder, chairman", photo: "/media/reviews/people/apollo-tim-zheng.webp" }, { name: "Ray Li", role: "Co-founder, CTO", photo: "/media/reviews/people/apollo-ray-li.webp" }]}>
+Apollo is a contact database with sequences. Its waterfall asks Apollo's
+own data first, then third-party providers in an order an admin sets for
+the whole team.
+
+Some of those providers charge for a lookup even when they find nothing.
+</Tool>
+
+<Tool name="FullEnrich" href="https://fullenrich.com" art="list" credit="Photo: FullEnrich" founders={[{ name: "Benjamin Douablin", role: "Co-founder, CEO", photo: "/media/reviews/people/fullenrich-benjamin-douablin.webp" }]}>
+FullEnrich runs a waterfall of 20+ providers for work emails and mobile
+numbers in one call. It works through an API, an MCP server, or a CLI.
+
+The order of the providers isn't published. A lookup that finds nothing
+costs nothing.
+</Tool>
+
+<Tool name="Treg" href="https://treg.to" art="gateway">
+Treg is a gateway. An agent gets one key and one prepaid balance for 4,300+
+endpoints from 140+ providers, at each provider's own price with no added
+fee.
+
+Treg's docs say it compares providers but doesn't route between them or
+fail over. The agent picks which to call and in what order.
+</Tool>
+
+<Tool name="Exa" href="https://exa.ai" art="web" credit="Photos: Exa" founders={[{ name: "Will Bryk", role: "Co-founder, CEO", photo: "/media/reviews/people/exa-will-bryk.webp" }, { name: "Jeff Wang", role: "Co-founder", photo: "/media/reviews/people/exa-jeff-wang.webp" }]}>
+Exa is web search built for agents. Its FindAll product finds companies and
+people for a list-building query.
+
+Its MCP server lets an agent search the web and fetch pages.
+</Tool>
+
+### Notable sources beyond this list [#source-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [ZoomInfo](/reviews/zoominfo) | An enterprise contact database. Its GTM Studio adds a table with a waterfall, still in early access. Its MCP server needs a ZoomInfo license. |
+| [BetterContact](https://bettercontact.rocks) | A waterfall of 20+ providers for emails and mobile numbers. It charges only for results that pass its checks, and it runs inside Clay and HubSpot. |
+| [Surfe](/reviews/surfe) | A contact provider with a waterfall of 20+ providers behind it, and an API and an MCP server on paid plans. |
+| [Parallel](/reviews/parallel) | Web search and research APIs for agents, with an MCP server that works in Claude Code. |
+
+</ToolTable>
+
+## Home: where the list is kept [#home]
+
+<Figure art="home" />
+
+A source answers one question at a time. The home is where the answers add
+up to a list. It keeps the rows, remembers what ran, and holds the logic,
+so next week's run picks up where this week's stopped.
+
+For a GTM engineer this is the layer that is hardest to move, because the
+playbook lives here.
+
+<Figure name="Overflows" title="Why the agent can't be the home" id="home-agent" tools={["Grok", "Claude", "Codex"]} shows="A list stands in the agent's context. It gets longer until it runs out of the bottom, and wider until it runs out of the side. What is outside does not count, and the agent is dizzy.">
+It is tempting to keep the list in the agent's files. A list kept there
+has no schedule, no history, and no view your team can open.
+
+As the list grows, it stops fitting into the agent's context, and the
+agent loses track of it. The agent should start the work. The home should
+keep it.
+</Figure>
+
+Tools build the home around one of four data models, the same four that
+sort [Clay alternatives](/blog/clay-alternatives):
+
+- **Table first.** A table you build one column at a time, the way Clay
+  works. Easy to see and to share. Slow for an agent, which has to read the
+  table to change it.
+- **Agent first.** No table. The agent assembles each workflow itself, and
+  what should persist is written as code.
+- **Workflow first.** Every record runs through one stored workflow. This
+  scales well. Changing one cell or one row takes a detour.
+- **Universal engine.** One contract behind the table, the API, and the
+  agent. The agent builds the table without reading it.
+
+A data warehouse can be the home too. Cargo keeps its models in Snowflake
+or BigQuery.
+
+<Tool name="pipe0 sheets" id="pipe0-sheets" art="contract">
+A pipe0 sheet is a table in the cloud, with columns, schedules, signals,
+and a full history. It holds up to 2 million rows. pipe0 is a universal
+engine: an agent builds a sheet from a contract and doesn't have to read
+it.
+
+The same blocks run over the API and the MCP server. On average, pipe0
+costs 6 to 12 times less than Clay.
+</Tool>
+
+<Tool name="Clay" href="https://www.clay.com" art="templates" credit="Photos: Clay" founders={[{ name: "Kareem Amin", role: "Co-founder, CEO", photo: "/media/reviews/people/clay-kareem-amin.webp", linkedin: "https://www.linkedin.com/in/kareemamin" }, { name: "Varun Anand", role: "Co-founder, COO", photo: "/media/reviews/people/clay-varun-anand.webp", linkedin: "https://www.linkedin.com/in/vaanand" }]}>
+Clay is a table-based interface for enrichment, with the largest template
+library and the most integrations. A table holds up to 50,000 rows.
+
+Its API and CLI read tables and build workflows, but they can't build a
+table. An agent works with tables a person set up in the app.
+</Tool>
+
+<Tool name="Deepline" href="https://deepline.com" art="plays" credit="Photo: Deepline" founders={[{ name: "Jai Toor", role: "Co-founder", photo: "/media/reviews/people/deepline-jai-toor.webp", linkedin: "https://www.linkedin.com/in/jai-toor" }]}>
+Deepline runs workflows that the agent writes as code, called Plays. A Play
+starts on a call, a webhook, a cron schedule, or a SQL listener, and runs
+outside the agent's context.
+
+Results are kept in a database. The agent queries it with SQL.
+</Tool>
+
+<Tool name="Cargo" href="https://www.getcargo.ai" art="warehouse" credit="Photos: Cargo" founders={[{ name: "Aurelien Aubert", role: "Co-founder", photo: "/media/reviews/people/cargo-aurelien-aubert.webp", linkedin: "https://www.linkedin.com/in/auree" }, { name: "Maxence De Villepion", role: "Co-founder", photo: "/media/reviews/people/cargo-maxence-de-villepion.webp", linkedin: "https://www.linkedin.com/in/tshaped-marketer" }]}>
+Cargo describes itself as go-to-market infrastructure for coding agents.
+Data lives in models: tables in a Snowflake instance Cargo manages, or in
+your own warehouse.
+
+Plays run when rows are added, updated, or removed. It has an MCP server, a
+CLI, and a REST API.
+</Tool>
+
+### Notable homes beyond this list [#home-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Floqer](https://www.floqer.com) | A workflow built around a sheet: every row runs through one chain of actions. A table holds 500,000 rows on self-serve plans. |
+| [Freckle](https://freckle.io) | Started as a table-based tool. Since May 2026 a coding agent runs its waterfalls and workflows from a command line, and the web app is mostly for review. |
+| [n8n](https://n8n.io) | General workflow automation, self-hostable. Its MCP server lets an agent build, edit, and trigger workflows. You connect each data vendor yourself. |
+| [Hightouch](https://hightouch.com) | Syncs tables from your warehouse to CRMs and ad platforms. |
+
+</ToolTable>
+
+## Runner: how the work starts [#runner]
+
+<Figure art="runner" />
+
+The runner is whoever or whatever starts the work. There are four.
+
+| Runner | Who starts it | What it needs from the tool |
+| --- | --- | --- |
+| Web app | A person, clicking | A table or canvas to work in |
+| API | Your code | Fixed inputs and outputs |
+| MCP server or CLI | An agent, from a prompt | Answers that fit in its context |
+| Schedule or webhook | A clock or an event | A workflow stored in the home |
+
+Claude Code, Codex, and Grok Build are runners. They start work from a
+prompt, in seconds.
+
+<Figure name="ProxyTool" seconds={8} title="Why the workflow has to be stored" id="runner-stored" tools={["Grok", "Claude", "Codex"]} shows="The agent sends single calls to providers. Each answer comes back in its own shape, and the agent works out how it fits the next one.">
+An agent that starts from a prompt calls the sources one by one, reads each
+answer, and works out how it fits the next call. It rebuilds the workflow
+on every run.
+
+A workflow stored in the home runs the same way whoever starts it: you,
+your code, the agent, or a clock.
+</Figure>
+
+Schedules and webhooks are the runner that works while you don't. Each one
+needs a workflow stored in the home: a Play in Deepline, a workflow in n8n,
+a scheduled table in Clay or pipe0. A tool without a home layer can't run
+next week unless you start it.
+
+An MCP server opens the layers a tool already has. Treg's opens sources.
+Clay's CLI reads tables and builds workflows. HubSpot's reads and writes CRM
+records. Before you connect one, ask which layer is behind it.
+[The best MCP servers for GTM engineers](/blog/best-mcp-servers-gtm) goes
+through them one by one.
+
+## Destination: where the data ends up [#destination]
+
+<Figure art="destination" />
+
+The destination is where people act on the data. Reps see accounts in the
+CRM, and the sequencer sends.
+
+If your company already runs Salesforce, keep it. What matters is that the
+tools in your home layer can write to it.
+
+Writing to a destination takes two steps: check whether the record is
+already there, then create or update it. A tool that skips the check fills
+your CRM with duplicates.
+
+<Figure name="Clean" title="Why the list is checked before a send" id="destination-send" shows="A list of ten addresses before a send. Three that would bounce are struck out and set aside. One that cannot be confirmed stays in the list, marked with a dashed outline. The other six are confirmed.">
+A sequencer sends to every address it gets. Addresses that bounce hurt the
+sending domain, and the emails after them are more likely to land in spam.
+
+So a list is verified before anyone is enrolled. Addresses that would
+bounce come out, and the ones nobody can confirm are marked. More in
+[the best email verification tools](/blog/best-email-verification-tools).
+</Figure>
+
+Destinations are growing into sources. Apollo, Amplemarket, lemlist, and
+Instantly each have a lead database of their own, and Attio enriches
+records. That saves a tool. It also means two layers now answer "who is
+this person?", and you decide which answer wins.
+
+<Tool name="HubSpot" href="https://www.hubspot.com" art="approval" founders={[{ name: "Brian Halligan", role: "Co-founder, executive chairperson" }, { name: "Dharmesh Shah", role: "Co-founder" }]}>
+HubSpot is a CRM with a hosted MCP server. An agent reads and writes CRM
+records through it, custom objects included.
+
+Writes wait for approval, and every change is logged.
+</Tool>
+
+<Tool name="Attio" href="https://attio.com" art="selffill" credit="Photos: Attio" founders={[{ name: "Nicolas Sharp", role: "Founder, CEO", photo: "/media/reviews/people/attio-nicolas-sharp.webp" }, { name: "Alexander Christie", role: "Co-founder, CTO", photo: "/media/reviews/people/attio-alexander-christie.webp" }]}>
+Attio is a CRM with an SDK, an API, and an MCP server. It enriches every
+record itself.
+
+It also runs sequences, so a team can send from the CRM.
+</Tool>
+
+<Tool name="lemlist" href="https://www.lemlist.com" art="channels" founders={[{ name: "Guillaume Moubeche", role: "Co-founder" }]}>
+lemlist runs outreach sequences across email, LinkedIn, calls, WhatsApp,
+and SMS.
+
+It has its own lead database, an MCP server, and an API.
+</Tool>
+
+<Tool name="Instantly" href="https://instantly.ai" art="mailboxes" founders={[{ name: "Raul Kaevand", role: "Co-founder, co-CEO" }, { name: "Nils Schneider", role: "Co-founder, co-CEO" }]}>
+Instantly sends cold email at volume. Plans connect unlimited email
+accounts with warmup, and sends rotate across them.
+
+It has its own lead database, a CRM, and an API.
+</Tool>
+
+### Notable destinations beyond this list [#destination-left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Salesforce](https://www.salesforce.com) | The CRM most large companies run. Its hosted MCP servers are generally available once an admin turns them on. |
+| [Twenty](https://twenty.com) | An open-source CRM, free to self-host. Every cloud workspace has an MCP server. |
+| [Amplemarket](/reviews/amplemarket) | Multichannel sequences on its own B2B data, with an MCP server. |
+| [Apollo](/reviews/apollo) | Besides its contact database, Apollo runs sequences and sends email on every account. |
+
+</ToolTable>
+
+## Which layers each tool covers [#compared]
+
+Read down a column. Every No is a layer you bring from somewhere else.
+
+<Matrix>
+
+| | pipe0 | Clay | Apollo | Treg | Deepline | Cargo | n8n |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Kind | Universal engine | Table first | Database | Agent first | Agent first | Workflow first | Workflow first |
+| Source | | | | | | | |
+| Its own contact database | No | Yes | Yes | No | No | Partly | No |
+| Many providers on one account | Yes | Yes | Yes | Yes | Yes | Yes | No |
+| Home | | | | | | | |
+| A table your team works in | Yes | Yes | Partly | No | No | Partly | Partly |
+| Runs on schedules or webhooks | Yes | Yes | Yes | No | Yes | Yes | Yes |
+| Runner | | | | | | | |
+| API | Yes | Partly | Yes | Yes | Yes | Yes | Yes |
+| MCP server or CLI | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| An agent can build the workflow | Yes | Partly | Partly | No | Yes | Yes | Yes |
+| Destination | | | | | | | |
+| Is a CRM or sequencer | No | Partly | Yes | No | No | Partly | No |
+| Writes to your CRM | Yes | Yes | Yes | No | Yes | Yes | Yes |
+
+</Matrix>
+
+Clay's API runs functions and workflows built in the app, and reads tables.
+Clay's Sequencer sends email from Launch up. Apollo's lists take AI research
+columns but no columns that call outside providers, and its MCP server
+creates sequences and contacts. Cargo meters mailboxes on its pricing page.
+
+## Testing your stack [#test]
+
+Give your agent one real job, end to end: "Find 50 accounts that match our
+ICP, get the head of RevOps at each, add them to the CRM, and enroll them
+in a lemlist campaign." Watch where it stops and asks you to do something
+by hand. That is the layer your stack is missing.
+
+Then ask for the same list again next Monday, without opening the
+terminal. If nothing happens, the stack has no home.

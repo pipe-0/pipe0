@@ -1,56 +1,215 @@
 ---
-title: What Is Waterfall Enrichment?
+title: What Is Waterfall Enrichment, and Does It Get Better Data?
 date: 2026-07-23
+updated: 2026-12-02
 category: Sales data
-cover: /media/blog/covers/what-is-waterfall-enrichment.jpg
+cover: /media/blog/covers/what-is-waterfall-enrichment-2026-12.jpg
 tags:
     - data enrichment
     - waterfalls
-excerpt: "Waterfall enrichment queries several data providers in order and stops at the first hit. We explain how it works, how billing works, and when you need it."
+excerpt: "Waterfall enrichment asks data providers one after another until one finds the email or phone. It finds more data, but not more accurate data."
 authors:
     - name: Florian
       title: Founder
 ---
 
-Waterfall enrichment means querying several data providers in sequence. You ask provider A for a work email. If A has nothing, you ask provider B. Then C. The waterfall stops at the first provider that returns a result.
+{/*
+FACT BASE, read on 2026-12-02.
 
-In this blog post, we explain why this became the standard way to enrich sales data, and what to look for in a waterfall tool.
+Our numbers, from the provider benchmark (brain evidence.md, exact figures):
+- LinkedIn URL to work email, n=120. Highest single provider: Surfe 69.2%
+  (run 9ef2; Blitz 37.5% and AI Ark 41.7% on the same rows are lower).
+  pipe0 default waterfall Wiza > Amplemarket > Crustdata > Surfe: 84.2%
+  (101 of 120). All nine providers of run 9ef2 together: 89.2%. The nine
+  include the four of the default, so five more providers add five points.
+- LinkedIn URL to mobile, n=150: LeadMagic, Prospeo and Aviato found 62
+  numbers together; Amplemarket or Crustdata also found 61 of them, and 80
+  that the three missed. The three are left unnamed on purpose.
+- Caveats stated in the post: n, the list pre-filtered for resolvable
+  people, waterfall coverage computed from per-provider results.
 
-## Why one provider is not enough
+pipe0's position (brain waterfalls-and-data-quality.md): coverage not
+accuracy; misses free; curate, don't chain; coverage plateaus after 4-5
+well-chosen providers; 20+ means nobody benchmarked; first provider decides
+accuracy; front-loading saves roughly 75% of the cost on the ~60% of values
+that are easy to resolve and adds no coverage; no claim either way on
+whether front-loading costs accuracy; "An email that bounces is worse than
+no email"; "Vendor find-rate claims do not survive contact with a real list,
+ours included"; 100 records is usually enough for a test.
 
-Every data provider is strong in some segment and weak in others. One has good US tech coverage. Another is better for European SMBs. A third finds mobile numbers but not emails.
+Figures: the opening drawing is the open kind (kind-art). Sieves and Order
+are the comparison pages' sieves without the two marks (article.tsx); the
+right-hand stack is indigo because it is pipe0's position (curate, quality
+first). The Contrast cards link to the two kinds in
+/blog/best-waterfall-enrichment-tools, which compares the tools.
 
-If you rely on a single provider, your find rate is that provider's find rate. With a waterfall, your find rate is the combined rate of every provider in the chain. In practice this is the difference between finding 50% of your emails and finding 80%.
+Vendors, from their own pages:
+- FullEnrich (fullenrich.com/pricing): waterfall across "20+ data sources";
+  credits only for data found and verified, a miss costs 0 credits.
+- BetterContact (bettercontact.rocks/pricing): "20+ premium data sources";
+  "Credits are only charged when valid data is actually found."
+- Surfe (surfe.com/pricing): "waterfall across 20+ specialist data
+  providers"; "Nothing found, nothing charged" on all plans. Starting from
+  the LinkedIn profile and choosing a chain per case: our Surfe review.
+- Treg was the cheapest-first example in older posts. Its docs and its
+  find-phone-numbers page now say it "never routes or fails over" between
+  providers, so it is not named here.
 
-## How a waterfall runs
+pipe0 (docs /docs/pipes/concepts, /docs/billing): providers run in array
+order, reorder or remove them in config.providers; only the provider that
+returns a result is billed; custom connections per provider (/docs/connections).
+*/}
 
-A simple email waterfall looks like this:
+Waterfall enrichment asks data providers for the same value, one after
+another, until one of them answers. You want a work email. Provider A has
+none, so the request goes to provider B, then to C. The first answer ends
+the chain.
 
-| Step | Provider | Result | Billed |
-|---|---|---|---|
-| 1 | Provider A | nothing | no |
-| 2 | Provider B | nothing | no |
-| 3 | Provider C | jane@acme.com | yes |
+<Figure art="open" />
 
-Good waterfall tools only bill the provider that returned the result. Failed lookups cost nothing. This matters more than the sticker price: a tool that charges per attempt gets expensive fast on hard lists.
+A waterfall finds more emails and phone numbers than any single provider. It
+does not make them more accurate. That is decided by which provider answers
+first.
 
-## More providers is not automatically better
+## One provider only finds the people in its dataset [#one-provider]
 
-Waterfall vendors like to advertise source counts. 15 sources, 20 sources, more.
+Every data provider sells its own slice of the market. One knows US software
+companies well, another European manufacturers, a third has mobile numbers
+but few emails.
 
-We think this is the wrong metric. Chaining many low-end providers makes waterfalls slower and does not add much coverage, because cheap providers tend to resell the same data. What moves coverage is adding providers with unique datasets.
+<Figure name="OneSource" title="Why one provider is not enough" id="one-source" shows="A square holds a dot for every person you look for. A circle inside it stands for one provider's dataset. The dots inside the circle are found. The dots outside it stay missing, however often you ask.">
+A provider finds the people in its dataset and nobody else. Ask again
+tomorrow and the people outside it are still missing.
 
-At [pipe0](https://pipe0.com) we curate instead of chain: a provider only joins a waterfall when it proves it adds unique coverage, and we negotiate custom rates with providers that have proven datasets. The result is better coverage from fewer, better providers, and faster waterfalls.
+A second provider with a different dataset finds some of them. That is the
+whole idea of a waterfall.
+</Figure>
 
-## What to look for in a waterfall tool
+In our benchmark of 120 LinkedIn profiles, no provider on its own found a
+work email for more than 69.2% of them. pipe0's default waterfall, four
+providers in a row, found 84.2%.
 
-🧾 Billing on success only. You should never pay for a lookup that found nothing. <br />
-🔀 Control over the chain. You should be able to see and reorder the providers. <br />
-✅ Verification built in. An email that bounces is worse than no email. <br />
-🔑 Your own keys. If you already pay a provider, you should be able to plug it in. <br />
+The list was filtered for people who can be found, so every rate here runs
+higher than it would on a cold list. The gap between one provider and a
+chain is the part that holds.
 
-## Waterfalls at pipe0
+## Misses are free, so chaining costs little [#billing]
 
-pipe0 runs waterfall pipes for work emails, personal emails, phone numbers, and company data. You can run them from a [sheet](/docs/sheets), through the [API](/docs), or let an AI agent run them via [MCP](/docs/sdks/mcp). The [pipe catalog](/docs/pipe-catalog) lists every waterfall and the providers inside it.
+Most contact data providers bill only when they find something. A miss costs
+nothing. That is what makes a waterfall cheap to run: a well-built
+waterfall costs the price of whoever answered. Check that a tool passes this
+on: some bill every attempt, and on a hard list that adds up fast.
 
-For a comparison of the waterfall tools on the market, read [The Best Waterfall Enrichment Tools](/blog/best-waterfall-enrichment-tools).
+<Figure name="Tradeoff" title="What a miss costs" id="tradeoff" seconds={6} shows="Two ways to ask for a contact. In the upper one, a call goes to one provider and is back at once, and six of ten people are found. In the lower one, a call passes down a waterfall of three providers and takes longer, and nine of ten are found. The counts illustrate the principle. They are not test results.">
+A miss costs no money, but it costs time. Every provider that finds nothing
+is another round trip before the next one is asked.
+
+One provider answers sooner and finds fewer people. A waterfall takes longer
+and finds more.
+</Figure>
+
+## Extra providers add less than they seem [#overlap]
+
+Few data providers collect their data themselves. Most buy it from a small
+number of sources and sell it under their own name. If providers A and B
+both resell the same dataset, chaining them asks the same question twice.
+
+<Figure name="Sieves" title="When another provider helps" id="overlap-sieves" seconds={6} shows="Two waterfalls drawn as stacks of sieves. Each line is a provider, and each gap in it stands for the people it does not know. On the left, fourteen lines with nearly the same gaps: of three people dropped in, one falls through all of them. On the right, in pipe0's colour, four lines with different gaps: all three people are caught.">
+Think of each provider as a sieve, and of its gaps as the people it doesn't
+know. A person who falls through one sieve can be caught by the next, but
+not by one with the same gaps.
+
+Providers that resell the same dataset have the same gaps. Stacking more of
+them catches nobody new.
+</Figure>
+
+Our phone benchmark shows how much that overlap is worth. On 150 LinkedIn
+profiles, three of the cheaper providers found 62 mobile numbers between
+them. Amplemarket or Crustdata also found 61 of those 62, plus 80 numbers the
+three cheaper ones missed.
+
+Work emails follow the same curve. pipe0's four-provider waterfall found
+84.2% of the 120 profiles. All nine providers we tested, chained together,
+found 89.2%. Five more providers, five more points. Both waterfall figures
+are computed from each provider's own results.
+
+So the number of providers in a waterfall is the wrong thing to compare. A
+provider earns its place only if it finds people nobody else in the chain
+finds. Coverage stops growing after four or five well-chosen providers. A
+chain of twenty mostly adds waiting.
+
+## A waterfall raises coverage, not accuracy [#accuracy]
+
+A waterfall stops at the first answer. If the first provider returns a wrong
+email, the providers further down are never asked, even when one of them has
+the right address. The waterfall reports a hit, and the email bounces.
+
+<Figure name="Order" title="Why the first provider decides accuracy" id="first-answer" seconds={6} shows="The same four providers in two orders, drawn as sieves: each line is a provider, and each gap stands for a person it has no answer for. On the left, the provider that always answers stands first. It catches all three people, and one of its answers is wrong. On the right, in pipe0's colour, it stands last, behind three providers that return nothing when they are not sure, and each person is caught by one of them.">
+The same four providers, in two orders. On the left, the provider that
+always answers stands first. Every request ends there, right or wrong.
+
+On the right, it stands last. The three in front of it return nothing when
+they are unsure, and a miss passes the question on for free.
+</Figure>
+
+That makes the order of providers the setting that decides data quality.
+
+- **Cheapest first** keeps every lookup cheap. It never asks whether the
+  cheap answer is right.
+- **Quality first** puts providers in front that agree with premium data
+  when tested on a real list, and that return nothing when they are unsure.
+
+A cheap provider can belong in the first slot. An untested one can't.
+[Why the first provider in a waterfall decides accuracy](/blog/cheapest-first-waterfall)
+has the benchmark behind this.
+
+## Open and embedded waterfalls [#embedded]
+
+You can buy a waterfall in two ways.
+
+<Contrast>
+<Side title="Open waterfall" art="open" href="/blog/best-waterfall-enrichment-tools#open" tools={["pipe0", "Clay"]}>
+You see the providers and their order, and you can change both. Each value
+costs the rate of the provider that answered.
+</Side>
+<Side title="Embedded waterfall" art="embedded" href="/blog/best-waterfall-enrichment-tools#embedded" tools={["FullEnrich", "BetterContact", "Surfe"]}>
+A closed box with one price per value found. You don't see the providers
+or their order, and you can't change them.
+</Side>
+</Contrast>
+
+<Figure name="Embedded" title="Inside an embedded waterfall" id="embedded-waterfall" seconds={6} shows="A closed box with three dashed chains of providers inside. A person goes in. The box works out where the person is, then runs one of the three chains. An answer comes out. The other two chains stay dashed: which chain runs is the box's choice.">
+FullEnrich, BetterContact, and Surfe each run a waterfall across more than
+20 providers. Nothing found, nothing charged.
+
+Inside the box, the vendor picks the chain. Surfe starts from the LinkedIn
+profile, works out who and where the person is, and runs a chain made for
+that case.
+</Figure>
+
+An embedded waterfall is the simplest way to start: one account, one price,
+nothing to set up. The flat price is the same for an email any provider
+would find as for one only the last provider has.
+
+You can split the two. Put a fast, cheap, and accurate provider in front of
+an embedded waterfall, and send it only the rows the first provider misses.
+This front-loaded waterfall saves roughly 75% of the cost on the roughly 60%
+of values that are easy to resolve. It adds no coverage.
+
+## Test it on your own list [#test]
+
+Ask whether emails are verified before you pay for them. An email that
+bounces is worse than no email.
+
+Then test. Vendor find-rate claims do not survive contact with a real list,
+ours included. A hundred records of your own list, run through two
+waterfalls, will tell you more than any comparison page.
+[The best waterfall enrichment tools](/blog/best-waterfall-enrichment-tools)
+lists the ones worth testing.
+
+pipe0's waterfalls are open. The [pipe catalog](/docs/pipe-catalog) lists
+the providers in each one, you can
+[reorder or remove them](/docs/pipes/concepts) and bring your own
+[provider keys](/docs/connections), and only the provider that answers is
+billed. They run in [sheets](/docs/sheets), through the [API](/docs), or from
+an AI agent over [MCP](/docs/sdks/mcp).

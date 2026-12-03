@@ -1,75 +1,155 @@
 ---
-title: "Clay Pricing in 2026: Plans, Credits, and What a Record Really Costs"
+title: "Clay Pricing in 2026: What Clay Really Costs per Record"
 date: 2026-11-23
+updated: 2026-12-02
 category: Sales data
-cover: /media/blog/covers/clay-pricing.jpg
-excerpt: "Clay costs $185 a month on Launch and $495 on Growth, or $167 and
-  $446 billed annually. What you actually pay depends on two meters, Data
-  Credits and Actions. Here is how both work, what a record costs, and a
-  calculator for your own bill."
+cover: /media/blog/covers/clay-pricing-2026-12.jpg
+excerpt: "Clay costs $185 a month on Launch and $495 on Growth. A fully
+  enriched record adds 6 to 20 Data Credits, about 30 cents to $1. How to
+  estimate your bill."
 tags:
   - Clay
   - data enrichment
   - pricing
-tldr: "Clay has a Free plan, Launch from $185 a month, Growth from $495 and
-  custom Enterprise. Since March 2026 every plan meters two things: Data
-  Credits (about 4 to 5 cents each) buy the data, and Actions (under half a
-  cent each) pay for every enrichment, AI run, and export. A fully enriched
-  record runs 6 to 20 Data Credits, so roughly 30 cents to a dollar."
-faq:
-  - q: "How much does Clay cost?"
-    a: "Clay has a Free plan, Launch from $185 a month, Growth from $495 a
-      month, and custom Enterprise pricing. Billed annually, Launch is $167 a
-      month and Growth is $446. Both paid plans can be sized up with larger
-      Actions and Data Credits tiers, so many teams pay more than the
-      starting price."
-  - q: "What is the difference between Data Credits and Actions in Clay?"
-    a: "Data Credits pay for data and AI bought from Clay's marketplace and
-      cost about 4 to 5 cents each. Actions pay for the work Clay does: each
-      enrichment, AI run, CRM push, HTTP call, or export of a record is one
-      Action, at under half a cent. Using your own API key removes the Data
-      Credit cost but still uses an Action."
-  - q: "How much does it cost to enrich one contact in Clay?"
-    a: "Clay says a fully enriched record typically costs 6 to 20 Data
-      Credits. At Launch prices that is roughly 30 cents to a dollar per
-      record, plus a few Actions. A light enrichment, such as a LinkedIn
-      profile and a work email, can cost about one Data Credit, or 5 cents."
-  - q: "Do Clay credits roll over?"
-    a: "Data Credits do, up to twice the monthly amount on monthly Launch and
-      Growth plans; annual plans roll over 15% at renewal. Actions never roll
-      over and can't be topped up, so running out of Actions means moving to
-      a larger tier."
-  - q: "Which Clay plan do I need for HubSpot or Salesforce sync?"
-    a: "Growth. CRM integrations, HTTP API calls, and webhooks are not part of
-      the Free or Launch plans, so any workflow that syncs to a CRM starts at
-      $495 a month, or $446 billed annually."
 draft: false
 authors:
   - name: Florian
     title: Founder
+sourcesChecked: 2026-12-02
+sources:
+  - title: Clay pricing
+    url: https://www.clay.com/pricing
+    group: Clay
+  - title: Clay pricing calculator
+    url: https://www.clay.com/pricing-calculator
+    group: Clay
+  - title: "Clay docs: Actions and Data Credits"
+    url: https://university.clay.com/docs/actions-data-credits
+    group: Clay
+  - title: "Clay docs: credit refunds"
+    url: https://university.clay.com/docs/credit-refunds
+    group: Clay
+  - title: "Clay docs: work email waterfall"
+    url: https://university.clay.com/docs/work-email-waterfall
+    group: Clay
+  - title: "Clay docs: AI pricing"
+    url: https://university.clay.com/docs/ai-pricing
+    group: Clay
+  - title: "Clay docs: sources and row limits"
+    url: https://university.clay.com/docs/sources
+    group: Clay
+  - title: "Clay docs: API and CLI"
+    url: https://university.clay.com/docs/clay-api-cli
+    group: Clay
+  - title: "Introducing Clay's new pricing"
+    url: https://www.clay.com/blog/introducing-clays-new-pricing
+    group: Clay
+  - title: FullEnrich pricing
+    url: https://fullenrich.com/pricing
+    group: Alternatives
+  - title: BetterContact pricing
+    url: https://bettercontact.rocks/pricing
+    group: Alternatives
+  - title: Floqer pricing
+    url: https://www.floqer.com/pricing
+    group: Alternatives
+  - title: Freckle pricing
+    url: https://freckle.io/pricing
+    group: Alternatives
 ---
 
 {/*
-Sources (2026-11-23): clay.com/pricing (plan cards, tier lists, comparison
-table, FAQ); university.clay.com/docs/actions-data-credits (what consumes an
-Action, 6 to 20 credits per full record, 0.5 per profile and per email in the
-worked example, rollover, top-ups); university.clay.com/docs/credit-refunds
-(no-data refunds by action, "invalid" verification charged);
-university.clay.com/docs/ai-pricing (model table, variable pricing);
-clay.com/blog/introducing-clays-new-pricing and
-clay.com/blog/clay-pricing-memo-internal (2026-03-11: two meters, 50 to 90%
-lower data cost, ~10% revenue cost to Clay, Pro was $800, 90% never hit
-Action limits). Tier prices are mirrored in
-src/components/blog/clay-cost-calculator.tsx: change both together.
-Per-credit rates below are tier price / tier quantity.
+FACT BASE, read on 2026-12-02 from Clay's own pages unless marked.
+
+- Plans (clay.com/pricing): Free $0, 100 Data Credits and 500 Actions a
+  month, 200 rows. Launch $185 monthly = $125 credits (2,500) + $60 Actions
+  (15,000); $167 annual = $113 + $54. The Launch card says "Starts at 3K"
+  credits, the FAQ and the tier list say 2,500: the post uses 2,500. Growth
+  $495 = $290 (6,000) + $205 (40,000); $446 annual. Enterprise custom, FAQ
+  "100,000+ Data Credits and 200,000+ Actions/mo" (the docs say 100,000+
+  Actions). Annual saves 10%. Unlimited seats and tables, waterfalls,
+  Claygent and own API keys on every plan. Phone numbers, signals, schedules
+  from Launch; CRM, HTTP API, webhooks from Growth; bulk enrichment of 50K+
+  records, data warehouses, SSO on Enterprise.
+- Tier lists (clay.com/pricing), monthly / annual per month. Data Credits:
+  2.5K $125/$113 (Launch only), 6K $290/$261, 10K $460/$414 (Growth annual
+  $413), 20K $880/$792, 50K $2,125/$1,913. Actions Launch: 15K $60, 40K $150,
+  60K $200, 100K $290, 200K $540. Actions Growth: 40K $205, 60K $290, 100K
+  $450, 200K $850. Per unit = price / quantity: credits 5.0 to 4.25 cents
+  monthly (15% less), 4.5 to 3.8 annual; Actions 0.27 to 0.40 cents on
+  Launch, 0.43 to 0.51 on Growth, so "a quarter to half a cent". Growth
+  Actions cost 37%, 45%, 55%, 57% more than Launch's at 40K, 60K, 100K, 200K.
+  Mirrored in src/components/blog/clay-cost-calculator.tsx (matches today):
+  change both together.
+- Meters (actions-data-credits): "Each record enriched or exported counts as
+  1 Action—regardless of data source or provider"; own keys still 1 Action;
+  free: sourcing (Actions only), CRM/warehouse/webhook imports, formulas,
+  filters, CSV export, lookups between tables. "Each fully enriched record
+  typically costs 6–20 Data Credits." Worked example: profile 0.5, email 0.5
+  per found email, 100 contacts = 95 credits. "phone numbers are expensive".
+  Top-ups: Data Credits only, 30% premium, min 250. Actions can't be topped
+  up and don't roll over. Monthly plans roll Data Credits up to 2x the
+  monthly amount; annual plans 15% on renewal at the same or a higher tier.
+- Per column (clay.com/pricing-calculator, inline script GROUPED_OPTIONS):
+  enrich profile 0.5 credits + 1 Action; work email 1 + 3; phone number 5 +
+  3; company profile 0.5 + 1; tech stack 4 + 3; AI research 3 + 1; find
+  people / find company 0 + 0; CRM push 0 + 1 (Growth). Cents in the table
+  at Launch's base rates, 5 cents a credit and 0.4 cents an Action.
+- Waterfalls (work-email-waterfall): stops "as soon as one returns a valid
+  result"; "You only pay credits for the provider that finds a match";
+  optional free Infer Email first step; validation "does cost Clay
+  credits". agent-docs.clay.com: each enrichment "displays its credit cost
+  next to it before you run it"; run a column on a small sample first; gate
+  costly columns such as phone enrichment.
+- Refunds (credit-refunds): on "No data" only for the listed actions (email
+  and phone finders, verification, AI, company intel, signals and more);
+  other actions charge whether or not a match is found; "A verification
+  result of `invalid` is a real answer, so it's charged." Refunds return
+  both meters. The pricing FAQ says simply that no result means no charge;
+  the post follows the more specific refunds page.
+- AI (ai-pricing, pricing FAQ): fixed credits per row for about 80% of
+  models: GPT-5 Mini 0.4, Claude 4.5 Sonnet 1.5, Claude 4.6 Opus 7.5 (content
+  generation). Token-intensive models and most web research are variable:
+  actual LLM cost / cost per credit. Every AI prompt is one Action.
+- Rows (docs/sources): "50,000-row limit across all plans"; Free 200 rows
+  (pricing).
+- New pricing took effect March 11, 2026 (Clay blog). Starter, Explorer and
+  Pro customers can stay on legacy plans. Dropped from the old post: the
+  $149 and $349 legacy prices (only on community and third-party pages).
+- API (clay-api-cli): on every plan; tables "query and read rows, but not
+  create tables, add fields, or write records".
+- FullEnrich (fullenrich.com/pricing): Pro from $29 a month for 500
+  credits; work email 1 credit, mobile 10; "Credits are spent only when data
+  is found and passes verification." Dropped: the old 5.5 and 55 cents, not
+  on the page.
+- pipe0: 6 to 12 times vs Clay is Florian's claim (evidence.md D); plans
+  from $49 (evidence.md C).
+- Re-read on 2026-12-02 (clay.com/pricing, actions-data-credits,
+  credit-refunds, ai-pricing, pricing-calculator): every Clay number above
+  still holds. The pricing FAQ lists "Clay API access" under Enterprise,
+  while the API help page says the developer platform is on every plan;
+  this post says nothing about the API's plan.
+- Alternatives (vendors' pricing pages, 2026-12-02): BetterContact Starter
+  $15 a month for 200 credits, email 1 credit, mobile 10, "Only charged when
+  valid", no charge for catch-alls. Floqer "$49 covers 3,630 credits a
+  month", unlimited seats on every plan. Freckle Free, 250 credits; Build
+  "Starting from $99/mo".
+- Figures (features/review/clay-pricing-figures.tsx): Meters uses 1 Action
+  a column (the docs' rule, not the calculator's 3 for a waterfall);
+  RecordRange the calculator's credits; WhoAnswers is a mechanism with
+  made-up prices of 1, 2 and 3; BillSteps asks the post's calculator for
+  the cheapest monthly bill at 6 credits and 6 Actions a contact.
 */}
 
-The plan price is the floor, not the bill. Since March 11, 2026, every Clay
-plan meters two separate things, and both can be sized up. What you pay comes
-down to how many records you enrich and how much data each one needs. There
-is also a Free plan, and Enterprise is priced on request.
+Clay costs $185 a month on Launch and $495 on Growth, or $167 and $446
+billed annually. There is a Free plan, and Enterprise is priced on request.
 
-## Clay's plans at a glance
+The plan price is the floor, not the bill. Every plan meters two things, the
+data you buy and the work Clay does, and both can be sized up. A fully
+enriched record costs 6 to 20 Data Credits, which is about 30 cents to a
+dollar on Launch. Where your records land in that range decides the bill.
+
+## Clay's plans [#plans]
 
 | | Free | Launch | Growth | Enterprise |
 | --- | --- | --- | --- | --- |
@@ -82,38 +162,98 @@ is also a Free plan, and Enterprise is priced on request.
 | CRM sync, HTTP API, webhooks | No | No | Yes | Yes |
 | SSO, data warehouses | No | No | No | Yes |
 
-Every plan has unlimited seats and tables, multi-provider waterfalls,
-Claygent, and bring-your-own API keys. The old Starter, Explorer, and Pro
-plans ($149, $349, and $800 a month) are closed to new customers; existing
-customers can keep them.
+Every plan has unlimited seats and tables, multi-provider
+[waterfalls](/blog/what-is-waterfall-enrichment), Claygent, and your own API
+keys. Clay moved to this model on March 11, 2026.
+Customers on the old Starter, Explorer, and Pro plans can stay on them; new
+customers can't buy them.
 
-## Two meters: Data Credits and Actions
-
-Clay used to sell one credit for everything. Now it sells two.
+## Two meters: one for data, one for work [#two-meters]
 
 _Data Credits_ buy data and AI from the providers in Clay's marketplace: an
-email address, a phone number, a company profile, a Claygent run. They cost
-about 4 to 5 cents each, and the price of an enrichment varies by provider and
-data type, from half a credit to ten or more.
+email address, a phone number, a company profile, a Claygent run. One costs
+4 to 5 cents, depending on the tier.
 
 _Actions_ pay for the work. Every record enriched is one Action, whichever
-provider answers. So is every AI run, every push to a CRM, every HTTP call,
-and every record sent to a sequencer or an ad platform. An Action costs under
-half a cent.
+provider answers. So is every AI prompt, every push to a CRM, every HTTP
+call, and every record sent to a sequencer or an ad platform. An Action
+costs a quarter to half a cent.
 
-Some work costs nothing on either meter: importing your own data, CRM and
-webhook imports, formulas, filters, and exporting a CSV. Searching for people
-or companies to start a list uses no Actions.
+<Figure name="Meters" title="Every column runs both meters" id="two-meters-figure" shows="A record passes three columns: an email, a phone number, and an email on your own provider key. The Data Credits meter takes one, then five, then nothing. The Actions meter takes one for each column.">
+The data meter moves by what the provider charges: a little for an email,
+a lot for a phone number. The work meter moves by one for every column.
 
-Two rules shape the bill more than the prices do:
+Your own API key removes the Data Credits for that step. **The Action is
+still charged,** and you pay the provider directly.
+</Figure>
 
-- Your own API key removes the Data Credit cost of an enrichment, but the
-  Action is still charged.
-- Actions can't be topped up and don't roll over. Run out, and the only way
-  forward is a larger tier. Data Credits can be topped up and partly roll
-  over.
+Some work costs nothing on either meter: importing a CSV or syncing in from
+a CRM, formulas, filters, lookups between tables, and exporting a CSV.
+Searching for people or companies to start a list uses no Actions.
 
-## What a credit costs at each tier
+## What one record costs, column by column [#per-record]
+
+A record costs the sum of its columns. Each column takes some Data Credits
+for the data and some Actions for the steps. Clay's own pricing calculator
+plans with these figures:
+
+| Column | Data Credits | Actions | On Launch |
+| --- | --- | --- | --- |
+| Enrich a LinkedIn profile | 0.5 | 1 | 2.9¢ |
+| Work email | 1 | 3 | 6.2¢ |
+| Phone number | 5 | 3 | 26.2¢ |
+| Company profile | 0.5 | 1 | 2.9¢ |
+| Tech stack | 4 | 3 | 21.2¢ |
+| AI research | 3 | 1 | 15.4¢ |
+| All six | 14 | 12 | 74.8¢ |
+
+Data Credits are most of the bill. Actions add a few cents a record.
+
+<Figure name="RecordRange" title="Where a record lands" id="per-record-figure" shows="Data Credits a record on a scale from 0 to 20. A profile and a work email take one and a half. All six columns of the table take fourteen, added one after another; the phone number is the longest piece. A bracket marks Clay's range for a fully enriched record, 6 to 20.">
+Clay puts a fully enriched record at 6 to 20 Data Credits. A profile and a
+work email take one and a half, about a tenth of a dollar.
+
+**The phone number is the expensive line.** It alone moves a record into
+the range, and all six columns land at 14. Phone numbers aren't available
+on the Free plan.
+</Figure>
+
+## Why the same column costs different amounts [#same-column]
+
+The figures above are Clay's plan, not a rate card. The real price of a
+column is set record by record, by whichever provider answers.
+
+<Figure name="WhoAnswers" title="You pay whoever answers" id="same-column-figure" shows="Three providers in an email waterfall, each with its price in cells. Three records run it. The first is answered by the first provider and pays one cell. The second passes two providers that have nothing and pays the third provider's three. The third is answered by nobody and pays nothing.">
+A waterfall asks providers one after another and stops at the first one
+that returns a result. You pay that provider's price, and nothing for the
+ones that came back empty before it.
+
+**So the average price of an email column depends on your list and on the
+order you set.**
+</Figure>
+
+Clay's documentation prices a found email at half a credit; its calculator
+plans with one. Each provider's price shows next to it in Clay before you
+run.
+
+Empty results are free on Clay's refund list. When an email or phone finder,
+a verification, or one of many company and AI enrichments comes back with
+no data, Clay refunds both meters. An enrichment that isn't on the list
+charges whether or not it finds a match. A verification that says "invalid"
+is an answer, so it is charged.
+
+AI depends on the model. About 80% of models cost a fixed number of Data
+Credits per row: 0.4 for GPT-5 Mini, 1.5 for Claude 4.5 Sonnet, 7.5 for
+Claude 4.6 Opus. Token-heavy models are billed on the tokens they use, so the
+price per row is known only after the run. Every AI prompt is also an
+Action.
+
+Order is a trade-off, not only a cost setting. A cheap provider first lowers
+the average, but a waterfall stops at the first answer, so the first
+provider also decides how accurate the column is. More in
+[cheapest-first waterfalls](/blog/cheapest-first-waterfall).
+
+## What a credit costs at each tier [#tiers]
 
 Both meters come in fixed tiers. A larger tier is cheaper per unit, but not
 by much: the largest Data Credit tier costs 15% less per credit than the
@@ -127,27 +267,33 @@ smallest.
 | 20,000 | $880 | 4.4¢ | $792 | 4.0¢ |
 | 50,000 | $2,125 | 4.3¢ | $1,913 | 3.8¢ |
 
-Actions are cheap enough that the tier rarely matters for the total. Launch
-starts at 15,000 Actions for $60 ($4 per thousand) and goes up to 200,000 for
-$540. Growth starts at 40,000 for $205, and at every tier its Actions cost 37%
-to 57% more than Launch's.
+Launch's Actions start at 15,000 for $60 and go up to 200,000 for $540.
+Growth's start at 40,000 for $205, and at every tier they cost 37% to 57%
+more than Launch's.
 
-Annual billing saves 10% on both. Top-ups, the way to buy more Data Credits
-without changing tier, cost 30% more than your plan's rate.
+Annual billing saves 10% on both meters. Top-ups, the way to buy more Data
+Credits without changing tier, cost 30% more than your plan's rate.
 
-## What one enriched record costs
+## How to estimate your own bill [#estimate]
 
-Clay's own figure: a fully enriched record typically costs 6 to 20 Data
-Credits. At 4 to 5 cents a credit, that is 30 cents to a dollar a record,
-before Actions. A light enrichment is far cheaper. In Clay's example, a
-LinkedIn profile costs half a credit and a work email another half, so a
-profile plus an email lands near 5 cents.
+Work it out per record, then per month:
+
+1. List the columns a record goes through, and take each column's Data
+   Credits and Actions from the table above or from the price Clay shows
+   next to the provider.
+2. Run the table on a small sample and read the credits it actually spent.
+   That number already includes your misses, refunds and the providers that
+   answered.
+3. Multiply by the records you enrich a month, then pick the tiers that
+   cover both meters. Add Growth if anything syncs to a CRM.
 
 At small volumes, the plan's minimum decides the bill. 1,000 records with a
-profile and an email each need 1,000 Data Credits and maybe 5,000 Actions.
-Launch covers that, so you pay $185, or 18.5 cents a record. The same records
-fully enriched need 6,000 Data Credits, which moves Launch to the 6,000 tier
-and the bill to $350. Add a HubSpot sync and you are on Growth at $495.
+profile and a work email need 1,500 Data Credits and 4,000 Actions. Launch
+covers that, so you pay $185, or 18.5 cents a record.
+
+A work email and a phone number for 1,000 contacts need 6,000 Data Credits
+and 6,000 Actions. That moves Launch to the 6,000-credit tier and the bill
+to $350, or 35 cents a contact.
 
 Set your own numbers here. The calculator picks the cheapest mix of tiers and
 top-ups from Clay's published prices.
@@ -156,76 +302,87 @@ top-ups from Clay's published prices.
 
 The inputs that move the result most are Data Credits per record and the CRM
 checkbox. Count one Action for each enrichment, AI step, and export a record
-goes through; most tables land between three and eight.
+goes through; Clay's calculator counts three for an email or phone
+waterfall.
 
-## The costs that surprise people
+## Where the bill jumps [#bill-jumps]
 
-### CRM sync starts at $495
+<Figure name="BillSteps" title="A floor, then steps" id="bill-jumps-figure" shows="The cheapest monthly bill for contacts with a work email and a phone number, from 0 to 2,000 contacts a month. On Launch it stays at $185 up to about 400 contacts, climbs with top-ups to $350, holds there up to 1,000, and climbs again. Synced to a CRM on Growth, the same contacts start at $495.">
+The plan price is a floor. Past it, top-ups raise the bill a little at a
+time, until the next tier is the cheaper way to buy and the bill flattens
+again.
 
-HubSpot and Salesforce integrations, HTTP API
-calls, and webhooks are Growth features. A team that only needed Launch's
-volume pays the Growth price the day it wants records in its CRM.
+**A CRM moves the floor.** The same contacts synced to HubSpot start at
+$495.
+</Figure>
 
-### Phone numbers are the expensive line
+### CRM sync starts at $495 [#crm-sync]
 
-Clay calls them the costly data
-type, and they are where a record climbs toward the top of the 6 to 20 range.
-Free plans can't enrich phone numbers at all.
+HubSpot and Salesforce integrations, HTTP API calls, and webhooks are Growth
+features. A team that only needed Launch's volume pays the Growth price the
+day it wants records in its CRM.
 
-### Empty results are free only for finders
+### Tables stop at 50,000 rows [#row-limit]
 
-When an email or phone finder
-comes back empty, Clay refunds the Data Credits and the Action. Many other
-enrichments charge whether or not the provider finds a match, and a
-verification result of "invalid" counts as an answer, so it is charged.
+That holds on every plan. Larger lists mean splitting them across tables,
+or Enterprise, which runs bulk enrichment above 50,000 records at once.
 
-### AI depends on the model
+### Actions run out before credits do [#actions-run-out]
 
-Most models cost a flat number of Data Credits
-per row: 0.4 for GPT-5 Mini, 1.5 for Claude 4.5 Sonnet, 7.5 for Claude 4.6
-Opus. The heaviest reasoning models are billed on the tokens they use, so the
-cost per row is known only after the run. Every AI run is also an Action.
+A table that runs many steps on your own keys uses Actions and almost no
+Data Credits. Actions can't be topped up, so the fix is a larger Actions
+tier, even with credits left over.
 
-### Tables stop at 50,000 rows
+### Rollover has a ceiling [#rollover]
 
-Larger lists mean splitting them across
-tables, or Enterprise, which runs bulk enrichment above 50,000 records at
-once.
+Unused Data Credits on monthly Launch and Growth plans bank up to twice the
+monthly amount; annual plans carry 15% into a renewal at the same tier or
+higher. Unused Actions vanish at the end of every cycle.
 
-### Rollover has a ceiling
-
-Unused Data Credits on monthly Launch and Growth
-plans bank up to twice the monthly amount; annual plans carry 15% into the
-renewal. Unused Actions vanish at the end of every cycle.
-
-## Five ways to pay less on Clay
+## Five ways to pay less on Clay [#pay-less]
 
 1. Bring your own keys for the providers you already pay for. The Data
    Credits disappear; only the Action stays.
 2. Size the Data Credit tier before you need top-ups. Top-up credits cost 30%
    more than your tier's rate, while the next tier costs less per credit.
-3. Bill annually once your volume is steady: 10% off both meters, with all
-   credits up front.
+3. Bill annually once your volume is steady: 10% off both meters.
 4. Gate expensive columns, like phone numbers, with run conditions, so they
    only run on rows that passed the cheap checks.
-5. Pick finders that refund empty results, so a miss costs nothing.
+5. Start the email waterfall with Clay's free Infer Email step, which guesses
+   the address from a naming pattern. When the guess validates, no paid
+   provider is called.
 
-## Is Clay worth the price?
+## When the bill is too high [#alternatives]
 
-Clay is the most complete visual workbench for GTM data, with the largest
-template library and community in the category. If your team builds in the
-browser, needs dozens of providers, and enriches a few thousand records a
-month, the bill is predictable once you know your credits per record.
+Two directions are worth a look, depending on what you use Clay for.
+[Clay alternatives](/blog/clay-alternatives) covers the rest.
 
-It gets expensive in three situations: a workflow that needs CRM sync at
-Launch volumes, lists that need phone numbers on every row, and anything above
-50,000 rows. It also assumes a person builds the table. Agents like Claude
-Code can call Clay's API and MCP server, but they can't build tables through
-them.
+### Waterfall providers, for emails and phones [#waterfall-providers]
 
-If cost is the problem, two directions are worth a look. For emails and phone
-numbers only, a waterfall provider like FullEnrich charges per result found,
-5.5 cents per email and 55 cents per mobile. For full Clay-style tables,
-[pipe0](https://pipe0.com) runs the same kind of enrichment sheets, built by
-you or by the agent you already use, at 6 to 12 times lower cost, with plans
-from $49 a month.
+If Clay mostly finds work emails and mobile numbers for you, a waterfall
+provider does that job on its own. You send a list, it runs its own chain
+of providers, and you pay only for what it finds.
+
+<ToolTable>
+
+| Tool | What it costs |
+| --- | --- |
+| [FullEnrich](/reviews/fullenrich) | From $29 a month for 500 credits. An email costs 1 credit and a mobile 10, spent only when the data is found and passes verification. |
+| [BetterContact](https://bettercontact.rocks) | From $15 a month for 200 credits. An email costs 1 credit and a mobile 10, charged only for valid results. |
+
+</ToolTable>
+
+### Clay-style tables [#clay-style-tables]
+
+If you need the table itself, with columns, AI steps, and a CRM sync, the
+tools built the same way price it differently.
+
+<ToolTable>
+
+| Tool | What it costs |
+| --- | --- |
+| [pipe0](/compare/pipe0-vs-clay) | Enrichment sheets, built by you or by the agent you already use. 6 to 12 times cheaper than Clay on average, with plans from $49 a month. |
+| [Floqer](https://www.floqer.com) | A workflow around a sheet, from $49 a month for 3,630 credits, with unlimited seats. |
+| [Freckle](https://freckle.io) | A table-based tool run from the command line. A free plan has 250 credits; paid plans start at $99 a month. |
+
+</ToolTable>
