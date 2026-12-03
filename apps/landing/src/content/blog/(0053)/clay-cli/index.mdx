@@ -1,5 +1,5 @@
 ---
-title: "Clay CLI: What It Does and Why It's an Anti-Pattern"
+title: "Why the Clay CLI Is an Anti-Pattern"
 date: 2026-10-06
 updated: 2026-12-03
 category: Engineering
@@ -169,7 +169,7 @@ excessive manual.
 You install the plugin by pasting one line into your agent, which points it
 at Clay's [plugin repository](https://github.com/clay-run/agent-plugins).
 
-The plugin installs the CLI and a set of skill files, and adds a hook that
+The plugin installs the CLI and a set of skill files. It also adds a hook that
 lets your agent run `clay` commands (the CLI) without asking you. The pieces
 end up in different places, which makes them hard to trace and uninstall.
 
@@ -243,6 +243,5 @@ systems along the way. Agents reach pipe0 through a
 [hosted MCP server](/mcp) and an API. There is no CLI, because nothing in
 the job needs your machine.
 
-No GTM company needs to publish a CLI. Ship a remote MCP server and an API,
-make the tool simple enough that its description fits in a few lines, and
-let the agent connect from wherever it runs.
+No GTM company needs to publish a CLI. We hope this post inspires more
+companies to move to the stateless model.
