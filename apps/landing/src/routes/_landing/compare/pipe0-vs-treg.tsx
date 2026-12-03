@@ -192,7 +192,7 @@ function TregPage() {
         <SectionHead
           align="start"
           boxed
-          title="Six limitations and how we addressed them."
+          title="Six limitations in Treg and how we addressed them."
         />
         {/* Set like an article: each limitation is a passage on the left
             half and a figure on the right half, on blueprint paper. Every

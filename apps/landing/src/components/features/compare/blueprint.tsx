@@ -78,12 +78,15 @@ export const caption = "sr-only";
 
 /* ---- The clock ------------------------------------------------------- */
 
+/** The middle half of the screen, where a drawing starts to play. */
+const READING = "-25% 0px -25% 0px";
+
 /**
  * A figure's run, from 0 to 1 over `seconds`. It starts when the figure
- * reaches the middle of the screen, waits whenever it is not there, and
- * never starts a second time: a figure plays once and then it is still, so
- * nothing moves beside somebody who has stopped to read. With reduced
- * motion it does not play and shows its last frame.
+ * reaches the middle half of the screen, waits only while it is off the
+ * screen, and never starts a second time: a figure plays once and then it
+ * is still, so nothing moves beside somebody who has stopped to read. With
+ * reduced motion it does not play and shows its last frame.
  */
 export function usePlayOnce(
   ref: RefObject<HTMLElement | null>,
@@ -91,9 +94,12 @@ export function usePlayOnce(
 ) {
   const progress = useMotionValue(0);
   const reduced = useReducedMotion();
-  // A thin band across the middle of the screen: one figure fits in it at
-  // a time.
-  const reading = useInView(ref, { margin: "-46% 0px -46% 0px" });
+  // It starts in the middle of the screen, so it is not half over by the
+  // time a reader gets to it, and once started it runs on wherever the
+  // figure is on the screen: a reader who scrolls it up to read the table
+  // below still sees it finish.
+  const reached = useInView(ref, { margin: READING });
+  const onScreen = useInView(ref);
   const run = useRef<AnimationPlaybackControls | null>(null);
 
   useEffect(() => {
@@ -102,19 +108,19 @@ export function usePlayOnce(
       progress.set(1);
       return;
     }
-    if (!reading) {
+    if (!onScreen) {
       run.current?.pause();
       return;
     }
     if (progress.get() >= 1) return;
     if (run.current) run.current.play();
-    else {
+    else if (reached) {
       run.current = animate(progress, 1, {
         duration: seconds,
         ease: "linear",
       });
     }
-  }, [reading, reduced, progress, seconds]);
+  }, [reached, onScreen, reduced, progress, seconds]);
 
   useEffect(() => () => run.current?.stop(), []);
 
@@ -158,7 +164,7 @@ export function usePlayOnHover(
           play(left > window.innerWidth / 2 ? seconds : 0);
           leave();
         },
-        { margin: "-40% 0px -40% 0px" },
+        { margin: READING },
       );
     }
     return () => {

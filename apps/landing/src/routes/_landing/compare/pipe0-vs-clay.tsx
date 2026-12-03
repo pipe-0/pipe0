@@ -197,7 +197,7 @@ function ClayPage() {
         <SectionHead
           align="start"
           boxed
-          title="Six limitations and how we addressed them."
+          title="Six limitations in Clay and how we addressed them."
           lede=""
         />
         {/* Set like an article: each limitation is a passage on the left
