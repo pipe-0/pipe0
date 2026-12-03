@@ -153,11 +153,12 @@ export async function handleChat(req: Request) {
   const { messages }: { messages: UIMessage[] } = await req.json();
 
   const result = streamText({
-    // GLM 5.3 through its fast endpoint: the standard `zai/glm-5.3` endpoint
-    // stalled past 90s on most questions when tested (2026-10-13), the fast
-    // one answers in ~5-15s. The gateway falls back to GLM 5.2 if it errors.
-    model: gateway("zai/glm-5.3-fast"),
-    providerOptions: { gateway: { models: ["zai/glm-5.2"] } },
+    // DeepSeek V4.1 Flash (1017) on its fast endpoint, an open-weights model:
+    // of the open models tested on docs questions (2026-12-03) it was the
+    // fastest (~2.5s a question) and answered correctly, at about half GLM
+    // 5.3 fast's cost. The gateway falls back to GLM 5.3 fast if it errors.
+    model: gateway("deepseek/deepseek-v4.1-flash-1017-fast"),
+    providerOptions: { gateway: { models: ["zai/glm-5.3-fast"] } },
     system: systemPrompt,
     tools: createTools(req),
     toolChoice: "auto",
