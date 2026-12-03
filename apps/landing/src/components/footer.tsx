@@ -2,6 +2,7 @@ import { Image } from "@/components/image";
 import { LogoRaw } from "@/components/logo";
 import { getRouteApi } from "@tanstack/react-router";
 import { comparePages } from "@/lib/compare/pages";
+import { toolPages, toolPath } from "@/lib/tools/pages";
 import { appInfo } from "@/lib/const";
 import { Linkedin } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -12,7 +13,7 @@ type FooterLink = {
   href: string;
   nofollow?: boolean;
   /** A small square logo set to the left of the label: the other tool's,
-   *  on a link to a comparison page. */
+   *  on a link to a comparison page, or a free tool's icon. */
   logo?: string;
 };
 
@@ -90,6 +91,14 @@ const footerColumns = (
         { label: "AI instructions", href: "/ai-instructions" },
         { label: "Contact", href: `mailto:${appInfo.emails.support}` },
       ],
+    },
+    {
+      heading: "Free tools",
+      links: toolPages.map((tool) => ({
+        label: tool.name,
+        href: toolPath(tool.slug),
+        logo: tool.icon,
+      })),
     },
   ],
   [

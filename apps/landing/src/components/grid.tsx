@@ -41,9 +41,13 @@ export function Band({
   marksClassName,
   id,
   tone = "default",
+  plain = false,
 }: {
   children: ReactNode;
   className?: string;
+  /** For pages outside the line grid, such as the free tools: the frame's
+   *  width and padding with no rails, no rule below and no crosses. */
+  plain?: boolean;
   /** "muted" lays the band, edge to edge, on the well colour. Cells stay
    *  white, so the grid reads as white panels on a muted ground. */
   tone?: "default" | "muted";
@@ -64,11 +68,12 @@ export function Band({
         // job, so the band drops it there.
         "relative border-b border-[var(--rule)] max-sm:has-[[data-cells]]:border-b-0",
         tone === "muted" && "bg-[var(--well)]",
+        plain && "border-b-0",
         className,
       )}
     >
-      <div className={cn(frame, inner)}>
-        {marks && (
+      <div className={cn(frame, plain && "sm:border-transparent", inner)}>
+        {marks && !plain && (
           <>
             <Cross className={cn("-left-[6px] -top-[6px]", marksClassName)} />
             <Cross className={cn("-right-[6px] -top-[6px]", marksClassName)} />

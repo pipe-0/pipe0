@@ -1,6 +1,7 @@
 import { catalogPages } from "@/lib/catalog.server";
 import { blog } from "@/lib/collections.server";
 import { docsImage, source } from "@/lib/source.server";
+import { toolImage, toolPages } from "@/lib/tools/pages";
 
 /**
  * Every social card the build renders. The prerenderer writes text only, so
@@ -26,5 +27,11 @@ export function ogManifest() {
         title: page.data.title,
         description: page.data.excerpt ?? page.data.description,
       })),
+    ...toolPages.map((tool) => ({
+      path: toolImage(tool.slug),
+      title: tool.title,
+      description: tool.description,
+      label: "Free tools",
+    })),
   ]);
 }

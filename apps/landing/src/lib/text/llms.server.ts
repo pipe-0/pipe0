@@ -4,6 +4,7 @@ import { publishedReviews } from "@/lib/reviews";
 import { formatScore, overallScore } from "@/components/reviews/review-utils";
 import { AUTHORS } from "@/lib/authors";
 import { comparePages } from "@/lib/compare/pages";
+import { toolPages, toolPath } from "@/lib/tools/pages";
 import { source } from "@/lib/source.server";
 
 const SECTION_LABELS: Record<string, string> = {
@@ -45,6 +46,11 @@ export async function llmsTxt() {
   for (const page of comparePages) {
     lines.push(
       `- [pipe0 vs ${page.competitor}](https://pipe0.com/compare/${page.slug}): ${page.llmsLine}`,
+    );
+  }
+  for (const tool of toolPages) {
+    lines.push(
+      `- [${tool.title}](https://pipe0.com${toolPath(tool.slug)}): ${tool.description}`,
     );
   }
 

@@ -53,6 +53,8 @@ import { Route as LandingIntegrationsGoogleWorkspaceRouteImport } from './routes
 import { Route as LandingIntegrationsSlackRouteImport } from './routes/_landing/integrations/slack'
 import { Route as LandingReviewsSlugRouteImport } from './routes/_landing/reviews/$slug'
 import { Route as LandingToolsLemlistApiKeyEncoderRouteImport } from './routes/_landing/tools/lemlist-api-key-encoder'
+import { Route as LandingToolsLinkedinPostScreenshotGeneratorRouteImport } from './routes/_landing/tools/linkedin-post-screenshot-generator'
+import { Route as LandingToolsTweetScreenshotGeneratorRouteImport } from './routes/_landing/tools/tweet-screenshot-generator'
 import { Route as DocsPipeCatalogIndexRouteImport } from './routes/docs/pipe-catalog/index'
 import { Route as DocsPipeCatalogSplatRouteImport } from './routes/docs/pipe-catalog/$'
 import { Route as DocsPipeCatalogChar123Char125DotmdxRouteImport } from './routes/docs/pipe-catalog/{$}[.]mdx'
@@ -64,6 +66,7 @@ import { Route as ResourcesLegalDpaRouteImport } from './routes/resources/legal/
 import { Route as ResourcesLegalPrivacyPolicyRouteImport } from './routes/resources/legal/privacy-policy'
 import { Route as ResourcesLegalTermsOfServiceRouteImport } from './routes/resources/legal/terms-of-service'
 import { Route as ArticleBlogCategoryCategoryRouteImport } from './routes/_article/blog/category/$category'
+import { Route as ApiPostsPlatformIdRouteImport } from './routes/api/posts/$platform/$id'
 
 const ArticleRoute = ArticleRouteImport.update({
   id: '/_article',
@@ -297,6 +300,18 @@ const LandingToolsLemlistApiKeyEncoderRoute =
     path: '/tools/lemlist-api-key-encoder',
     getParentRoute: () => LandingRoute,
   } as any)
+const LandingToolsLinkedinPostScreenshotGeneratorRoute =
+  LandingToolsLinkedinPostScreenshotGeneratorRouteImport.update({
+    id: '/tools/linkedin-post-screenshot-generator',
+    path: '/tools/linkedin-post-screenshot-generator',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingToolsTweetScreenshotGeneratorRoute =
+  LandingToolsTweetScreenshotGeneratorRouteImport.update({
+    id: '/tools/tweet-screenshot-generator',
+    path: '/tools/tweet-screenshot-generator',
+    getParentRoute: () => LandingRoute,
+  } as any)
 const DocsPipeCatalogIndexRoute = DocsPipeCatalogIndexRouteImport.update({
   id: '/pipe-catalog/',
   path: '/pipe-catalog/',
@@ -357,6 +372,11 @@ const ArticleBlogCategoryCategoryRoute =
     path: '/blog/category/$category',
     getParentRoute: () => ArticleRoute,
   } as any)
+const ApiPostsPlatformIdRoute = ApiPostsPlatformIdRouteImport.update({
+  id: '/api/posts/$platform/$id',
+  path: '/api/posts/$platform/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof LandingIndexRoute
@@ -398,6 +418,8 @@ export interface FileRoutesByFullPath {
   '/integrations/slack': typeof LandingIntegrationsSlackRoute
   '/reviews/$slug': typeof LandingReviewsSlugRoute
   '/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
+  '/tools/linkedin-post-screenshot-generator': typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
+  '/tools/tweet-screenshot-generator': typeof LandingToolsTweetScreenshotGeneratorRoute
   '/docs/pipe-catalog/$': typeof DocsPipeCatalogSplatRoute
   '/docs/pipe-catalog/{$}.mdx': typeof DocsPipeCatalogChar123Char125DotmdxRoute
   '/docs/search-catalog/$': typeof DocsSearchCatalogSplatRoute
@@ -412,6 +434,7 @@ export interface FileRoutesByFullPath {
   '/docs/pipe-catalog/': typeof DocsPipeCatalogIndexRoute
   '/docs/search-catalog/': typeof DocsSearchCatalogIndexRoute
   '/blog/category/$category': typeof ArticleBlogCategoryCategoryRoute
+  '/api/posts/$platform/$id': typeof ApiPostsPlatformIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof LandingIndexRoute
@@ -452,6 +475,8 @@ export interface FileRoutesByTo {
   '/integrations/slack': typeof LandingIntegrationsSlackRoute
   '/reviews/$slug': typeof LandingReviewsSlugRoute
   '/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
+  '/tools/linkedin-post-screenshot-generator': typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
+  '/tools/tweet-screenshot-generator': typeof LandingToolsTweetScreenshotGeneratorRoute
   '/docs/pipe-catalog/$': typeof DocsPipeCatalogSplatRoute
   '/docs/pipe-catalog/{$}.mdx': typeof DocsPipeCatalogChar123Char125DotmdxRoute
   '/docs/search-catalog/$': typeof DocsSearchCatalogSplatRoute
@@ -466,6 +491,7 @@ export interface FileRoutesByTo {
   '/docs/pipe-catalog': typeof DocsPipeCatalogIndexRoute
   '/docs/search-catalog': typeof DocsSearchCatalogIndexRoute
   '/blog/category/$category': typeof ArticleBlogCategoryCategoryRoute
+  '/api/posts/$platform/$id': typeof ApiPostsPlatformIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -510,6 +536,8 @@ export interface FileRoutesById {
   '/_landing/integrations/slack': typeof LandingIntegrationsSlackRoute
   '/_landing/reviews/$slug': typeof LandingReviewsSlugRoute
   '/_landing/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
+  '/_landing/tools/linkedin-post-screenshot-generator': typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
+  '/_landing/tools/tweet-screenshot-generator': typeof LandingToolsTweetScreenshotGeneratorRoute
   '/docs/pipe-catalog/$': typeof DocsPipeCatalogSplatRoute
   '/docs/pipe-catalog/{$}.mdx': typeof DocsPipeCatalogChar123Char125DotmdxRoute
   '/docs/search-catalog/$': typeof DocsSearchCatalogSplatRoute
@@ -524,6 +552,7 @@ export interface FileRoutesById {
   '/docs/pipe-catalog/': typeof DocsPipeCatalogIndexRoute
   '/docs/search-catalog/': typeof DocsSearchCatalogIndexRoute
   '/_article/blog/category/$category': typeof ArticleBlogCategoryCategoryRoute
+  '/api/posts/$platform/$id': typeof ApiPostsPlatformIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -567,6 +596,8 @@ export interface FileRouteTypes {
     | '/integrations/slack'
     | '/reviews/$slug'
     | '/tools/lemlist-api-key-encoder'
+    | '/tools/linkedin-post-screenshot-generator'
+    | '/tools/tweet-screenshot-generator'
     | '/docs/pipe-catalog/$'
     | '/docs/pipe-catalog/{$}.mdx'
     | '/docs/search-catalog/$'
@@ -581,6 +612,7 @@ export interface FileRouteTypes {
     | '/docs/pipe-catalog/'
     | '/docs/search-catalog/'
     | '/blog/category/$category'
+    | '/api/posts/$platform/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -621,6 +653,8 @@ export interface FileRouteTypes {
     | '/integrations/slack'
     | '/reviews/$slug'
     | '/tools/lemlist-api-key-encoder'
+    | '/tools/linkedin-post-screenshot-generator'
+    | '/tools/tweet-screenshot-generator'
     | '/docs/pipe-catalog/$'
     | '/docs/pipe-catalog/{$}.mdx'
     | '/docs/search-catalog/$'
@@ -635,6 +669,7 @@ export interface FileRouteTypes {
     | '/docs/pipe-catalog'
     | '/docs/search-catalog'
     | '/blog/category/$category'
+    | '/api/posts/$platform/$id'
   id:
     | '__root__'
     | '/_article'
@@ -678,6 +713,8 @@ export interface FileRouteTypes {
     | '/_landing/integrations/slack'
     | '/_landing/reviews/$slug'
     | '/_landing/tools/lemlist-api-key-encoder'
+    | '/_landing/tools/linkedin-post-screenshot-generator'
+    | '/_landing/tools/tweet-screenshot-generator'
     | '/docs/pipe-catalog/$'
     | '/docs/pipe-catalog/{$}.mdx'
     | '/docs/search-catalog/$'
@@ -692,6 +729,7 @@ export interface FileRouteTypes {
     | '/docs/pipe-catalog/'
     | '/docs/search-catalog/'
     | '/_article/blog/category/$category'
+    | '/api/posts/$platform/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -710,6 +748,7 @@ export interface RootRouteChildren {
   DataChar123Char125DotjsonRoute: typeof DataChar123Char125DotjsonRoute
   ResourcesApiReferenceRoute: typeof ResourcesApiReferenceRoute
   ResourcesLegalRoute: typeof ResourcesLegalRouteWithChildren
+  ApiPostsPlatformIdRoute: typeof ApiPostsPlatformIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1022,6 +1061,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LandingToolsLemlistApiKeyEncoderRouteImport
       parentRoute: typeof LandingRoute
     }
+    '/_landing/tools/linkedin-post-screenshot-generator': {
+      id: '/_landing/tools/linkedin-post-screenshot-generator'
+      path: '/tools/linkedin-post-screenshot-generator'
+      fullPath: '/tools/linkedin-post-screenshot-generator'
+      preLoaderRoute: typeof LandingToolsLinkedinPostScreenshotGeneratorRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/tools/tweet-screenshot-generator': {
+      id: '/_landing/tools/tweet-screenshot-generator'
+      path: '/tools/tweet-screenshot-generator'
+      fullPath: '/tools/tweet-screenshot-generator'
+      preLoaderRoute: typeof LandingToolsTweetScreenshotGeneratorRouteImport
+      parentRoute: typeof LandingRoute
+    }
     '/docs/pipe-catalog/': {
       id: '/docs/pipe-catalog/'
       path: '/pipe-catalog'
@@ -1099,6 +1152,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticleBlogCategoryCategoryRouteImport
       parentRoute: typeof ArticleRoute
     }
+    '/api/posts/$platform/$id': {
+      id: '/api/posts/$platform/$id'
+      path: '/api/posts/$platform/$id'
+      fullPath: '/api/posts/$platform/$id'
+      preLoaderRoute: typeof ApiPostsPlatformIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1150,6 +1210,8 @@ interface LandingRouteChildren {
   LandingIntegrationsSlackRoute: typeof LandingIntegrationsSlackRoute
   LandingReviewsSlugRoute: typeof LandingReviewsSlugRoute
   LandingToolsLemlistApiKeyEncoderRoute: typeof LandingToolsLemlistApiKeyEncoderRoute
+  LandingToolsLinkedinPostScreenshotGeneratorRoute: typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
+  LandingToolsTweetScreenshotGeneratorRoute: typeof LandingToolsTweetScreenshotGeneratorRoute
 }
 
 const LandingRouteChildren: LandingRouteChildren = {
@@ -1172,6 +1234,10 @@ const LandingRouteChildren: LandingRouteChildren = {
   LandingIntegrationsSlackRoute: LandingIntegrationsSlackRoute,
   LandingReviewsSlugRoute: LandingReviewsSlugRoute,
   LandingToolsLemlistApiKeyEncoderRoute: LandingToolsLemlistApiKeyEncoderRoute,
+  LandingToolsLinkedinPostScreenshotGeneratorRoute:
+    LandingToolsLinkedinPostScreenshotGeneratorRoute,
+  LandingToolsTweetScreenshotGeneratorRoute:
+    LandingToolsTweetScreenshotGeneratorRoute,
 }
 
 const LandingRouteWithChildren =
@@ -1239,6 +1305,7 @@ const rootRouteChildren: RootRouteChildren = {
   DataChar123Char125DotjsonRoute: DataChar123Char125DotjsonRoute,
   ResourcesApiReferenceRoute: ResourcesApiReferenceRoute,
   ResourcesLegalRoute: ResourcesLegalRouteWithChildren,
+  ApiPostsPlatformIdRoute: ApiPostsPlatformIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

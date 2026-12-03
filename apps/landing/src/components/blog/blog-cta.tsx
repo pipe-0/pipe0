@@ -17,44 +17,108 @@ export function BlogCta() {
   return (
     <section className="mt-20 border-t border-fd-border">
       {/* Same container as the HomeLayout header: --fd-layout-width + px-4 */}
-      <div className="mx-auto w-full max-w-(--fd-layout-width) px-4 py-12 text-center md:py-14">
-        <div className="rounded-2xl bg-fd-muted px-5 pt-12 pb-8 sm:px-10 sm:pt-14">
-          <h2 className="font-blog text-[24px] font-bold leading-[1.2] tracking-[-0.005em] text-fd-foreground text-pretty sm:text-[30px]">
-            Next-gen enrichment &amp; search.
-          </h2>
-          <p className="mt-2.5 text-[14.5px] text-fd-muted-foreground">
-            Build revenue systems that scale. For humans, agents, and apps. Replace tools like Clay, n8n, Hightouch, etc.
-          </p>
-
-          <MiniSheet />
-
-          <div className="mt-8 flex justify-center">
-            <a
-              href={appInfo.links.signupUrl}
-              rel="nofollow"
-              className={cn(
-                buttonVariants({ variant: "cta", size: "xl" }),
-                "gap-2.5",
-              )}
-            >
-              <LogoRawSmall className="w-5" />
-              Try pipe0
-              <ArrowRight className="size-4" />
-            </a>
-          </div>
-
-          <div className="mt-10 border-t border-fd-border pt-4 text-[13px] text-fd-muted-foreground">
-            Using pipe0 at work?{" "}
-            <CalButton
-              variant="link"
-              className="h-auto p-0 text-[13px] font-normal text-fd-muted-foreground underline underline-offset-[3px] transition-colors hover:text-fd-foreground"
-            >
-              Book a demo
-            </CalButton>
-          </div>
-        </div>
+      <div className="mx-auto w-full max-w-(--fd-layout-width) px-4 py-12 md:py-14">
+        <ProductAd />
       </div>
     </section>
+  );
+}
+
+/**
+ * The one ad for pipe0 on pages that give something away: the end of every
+ * blog post, and under the free tools. It says what pipe0 is and offers one
+ * way in. A page places it; the ad brings no spacing of its own.
+ *
+ * `quiet` sits on the muted ground and suits the end of an article. `sky`
+ * puts the sheet on the hero's dusk sky, with the pipe0 helper on top of it,
+ * for pages where the ad is the only thing besides a tool.
+ */
+export function ProductAd({ variant = "quiet" }: { variant?: "quiet" | "sky" }) {
+  const sky = variant === "sky";
+  return (
+    <div
+      className={cn(
+        "relative isolate overflow-hidden rounded-2xl px-5 pt-12 pb-8 text-center sm:px-10 sm:pt-14",
+        sky ? "pt-14 sm:pt-20" : "bg-fd-muted",
+      )}
+    >
+      {sky && (
+        <div aria-hidden className="hero-sky pointer-events-none absolute inset-0 -z-10" />
+      )}
+      <h2
+        className={cn(
+          "font-blog font-bold text-pretty",
+          sky
+            ? "text-[30px] leading-[1.1] tracking-[-0.02em] text-white sm:text-[44px]"
+            : "text-[24px] leading-[1.2] tracking-[-0.005em] text-fd-foreground sm:text-[30px]",
+        )}
+      >
+        {sky ? "Run your GTM on pipe0." : "Next-gen enrichment & search."}
+      </h2>
+      <p
+        className={cn(
+          "mx-auto mt-3 max-w-[560px] text-pretty",
+          sky ? "text-[16px] text-white/80" : "text-[14.5px] text-fd-muted-foreground",
+        )}
+      >
+        {sky
+          ? "Next-gen enrichment and search for humans, agents, and apps. Build revenue systems that replace Clay, n8n, and Hightouch."
+          : "Build revenue systems that scale. For humans, agents, and apps. Replace tools like Clay, n8n, Hightouch, etc."}
+      </p>
+
+      <div className={cn("relative mx-auto max-w-[780px]", sky && "mt-14 sm:mt-16")}>
+        {sky && <Helper />}
+        <MiniSheet
+          className={cn(
+            sky &&
+              "mt-0 shadow-[0_30px_60px_-20px_rgb(28_36_120_/_0.45),0_12px_24px_-12px_rgb(28_36_120_/_0.3)] ring-white/60",
+          )}
+        />
+      </div>
+
+      <div className="mt-8 flex justify-center">
+        <a
+          href={appInfo.links.signupUrl}
+          rel="nofollow"
+          className={cn(buttonVariants({ variant: "cta", size: "xl" }), "gap-2.5")}
+        >
+          <LogoRawSmall className="w-5" />
+          Try pipe0
+          <ArrowRight className="size-4" />
+        </a>
+      </div>
+
+      <div
+        className={cn(
+          "mt-10 border-t pt-4 text-[13px] text-fd-muted-foreground",
+          sky ? "border-fd-foreground/10" : "border-fd-border",
+        )}
+      >
+        Using pipe0 at work?{" "}
+        <CalButton
+          variant="link"
+          className="h-auto p-0 text-[13px] font-normal text-fd-muted-foreground underline underline-offset-[3px] transition-colors hover:text-fd-foreground"
+        >
+          Book a demo
+        </CalButton>
+      </div>
+    </div>
+  );
+}
+
+/** The pipe0 helper from the hero film, waving from the sheet's top edge.
+ *  One pose of the film's sprite (seven poses side by side). */
+function Helper() {
+  return (
+    <span
+      aria-hidden
+      className="absolute -top-[78px] right-6 z-10 h-[88px] w-[78px] bg-no-repeat drop-shadow-[0_6px_8px_rgb(28_36_120_/_0.3)] sm:right-12"
+      style={{
+        backgroundImage: "url(/media/website/film/blob.webp)",
+        backgroundSize: "546px 88px",
+        backgroundPosition: "-78px 0",
+      }}
+    />
   );
 }
 
@@ -101,12 +165,17 @@ function ProviderTiles({ only }: { only?: keyof typeof PROVIDER_TILES }) {
  * two-tier headers (flat "Input" group, rounded tab for the pipe with its
  * provider tiles), field-type icons, inline statuses, "New empty row".
  */
-function MiniSheet() {
+function MiniSheet({ className }: { className?: string }) {
   const leafHeader =
     "flex items-center gap-1 border-r border-fd-border px-2 text-xs text-fd-muted-foreground";
 
   return (
-    <div className="mx-auto mt-9 max-w-[780px] overflow-hidden rounded-xl bg-fd-background text-left ring-1 ring-fd-foreground/10">
+    <div
+      className={cn(
+        "relative mx-auto mt-9 max-w-[780px] overflow-hidden rounded-xl bg-fd-background text-left ring-1 ring-fd-foreground/10",
+        className,
+      )}
+    >
       {/* Toolbar — selection scope pill, catalog buttons, Run */}
       <div className="flex items-center gap-2 px-2.5 py-1.5">
         <span className="flex h-7 items-center gap-1 rounded-md border border-fd-border bg-fd-muted px-2 text-xs text-fd-muted-foreground">

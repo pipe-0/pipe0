@@ -71,6 +71,29 @@ export function softwareApplicationJsonLd(opts: { description: string }) {
   };
 }
 
+/** A free tool on the site, as a web application that costs nothing. */
+export function webApplicationJsonLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  /** A schema.org application category, such as MultimediaApplication. */
+  category: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: opts.name,
+    description: opts.description,
+    url: `${getBaseUrl()}${opts.path}`,
+    applicationCategory: opts.category,
+    operatingSystem: "Web",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@id": ORG_ID },
+  };
+}
+
 export function faqJsonLd(faqs: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",

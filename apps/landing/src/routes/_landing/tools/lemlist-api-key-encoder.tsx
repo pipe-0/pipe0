@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LandingFaq } from "@/components/landing/landing-faq";
-import { Band, SectionHead } from "@/components/grid";
+import { Questions } from "@/components/features/compare/questions";
+import { Band, SectionHead, pad } from "@/components/grid";
 import { PageHero } from "@/components/landing-shell";
+import { ProductAd } from "@/components/blog/blog-cta";
 import { faqJsonLd, jsonLd } from "@/components/seo/json-ld";
 import { seo } from "@/lib/seo";
 import { LemlistEncoder } from "@/components/lemlist-encoder";
+import { toolImage, toolPages } from "@/lib/tools/pages";
 
-const title = "Lemlist API Key Encoder — Free Online Tool";
-const description =
-  "Free tool to base64-encode your Lemlist API key for HTTP Basic auth. Runs entirely in your browser — nothing is stored or sent.";
+const tool = toolPages.find((t) => t.slug === "lemlist-api-key-encoder")!;
+const { title, description } = tool;
 
 const faqs = [
   {
@@ -32,7 +33,9 @@ export const Route = createFileRoute("/_landing/tools/lemlist-api-key-encoder")(
         title,
         description,
         path: "/tools/lemlist-api-key-encoder",
+        image: toolImage("lemlist-api-key-encoder"),
         keywords: [
+          "free lemlist api key encoder",
           "lemlist api key encoder",
           "lemlist api key",
           "lemlist authentication",
@@ -51,22 +54,23 @@ function LemlistApiKeyEncoderPage() {
   return (
     <>
       <PageHero
-        title="Lemlist API Key Encoder."
+        plain
+        title="Free Lemlist API key encoder."
         lede="Paste your Lemlist API key to get the base64-encoded value for HTTP Basic authentication. Encoded right in your browser — nothing leaves your device."
         actions={false}
       />
 
       {/* ===== Tool ===== */}
-      <Band>
+      <Band plain>
         <div className="px-6 py-10 sm:px-10 sm:py-12 lg:px-12">
           <LemlistEncoder />
         </div>
       </Band>
 
       {/* ===== Explainer ===== */}
-      <Band>
+      <Band plain>
         <SectionHead title="How Lemlist API authentication works" />
-        <div className="border-t border-[var(--rule)] px-6 py-10 sm:px-10 sm:py-12 lg:px-12">
+        <div className="px-6 py-10 sm:px-10 sm:py-12 lg:px-12">
           <div className="max-w-2xl space-y-4 text-[16px] leading-relaxed text-muted-foreground">
             <p>
               The Lemlist API uses HTTP Basic authentication. Basic auth encodes
@@ -106,9 +110,15 @@ function LemlistApiKeyEncoderPage() {
         </div>
       </Band>
 
-      <Band>
+      <Band plain>
+        <div className={pad}>
+          <ProductAd variant="sky" />
+        </div>
+      </Band>
+
+      <Band plain>
         <SectionHead title="Frequently asked questions." />
-        <LandingFaq items={faqs} />
+        <Questions items={faqs} />
       </Band>
     </>
   );

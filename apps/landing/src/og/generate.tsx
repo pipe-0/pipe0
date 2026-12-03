@@ -5,6 +5,8 @@ import { join } from "path";
 export interface GenerateProps {
   title: ReactNode;
   description?: ReactNode;
+  /** The word beside the logo at the bottom: which part of the site. */
+  label?: string;
 }
 
 const font = readFile(join(process.cwd(), "assets/inter-light.ttf")).then(
@@ -31,7 +33,11 @@ export async function getImageResponseOptions() {
   };
 }
 
-export function generate({ title, description }: GenerateProps) {
+export function generate({
+  title,
+  description,
+  label = "Documentation",
+}: GenerateProps) {
   return (
     <div
       style={{
@@ -150,7 +156,7 @@ export function generate({ title, description }: GenerateProps) {
               marginLeft: "8px",
             }}
           >
-            Documentation
+            {label}
           </span>
         </div>
       </div>

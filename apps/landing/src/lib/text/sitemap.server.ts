@@ -7,6 +7,7 @@ import { sortedPosts } from "@/lib/blog";
 import { publishedReviews } from "@/lib/reviews";
 import { AUTHORS, authorUrl } from "@/lib/authors";
 import { comparePages } from "@/lib/compare/pages";
+import { toolPages, toolPath } from "@/lib/tools/pages";
 import { catalogPages } from "@/lib/catalog.server";
 import { blog, legal } from "@/lib/collections.server";
 import { source } from "@/lib/source.server";
@@ -174,11 +175,11 @@ async function entries(): Promise<Entry[]> {
       changeFrequency: "monthly",
       priority: 0.5,
     },
-    {
-      url: url("/tools/lemlist-api-key-encoder"),
-      changeFrequency: "monthly",
+    ...toolPages.map((tool) => ({
+      url: url(toolPath(tool.slug)),
+      changeFrequency: "monthly" as const,
       priority: 0.6,
-    },
+    })),
     ...docPages,
     ...catalogEntries,
     ...blogPages,

@@ -13,7 +13,7 @@ import { siteImage } from "../src/og/site-image";
 const OUT = "dist/client";
 const MANIFEST = join(OUT, "og-manifest.json");
 
-type Card = { path: string; title: string; description?: string };
+type Card = { path: string; title: string; description?: string; label?: string };
 
 async function write(path: string, png: Uint8Array) {
   const file = join(OUT, decodeURIComponent(path));
@@ -26,8 +26,8 @@ const options = await getImageResponseOptions();
 
 await write("/opengraph-image", await siteImage());
 await write("/resources/opengraph-image-5fam9d", await resourcesImage());
-for (const { path, title, description } of cards) {
-  await write(path, await renderPng(generate({ title, description }), options));
+for (const { path, title, description, label } of cards) {
+  await write(path, await renderPng(generate({ title, description, label }), options));
 }
 
 // The manifest stays in the output. Without the file, each request for it

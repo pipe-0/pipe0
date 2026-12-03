@@ -30,6 +30,8 @@
   // Replaces the per-instance limiter in /api/chat: isolates do not share
   // memory, so an in-process counter would not limit anything here.
   "ratelimits": [
-    { "name": "CHAT_RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }
+    { "name": "CHAT_RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } },
+    // The screenshot tools' post lookups (/api/posts), per client.
+    { "name": "TOOLS_RATE_LIMIT", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } }
   ]
 }

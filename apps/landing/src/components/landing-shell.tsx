@@ -15,6 +15,7 @@ export function PageHero({
   lede,
   wide,
   actions,
+  plain,
 }: {
   /** An illustration above the title. It brings its own white space, so
    *  the hero gives up half of its top padding to it. */
@@ -29,9 +30,11 @@ export function PageHero({
   /** Actions under the lede. Defaults to the Start free / Book a demo
    *  pair; `false` for none. */
   actions?: ReactNode | false;
+  /** No rails or rule, for a page outside the line grid (the free tools). */
+  plain?: boolean;
 }) {
   return (
-    <Band>
+    <Band plain={plain}>
       <div
         className={cn(
           "flex flex-col items-center px-6 pb-12 text-center sm:px-10 sm:pb-14 lg:px-12",

@@ -1,0 +1,37 @@
+/**
+ * The free tools under /tools. The footer, the sitemap, llms.txt and the
+ * social cards read this list. Each tool is a route file of its own,
+ * src/routes/_landing/tools/<slug>.tsx, holding its copy and its FAQ; to add
+ * one, write its route file and list it here.
+ */
+export const toolPages = [
+  {
+    slug: "tweet-screenshot-generator",
+    /** The footer's label. */
+    name: "Tweet screenshot generator",
+    /** A small square logo set before the label in the footer. */
+    icon: "/media/website/logos/x.svg",
+    title: "Free tweet screenshot generator",
+    description:
+      "Free tweet screenshot generator, always free and with no sign-up. Paste a link to a post on X and download a clean image of it on a gradient.",
+  },
+  {
+    slug: "linkedin-post-screenshot-generator",
+    name: "LinkedIn post screenshot generator",
+    icon: "/media/website/logos/linkedin.svg",
+    title: "Free LinkedIn post screenshot generator",
+    description:
+      "Free LinkedIn post screenshot generator, always free and with no sign-up. Paste a link to a public post and download a clean image of it.",
+  },
+  {
+    slug: "lemlist-api-key-encoder",
+    name: "Lemlist API key encoder",
+    icon: "/media/reviews/logos/lemlist.png",
+    title: "Free Lemlist API key encoder",
+    description:
+      "Free Lemlist API key encoder, always free and with no sign-up. Base64-encodes your key for HTTP Basic auth in your browser; nothing is sent.",
+  },
+];
+
+export const toolPath = (slug: string) => `/tools/${slug}`;
+export const toolImage = (slug: string) => `/og/tools/${slug}`;

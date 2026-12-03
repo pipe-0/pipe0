@@ -1,6 +1,7 @@
 import {
   Link,
   linkOptions,
+  useLocation,
   useMatchRoute,
   useRouter,
 } from "@tanstack/react-router";
@@ -265,12 +266,14 @@ function ProductsMenu({
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const matchRoute = useMatchRoute();
+  const pathname = useLocation({ select: (location) => location.pathname });
   /* A page that opens on a film has no rails at its top: they start under
-     the film. */
+     the film. The free tools are outside the line grid altogether. */
   const opensOnFilm =
     Boolean(matchRoute({ to: "/" })) ||
     Boolean(matchRoute({ to: "/mcp" })) ||
-    Boolean(matchRoute({ to: "/enrichment-api" }));
+    Boolean(matchRoute({ to: "/enrichment-api" })) ||
+    pathname.startsWith("/tools/");
   /* Two states. At the top of a page the header is part of the page: the
      logo, the sections and Log in, with nothing drawn around them but the
      page's own rails. Once the page moves, it lifts off as a small bar

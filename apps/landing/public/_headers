@@ -13,6 +13,8 @@
   Content-Type: image/png
 /og/blog/*
   Content-Type: image/png
+/og/tools/*
+  Content-Type: image/png
 /api/search
   Content-Type: application/json
 
