@@ -937,6 +937,108 @@ div[style*="--callout-color"] p:not([class*="font-medium"]) {
   }
 }
 
+/* Text that is still happening: a light passing over muted text, for the
+   line that says what the assistant is doing. The same rule as the
+   dashboard agent's (closed apps/dash index.css). */
+.text-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--muted-foreground) 0%,
+    var(--muted-foreground) 38%,
+    var(--foreground) 50%,
+    var(--muted-foreground) 62%,
+    var(--muted-foreground) 100%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: text-shimmer 1.7s linear infinite;
+}
+@keyframes text-shimmer {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -110% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer {
+    animation: none;
+    background-image: none;
+    color: inherit;
+  }
+}
+
+/* An Ask AI answer (components/ai/search.tsx). The panel is 400px wide, so
+   the answer reads like a message, not a docs page: 14px text, and every
+   heading the model writes comes down to a bold line of the same size, so
+   one answer never carries a page title. Lists and paragraphs sit closer
+   than in the docs. Scoped by the panel's id so the docs' own prose rules
+   (`#nd-docs-layout .prose`) do not win inside it. */
+#ask-ai-panel .ask-ai-prose {
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.6;
+}
+#ask-ai-panel .ask-ai-prose > :first-child {
+  margin-top: 0;
+}
+#ask-ai-panel .ask-ai-prose > :last-child {
+  margin-bottom: 0;
+}
+#ask-ai-panel .ask-ai-prose :where(p) {
+  margin-block: 0.6em;
+}
+#ask-ai-panel .ask-ai-prose :where(h1, h2, h3, h4, h5, h6) {
+  margin-top: 1.25em;
+  margin-bottom: 0.4em;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+#ask-ai-panel .ask-ai-prose :where(ul, ol) {
+  margin-block: 0.6em;
+  padding-inline-start: 1.25em;
+}
+#ask-ai-panel .ask-ai-prose :where(li) {
+  margin-block: 0.3em;
+  padding-inline-start: 0.15em;
+}
+#ask-ai-panel .ask-ai-prose :where(li > p) {
+  margin-block: 0;
+}
+#ask-ai-panel .ask-ai-prose :where(hr) {
+  margin-block: 1.25em;
+}
+#ask-ai-panel .ask-ai-prose :where(table) {
+  font-size: 13px;
+}
+#ask-ai-panel .ask-ai-prose :where(figure.shiki, div:has(> [role="tablist"])) {
+  margin-block: 0.75em;
+}
+#ask-ai-panel .ask-ai-prose figure.shiki :where(pre, code) {
+  font-size: 12.5px;
+}
+/* A quote in an answer is a note set aside, not a pull quote: upright, no
+   quotation marks, on a hairline. */
+#ask-ai-panel .ask-ai-prose :where(blockquote) {
+  margin-block: 0.75em;
+  padding-inline-start: 0.9em;
+  border-inline-start-width: 2px;
+  border-color: var(--rule-strong);
+  font-style: normal;
+  font-weight: inherit;
+  color: var(--muted-foreground);
+  quotes: none;
+}
+#ask-ai-panel .ask-ai-prose :where(blockquote p)::before,
+#ask-ai-panel .ask-ai-prose :where(blockquote p)::after {
+  content: none;
+}
+
 /* ---- The sheet (components/well-sheet.tsx) ----
    --well-line is the grid's own rule, a step stronger, so a curved hairline
    holds against white. */

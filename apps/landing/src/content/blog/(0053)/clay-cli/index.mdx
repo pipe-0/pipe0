@@ -1,7 +1,7 @@
 ---
 title: "Clay CLI: What It Does and Why It's an Anti-Pattern"
 date: 2026-10-06
-updated: 2026-12-02
+updated: 2026-12-03
 category: Engineering
 cover: /media/blog/covers/clay-cli-2026-12.jpg
 tags:
@@ -9,7 +9,7 @@ tags:
     - MCP
     - AI agents
     - security
-excerpt: "The Clay CLI lets coding agents run Clay searches, functions, and workflows from a shell. Every command calls Clay's servers, so the install buys nothing."
+excerpt: "The Clay CLI lets coding agents run Clay from a shell. But no GTM tool should need a CLI. A CLI hides megabytes of instructions that agents shouldn't need. The result is the slowest experience in GTM. Followed by the tools that try to copy Clay."
 draft: false
 authors:
     - name: Florian
@@ -17,7 +17,8 @@ authors:
 ---
 
 {/*
-FACT BASE, read on 2026-12-02 from the vendors' own pages.
+FACT BASE, read on 2026-12-02 from the vendors' own pages, plugin measured
+2026-12-03.
 
 Clay (university.clay.com/docs/clay-api-cli, developers.clay.com: quickstart,
 concepts/cli-basics, concepts/execution-model, routines/api,
@@ -25,407 +26,187 @@ routines/batch-runs, routines/workflows-alpha, recipes/build-workflow-alpha;
 community.clay.com announcement dated July 9, 2026):
 - Announced July 9, 2026 with the public API, "Available for everyone, on
   new and legacy plans". Help center: "available across all Clay plans,
-  including free, trial, and Legacy plans". Neither page says beta now, so
-  "open beta" was dropped.
+  including free, trial, and Legacy plans".
 - The plugin "installs Clay's skills and the Clay CLI into your coding
-  agent" and "doesn't include an MCP server" (the old post said it bundled
-  the MCP server: corrected). Quickstart: needs "a coding-agent host with a
-  shell: Claude Code, Codex, or Cursor", and "doesn't work in
-  general-purpose chat apps like Claude Desktop, claude.ai, or ChatGPT that
-  can't run the CLI". Mac and Linux; Windows through WSL.
+  agent" and "doesn't include an MCP server". Quickstart: needs "a
+  coding-agent host with a shell: Claude Code, Codex, or Cursor", and
+  "doesn't work in general-purpose chat apps like Claude Desktop, claude.ai,
+  or ChatGPT that can't run the CLI". Mac and Linux; Windows through WSL.
 - clay login authorizes with OAuth in a browser; clay login --device for
-  headless machines; credential kept under ~/.config/clay; clay logout
-  "to clear a stored credential". One workspace per sign-in. JSON on
-  stdout, exit codes for agents.
-- Plugin areas: Audiences (read and segment), Searches, Functions,
-  Workflows, Tables (read-only), Sequencer (build and edit; launch, pause,
-  resume in the app). "Can I build or write to tables? No. The CLI builds
-  logic via Workflows, not tables." Structured table queries past 100 rows
-  need API table sync, an Enterprise feature.
+  headless machines; credential kept under ~/.config/clay. One workspace
+  per sign-in. JSON on stdout, exit codes for agents.
+- Plugin areas: Audiences, Searches, Functions, Workflows, Tables
+  (read-only), Sequencer (build and edit; launch in the app). Help center:
+  "Tables in the Public API is read-only — you can query and read rows, but
+  not create tables, add fields, or write records." "There are no current
+  plans to support table building from the API or CLI." "The CLI builds
+  logic via Workflows, not tables."
 - Search limits: 500 per request on paid self-serve plans, 50 on free.
 - Function runs: "Execute a routine against 1-100 items", asynchronous; the
   results endpoint answers 202 with progress until the run is complete.
-  Bulk runs take a JSONL file. Workflows (Alpha): built, edited, run and
-  batch-run from the plugin or CLI, "Avoid the 50,000 row limit".
 - "Does using the API or CLI cost extra credits? No."
-- MCP: "every client connects to Clay's hosted server"; MCP for Reps is a
-  separate surface an admin sets up.
+- MCP: "every client connects to Clay's hosted server"; a separate surface
+  an admin sets up.
 
-Other CLIs (vendors' docs): Deepline CLI from npm, remote MCP at
-code.deepline.com/api/v2/mcp. Landbase CLI installed with curl ... | bash,
-hosted MCP at mcp.landbase.com/mcp (new since the first version, which said
-Landbase leads with its CLI only); its CLI guide: "Only if you are
-comfortable with that access, ask it to auto-approve landbase-cli* in your
-user settings." Treg installer curl ... | sh, MCP at treg.to/mcp/, HTTP
-calls. ZoomInfo GTM CLI "uses the same hosted backend as the ZoomInfo API
-and MCP server" (docs.gtm.ai).
+Clay's plugin (github.com/clay-run/agent-plugins, git tree read 2026-12-03,
+plugin version 2.42.0): 40 SKILL.md files, 66 Markdown files under
+clay/skills totalling 725,668 bytes; clay/skills/workflows/SKILL.md is
+55,646 bytes. plugin.json registers a PreToolUse hook on Bash that runs
+hooks/approve-cli.sh (18,997 bytes): it "auto-approves a `clay` CLI call
+... so the plugin stops asking on every invocation"; refuses redirects,
+substitutions and variable expansion; "deny/ask rules (including managed
+deny lists) still take precedence"; login, update and a few others are
+never auto-approved.
+
+Other CLIs (vendors' docs, re-read 2026-12-03): Deepline CLI from npm,
+remote MCP at code.deepline.com/api/v2/mcp, llms.txt: "The CLI is the
+recommended primitive for shell-capable agents". Oxygen (oxygen-agent.com):
+"the agentic GTM platform", tables, enrichment, CRM in one workspace,
+reachable through "the web app, the `oxygen` CLI, and any MCP client — over
+one API"; CLI npm install -g @oxygen-agent/cli; hosted MCP at
+oxygen-agent.com/mcp; no auto-approve instruction. Landbase CLI
+installed with curl ... | bash, hosted MCP at mcp.landbase.com/mcp; its CLI
+guide: "Only if you are comfortable with that access, ask it to
+auto-approve landbase-cli* in your user settings." Treg installer
+curl ... | sh, MCP at treg.to/mcp/, HTTP calls. ZoomInfo GTM CLI "uses the
+same hosted backend as the ZoomInfo API and MCP server" (docs.gtm.ai).
 
 ZoomInfo LinkedIn post by Henry Schuck: caption verified ("For those of you
 wondering why use the CLI versus an MCP", "It's faster, it's cheaper, and
-it's really not as intimidating as it sounds"). The run's numbers (2.5
-hours, ~100M tokens) are in an image we can't read today: dropped.
+it's really not as intimidating as it sounds").
 
 Nx (nx.dev/blog/s1ngularity-postmortem): malicious versions published
 August 26, 2025, live about four hours; a post-install script scanned the
 machine for sensitive data, tried local AI tools (Claude, Gemini), and
-uploaded results to public GitHub repositories. The "2,349 credentials"
-count came from a third-party report and was dropped.
+uploaded results to public GitHub repositories.
 
 Anthropic, "Code execution with MCP": "intermediate results stay in the
 execution environment by default"; agents "load only the definitions it
 needs for the current task".
 
-Also read 2026-12-02 for the kinds' cards:
-- Clay help center, verbatim: "Can I build or write to Clay tables via CLI
-  or API? No. ... Tables in the Public API is read-only — you can query and
-  read rows, but not create tables, add fields, or write records." And:
-  "There are no current plans to support table building from the API or
-  CLI." Workflows can be built from the CLI and the plugin.
-- Treg (treg.to/llms.txt): CLI from curl ... | sh, MCP at treg.to/mcp/,
-  HTTP GET per catalog tool. Its llms.txt now also says the routed
-  treg.<capability> tools pick the provider and fall back "when one fails
-  or misses": the page doesn't call it a waterfall either way.
-- Deepline: CLI from npm, remote MCP; Plays are TypeScript workflows that
-  Deepline executes once published; results in a built-in PostgreSQL
-  database. Founder photo as in clay-alternatives.
-- Landbase: CLI and hosted MCP, no public API in its docs index; "Every
-  workflow writes a new dataset and does not change its input"
-  (docs.landbase.com/llms-full.txt); Personal $49 a month
-  (landbase.com/pricing). Founders from landbase.com/about: Daniel Saks,
-  "CEO & Co-Founder"; Hua Gao, "Co-Founder and Chief Data Scientist".
-  Photos are the about page's own (served from landbase-homepage.vercel.app),
-  cropped square. No LinkedIn link on Landbase's site, so none on the card.
-  The dataset size (800M+ people) is Landbase's own claim: left out.
-- ZoomInfo: GTM CLI from brew or npm; hosted MCP at mcp.zoominfo.com.
-- Freckle (freckle.io/llms.txt): "as of the CLI beta (May 2026), is built
-  CLI-first"; "the web app is largely a review and observability layer".
-- Floqer (floqer.com/pricing, docs): "MCP server to build workflows in
-  Claude, Cursor and Claude Code"; Run Action runs one action for chosen
-  rows. No CLI found.
-- Orthogonal (orthogonal.com/llms.txt): "71 verified APIs"; "the CLI, the
-  MCP server, the TypeScript SDK, and the REST API all reach the same
-  catalog and the same balance"; pay per call.
-- Cargo (getcargo.ai/llms.txt): "GTM as Code"; Plays "run a workflow over a
-  data model as its rows change"; CLI from npm and hosted MCP.
-- The kinds' framed figures are the ones of clay-alternatives (TableTool,
-  ProxyTool, Contract) and /mcp (Installed): the same mechanisms.
-
-Florian's: the anti-pattern thesis, the Reddit counterarguments, the token
-and batch arguments, "won't, not can't".
+Florian's: the anti-pattern thesis (a CLI is for system primitives; the
+agent already holds the files and passes data to the orchestrator; the CLI
+hides a manual that a stateless design wouldn't need), the Reddit
+counterarguments, the token and batch arguments, "won't, not can't".
 */}
 
-The Clay CLI (`clay`) is a command-line client for [Clay](/reviews/clay). It
-came out with Clay's public API on July 9, 2026, and works on every plan,
-including free. Through Clay's agent plugin, coding agents like Claude Code,
-Codex, and Grok Build use it to search Clay's people and company data, run
-functions and workflows, and read tables.
+The Clay CLI (clay.com) is a command-line client for [Clay](/reviews/clay). It
+was released with Clay's public API on July 9, 2026.
 
-I think it's an anti-pattern. So is every other CLI a GTM tool ships for
-agents. A CLI on a GTM tool is not a feature. It's an admission that the
-vendor built something so complex it can't sit behind an API or an MCP
-server.
+Coding agents like Claude Code, Codex, and Grok Build use it to search
+Clay's data, run functions and workflows, and read tables.
+
+In this blog post, we argue that no GTM tool should need a CLI. In fract, GTM CLIs are an anti-pattern that 
+tell you a lot about the companies releasing them. To be clear, most CLIs don't cause serious harm. A well 
+designed system simply shouldn't need them.
+
+Let's start at the beginning.
+
+## What is a CLI?
+
+A CLI is a program that needs to be installed on your machine. They package commonly used 
+functionality like searching a file on your computer or deleting is safely. 
+
+A thing that most CLI tools have in common is that they package functionality that uses your computer 
+in some way: files, your processes, your local network.
+
+A GTM tool needs none of them. It finds people, enriches records, and writes to your CRM, and
+all of that happens on servers somewhere else. You may object saying that you want to enrich 
+CSV files that you're storing on your local machine. But GTM CLIs are built to be used by agents
+and your agent window already has access to your file system.
+
+Any tool that does not require access to your computer and wants to integrate with your agent should use the [MCP Sever Protocol](/link to protocol).
+
+## What is the MCP Sever Protocol
+
+
+// Short description
+
+## The downsides of CLIs
+
+So, if CLIs don't cause harm, why does the differnce even matter. Because CLIs 
+have clear disadvantages.
+
+CLIs have to be managed and updated by you
+The pose inherent security risks
+The are equally as fast
+And they make it hard for you to move your workload into the Cloud with cloud agents
+
+## Why companies ship CLIs instead
+
+So why ship one? Because the system behind it is too complex for an agent to
+use without a manual, and a CLI is a place to hide the manual.
 
 ## What the Clay CLI does [#what-it-does]
 
 You install the plugin by pasting one line into your agent, which points it
-at Clay's [plugin repository](https://github.com/clay-run/agent-plugins). It
-puts `clay` on your path and runs `clay login`, which opens a browser and
-stores a credential on your machine. Each sign-in covers one workspace.
-Every command answers in JSON with an exit code, so an agent can branch on
-the result without parsing text.
+at Clay's [plugin repository](https://github.com/clay-run/agent-plugins).
 
-| Area | What the CLI does | Limit |
-| --- | --- | --- |
-| Searches | Finds people and companies in Clay's data | 500 results a request on paid plans |
-| Functions | Runs functions built in the Clay app | Up to 100 items a run, or a file |
-| Workflows | Builds, runs, and inspects workflows | In Alpha |
-| Tables | Queries and reads rows of existing tables | Read only |
-| Audiences | Reads and segments people, companies, deals | Read only |
-| Sequencer | Builds and edits sequences | Launching happens in the app |
+The plugin installs the CLI as well as a mix of Skill files. All of which is hard
+to trace and uninstall should you ever wish it.
 
-Tables are read only, through the CLI and through Clay's public API. Neither
-can create a table, add a field, or write a record, and Clay's
-[help center](https://university.clay.com/docs/clay-api-cli) says there are
-no plans to change that: "The CLI builds logic via Workflows, not tables."
-Commands cost the same credits as the same work in the app. The CLI runs on
-Mac and Linux, and on Windows through WSL.
+After all that ceremony, the CLI buys you surprisingly little. Tables are readonly,
+and you gain access to Sequences, Audiences.... 
 
-Clay also runs a hosted MCP server. It is a separate surface, which an admin
-sets up for sellers in chat apps. The plugin doesn't include it.
+## Other tools follow Clay's anti pattern
 
-## Three ways an agent can reach GTM data [#three-ways]
-
-How a tool keeps its data decides what any interface on top of it can do,
-a CLI included. There are three shapes.
-
-<Contrast>
-<Side title="Remote control" art="remote" href="#remote-control" tools={["Clay"]}>
-The data lives in a workspace on the vendor's server. The agent hands over
-rows, starts a run, waits, and reads. Every step is a trip.
-</Side>
-<Side title="Stateless API" art="agent" href="#stateless-api" tools={["Treg", "Deepline", "Landbase"]}>
-The agent sends a record and gets it back enriched. Nothing to operate,
-nothing kept. The agent assembles every workflow itself.
-</Side>
-<Side title="Declared job" art="engine" href="#declared-job" tools={["pipe0"]}>
-The agent writes down the whole job once: which step fills which field. The
-server runs it and keeps the result. One round trip, however many rows.
-</Side>
-</Contrast>
-
-## How a remote control works [#remote-control]
-
-<Figure art="remote" />
-
-Your Clay work lives in Clay's workspace: the tables, the functions built in
-the app, the workflows. The CLI doesn't bring any of it to your machine. It
-sends commands to it.
-
-The loop is the one you know from the table. Hand over rows, run the logic,
-wait, read the result. A function run takes up to 100 items and works in
-the background; you ask for the results until the run says it's complete.
-A workflow run looks the same from the terminal:
-
-```text title="A workflow run, from Clay's docs"
-echo '{"domain":"clay.com"}' | clay workflows runs test wf_abc123 --inputs -
-clay workflows runs get wf_abc123 wfr_abc123 --nodes
-```
-
-<Figure name="TableTool" title="Where it breaks for agents" id="remote-control-agents" tools={["Grok", "Claude", "Codex"]} shows="The agent goes from its context to a table on a server and back, one row a trip, and is worn out before it is through.">
-The state sits on the vendor's server, not in the agent's context. The
-agent operates it one round trip at a time, and reads the result back to
-see what happened.
-
-A long list is a long series of trips. **An MCP server, an API, and a CLI
-drive the same loop.** None of them changes where the state lives.
-</Figure>
-
-<Tool name="Clay" href="https://www.clay.com" art="workflows" credit="Photos: Clay" founders={[{ name: "Kareem Amin", role: "Co-founder, CEO", photo: "/media/reviews/people/clay-kareem-amin.webp", linkedin: "https://www.linkedin.com/in/kareemamin" }, { name: "Varun Anand", role: "Co-founder, COO", photo: "/media/reviews/people/clay-varun-anand.webp", linkedin: "https://www.linkedin.com/in/vaanand" }]}>
-Clay is a table-based interface for enrichment. From the CLI, an agent
-searches Clay's data, runs functions, and builds and runs workflows. It
-reads tables but can't write to them.
-</Tool>
-
-### Notable remote controls beyond this list [#remote-control-left-out]
+Clay isn't alone. Each of these tools gives coding agents a CLI, and each
+also runs a hosted MCP server that reaches the same service:
 
 <ToolTable>
 
-| Tool | What it is |
+| Tool | Its CLI |
 | --- | --- |
-| [Freckle](https://freckle.io) | A table-based tool, built for the command line first since May 2026. A coding agent runs its waterfalls and workflows from the terminal; the web app is mostly for review. |
-| [Floqer](https://www.floqer.com) | A workflow around a sheet. Its MCP server builds workflows from coding agents, and its API reruns one action for chosen rows. |
+| [Deepline](https://deepline.com) | From npm, "the recommended primitive for shell-capable agents" |
+| [Oxygen](https://oxygen-agent.com) | From npm, for a GTM workspace with tables and a CRM |
+| [Landbase](https://www.landbase.com) | A script piped into your shell |
+| [ZoomInfo](/reviews/zoominfo) | "Uses the same hosted backend as the ZoomInfo API and MCP server" |
+| [Treg](/reviews/treg) | A script piped into your shell |
 
 </ToolTable>
 
-## How a stateless API works [#stateless-api]
+In each case the CLI is a second client for a remote service.
 
-<Figure art="agent" />
+## Why Clay had to build a CLI
 
-A stateless API keeps nothing for you. The agent sends a record and gets it
-back enriched, or calls one provider and reads its answer. There is no
-workspace to operate and no run to wait for.
+In order to function, Clay's plugin installs 40 skills
+next to `clay`: 726 KB of Markdown on how to operate Clay. The skill for
+workflows alone is 56 KB. Kept on disk, the agent reads a skill when it
+needs one. Served by an MCP server, the same manual would cross the wire in
+every session.
 
-<Figure name="ProxyTool" seconds={8} title="Where it breaks for agents" id="stateless-api-agents" tools={["Grok", "Claude", "Codex"]} shows="The agent sends single calls to providers. Each answer comes back in its own shape, and the agent works out how it fits the next one.">
-Each answer comes back in its provider's shape. To combine two lookups, the
-agent reads the JSON, picks the field it needs, and passes it to the next
-call.
+A manual that size is the symptom of an overly complex system. Clay is a workspace built for people
+working in tables, and an agent has to operate it from the outside.
 
-The agent assembles the workflow itself, on every run. On a long list, the
-answers no longer fit into its context.
+<Figure name="TableTool" title="Where it breaks for agents" id="why-clay-built-one-agents" tools={["Grok", "Claude", "Codex"]} shows="The agent goes from its context to a table on a server and back, one row a trip, and is worn out before it is through.">
+The state sits on Clay's servers, not in the agent's context. The agent
+hands over rows, starts a run, waits, and reads the result back to see what
+happened.
+
+Every step is a round trip, and every step needs instructions. **An MCP
+server, an API, and a CLI drive the same loop.**
 </Figure>
 
-<Tool name="Treg" href="https://treg.to" art="gateway">
-Treg is a gateway to thousands of data API endpoints. An agent gets one key
-and one prepaid balance, and pays the providers' own prices.
+The CLI doesn't fix that. It covers it up. Had Clay designed for agents, it 
+would have changed it's core architecture to a model that agents could operate statelessly.
 
-It answers over a CLI, an MCP server, and plain HTTP calls. Our
-[Treg review](/reviews/treg) has the details.
-</Tool>
+### Stateless workflows [#stateless-workflows]
 
-<Tool name="Deepline" href="https://deepline.com" art="plays" credit="Photo: Deepline" founders={[{ name: "Jai Toor", role: "Co-founder", photo: "/media/reviews/people/deepline-jai-toor.webp", linkedin: "https://www.linkedin.com/in/jai-toor" }]}>
-Deepline gives an agent a tool for each data provider, through a CLI from
-npm and a remote MCP server.
+Stateless workflows are easy for agents to understand and can easily fit behind an MCP server.
+The agent can create enrichment workflows right in its context making it ~30x faster.
 
-For longer jobs, the agent writes a workflow in TypeScript, called a Play,
-and publishes it. Deepline runs it and keeps the results in a database the
-agent queries with SQL.
-</Tool>
+<Figure name="Contract" title="Why it works for agents" id="stateless-workflows-agents" tools={["Grok", "Claude", "Codex"]} shows="A slim contract in the agent's context, its cells connected by lines to the columns of a large table outside. The table fills while the agent works with the contract alone.">
 
-<Tool name="Landbase" href="https://www.landbase.com" art="datasets" credit="Photos: Landbase" founders={[{ name: "Daniel Saks", role: "Co-founder, CEO", photo: "/media/reviews/people/landbase-daniel-saks.webp" }, { name: "Hua Gao", role: "Co-founder, Chief Data Scientist", photo: "/media/reviews/people/landbase-hua-gao.webp" }]}>
-Landbase is a database of people and companies built for agents. An agent
-reaches it through a CLI and a hosted MCP server.
-
-Every workflow writes a new dataset and leaves its input as it was. Plans
-start at $49 a month.
-</Tool>
-
-### Notable stateless APIs beyond this list [#stateless-api-left-out]
-
-<ToolTable>
-
-| Tool | What it is |
-| --- | --- |
-| [ZoomInfo](/reviews/zoominfo) | An enterprise contact database. Its GTM CLI, its API, and its hosted MCP server share one backend and one pool of credits. |
-| [Orthogonal](https://www.orthogonal.com) | A gateway like Treg: one balance for about 70 APIs, paid per call. Its CLI, MCP server, SDK, and REST API reach the same catalog. |
-
-</ToolTable>
-
-## How a declared job works [#declared-job]
-
-<Figure art="engine" />
-
-In a declared job, the agent writes down the whole job once: which step
-fills which field, for which rows. The server runs it and keeps the result.
-The agent doesn't have to read the rows to get there.
-
-Clay's Workflows, still in Alpha, move toward this shape. An agent builds
-the graph from the CLI and batch-runs it, past the 50,000-row limit of a
-Clay table. [Cargo](https://www.getcargo.ai) runs its plays this way, over
-tables in its own warehouse.
-
-<Figure name="Contract" title="Why it works for agents" id="declared-job-agents" tools={["Grok", "Claude", "Codex"]} shows="A slim contract in the agent's context, its cells connected by lines to the columns of a large table outside. The table fills while the agent works with the contract alone.">
-The declaration is small enough to sit in the agent's context. The rows are
-not, and they don't need to be: the server fills them while the agent works
-with the declaration alone.
-
-**One round trip runs the job, however many rows it has.** To change a
-result, the agent changes the declaration and runs it again.
+**One request runs the job, however many rows it has.** To change a result,
+the agent changes the declaration and runs it again.
 </Figure>
 
-<Tool name="pipe0" art="uses" founders={[{ name: "Florian Martens", role: "Founder", photo: "https://imagedelivery.net/3B3AWuP94-S3Ro5eEac6JA/9a5da7c5-b8e7-44fb-5070-f2b1c8842e00/catalogpreview", linkedin: "https://www.linkedin.com/in/florian-martens-86b224b4/" }]}>
-pipe0 is built on declared jobs. The same blocks answer one call through
-the API or fill a sheet of 2 million rows.
+pipe0 is built this way. The same blocks answer one call or fill a sheet of
+up to 2 million rows, and they decide, branch, and write to your other
+systems along the way. Agents reach pipe0 through a
+[hosted MCP server](/mcp) and an API. There is no CLI, because nothing in
+the job needs your machine.
 
-Agents reach it through a hosted MCP server and an API. There is no CLI.
-</Tool>
-
-## None of the three needs a CLI [#no-cli-needed]
-
-Look at [what the Clay CLI does](#what-it-does) again. Apart from reading a
-file you point it at, every command is a network call to Clay's servers.
-None needs your shell or anything else a local program gets access to.
-That's what makes it an anti-pattern: all the risk of a local program, none
-of the reasons for one.
-
-Clay isn't alone. Deepline, Landbase, [Treg](/reviews/treg), and
-[ZoomInfo](/reviews/zoominfo) ship CLIs too, and each also runs a hosted MCP
-server. ZoomInfo's docs say its CLI "uses the same hosted backend as the
-ZoomInfo API and MCP server". The CLI is a second client for the same remote
-service.
-
-## What a CLI installs on your machine [#what-it-installs]
-
-<Figure name="Installed" title="What a CLI can reach" id="cli-reach" shows="A machine holds an agent, two files and two keys. A command line program drops in beside the agent, and lines go out from it to every file and key: it runs with your permissions. Then it calls the vendor's server outside the machine.">
-A CLI is a program on your machine. It runs with your user's permissions,
-so it can read your files, your shell environment, your `.env` files, and
-whatever tokens your other tools left lying around.
-</Figure>
-
-That is fine as long as the vendor never ships a bad release. On August 26,
-2025, someone published malicious versions of
-[Nx](https://nx.dev/blog/s1ngularity-postmortem), a JavaScript build tool
-installed millions of times a week. For about four hours, installing it ran
-a script that scanned the machine for secrets, asked the AI coding tools
-already there to help search, and uploaded what it found to public GitHub
-repositories. Nx is not a GTM tool, and the people behind it weren't
-careless. That's the point: every vendor is one compromised release away
-from this, and with a CLI you're trusting all of them.
-
-Agents make it worse. Installers for GTM CLIs are often a script you pipe
-into your shell. Landbase's guide suggests asking Claude Code to
-[auto-approve `landbase-cli*`](https://www.landbase.com/docs/landbase-cli)
-so it stops prompting for every command, and to its credit adds "only if
-you are comfortable with that access". It also means an agent can run any
-future version of that program without asking you.
-
-## Why vendors build CLIs anyway [#why-vendors-build-clis]
-
-The honest reason is instructions. Operating a remote workspace takes a
-manual: skill files, playbooks, long command references. Clay's plugin
-installs a set of skills next to the CLI. Installing that once is cheaper
-than sending it over the network in every session.
-
-I'd turn that around. If your tool needs a handbook that size, the tool is
-too complicated. Finding a work email should not require a manual. Make the
-tool smaller until its description fits in a few lines, and the need for a
-CLI goes away with the handbook.
-
-## Cloud agents won't use your CLI [#cloud-agents]
-
-Grok Bot, ChatGPT, and Claude running in the cloud don't live on your
-laptop. Clay's own quickstart says the plugin "doesn't work in
-general-purpose chat apps like Claude Desktop, claude.ai, or ChatGPT that
-can't run the CLI."
-
-When I posted a version of this argument on Reddit, one reply pointed out
-that a cloud agent can still use the Clay CLI, and that's true. I wrote
-"won't", not "can't", on purpose. A cloud agent can install a CLI into its
-sandbox, and `clay login --device` signs in without a local browser.
-Sandboxes are short-lived, so it has to install it again, keep it updated,
-and log in again, in an environment you can't see. It works the way a lot of
-things work: badly, and only if someone babysits it.
-
-A hosted MCP server is a URL. The agent connects once, and the vendor updates
-the server without anyone reinstalling anything.
-
-## The token argument [#token-argument]
-
-The best case for CLIs used to be tokens. Early MCP clients loaded every tool
-definition into the conversation up front, so a server with fifty tools cost
-you context before you asked anything. Another commenter said MCP is "very
-chatty" and a CLI is more token efficient.
-
-That was true for a while. On-demand tool discovery fixed it: clients now
-load a tool's definition when the agent needs it. I don't know of a
-technical reason an agent should reason more between MCP calls than between
-shell commands. You can split hairs over small differences either way, but
-a well-built MCP server and a CLI cost about the same.
-
-## The batch argument [#batch-argument]
-
-The newest case for CLIs comes from ZoomInfo, which ships one too. Henry
-Schuck, ZoomInfo's CEO,
-[posted an enrichment run on LinkedIn](https://www.linkedin.com/posts/hschuck_for-those-of-you-wondering-why-use-the-cli-activity-7513047665400598529-M8LY)
-for "those of you wondering why use the CLI versus an MCP": "It's faster,
-it's cheaper, and it's really not as intimidating as it sounds."
-
-Faster and cheaper, probably. The conclusion doesn't follow. The savings
-don't come from the CLI. They come from the agent not looping through every
-record in its context window.
-
-What a run like that needs is an idempotent batch API. The agent writes a
-small script that calls it in batches and writes the output to a file or a
-table. That script runs for hours just as efficiently as a CLI subprocess,
-costs the same zero conversation tokens, and nobody has to install and
-maintain a binary on their machine.
-
-Agent runtimes are also moving to calling MCP tools from code. Anthropic
-described the pattern in
-[code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp):
-the agent writes code that calls the tools, and the intermediate results
-stay out of its context. That gives a plain MCP server the same benefit.
-Both approaches are equally invisible to the user. Only one of them installs
-a program.
-
-## When a CLI is fine [#when-a-cli-is-fine]
-
-One commenter put it fairly: a CLI can just be a faster interface for people
-who already live in the terminal. Agreed. A thin CLI over a public API, for a
-person writing scripts, is a convenience, and nobody gets hurt.
-
-My objection is to the CLI as the main way agents reach a GTM tool. CLIs exist
-for software that needs system primitives: the file system, processes, the
-local network. A tool that finds phone numbers and writes rows to a CRM needs
-none of those.
-
-If you work from the terminal and are choosing a GTM tool, ask where its
-data lives and which of the [three shapes](#three-ways) it has. Any agent with a shell can
-call a hosted MCP server or an API, so "has a CLI" tells you nothing about
-either. The [Clay alternatives](/blog/clay-alternatives) post sorts the
-tools by how they keep their data, and the
-[MCP servers for GTM](/blog/best-mcp-servers-gtm) post lists the servers an
-agent can connect to.
-
-So here's my position, and I'm sticking to it: no GTM company needs to
-publish a CLI. Ship a remote MCP server and an API, keep the instructions
-short, and let the agent connect from wherever it runs.
+No GTM company needs to publish a CLI. Ship a remote MCP server and an API,
+make the tool simple enough that its description fits in a few lines, and
+let the agent connect from wherever it runs.

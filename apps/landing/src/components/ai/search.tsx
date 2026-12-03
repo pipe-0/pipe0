@@ -1,5 +1,6 @@
 import {
   type ComponentProps,
+  type ComponentType,
   createContext,
   type SyntheticEvent,
   use,
@@ -8,14 +9,33 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Loader2, RefreshCw, SearchIcon, Send, Square, X } from 'lucide-react';
+import {
+  ArrowUp,
+  BookOpen,
+  Check,
+  ChevronRight,
+  Copy,
+  Mail,
+  Minus,
+  Phone,
+  Plug,
+  RotateCcw,
+  Search,
+  Square,
+  SquarePen,
+  TriangleAlert,
+  Users,
+  X,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
 import { Chat, useChat, type UseChatHelpers } from '@ai-sdk/react';
 import { DefaultChatTransport, type Tool, type UIMessage, type UIToolInvocation } from 'ai';
 import { Markdown } from './markdown';
 import { Presence } from '@radix-ui/react-presence';
 import { useAskAiContext } from './ask-ai-provider';
+import { BuddyAvatar } from './buddy-avatar';
 
 export type ChatUIMessage = UIMessage<
   never,
@@ -27,6 +47,7 @@ export type ChatUIMessage = UIMessage<
 >;
 
 type DocsTool = Tool<{ query?: string; url?: string }>;
+type DocsToolCall = UIToolInvocation<DocsTool> & { toolName: string };
 
 const Context = createContext<{
   open: boolean;
@@ -34,123 +55,99 @@ const Context = createContext<{
   chat: UseChatHelpers<ChatUIMessage>;
 } | null>(null);
 
+function askDocs(chat: UseChatHelpers<ChatUIMessage>, text: string) {
+  void chat.sendMessage({
+    role: 'user',
+    parts: [
+      { type: 'data-client', data: { location: location.href } },
+      { type: 'text', text },
+    ],
+  });
+}
+
+function isBusy(status: UseChatHelpers<ChatUIMessage>['status']) {
+  return status === 'submitted' || status === 'streaming';
+}
+
+/**
+ * The face and name of the button that opened the panel, then new chat and
+ * close. The character bobs only while it works on an answer.
+ */
 export function AISearchPanelHeader({ className, ...props }: ComponentProps<'div'>) {
   const { setOpen } = useAISearchContext();
+  const { messages, status, setMessages, stop } = useChatContext();
 
   return (
     <div
       className={cn(
-        'sticky top-0 flex items-start gap-2 border-b border-(--rule,var(--color-fd-border)) pb-2',
+        'flex h-12 shrink-0 items-center gap-0.5 border-b border-(--rule,var(--color-fd-border)) ps-3 pe-2',
         className,
       )}
       {...props}
     >
-      <div className="px-2 py-1 flex-1">
-        <p className="text-[15px] font-medium">Ask AI</p>
-        <p className="text-[13px] text-fd-muted-foreground">
-          Answers come from the pipe0 docs. AI can be wrong, so check the linked pages.
-        </p>
-      </div>
-
-      <button
+      <BuddyAvatar bob={isBusy(status)} className="me-2 [zoom:0.7]" />
+      <p className="flex-1 text-sm font-semibold">Ask AI</p>
+      {messages.length > 0 && (
+        <Button
+          variant="ghost"
+          size="icon"
+          title="New chat"
+          aria-label="New chat"
+          className="text-fd-muted-foreground"
+          onClick={() => {
+            if (isBusy(status)) void stop();
+            setMessages([]);
+          }}
+        >
+          <SquarePen />
+        </Button>
+      )}
+      <Button
+        variant="ghost"
+        size="icon"
+        title="Close"
         aria-label="Close"
-        className={cn(
-          buttonVariants({
-            size: 'icon-sm',
-            color: 'ghost',
-            className: 'text-fd-muted-foreground rounded-full',
-          }),
-        )}
+        className="text-fd-muted-foreground"
         onClick={() => setOpen(false)}
       >
         <X />
-      </button>
+      </Button>
     </div>
   );
 }
 
-export function AISearchInputActions() {
-  const { messages, status, setMessages, regenerate } = useChatContext();
-  const isLoading = status === 'streaming';
-
-  if (messages.length === 0) return null;
-
-  return (
-    <>
-      {!isLoading && messages.at(-1)?.role === 'assistant' && (
-        <button
-          type="button"
-          className={cn(
-            buttonVariants({
-              color: 'secondary',
-              size: 'sm',
-              className: 'rounded-full gap-1.5',
-            }),
-          )}
-          onClick={() => regenerate()}
-        >
-          <RefreshCw className="size-4" />
-          Retry
-        </button>
-      )}
-      <button
-        type="button"
-        className={cn(
-          buttonVariants({
-            color: 'secondary',
-            size: 'sm',
-            className: 'rounded-full',
-          }),
-        )}
-        onClick={() => setMessages([])}
-      >
-        Clear chat
-      </button>
-    </>
-  );
-}
-
 const StorageKeyInput = '__ai_search_input';
+
+/**
+ * The composer: a growing textarea with one round button in its corner, send
+ * while idle and stop while the answer is written. Typing stays possible
+ * during an answer; only sending waits for it.
+ */
 export function AISearchInput(props: ComponentProps<'form'>) {
-  const { status, sendMessage, stop } = useChatContext();
+  const chat = useChatContext();
   const [input, setInput] = useState(() => localStorage.getItem(StorageKeyInput) ?? '');
-  const isLoading = status === 'streaming' || status === 'submitted';
+  const busy = isBusy(chat.status);
   const onStart = (e?: SyntheticEvent) => {
     e?.preventDefault();
     const message = input.trim();
-    if (message.length === 0) return;
+    if (message.length === 0 || busy) return;
 
-    void sendMessage({
-      role: 'user',
-      parts: [
-        {
-          type: 'data-client',
-          data: {
-            location: location.href,
-          },
-        },
-        {
-          type: 'text',
-          text: message,
-        },
-      ],
-    });
+    askDocs(chat, message);
     setInput('');
     localStorage.removeItem(StorageKeyInput);
   };
 
-  useEffect(() => {
-    if (isLoading && canAutoFocus()) document.getElementById('nd-ai-input')?.focus();
-  }, [isLoading]);
-
   return (
-    <form {...props} className={cn('flex items-start pe-2', props.className)} onSubmit={onStart}>
+    <form
+      {...props}
+      className={cn('p0-composer flex items-end gap-2 rounded-2xl p-1.5 ps-3.5', props.className)}
+      onSubmit={onStart}
+    >
       <Input
         value={input}
-        placeholder={isLoading ? 'AI is answering...' : 'Ask a question'}
+        placeholder={chat.messages.length > 0 ? 'Ask a follow-up' : 'Ask a question'}
         autoFocus={canAutoFocus()}
-        className="p-3"
-        disabled={status === 'streaming' || status === 'submitted'}
+        className="max-h-40 py-1 text-[15px] leading-relaxed"
         onChange={(e) => {
           setInput(e.target.value);
           localStorage.setItem(StorageKeyInput, e.target.value);
@@ -161,35 +158,38 @@ export function AISearchInput(props: ComponentProps<'form'>) {
           }
         }}
       />
-      {isLoading ? (
-        <button
-          key="bn"
-          type="button"
-          className={cn(
-            buttonVariants({
-              color: 'secondary',
-              className: 'transition-all rounded-full mt-2 gap-2',
-            }),
-          )}
-          onClick={stop}
-        >
-          <Square className="size-3 fill-current" />
-          Stop
-        </button>
+      {/* Send is the primary button; while the answer is written, stop
+          takes its place with an arc spinning round it, as in the dash. */}
+      {busy ? (
+        <div key="stop" className="relative grid size-8 shrink-0 place-items-center">
+          <span
+            aria-hidden
+            className="absolute inset-0 animate-spin rounded-full border-2 border-fd-primary/15 border-t-fd-primary"
+          />
+          <Button
+            variant="ctaOutline"
+            size="icon"
+            title="Stop"
+            aria-label="Stop"
+            className="relative size-7 rounded-full"
+            onClick={() => void chat.stop()}
+          >
+            <Square className="size-3 fill-current" />
+          </Button>
+        </div>
       ) : (
-        <button
-          key="bn"
+        <Button
+          key="send"
           type="submit"
-          className={cn(
-            buttonVariants({
-              color: 'primary',
-              className: 'transition-all rounded-full mt-2',
-            }),
-          )}
-          disabled={input.length === 0}
+          variant="cta"
+          size="icon"
+          title="Send"
+          aria-label="Send"
+          className="size-8 rounded-full"
+          disabled={input.trim().length === 0}
         >
-          <Send className="size-4" />
-        </button>
+          <ArrowUp />
+        </Button>
       )}
     </form>
   );
@@ -204,34 +204,61 @@ function canAutoFocus() {
   return typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
 }
 
-function List(props: Omit<ComponentProps<'div'>, 'dir'>) {
+function List({
+  pinKey,
+  ...props
+}: Omit<ComponentProps<'div'>, 'dir'> & {
+  /** Changes when the reader sends a message: the list jumps back to the
+   *  bottom and follows again, wherever they had scrolled to. */
+  pinKey?: number;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  // Follow the answer as it grows, but only while the reader is at the
+  // bottom: scrolling up to reread something must not be undone by the next
+  // streamed word.
+  const following = useRef(true);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    const container = containerRef.current;
+    if (!container) return;
     function callback() {
-      const container = containerRef.current;
-      if (!container) return;
-
+      if (!container || !following.current) return;
       container.scrollTo({
         top: container.scrollHeight,
         behavior: 'instant',
       });
     }
+    // Only the reader scrolling up stops the follow; reaching the bottom
+    // again resumes it. Growth never stops it, although the browser's scroll
+    // anchoring fires scroll events with a gap below while content streams in.
+    let lastTop = container.scrollTop;
+    function onScroll() {
+      if (!container) return;
+      const atBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 48;
+      if (atBottom) following.current = true;
+      else if (container.scrollTop < lastTop - 2) following.current = false;
+      lastTop = container.scrollTop;
+    }
+    container.addEventListener('scroll', onScroll, { passive: true });
 
+    // Observe a wrapper that lives as long as the list: its first child
+    // changes when the empty state gives way to the conversation.
     const observer = new ResizeObserver(callback);
     callback();
-
-    const element = containerRef.current?.firstElementChild;
-
-    if (element) {
-      observer.observe(element);
-    }
+    if (contentRef.current) observer.observe(contentRef.current);
 
     return () => {
       observer.disconnect();
+      container.removeEventListener('scroll', onScroll);
     };
   }, []);
+
+  useEffect(() => {
+    following.current = true;
+    containerRef.current?.scrollTo({ top: containerRef.current.scrollHeight, behavior: 'instant' });
+  }, [pinKey]);
 
   return (
     <div
@@ -239,110 +266,321 @@ function List(props: Omit<ComponentProps<'div'>, 'dir'>) {
       {...props}
       className={cn('fd-scroll-container overflow-y-auto min-w-0 flex flex-col', props.className)}
     >
-      {props.children}
+      <div ref={contentRef} className="flex flex-1 flex-col">
+        {props.children}
+      </div>
     </div>
   );
 }
 
 function Input(props: ComponentProps<'textarea'>) {
-  const ref = useRef<HTMLDivElement>(null);
   const shared = cn('col-start-1 row-start-1', props.className);
 
   return (
-    <div className="grid flex-1">
+    <div className="grid min-w-0 flex-1">
       <textarea
         id="nd-ai-input"
+        rows={1}
         {...props}
         className={cn(
           'resize-none bg-transparent placeholder:text-fd-muted-foreground focus-visible:outline-none',
           shared,
         )}
       />
-      <div ref={ref} className={cn(shared, 'break-all invisible')}>
+      <div className={cn(shared, 'invisible whitespace-pre-wrap break-words')}>
         {`${props.value?.toString() ?? ''}\n`}
       </div>
     </div>
   );
 }
 
-const roleName: Record<string, string> = {
-  user: 'you',
-  assistant: 'pipe0',
+/**
+ * When each answer's search work started and ended, by message id. Kept
+ * outside React so the clock survives the panel closing mid-answer. A
+ * restored conversation has no entry and falls back to a step count.
+ */
+const workClock = new Map<string, { startedAt: number; endedAt?: number }>();
+
+function useWorkDuration(key: string, running: boolean) {
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    if (running) {
+      if (!workClock.has(key)) {
+        // The answer's line takes over the clock of the line that stood in
+        // for it before the first stream event, so the wait counts too.
+        const waited = key === 'pending' ? undefined : workClock.get('pending');
+        workClock.delete('pending');
+        workClock.set(key, { startedAt: waited?.startedAt ?? Date.now() });
+      }
+      const id = window.setInterval(() => setTick((n) => n + 1), 1000);
+      return () => window.clearInterval(id);
+    }
+    const entry = workClock.get(key);
+    if (entry && entry.endedAt === undefined) {
+      entry.endedAt = Date.now();
+      setTick((n) => n + 1);
+    }
+  }, [key, running]);
+  const entry = workClock.get(key);
+  return entry ? (entry.endedAt ?? Date.now()) - entry.startedAt : undefined;
+}
+
+function seconds(ms: number) {
+  return `${Math.max(1, Math.round(ms / 1000))}s`;
+}
+
+/** A docs path as a reader would name the page: `/docs/billing` → `billing`. */
+function pageName(url = '') {
+  return url.replace(/^https?:\/\/[^/]+/, '').replace(/^\/docs\/?/, '').split('#')[0] || 'docs home';
+}
+
+type StepRow = {
+  id: string;
+  icon: ComponentType<{ className?: string }>;
+  live: string;
+  done: string;
+  detail?: string;
+  href?: string;
+  status: 'active' | 'done' | 'failed';
 };
 
-function Thinking() {
+function stepRow(call: DocsToolCall, running: boolean): StepRow {
+  const failed = call.state === 'output-error' || call.state === 'output-denied';
+  const finished = call.state === 'output-available';
+  const status = failed ? 'failed' : finished ? 'done' : running ? 'active' : 'failed';
+
+  if (call.toolName === 'read_page') {
+    const path = call.input?.url?.replace(/^https?:\/\/[^/]+/, '').split('#')[0];
+    return {
+      id: call.toolCallId,
+      icon: BookOpen,
+      live: 'Reading',
+      done: status === 'failed' ? 'Could not read' : 'Read',
+      detail: pageName(path),
+      href: status === 'done' ? path : undefined,
+      status,
+    };
+  }
+  return {
+    id: call.toolCallId,
+    icon: Search,
+    live: 'Searching for',
+    done: status === 'failed' ? 'Search failed for' : 'Searched for',
+    detail: call.input?.query ? `“${call.input.query}”` : undefined,
+    status,
+  };
+}
+
+/**
+ * An answer's search work as one quiet line above it, the pattern of the
+ * dashboard agent. While the model searches, the steps stack up under a
+ * shimmering line; once it starts writing they fold to "Worked for 4s". A
+ * click opens or folds them at any time, and that choice sticks. Pages it
+ * read are links, so the trace doubles as the answer's sources.
+ */
+function Steps({
+  id,
+  calls,
+  running,
+}: {
+  id: string;
+  calls: DocsToolCall[];
+  running: boolean;
+}) {
+  const [userOpen, setUserOpen] = useState<boolean | undefined>(undefined);
+  const open = userOpen ?? running;
+  const duration = useWorkDuration(id, running);
+  const rows = calls.map((call) => stepRow(call, running));
+  const latest = rows.at(-1);
+
+  const headline = running
+    ? latest
+      ? latest.status === 'active'
+        ? `${latest.live} ${latest.detail ?? ''}`
+        : 'Thinking'
+      : 'Searching the docs'
+    : duration !== undefined
+      ? `Worked for ${seconds(duration)}`
+      : `Worked · ${rows.length} step${rows.length === 1 ? '' : 's'}`;
+
   return (
-    <p className="flex items-center gap-2 text-sm text-fd-muted-foreground">
-      <Loader2 className="size-3.5 animate-spin" />
-      Thinking…
-    </p>
+    <div className="text-[13px]">
+      <button
+        type="button"
+        aria-expanded={open}
+        disabled={rows.length === 0}
+        onClick={() => setUserOpen(!open)}
+        className="flex max-w-full items-center gap-1 text-fd-muted-foreground transition-colors hover:text-fd-foreground disabled:pointer-events-none"
+      >
+        <span className={cn('truncate', running && 'text-shimmer')}>{headline}</span>
+        {rows.length > 0 && (
+          <ChevronRight
+            className={cn('size-3.5 shrink-0 opacity-60 transition-transform', open && 'rotate-90')}
+          />
+        )}
+      </button>
+      {open && rows.length > 0 && (
+        <ol className="mt-1.5 flex flex-col gap-1 border-s border-(--rule,var(--color-fd-border)) ps-3">
+          {rows.map((row) => {
+            const Icon = row.status === 'failed' ? Minus : row.icon;
+            const label = row.status === 'active' ? row.live : row.done;
+            return (
+              <li
+                key={row.id}
+                className="flex min-w-0 animate-fd-fade-in items-center gap-2 text-fd-muted-foreground"
+              >
+                <Icon
+                  className={cn(
+                    'size-3.5 shrink-0',
+                    row.href ? 'text-fd-primary' : 'opacity-70',
+                  )}
+                />
+                <span className="min-w-0 truncate">
+                  <span className={cn(row.status === 'active' && 'text-shimmer')}>{label}</span>{' '}
+                  {row.href ? (
+                    <a
+                      href={row.href}
+                      className="font-medium text-fd-foreground underline decoration-fd-primary decoration-[1.5px] underline-offset-[3.5px] transition-opacity hover:opacity-80"
+                    >
+                      {row.detail}
+                    </a>
+                  ) : (
+                    <span className="opacity-80">{row.detail}</span>
+                  )}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </div>
   );
 }
 
-function Message({
+function UserMessage({ message }: { message: ChatUIMessage }) {
+  const text = message.parts
+    .map((part) => (part.type === 'text' ? part.text : ''))
+    .join('');
+
+  return (
+    <div className="flex justify-end">
+      <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl bg-fd-muted px-3.5 py-2.5 text-sm leading-relaxed">
+        {text}
+      </p>
+    </div>
+  );
+}
+
+function AssistantMessage({
   message,
-  pending = false,
-  ...props
-}: { message: ChatUIMessage; pending?: boolean } & ComponentProps<'div'>) {
-  let markdown = '';
-  const toolCalls: (UIToolInvocation<DocsTool> & { toolName: string })[] = [];
+  running,
+  last,
+}: {
+  message: ChatUIMessage;
+  running: boolean;
+  last: boolean;
+}) {
+  const texts: string[] = [];
+  const calls: DocsToolCall[] = [];
+  // Text the model writes before a search ("I'll look that up") is not the
+  // answer yet: the work is only done once text follows the last search.
+  let answering = false;
 
   for (const part of message.parts ?? []) {
     if (part.type === 'text') {
-      markdown += part.text;
+      if (part.text.trim()) texts.push(part.text.trim());
+      answering = part.text.trim().length > 0 || answering;
       continue;
     }
-
     if (part.type.startsWith('tool-')) {
-      const toolName = part.type.slice('tool-'.length);
       const p = part as UIToolInvocation<DocsTool>;
-
       if (!p.toolCallId) continue;
-      toolCalls.push({ ...p, toolName });
+      calls.push({ ...p, toolName: part.type.slice('tool-'.length) });
+      answering = false;
     }
   }
 
+  // Separate text parts are separate paragraphs, not one run-on line.
+  const markdown = texts.join('\n\n');
+  const writing = markdown.length > 0;
+
   return (
-    <div onClick={(e) => e.stopPropagation()} {...props}>
-      <p
-        className={cn(
-          'mb-1 text-sm font-medium text-fd-muted-foreground',
-          message.role === 'assistant' && 'text-fd-primary',
-        )}
-      >
-        {roleName[message.role] ?? 'unknown'}
-      </p>
-      {toolCalls.length > 0 && (
-        <div className="mb-2 flex flex-col gap-1">
-          {toolCalls.map((call) => (
-            <div
-              key={call.toolCallId}
-              className="flex min-w-0 items-center gap-1.5 text-xs text-fd-muted-foreground"
-            >
-              <SearchIcon className="size-3.5 shrink-0" />
-              {call.state === 'output-error' || call.state === 'output-denied' ? (
-                <p className="text-fd-error">{call.errorText ?? 'Search failed'}</p>
-              ) : call.toolName === 'read_page' ? (
-                <p className="truncate">
-                  {call.output ? 'Read' : 'Reading'} {call.input?.url}
-                </p>
-              ) : (
-                <p className="truncate">
-                  {call.output ? 'Searched' : 'Searching'} the docs for “{call.input?.query}”
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
+    <div className="group/answer flex flex-col gap-2.5">
+      {(calls.length > 0 || running) && (
+        <Steps id={message.id} calls={calls} running={running && !answering} />
       )}
-      {markdown.length > 0 ? (
-        <div className="prose text-sm">
+      {writing && (
+        <div className="ask-ai-prose prose">
           <Markdown text={markdown} />
         </div>
-      ) : (
-        pending && <Thinking />
+      )}
+      {writing && !(last && running) && <AnswerActions text={markdown} last={last} />}
+    </div>
+  );
+}
+
+/**
+ * Copy and ask again under an answer, where the eye already is. The latest
+ * answer always shows them; an older one shows copy on hover, and on touch
+ * screens, which have no hover.
+ */
+function AnswerActions({ text, last }: { text: string; last: boolean }) {
+  const { regenerate } = useChatContext();
+  const [copied, setCopied] = useState(false);
+
+  return (
+    <div
+      className={cn(
+        '-ms-1.5 -mt-1 flex items-center gap-0.5',
+        !last &&
+          'opacity-0 transition-opacity group-hover/answer:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100',
+      )}
+    >
+      <Button
+        variant="ghost"
+        size="icon"
+        title="Copy answer"
+        aria-label="Copy answer"
+        className="size-8 text-fd-muted-foreground"
+        onClick={() => {
+          void navigator.clipboard.writeText(text).then(() => {
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 1500);
+          });
+        }}
+      >
+        {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+      </Button>
+      {last && (
+        <Button
+          variant="ghost"
+          size="icon"
+          title="Ask again"
+          aria-label="Ask again"
+          className="size-8 text-fd-muted-foreground"
+          onClick={() => void regenerate()}
+        >
+          <RotateCcw className="size-3.5" />
+        </Button>
       )}
     </div>
+  );
+}
+
+function ErrorNote({ message }: { message: string }) {
+  const { regenerate } = useChatContext();
+
+  return (
+    <Alert variant="destructive">
+      <TriangleAlert />
+      <AlertDescription className="flex flex-col items-start gap-2.5">
+        {message || 'That didn’t work.'}
+        <Button variant="ctaOutline" size="sm" onClick={() => void regenerate()}>
+          <RotateCcw className="size-3.5" />
+          Try again
+        </Button>
+      </AlertDescription>
+    </Alert>
   );
 }
 
@@ -458,6 +696,7 @@ export function AISearchPanel({
       </Presence>
       <Presence present={open}>
         <div
+          id="ask-ai-panel"
           className={cn(
             'overflow-hidden bg-fd-card text-fd-card-foreground [--ai-chat-width:400px] 2xl:[--ai-chat-width:460px]',
             // Below `lg` the panel is laid out against the visual viewport
@@ -479,15 +718,10 @@ export function AISearchPanel({
               : 'animate-fd-dialog-out lg:animate-[ask-ai-close_200ms]',
           )}
         >
-          <div className="flex flex-col size-full p-2 lg:p-3 lg:w-(--ai-chat-width)">
+          <div className="flex flex-col size-full lg:w-(--ai-chat-width)">
             <AISearchPanelHeader />
             <AISearchPanelList className="flex-1" />
-            <div className="rounded-xl border bg-fd-secondary text-fd-secondary-foreground shadow-sm has-focus-visible:shadow-md">
-              <AISearchInput />
-              <div className="flex items-center gap-1.5 p-1 empty:hidden">
-                <AISearchInputActions />
-              </div>
-            </div>
+            <AISearchInput className="mx-3 mb-3" />
           </div>
         </div>
       </Presence>
@@ -498,11 +732,13 @@ export function AISearchPanel({
 export function AISearchPanelList({ className, style, ...props }: ComponentProps<'div'>) {
   const chat = useChatContext();
   const messages = chat.messages.filter((msg) => msg.role !== 'system');
-  const busy = chat.status === 'submitted' || chat.status === 'streaming';
+  const busy = isBusy(chat.status);
+  const waiting = busy && messages.at(-1)?.role === 'user';
 
   return (
     <List
-      className={cn('py-4 overscroll-contain', className)}
+      pinKey={messages.filter((m) => m.role === 'user').length}
+      className={cn('overscroll-contain', className)}
       style={{
         maskImage:
           'linear-gradient(to bottom, transparent, white 1rem, white calc(100% - 1rem), transparent 100%)',
@@ -513,65 +749,61 @@ export function AISearchPanelList({ className, style, ...props }: ComponentProps
       {messages.length === 0 ? (
         <Starters />
       ) : (
-        <div className="flex flex-col px-3 gap-4">
-          {messages.map((item, i) => (
-            <Message
-              key={item.id}
-              message={item}
-              pending={busy && i === messages.length - 1}
-            />
-          ))}
+        <div className="flex flex-col gap-8 px-4 pt-5 pb-6">
+          {messages.map((item, i) =>
+            item.role === 'user' ? (
+              <UserMessage key={item.id} message={item} />
+            ) : (
+              <AssistantMessage
+                key={item.id}
+                message={item}
+                running={busy && i === messages.length - 1}
+                last={i === messages.length - 1}
+              />
+            ),
+          )}
           {/* The first stream event can take a while (the model searches
-              before it writes), so show the reply slot straight away. */}
-          {busy && messages.at(-1)?.role === 'user' && (
-            <div>
-              <p className="mb-1 text-sm font-medium text-fd-primary">pipe0</p>
-              <Thinking />
-            </div>
-          )}
-          {chat.error && (
-            <div className="p-2 bg-fd-secondary text-fd-secondary-foreground border rounded-lg">
-              <p className="text-xs text-fd-muted-foreground mb-1">That didn’t work</p>
-              <p className="text-sm">{chat.error.message}</p>
-            </div>
-          )}
+              before it writes), so the reply's line shows straight away. */}
+          {waiting && <Steps id="pending" calls={[]} running />}
+          {chat.error && <ErrorNote message={chat.error.message} />}
         </div>
       )}
     </List>
   );
 }
 
+// Plain questions a first-time visitor would ask: no pipe0 terms ("pipe",
+// "waterfall"), which they cannot know yet.
 const starterQuestions = [
-  'How do I find a work email from a name and company domain?',
-  'What does a pipe cost, and when am I billed?',
-  'How do I connect pipe0 to my agent over MCP?',
-  'How do I chain two pipes in one request?',
+  { icon: Mail, question: 'What does it cost to find an email address?' },
+  { icon: Phone, question: 'What does it cost to find a phone number?' },
+  { icon: Users, question: 'Find people who work at a company' },
+  { icon: Plug, question: 'Connect pipe0 to my AI agent' },
 ];
 
+/** Empty state, next to the composer: what the answers rest on, then a few
+ *  questions that send themselves, as the site's secondary buttons. */
 function Starters() {
-  const { sendMessage } = useChatContext();
+  const chat = useChatContext();
 
   return (
-    <div className="mt-auto flex flex-col gap-2 px-2" onClick={(e) => e.stopPropagation()}>
-      <p className="px-1 text-[13px] font-medium text-fd-muted-foreground">Try asking</p>
-      {starterQuestions.map((question) => (
-        <button
-          key={question}
-          type="button"
-          className="rounded-lg border border-(--rule,var(--color-fd-border)) px-3 py-2.5 text-left text-sm transition-colors hover:bg-fd-accent"
-          onClick={() =>
-            void sendMessage({
-              role: 'user',
-              parts: [
-                { type: 'data-client', data: { location: location.href } },
-                { type: 'text', text: question },
-              ],
-            })
-          }
-        >
-          {question}
-        </button>
-      ))}
+    <div className="mt-auto flex flex-col gap-3 px-4 pb-4">
+      <p className="text-[13px] leading-snug text-fd-muted-foreground">
+        Answers come from the pipe0 docs and link the pages they use, so you can check them.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {starterQuestions.map(({ icon: Icon, question }) => (
+          <Button
+            key={question}
+            variant="ctaOutline"
+            size="sm"
+            onClick={() => askDocs(chat, question)}
+          >
+            <Icon className="text-fd-muted-foreground" />
+            {question}
+          </Button>
+        ))}
+      </div>
     </div>
   );
 }
