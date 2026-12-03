@@ -6,6 +6,7 @@ import {
   type AheadFeature,
 } from "@/components/features/compare/ahead";
 import {
+  Cover,
   Limitation,
   Loop,
   Said,
@@ -41,7 +42,7 @@ const path = "/compare/pipe0-vs-deepline";
 /** The whole <title>, written for search results; both brand names. */
 const title = "pipe0 vs Deepline: Agent Enrichment Compared";
 const description =
-  "Compare pipe0 and Deepline for GTM enrichment with AI agents: blocks composed per request vs Plays stored on Deepline's side, and our 20-record test: 18 vs 12 mobile numbers found, 17 vs 145 seconds.";
+  "Compare pipe0 and Deepline for GTM enrichment with AI agents: blocks composed per request vs Plays stored on Deepline's side. In our tests pipe0 found 101 vs 74 work emails and 18 vs 12 mobile numbers, and answered faster.";
 
 /* ---- Where Deepline is ahead ------------------------------------------- */
 
@@ -60,6 +61,21 @@ const ahead: AheadFeature[] = [
 /* Compared row by row. One line of text per side and nothing under it. */
 const results: VersusRow[] = [
   {
+    topic: "Work emails found",
+    pipe0: "101 of 120",
+    them: "74 of 120",
+  },
+  {
+    topic: "Time per work email",
+    pipe0: "18 seconds",
+    them: "46 seconds",
+  },
+  {
+    topic: "Cost per work email",
+    pipe0: "About 3 cents",
+    them: "2.8 cents",
+  },
+  {
     topic: "Mobile numbers found",
     pipe0: "18 of 20",
     them: "12 of 20",
@@ -74,14 +90,9 @@ const results: VersusRow[] = [
     pipe0: "14 cents",
     them: "41 cents",
   },
-  {
-    topic: "Cost per work email",
-    pipe0: "4.5 cents",
-    them: "6.6 cents",
-  },
 ];
 
-/* The strip over that table: a tally out of twenty for each tool. */
+/* The strip over that table: the mobile test, a tally out of twenty. */
 const resultsTally = {
   pipe0: tally(18, "pipe0"),
   them: tally(12, "them"),
@@ -123,11 +134,11 @@ const faqs: Faq[] = [
   },
   {
     q: "How much does Deepline cost per enrichment?",
-    a: "Deepline's Solo plan is $0 a month plus usage at $0.10 per credit, with work emails from 1.3 cents and mobile numbers from 6.5 cents. In our test of 20 records, a mobile number cost 41 cents on Deepline and 14 cents on pipe0.",
+    a: "Deepline's Solo plan is $0 a month plus usage at $0.10 per credit, with work emails from 1.3 cents and mobile numbers from 6.5 cents. In our tests a work email cost 2.8 cents on Deepline and about 3 cents on pipe0. A mobile number cost 41 cents on Deepline and 14 cents on pipe0.",
   },
   {
     q: "Is pipe0 faster than Deepline?",
-    a: "In our test of 20 records, yes. Finding a mobile number from a LinkedIn URL took 17 seconds on pipe0 and 145 seconds on Deepline, measured once per tool.",
+    a: "In our tests, yes. A work email took 46 seconds on average through Deepline's API and 18 seconds on pipe0. Finding a mobile number through an AI agent took 145 seconds on Deepline and 17 seconds on pipe0.",
   },
 ];
 
@@ -174,7 +185,7 @@ function DeeplinePage() {
         <SectionHead
           align="start"
           boxed
-          title="Five Deepline limitations and how we addressed them."
+          title="Six Deepline limitations and how we addressed them."
         />
         {/* Set like an article: each limitation is a passage on the left
             half and a figure on the right half, on blueprint paper. Every
@@ -279,6 +290,27 @@ function DeeplinePage() {
               waterfalls included. That is an API you can build a product on.
             </Said>
           </Limitation>
+
+          <Limitation
+            n={6}
+            them="Deepline"
+            title="Data quality lags behind what is possible"
+            seconds={6}
+            figure={Cover}
+            shows="A square stands for everyone you are looking for. One circle, Deepline's email waterfall, covers part of it. Three more circles, further providers in pipe0, cover the rest."
+          >
+            <Said by="Deepline">
+              Its email waterfall from a LinkedIn profile asks four
+              providers. In our test of 120 people it found{" "}
+              <b>74 work emails</b>. Its answers matched those of premium
+              providers about three times in four.
+            </Said>
+            <Said by="pipe0">
+              We partner with premium providers only, at custom rates. Each one
+              earns its place in our benchmarks. pipe0 found{" "}
+              <b>101 work emails</b> for the same people.
+            </Said>
+          </Limitation>
         </div>
       </Band>
 
@@ -287,15 +319,15 @@ function DeeplinePage() {
         <SectionHead
           align="start"
           boxed
-          title="Comparing results in a test of 20 records."
+          title="Comparing results in our tests."
         />
         <Versus
           them="Deepline"
-          label="pipe0's results compared with Deepline's in our test of 20 records"
-          shows="Twenty dots per tool, one for each record in the test. Eighteen are filled for pipe0 and twelve for Deepline: the mobile numbers each one found."
+          label="pipe0's results compared with Deepline's in our tests"
+          shows="Twenty dots per tool, one for each record in the mobile test. Eighteen are filled for pipe0 and twelve for Deepline: the mobile numbers each one found."
           seconds={4}
           art={resultsTally}
-          legend="One run each through each tool's agent interface, September 2026. One dot is one record."
+          legend="Work emails: the same 120 people for both tools, December 2026. Mobile numbers: 20 records through each tool's agent, September 2026. One dot is one record of the mobile test."
           rows={results}
         />
       </Band>

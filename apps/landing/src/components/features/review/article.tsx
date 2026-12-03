@@ -8,7 +8,11 @@ import {
   type Shown,
 } from "@/components/features/compare/agent-stages";
 import type { Competitor } from "@/lib/compare/pages";
-import { Sealed, Stored } from "@/components/features/compare/figures";
+import {
+  Sealed,
+  Stations,
+  Stored,
+} from "@/components/features/compare/figures";
 import {
   Bars,
   Checks,
@@ -116,6 +120,7 @@ export const figures = {
   FirstAnswer: versus(FirstAnswer),
   Loop: versus(Loop),
   Sealed: versus(Sealed),
+  Stations: versus(Stations),
   Stored: versus(Stored),
   Vessels: versus(Vessels),
   Weight: versus(Weight),

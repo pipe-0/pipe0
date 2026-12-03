@@ -9,7 +9,7 @@ tags:
     - MCP
     - AI agents
     - security
-excerpt: "The Clay CLI lets coding agents run Clay from a shell. But no GTM tool should need a CLI. A CLI hides megabytes of instructions that agents shouldn't need. The result is the slowest experience in GTM. Followed by the tools that try to copy Clay."
+excerpt: "The Clay CLI lets coding agents run Clay from a shell. No GTM tool should need a CLI: it hides 726 KB of instructions a simpler system wouldn't need."
 draft: false
 authors:
     - name: Florian
@@ -57,6 +57,9 @@ hooks/approve-cli.sh (18,997 bytes): it "auto-approves a `clay` CLI call
 substitutions and variable expansion; "deny/ask rules (including managed
 deny lists) still take precedence"; login, update and a few others are
 never auto-approved.
+scripts/install-cli.sh installs the binary to ~/.local/bin/clay (native) or
+the global npm prefix (@clay-run/cli), outside the plugin folder, so
+removing the plugin leaves it and the ~/.config/clay credential behind.
 
 Other CLIs (vendors' docs, re-read 2026-12-03): Deepline CLI from npm,
 remote MCP at code.deepline.com/api/v2/mcp, llms.txt: "The CLI is the
@@ -90,68 +93,97 @@ hides a manual that a stateless design wouldn't need), the Reddit
 counterarguments, the token and batch arguments, "won't, not can't".
 */}
 
-The Clay CLI (clay.com) is a command-line client for [Clay](/reviews/clay). It
-was released with Clay's public API on July 9, 2026.
+The Clay CLI (`clay`) is a command-line client for [Clay](/reviews/clay). It
+was released with Clay's public API on July 9, 2026. Coding agents like
+Claude Code, Codex, and Grok Build use it to search Clay's data, run
+functions and workflows, and read tables.
 
-Coding agents like Claude Code, Codex, and Grok Build use it to search
-Clay's data, run functions and workflows, and read tables.
+In this post, we argue that no GTM tool should need a CLI. In fact, a GTM
+CLI is an anti-pattern, and it tells you a lot about the company that
+releases it. To be clear, most CLIs don't cause serious harm. A
+well-designed system simply doesn't need one.
 
-In this blog post, we argue that no GTM tool should need a CLI. In fract, GTM CLIs are an anti-pattern that 
-tell you a lot about the companies releasing them. To be clear, most CLIs don't cause serious harm. A well 
-designed system simply shouldn't need them.
+## What is a CLI? [#what-is-a-cli]
 
-Let's start at the beginning.
+A CLI (command-line interface) is a program you install on your machine and
+run from a terminal. It packages functionality you use often: `grep`
+searches the files on your computer, `git` tracks changes to your code.
 
-## What is a CLI?
+What most CLIs have in common is that they use your computer in some way:
+your files, your processes, your local network.
 
-A CLI is a program that needs to be installed on your machine. They package commonly used 
-functionality like searching a file on your computer or deleting is safely. 
+A GTM tool needs none of them. It finds people, enriches records, and writes
+to your CRM, and all of that happens on servers somewhere else. You may
+object and say that you enrich CSV files stored on your machine. But GTM
+CLIs are built for agents, and your agent already has access to your file
+system. It reads the file and passes the rows on.
 
-A thing that most CLI tools have in common is that they package functionality that uses your computer 
-in some way: files, your processes, your local network.
+Any tool that doesn't need access to your computer and wants to work with
+your agent should use the Model Context Protocol (MCP).
 
-A GTM tool needs none of them. It finds people, enriches records, and writes to your CRM, and
-all of that happens on servers somewhere else. You may object saying that you want to enrich 
-CSV files that you're storing on your local machine. But GTM CLIs are built to be used by agents
-and your agent window already has access to your file system.
+## What is MCP? [#what-is-mcp]
 
-Any tool that does not require access to your computer and wants to integrate with your agent should use the [MCP Sever Protocol](/link to protocol).
+The [Model Context Protocol](https://modelcontextprotocol.io) is an open
+standard for connecting agents to tools. A hosted MCP server is a URL. The
+agent connects to it once, reads a short description of each tool, and
+calls the tools it needs. Nothing is installed on your machine, and the
+vendor updates the server for everyone.
 
-## What is the MCP Sever Protocol
+Claude Code, Codex, and Grok Build connect to MCP servers, and so do chat
+apps like claude.ai and ChatGPT. Clients load a tool's full definition only
+when the agent needs it, so a server with many tools doesn't fill the
+agent's context up front.
 
+## The downsides of CLIs [#downsides]
 
-// Short description
+So if CLIs don't cause harm, why does the difference matter? Because CLIs
+have clear disadvantages:
 
-## The downsides of CLIs
+- **You manage them.** Every machine that runs your agent needs the CLI
+  installed, signed in, and kept up to date.
+- **They are a security risk.** A CLI runs with your permissions, so it can
+  read your files, your `.env` files, and your tokens. In August 2025,
+  malicious releases of [Nx](https://nx.dev/blog/s1ngularity-postmortem), a
+  popular build tool, scanned machines for secrets and uploaded them to
+  public GitHub repositories.
+- **They are no faster.** A CLI calls the same servers as the MCP server. Big
+  runs get faster when the records stay out of the agent's context, and an
+  agent gets that by
+  [calling MCP tools from code](https://www.anthropic.com/engineering/code-execution-with-mcp)
+  too.
+- **They make it hard to move your work to cloud agents.** Cloud agents are
+  arguably the future of AI usage. Companies like SpaceX, Anthropic, and
+  OpenAI have all released core products built on them, including Grok Bot,
+  Dots, and Duet. Even the Claude and Codex apps increasingly use cloud
+  agents. A cloud agent has to install the CLI and sign in again in every new
+  sandbox. This is technically possible, but neither easy nor practical.
 
-So, if CLIs don't cause harm, why does the differnce even matter. Because CLIs 
-have clear disadvantages.
-
-CLIs have to be managed and updated by you
-The pose inherent security risks
-The are equally as fast
-And they make it hard for you to move your workload into the Cloud with cloud agents
-
-## Why companies ship CLIs instead
+## Why companies ship CLIs instead [#why-companies-ship-clis]
 
 So why ship one? Because the system behind it is too complex for an agent to
-use without a manual, and a CLI is a place to hide the manual.
+use without megabytes of instructions. The CLI is a place to hide the
+excessive manual.
 
 ## What the Clay CLI does [#what-it-does]
 
 You install the plugin by pasting one line into your agent, which points it
 at Clay's [plugin repository](https://github.com/clay-run/agent-plugins).
 
-The plugin installs the CLI as well as a mix of Skill files. All of which is hard
-to trace and uninstall should you ever wish it.
+The plugin installs the CLI and a set of skill files, and adds a hook that
+lets your agent run `clay` commands (the CLI) without asking you. The pieces
+end up in different places, which makes them hard to trace and uninstall.
 
-After all that ceremony, the CLI buys you surprisingly little. Tables are readonly,
-and you gain access to Sequences, Audiences.... 
+After all that ceremony, the CLI buys you surprisingly little. Tables are
+read only, and Clay's
+[help center](https://university.clay.com/docs/clay-api-cli) says there are
+no plans to change that. Beyond that, you get searches (500 results a
+request), functions (up to 100 items a run), workflows in Alpha, audiences,
+and sequences you build but launch in the app.
 
-## Other tools follow Clay's anti pattern
+## Other tools follow Clay's anti-pattern [#other-tools]
 
 Clay isn't alone. Each of these tools gives coding agents a CLI, and each
-also runs a hosted MCP server that reaches the same service:
+also repeats the same anti-pattern.
 
 <ToolTable>
 
@@ -165,18 +197,18 @@ also runs a hosted MCP server that reaches the same service:
 
 </ToolTable>
 
-In each case the CLI is a second client for a remote service.
+In each case, the CLI is a second client for a remote service.
 
-## Why Clay had to build a CLI
+## Why Clay had to build a CLI [#why-clay-built-one]
 
-In order to function, Clay's plugin installs 40 skills
-next to `clay`: 726 KB of Markdown on how to operate Clay. The skill for
-workflows alone is 56 KB. Kept on disk, the agent reads a skill when it
-needs one. Served by an MCP server, the same manual would cross the wire in
-every session.
+To function, Clay's plugin installs 40 skills next to the `clay` CLI: 726 KB
+of Markdown on how to operate Clay. The skill for workflows alone is 56 KB.
+Needless to say, this is a lot of text.
 
-A manual that size is the symptom of an overly complex system. Clay is a workspace built for people
-working in tables, and an agent has to operate it from the outside.
+A manual that size is the symptom of an overly complex system. Clay is a
+workspace built for people working in tables, and an agent has to operate it
+from the outside. Constantly looking into a system outside of the agent's
+context is where things fall apart.
 
 <Figure name="TableTool" title="Where it breaks for agents" id="why-clay-built-one-agents" tools={["Grok", "Claude", "Codex"]} shows="The agent goes from its context to a table on a server and back, one row a trip, and is worn out before it is through.">
 The state sits on Clay's servers, not in the agent's context. The agent
@@ -187,18 +219,22 @@ Every step is a round trip, and every step needs instructions. **An MCP
 server, an API, and a CLI drive the same loop.**
 </Figure>
 
-The CLI doesn't fix that. It covers it up. Had Clay designed for agents, it 
-would have changed it's core architecture to a model that agents could operate statelessly.
+The CLI doesn't fix that. It covers it up. Had Clay designed for agents, it
+would have changed its core architecture to a model that agents can operate
+statelessly.
 
 ### Stateless workflows [#stateless-workflows]
 
-Stateless workflows are easy for agents to understand and can easily fit behind an MCP server.
-The agent can create enrichment workflows right in its context making it ~30x faster.
+Stateless workflows are easy for agents to understand and fit behind an MCP
+server. The agent writes the whole enrichment workflow in its context, in
+one request, which makes it about 30 times faster.
 
 <Figure name="Contract" title="Why it works for agents" id="stateless-workflows-agents" tools={["Grok", "Claude", "Codex"]} shows="A slim contract in the agent's context, its cells connected by lines to the columns of a large table outside. The table fills while the agent works with the contract alone.">
+The workflow is small enough to sit in the agent's context. The rows are
+not, and they don't need to be.
 
 **One request runs the job, however many rows it has.** To change a result,
-the agent changes the declaration and runs it again.
+the agent changes the workflow and runs it again.
 </Figure>
 
 pipe0 is built this way. The same blocks answer one call or fill a sheet of

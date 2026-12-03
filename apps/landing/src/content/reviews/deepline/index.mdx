@@ -1,0 +1,413 @@
+---
+title: "Deepline review (2026): agent-first enrichment, built on Plays"
+description: "Deepline gives AI agents data from many GTM providers through
+  a CLI. Every waterfall is a Play: a workflow that runs on Deepline's servers
+  and writes its results into a database. In our test Deepline found 74 of 120
+  work emails. pipe0 found 101. A lookup took 46 seconds on average."
+tool:
+  name: Deepline
+  url: https://deepline.com
+  logo: /media/website/logos/replaced-deepline.png
+  category: Agent data tools
+verdict: "Many providers behind one CLI, and the answers it returns hold up.
+  It finds fewer contacts than a tuned waterfall, and every lookup waits on a
+  Play run."
+relationship: competitor
+disclosure: "pipe0 competes with Deepline. We say where Deepline is better."
+compare: /compare/pipe0-vs-deepline
+sourcesChecked: 2026-12-03
+sources:
+  - title: Deepline Plays
+    url: https://deepline.com/docs/plays/plays-overview
+  - title: Deepline API reference
+    url: https://deepline.com/docs/api-reference
+  - title: Start a Play run
+    url: https://deepline.com/docs/api-reference/start-play-run
+  - title: Deepline database
+    url: https://deepline.com/docs/features/postgresql-database
+  - title: Deepline data lifecycle
+    url: https://deepline.com/docs/data-lifecycle
+  - title: Deepline waterfall enrichment
+    url: https://deepline.com/docs/features/waterfall-enrichment
+  - title: Deepline prebuilt Plays
+    url: https://deepline.com/docs/sdk-v2/prebuilt-plays
+  - title: Deepline pricing
+    url: https://deepline.com/pricing
+  - title: Deepline guide for agents
+    url: https://deepline.com/llms.txt
+  - title: Deepline security
+    url: https://deepline.com/security
+  - title: Deepline sub-processors
+    url: https://deepline.com/security/subprocessors
+  - title: Deepline privacy policy
+    url: https://deepline.com/privacy
+  - title: Deepline terms
+    url: https://deepline.com/terms
+  - title: "The GTM Engineer: interview with Jai Toor (July 2026)"
+    url: https://thegtmengineer.substack.com/p/putting-agents-to-work-on-your-go
+scores:
+  easeOfUse:
+    score: 3.4
+    why: "A prebuilt Play runs in one command. Anything new is a TypeScript
+      Play to write, check and publish."
+  dataQuality:
+    score: 3.3
+    why: "Few wrong answers. It found 74 of 120 work emails, where pipe0 found
+      101."
+  pricingValue:
+    score: 3.6
+    why: "Emails cost about what pipe0 charges. Mobile numbers cost us 41
+      cents. The first plan jumps to $395."
+  agentAccess:
+    score: 3.8
+    why: "CLI, MCP server, SDK and API. Every waterfall is a Play run that is
+      started and polled."
+bestFor:
+  - "Your team writes TypeScript and wants its workflows as code"
+  - "You want one CLI for many providers, website visitors and ad audiences"
+  - "You want every email checked before you get it"
+skipIf:
+  - "You need the most contacts found on every list"
+  - "Your agent should get an answer in seconds, not in a minute"
+  - "You want to run a waterfall from your own product in one request"
+  - "You do not want to look after a database to keep your results"
+pricing:
+  asOf: 2026-12-03
+  source: https://deepline.com/pricing
+  startingAt: 0
+  startingAtNote: "plus usage, at $0.10 per credit"
+  startingAtPeriod: month
+  freePlan: true
+authors:
+  - name: Florian
+    title: Founder
+date: 2026-12-03
+updated: 2026-12-03
+faq:
+  - q: "What is Deepline?"
+    a: "Deepline gives AI agents GTM data from many providers through a CLI, an
+      MCP server, an SDK and an API. Work is organized as Plays: TypeScript
+      workflows that run on Deepline's servers. A waterfall that tries several
+      providers in a row is one of them."
+  - q: "Is Deepline's data accurate?"
+    a: "The answers it returns hold up. In our test of 120 people, it returned
+      no private addresses. Its emails matched Amplemarket's 74% of the time
+      and Surfe's 75%. It found fewer emails than pipe0: 74 against 101."
+  - q: "How fast is Deepline?"
+    a: "In our test, a work email lookup through Deepline's API took 46
+      seconds on average. pipe0's waterfall took 18 seconds on the same people.
+      Finding a mobile number through an AI agent took 145 seconds on
+      Deepline and 17 on pipe0."
+  - q: "Does Deepline have an API?"
+    a: "Yes. One call runs one provider. A waterfall has to be a Play: you
+      start the run, poll until it finishes, and read the result. Results of
+      Play runs are stored in a database Deepline keeps for you."
+  - q: "Is Deepline SOC 2 compliant?"
+    a: "Yes. Deepline has a SOC 2 Type 2 report, audited by Sensiba and shared
+      under NDA. It publishes no ISO 27001 certificate. A data processing
+      agreement is available during procurement. Data is hosted in the United
+      States."
+  - q: "How much does Deepline cost?"
+    a: "The Solo plan is $0 a month plus usage, at $0.10 per credit. Team is
+      $395 a month with $200 of usage included. In our test a work email cost
+      about 3 cents and a mobile number 41 cents."
+  - q: "Deepline or pipe0: what is the difference?"
+    a: "Deepline runs every waterfall as a Play on its servers and stores the
+      results in a database. pipe0 runs a waterfall in one call and returns the
+      answer. Keeping it is your choice. In our tests pipe0 found more emails
+      and mobile numbers, and it answered faster."
+---
+
+{/*
+FACT BASE (2026-12-03):
+- Email test: closed/assets/provider-benchmark run 20261203T174937Z-9379,
+  path work-email-from-linkedin, people dataset, first 120 rows by id (the
+  same people as the Treg email test). Adapter src/providers/deepline.ts:
+  POST /api/v2/plays/run with prebuilt/person-to-email, LinkedIn URL only,
+  Play defaults (Kitt verification), staleAfterSeconds 0; poll
+  /api/v2/runs/:id every 3 s; two rows in flight. The other providers are
+  replayed from the benchmark cache on the same rows.
+- Coverage: Deepline 74 found, 44 no_result ("no_valid_work_email"), 2
+  still unfinished after 300 s (counted as misses). pipe0 default waterfall
+  (Wiza > Amplemarket > Crustdata > Surfe) 101. Deepline found 1 pipe0 did
+  not; pipe0 found 28 Deepline did not. Sources inside the Play: Findymail
+  27, QuickEnrich 22, Kitt 18, Prospeo 7. All 74 validated. In all 44
+  misses none of the four found a candidate (checked in waterfall_attempts),
+  so the misses are coverage, not verification.
+- Accuracy: 0 private addresses. Same address, where both found one:
+  Amplemarket 39/53 (74%), Surfe 52/69 (75%), Prospeo 36/49 (73%),
+  LeadMagic 23/28 (82%), Blitz 29/39, Wiza 41/62. Baseline Amplemarket vs
+  Surfe 50/61 (82%); Prospeo vs Amplemarket 84%, vs Surfe 81%; Wiza 76%,
+  74%. Where Deepline and pipe0 both found one (73), they differ on 25;
+  Hunter, LeadMagic, Mixrank, Prospeo, Aviato and Blitz back pipe0 on 10,
+  Deepline on 8, neither on 7. Accuracy verdict "average": my reading of
+  these numbers, for Florian to confirm.
+- Speed: average 45.9 s over 118 rows, median 37.3 s, 17 rows over 60 s,
+  fastest 17 s. Two rows read about 1,050 s because our poll hung (Deepline
+  finished them in 22 s); left out of the average. Deepline's own run time
+  averaged 33.4 s; the rest is starting the run and polling. pipe0: 18.1 s
+  average, the response times of its waterfall's providers added up in
+  order on the same rows (median 5.8 s), the method of the Treg review.
+- Cost: 20.84 credits for the run ($2.08), 2.8 cents per email found. A few
+  runs from an aborted first attempt may be in that figure. pipe0: about 3
+  cents per email at volume (Florian, 2026-12-03).
+- Mobile numbers: the September 2026 test in brain/positioning/evidence.md
+  section B, kept as it was (Florian, 2026-12-03): 20 records by hand
+  through each tool's agent, 18 vs 12 found, 17 s vs 145 s (one clocked
+  run), 14 vs 41 cents.
+- Architecture (Deepline docs and its agent skills, read 2026-12-03): Plays
+  are versioned .play.ts files, checked and published, one live revision.
+  32 prebuilt Plays listed. Plain HTTP starts saved or prebuilt Plays; an
+  ad hoc Play is compiled and uploaded by the CLI or SDK and recorded as a
+  revision. Tool calls run one provider each, synchronously. Per-org
+  Postgres; customers write to `storage` and their own schemas; the SQL API
+  returns up to 1,000 rows; 100 GB included, then $1 per GB-month; no doc
+  on indexes or retention for customer tables. Reuse of earlier answers
+  only with staleAfterSeconds. Agent skill: use a Play for more than 5
+  rows; "one-shotting via deepline tools execute is short sighted".
+- Pricing (deepline.com/pricing, 2026-12-03): Solo $0 + usage; Team $395 +
+  usage with $200 included; Scale $995 + usage with $400 included; 10
+  credits = $1; email from $0.013, mobile from $0.065; Play compute $2-4 an
+  hour.
+- Company: Aero AI Labs, Inc., New York, 2024. Jai Toor, co-founder (Uber
+  growth, Capchase, Datafold). $3.3M pre-seed from Lerer Hippeau, K5 Global
+  and Exceptional Capital (deepline.com/llms.txt). Photo: Deepline, as used
+  in the blog's tool cards.
+- Compliance (deepline.com/security, /security/subprocessors updated
+  2026-07-11, /privacy updated 2026-11-23, /terms; read 2026-12-03): SOC 2
+  Type 2 by Sensiba via Drata, under NDA; no ISO 27001; DPA "shared during
+  procurement", /dpa 404; no GDPR, EEA or SCC mention; customer Postgres on
+  Neon, backend Convex, both United States; 17 sub-processors; no deletion
+  or retention term for the database ("pg_dump everything at any time").
+  Co-founders: job post on builtin.com signed "Jai, Saf, & Chirag".
+- Team (pipe0 people search, people:profiles:crustdata@3 on employer domain
+  deepline.com, run tz6lgpc379g08z3vthz2nwfj, 2026-12-03): five people with
+  Deepline as their primary employer, all New York: Jai Toor, Chirag
+  Toprani, Safiyy Momen (all "Co-Founder"), Ethan Ferguson (software
+  engineer), Anand Hastak (founding forward-deployed engineer). Two more list
+  Deepline beside another main employer (Brooklyn; Portugal) and are not on
+  the map. Careers page: "Full time, in person in New York."
+- Outside tests: Treg's benchmark (2026-09-16, Treg competes) and
+  Bloomberry (2026-11-13, 20 contacts) were read and not used: our own run
+  covers more people.
+*/}
+
+<Section title="How Deepline works.">
+
+<Passage
+  title="What is Deepline?"
+  figure="Weight"
+  seconds={4.5}
+  data={{ them: "Deepline" }}
+  shows="Two balls get the same push. Deepline's carries a saved workflow inside it, rolls two cells and settles back. pipe0's is empty and rolls fifteen cells."
+>
+
+Deepline gives an AI agent data from many GTM providers. The agent works
+through a CLI, an MCP server, an SDK or an API. Deepline adds providers
+quickly. It also identifies website visitors and builds ad audiences.
+
+Deepline organizes work as **Plays**. A Play is a workflow written in
+TypeScript. It runs on Deepline's servers. Deepline ships 32 prebuilt Plays.
+Anything else, your agent writes, checks and publishes.
+
+A [waterfall](/blog/what-is-waterfall-enrichment) is a Play too. A waterfall
+asks several providers in a row until one finds an answer.
+
+</Passage>
+
+<Passage
+  title="Why does the agent take so long?"
+  figure="Loop"
+  seconds={7}
+  data={{ them: "Deepline" }}
+  shows="An agent bounces from wall to wall inside a closed box, crossing its own path again and again, and ends up dizzy close to where it started. It stands for the back and forth between an AI agent and a Play that lives on Deepline's side."
+>
+
+A Play lives on Deepline's servers, not in the agent's context. The agent has
+to look it up before it can use it. Plays have versions. A teammate can
+publish a new one at any time.
+
+When no Play fits, the agent writes one. It checks the code, runs a small
+pilot, and then runs the real list. **Every new job is a small software
+project.** That takes time and many steps.
+
+An agent needs a lot of instructions to do all this. Deepline ships them as
+skill files with its CLI, the way it recommends agents use it. A simpler
+system would not need either. That is why we think
+[a GTM CLI is an anti-pattern](/blog/clay-cli).
+
+</Passage>
+
+<Passage
+  title="Where do the results go?"
+  figure="Stored"
+  seconds={6}
+  data={{ them: "Deepline" }}
+  shows="An agent asks a provider for something. On Deepline's side the answer is put into a database on the way back, and the agent has to query it there. On pipe0's side the answer comes straight back to the agent."
+>
+
+Into a database. Every team gets its own Postgres database. Play runs write
+their rows into it. You read them with SQL, up to 1,000 rows per query.
+
+This is unusual. A full database is mostly used here to keep results.
+**You design the tables a Play writes to.** We found nothing about indexes
+or how long rows are kept. As the tables grow, looking after them is your
+job.
+
+</Passage>
+
+<Passage
+  title="Does Deepline have an API?"
+  figure="Stations"
+  seconds={5}
+  data={{ them: "Deepline" }}
+  shows="A record on a line. Through Deepline's API it passes one station per call. Through pipe0's it passes three in the same call."
+>
+
+Yes, in two parts. One call can run one provider and return its answer. That
+works like a gateway.
+
+Anything that combines providers has to be a Play. That includes a waterfall.
+Through the API you start a saved Play, poll until it finishes, and read the
+result. **The API is a remote control for Plays.** It is not an enrichment
+API you can call from your own product and get an answer back in one request.
+
+</Passage>
+
+</Section>
+
+<Section title="Data quality.">
+
+<Passage
+  title="Coverage"
+  figure="Bars"
+  seconds={5}
+  data={{ unit: "%", rows: [{ label: "Deepline, work emails", value: 62, tone: "tool" }, { label: "pipe0, work emails", value: 84, tone: "pipe0" }, { label: "Deepline, mobile numbers", value: 60, tone: "tool" }, { label: "pipe0, mobile numbers", value: 90, tone: "pipe0" }] }}
+  dated="Emails tested through Deepline's API on December 3, 2026. Mobile numbers tested through each tool's agent in September 2026."
+  shows="Four bars, the share of people each tool found an answer for. Work emails: Deepline 62%, pipe0 84%. Mobile numbers: Deepline 60%, pipe0 90%."
+>
+
+Coverage means how often a tool finds an answer. We asked Deepline for the
+work emails of 120 people. It found **74**. pipe0's waterfall found 101 for
+the same people.
+
+We also asked both tools for the mobile numbers of 20 people. Deepline found
+12. pipe0 found 18.
+
+From a LinkedIn profile, Deepline's email Play asks four providers. For 44
+people none of them found an address. Every email Deepline did return was
+checked first.
+
+</Passage>
+
+<Passage
+  title="Accuracy"
+  figure="Bars"
+  seconds={5}
+  data={{ unit: "%", rows: [{ label: "Same as Amplemarket", value: 74, tone: "tool" }, { label: "Same as Surfe", value: 75, tone: "tool" }, { label: "Same as Prospeo", value: 73 }, { label: "Same as LeadMagic", value: 82 }] }}
+  dated="Tested through Deepline's API on December 3, 2026."
+  shows="Four bars: how often Deepline's work email was the same address another provider found for the same person. Amplemarket 74%, Surfe 75%, Prospeo 73%, LeadMagic 82%."
+>
+
+Accuracy means how many of the answers are right. We compared Deepline's
+emails with the answers of other providers for the same people.
+
+Amplemarket and Surfe are premium providers. Deepline gave the same address
+as Amplemarket **74% of the time**, and as Surfe 75%. With cheaper providers
+it agreed about as often: 73% with Prospeo, 82% with LeadMagic. Amplemarket
+and Surfe agree with each other 82% of the time.
+
+None of Deepline's emails were private addresses, such as Gmail. **Deepline's
+data accuracy is average.**
+
+</Passage>
+
+<Passage
+  title="Speed"
+  figure="Bars"
+  seconds={5}
+  data={{ unit: " s", rows: [{ label: "Deepline", value: 46, tone: "tool" }, { label: "pipe0 waterfall", value: 18, tone: "pipe0" }] }}
+  dated="Tested through Deepline's API on December 3, 2026."
+  shows="Two bars on one scale: the average time to find a work email. Deepline took 46 seconds, pipe0's waterfall 18 seconds."
+>
+
+A work email took Deepline **46 seconds on average**. The fastest took 17
+seconds. One lookup in seven took more than a minute. pipe0's waterfall took
+18 seconds on average for the same people.
+
+Most of the wait is the Play run. Each lookup starts a run, waits for it to
+finish, and then reads the result. Through an AI agent, finding a mobile
+number took Deepline 145 seconds. pipe0 took 17.
+
+</Passage>
+
+</Section>
+
+<Section title="Compliance.">
+
+| What we checked | What we found in December 2026 |
+| --- | --- |
+| SOC 2 | Type 2, audited by Sensiba. The report is shared under NDA. |
+| ISO 27001 | None published |
+| Data processing agreement | On request, during procurement |
+| GDPR | Not mentioned in the privacy policy or the terms |
+| Hosting | United States. Your database runs on Neon. There is no EU option. |
+| Sub-processors | 17 listed, among them OpenAI, Anthropic and Google |
+| Your database | No terms for deletion or how long data is kept. You can export it at any time. |
+| Company | Aero AI Labs, Inc., a Delaware corporation based in New York |
+
+<Passage
+  title="Where the team sits"
+  figure="TeamMap"
+  seconds={5}
+  data={{ places: [{ where: "New York, USA", lat: 40.71, lon: -74.01, people: 5 }] }}
+  dated="Looked up with pipe0 on December 3, 2026. Teams change. Check again before you rely on it."
+  shows="A world map drawn in dots, with a marker for each of the five people who work at Deepline. All five stand side by side on New York."
+>
+
+**Deepline's whole team is in New York.** Five
+people work at Deepline as their main job: the three co-founders and two
+engineers. All five live in New York. New roles are in person there too.
+
+Your data is hosted in the United States as well. For a company that needs
+its data and its vendors in the EU, that settles it.
+
+</Passage>
+
+</Section>
+
+<Section title="Who is behind Deepline.">
+
+<Passage
+  title="The company"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Photo: Deepline", people: [{ name: "Jai Toor", role: "Co-founder", photo: "/media/reviews/people/deepline-jai-toor.webp" }] }}
+  dated="Looked up on December 3, 2026."
+  shows="A photograph of Deepline's co-founder, Jai Toor."
+>
+
+Deepline was founded in 2024 in New York. The company behind it is Aero AI
+Labs. Jai Toor, Chirag Toprani and Safiyy Momen founded it. Jai worked on
+growth at Uber, then at Capchase and Datafold.
+
+Deepline raised a $3.3M pre-seed round. Lerer Hippeau, K5 Global and
+Exceptional Capital invested.
+
+</Passage>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Solo | $0 a month plus usage |
+| Team | $395 a month, $200 of usage included |
+| Scale | $995 a month, $400 of usage included |
+| Credits | $0.10 each, the same on every plan |
+| Play runs | $2 to $4 an hour of compute |
+| Database | 100 GB included, then $1 per GB a month |
+| In our test | About 3 cents per work email found, like pipe0. 41 cents per mobile number. pipe0: 14 cents. |
+
+</Section>

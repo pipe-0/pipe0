@@ -964,32 +964,34 @@ const place = (lat: number, lon: number): [number, number] => [
   MAP.y + (MAP.north - lat) / 15,
 ];
 
-/* Where the four people on Treg's LinkedIn page say they live, a dot each
-   (December 2026). */
-const TEAM = [
-  { where: "Nanjing, China", at: place(32.06, 118.8), people: 2 },
-  { where: "Dhaka, Bangladesh", at: place(23.81, 90.41), people: 1 },
-  { where: "New South Wales, Australia", at: place(-33.87, 151.21), people: 1 },
-];
+/** One city on the map and how many of the team live there. */
+type Place = { where: string; lat: number; lon: number; people: number };
+type Home = Place & { at: [number, number] };
 const KEY = { x: 2, y: 14.4, step: 1.3 };
+
+/** A row's start in the run: rows share 0.1 to 0.8, one after another. */
+const rowAt = (row: number, rows: number) => 0.1 + row * Math.min(0.26, 0.7 / rows);
+/** Between one person in a city and the next. */
+const personStep = (people: number) => Math.min(0.1, 0.4 / people);
 
 function Home({
   progress,
-  team,
+  home,
   row,
-}: Drawn & { team: (typeof TEAM)[number]; row: number }) {
-  const at = 0.1 + row * 0.26;
-  const [x, y] = team.at;
+  rows,
+}: Drawn & { home: Home; row: number; rows: number }) {
+  const at = rowAt(row, rows);
+  const [x, y] = home.at;
   const keyY = KEY.y + row * KEY.step;
   return (
     <>
-      {Array.from({ length: team.people }, (_, i) => (
+      {Array.from({ length: home.people }, (_, i) => (
         <Person
           key={i}
           progress={progress}
-          at={at + i * 0.1}
-          // Two people in one city stand side by side.
-          x={x + (i - (team.people - 1) / 2) * 0.86}
+          at={at + i * personStep(home.people)}
+          // People in one city stand side by side.
+          x={x + (i - (home.people - 1) / 2) * 0.86}
           y={y}
           keyX={KEY.x + 0.42 + i * 1}
           keyY={keyY}
@@ -1041,24 +1043,43 @@ function Person({
 function Named({
   progress,
   row,
+  rows,
+  x,
   children,
-}: Drawn & { row: number; children: ReactNode }) {
-  const at = 0.1 + row * 0.26;
+}: Drawn & { row: number; rows: number; x: number; children: ReactNode }) {
+  const at = rowAt(row, rows);
   const opacity = useAppear(progress, at, at + 0.06);
   return (
-    <Word x={KEY.x + 2.4} y={KEY.y + row * KEY.step - 0.28} style={{ opacity }}>
+    <Word x={x} y={KEY.y + row * KEY.step - 0.28} style={{ opacity }}>
       {children}
     </Word>
   );
 }
 
-export function TeamMap({ progress }: Drawn) {
+/**
+ * Where a team lives: a world map in dots with a marker for each person,
+ * and a key underneath, a row per city. The places come from the passage's
+ * `data`: `{{ places: [{ where: "New York, USA", lat: 40.71, lon: -74.01,
+ * people: 5 }] }}`.
+ */
+export function TeamMap({ progress, data }: Drawn & { data?: unknown }) {
   const id = useId();
+  const places = (data as { places?: Place[] } | undefined)?.places ?? [];
+  const homes: Home[] = places.map((p) => ({ ...p, at: place(p.lat, p.lon) }));
+  // The names line up after the widest row of dots.
+  const most = Math.max(2, ...homes.map((h) => h.people));
+  const nameX = KEY.x + 0.4 + most;
   return (
     <Plate
-      over={TEAM.map((team, row) => (
-        <Named key={team.where} progress={progress} row={row}>
-          {team.where}
+      over={homes.map((home, row) => (
+        <Named
+          key={home.where}
+          progress={progress}
+          row={row}
+          rows={homes.length}
+          x={nameX}
+        >
+          {home.where}
         </Named>
       ))}
     >
@@ -1075,8 +1096,14 @@ export function TeamMap({ progress }: Drawn) {
         </pattern>
       </defs>
       <path d={land} fill={`url(#${id})`} />
-      {TEAM.map((team, row) => (
-        <Home key={team.where} progress={progress} team={team} row={row} />
+      {homes.map((home, row) => (
+        <Home
+          key={home.where}
+          progress={progress}
+          home={home}
+          row={row}
+          rows={homes.length}
+        />
       ))}
     </Plate>
   );
