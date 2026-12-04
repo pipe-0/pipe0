@@ -1,4 +1,4 @@
-import { Band, GridCtas, HeroActions, type } from "@/components/grid";
+import { Band, GridCtas, type } from "@/components/grid";
 import { WellSheet } from "@/components/well-sheet";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
@@ -66,9 +66,7 @@ export function PageHero({
         {actions !== false && (
           <div className="mt-8 flex w-full min-w-0 justify-center">
             {actions ?? (
-              <HeroActions>
-                <GridCtas className="justify-center" />
-              </HeroActions>
+              <GridCtas className="justify-center" />
             )}
           </div>
         )}

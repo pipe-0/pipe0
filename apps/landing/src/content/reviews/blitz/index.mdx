@@ -259,6 +259,16 @@ less detail, the company's story). No test number and no score changed.
   (/brand/founder/antoine-blitz.jpg, an illustrated 3D avatar, the only
   picture of him Blitz publishes). The reverse lookup note became a passage
   with a chart of its own numbers (10 of 100, 29 of 100).
+- Team map, 2026-12-04: pipe0 people search (Crustdata, current employer
+  BlitzAPI, run xxd17jxni2bfmzvfygwijqk3) returned four people at
+  blitz-api.ai: Antoine Blitz (Founder, New York), two co-founders (Paris)
+  and a Head of Partnerships (France, no city). The brand page says Antoine
+  "builds in Paris"; his profile says New York. The co-founders are not on
+  Blitz's about page, so the page does not name them.
+- Coverage by country, 2026-12-04 (Florian: show all 12 countries): the
+  passage with three bars (US 54%, all 41.1%, Spain 30%) became the chart
+  <CountryCoverage />, data in components/reviews/country-coverage.ts, from
+  run 5a57. Blitz alone: no other provider ran on all 1,204 profiles.
 - 2026-12-01: Prospeo taken out of the alternatives, at Florian's word
   ("Prospeo is just a bad service"). Do not offer it as an alternative.
 */}
@@ -277,8 +287,9 @@ profiles, and returns work emails and mobile numbers.
 BlitzAPI is **a single provider** with a LinkedIn-based dataset. Its
 phone numbers cover the United States only.
 
-Blitz does not charge per lookup. It sells **flat monthly plans from $99**.
-Each plan covers a set number of records a month, under a fair use policy.
+What sets Blitz apart is how it charges. It does not bill per lookup. It
+sells **a flat monthly fee** for a set number of records, under a fair use
+policy.
 
 </Passage>
 
@@ -299,6 +310,23 @@ The company is young. BLITZAPI SAS was registered in Paris in February 2026.
 
 Blitz launched with unlimited plans. In October 2026 it replaced them with
 the flat plans it sells today, each with a monthly record count.
+
+</Passage>
+
+<Passage
+  title="Where the team sits"
+  figure="TeamMap"
+  seconds={5}
+  data={{ places: [{ where: "France", lat: 48.86, lon: 2.35, people: 3 }, { where: "New York, USA", lat: 40.71, lon: -74.01, people: 1 }] }}
+  dated="Looked up with pipe0 on December 4, 2026. Teams change. Check again before you rely on it."
+  shows="A world map drawn in dots, with a marker for each of the four people who work at Blitz. Three stand on France, two of them in Paris. One stands on New York."
+>
+
+**Blitz is a team of four, mostly in France.** Two co-founders work from
+Paris, and a head of partnerships from elsewhere in France.
+
+Antoine Blitz lists New York on his profile. Blitz's own brand page says he
+builds in Paris.
 
 </Passage>
 
@@ -372,21 +400,7 @@ In a second run, Blitz found a work email for 50 of 117 profiles, or 43%.
 
 </Passage>
 
-<Passage
-  title="Coverage by country"
-  figure="Bars"
-  data={{ unit: "%", rows: [{ label: "United States", value: 54, tone: "tool" }, { label: "All 1,204 profiles", value: 41.1, tone: "tool" }, { label: "Spain", value: 30, tone: "tool" }] }}
-  dated="Tested in October 2026."
-  shows="Three bars on one scale: the share of LinkedIn profiles for which Blitz found a work email. 54% in the United States, 41.1% across all 1,204 profiles, and 30% in Spain."
->
-
-Coverage depends on where your list lives. Across all 1,204 profiles in our
-dataset, Blitz found a work email for 41.1%.
-
-Its coverage ran from **54% in the United States** down to **30% in
-Spain**.
-
-</Passage>
+<CountryCoverage />
 
 <Passage
   title="Mobile numbers"
@@ -396,16 +410,12 @@ Spain**.
   shows="Two blocks of a hundred cells. In the first, 13 cells are filled: Blitz found a mobile number for 15 of 114 LinkedIn profiles. The second is filled to the share of those numbers that were from outside the United States: 12 of 15."
 >
 
-Blitz finds few mobile numbers. From 114 LinkedIn profiles it found one for
-**15 people**, or 13%. pipe0's default phone waterfall found a number for
-112 of the same people, or 98%, including all 15. Treg's phone waterfall
-starts with Blitz and falls through to 14 other providers. It found 111, or
-97%.
+Blitz finds few mobile numbers. From 114 LinkedIn profiles, it found a
+mobile number for **15 people**, or 13%. pipe0's default phone waterfall
+found a number for 112 of the same people, or 98%, including all 15.
 
-The numbers Blitz found were the most reliable we measured on these people.
-They matched other providers **87% of the time**. The seven other phone
-providers matched 61% to 78%. With only 15 numbers, that lead is a small
-sample.
+The numbers Blitz found were reliable. They matched other providers **87%
+of the time**.
 
 Blitz offers phone numbers for the United States only. Still, 12 of the 15
 numbers were from other countries: India, France, Brazil, the UK, Germany, and
@@ -469,7 +479,8 @@ Blitz also finds a LinkedIn profile from an email. We gave it 100 real pipe0
 signup emails. It found the profile for 10 of them. pipe0's reverse lookup
 waterfall found 29 of the same 100, including all 10.
 
-Blitz's profiles matched other providers 94% of the time.
+Blitz's profiles matched other providers 94% of the time. This result is
+**below average**.
 
 </Passage>
 
@@ -479,16 +490,10 @@ We ran Blitz in pipe0's provider benchmark in October 2026. Every provider
 gets the same records.
 
 The LinkedIn profile set passed one vendor's resolvability filter, so
-absolute rates run higher than on a typical list. Comparisons between
-providers stay fair. The signup set is real pipe0 signup emails. No vendor
-was involved in choosing them.
+absolute rates run higher than on real-world lists. Comparisons between
+providers stay fair.
 
-A waterfall result is pipe0's default provider order for that test. It
-combines what those providers found on the same records. The work email
-waterfall asks Wiza, Amplemarket, Crustdata, and Surfe. The phone waterfall
-asks Wiza, Surfe, and Crustdata. The reverse lookup waterfall here asks
-Mixrank, Surfe, and Crustdata. pipe0's default also includes Aviato, which
-was left out of this test.
+A waterfall result is pipe0's default provider order for that test.
 
 Agreement is the share of results that match what other providers returned
 for the same person. It is a proxy for accuracy, not ground truth.

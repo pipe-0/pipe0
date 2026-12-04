@@ -11,6 +11,7 @@ import {
   isVisible,
   overallScore,
 } from "@/components/reviews/review-utils";
+import { countryCoverageMarkdown } from "@/components/reviews/country-coverage";
 import { techBenchmarkMarkdown } from "@/components/reviews/tech-benchmark";
 import { authorDisplayName, authorUrl, getAuthor } from "@/lib/authors";
 import { reviews } from "@/lib/collections.server";
@@ -131,6 +132,7 @@ export async function reviewMarkdown(slug: string) {
         (_, chart: string) => listBenchmarkMarkdown(chart as ChartName),
       )
       .replace(/<TechBenchmark\b[^>]*?\/>/g, () => techBenchmarkMarkdown())
+      .replace(/<CountryCoverage\b[^>]*?\/>/g, () => countryCoverageMarkdown())
       .trim(),
   );
   if (d.compare) {

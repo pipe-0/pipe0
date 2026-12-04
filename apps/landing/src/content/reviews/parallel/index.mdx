@@ -1,17 +1,18 @@
 ---
-title: "Parallel review (2026): strong web research, the wrong tool for big lists"
-description: "Parallel is a web research API for AI agents. It is one of the
-  best we tested for researching the companies on a list you already have.
-  Answers are accurate, cited, and take seconds to a minute. For building new
-  lists it was the slowest tool we tested, with the fewest rows."
+title: "Parallel review (2026): great for researching companies, slow at building lead lists"
+description: "Parallel Web Systems builds APIs for AI agents. Its research
+  API takes a question and searches the web for the answer. For researching
+  companies you already know, it was one of the best tools we tested. For
+  building lists of companies and people, it was the slowest, and it found
+  the fewest."
 tool:
   name: Parallel
   url: https://parallel.ai
   logo: /media/reviews/logos/parallel.png
   category: List building
-verdict: "Excellent for researching rows you already have: accurate, cited
-  answers in seconds to a minute. For building new lists it was the slowest
-  tool we tested, with the fewest rows."
+verdict: "Excellent for researching companies you already know: accurate,
+  cited answers in under a minute. For building go-to-market lists it was the
+  slowest tool we tested, and it found the fewest businesses."
 relationship: supplier
 disclosure: "pipe0 buys from Parallel and runs its web search, page
   extraction and company entity search on it. The scores come from our own
@@ -51,28 +52,28 @@ sources:
 scores:
   easeOfUse:
     score: 4
-    why: "Clear APIs with structured output and cited answers. Choosing among
-      nine Task processors takes some reading."
+    why: "Clear APIs, and every answer cites its sources. Choosing among nine
+      research levels takes some reading."
   dataQuality:
     score: 3
-    why: "Task base solved 5 of 5 hard lookups. Lists were short and loose:
-      17 to 200 rows."
+    why: "Answered 5 of 5 hard questions about companies. It found only 17 to
+      200 local businesses per list."
   pricingValue:
     score: 3.5
-    why: "Search and Task base are fairly priced for research. Verified
-      FindAll rows cost us $48 per 1,000."
+    why: "Company research costs about a cent a question. Checked lists cost us
+      $48 per 1,000 businesses."
   agentAccess:
     score: 4.5
-    why: "An API and an MCP server for search and research. Every Task
-      answer comes with sources to check."
+    why: "An API and an MCP server for search and research. Every answer
+      comes with sources to check."
 bestFor:
-  - "You have a list and need one fact or page researched per company"
-  - "Your agent needs fast, cited web search"
+  - "You need one fact or page looked up for each company you know"
+  - "Your agent needs fast web search that cites its sources"
   - "You want to qualify companies quickly with Entity Search"
 skipIf:
-  - "You want to build a new list of hundreds or thousands of businesses"
+  - "You want a new list of hundreds or thousands of companies or people"
   - "You need addresses and phone numbers for local businesses"
-  - "The step has to finish in under a few minutes"
+  - "Each step has to finish within a few minutes"
 pricing:
   asOf: 2026-12-01
   source: https://parallel.ai/pricing
@@ -86,26 +87,28 @@ date: 2026-10-15
 updated: 2026-12-01
 faq:
   - q: "What is Parallel Web Systems?"
-    a: "Parallel builds web APIs for AI agents. Search finds pages. Extract
-      reads page contents. Task answers research questions with cited
-      answers. FindAll builds lists and checks each entry against your
-      conditions. Entity Search finds companies."
+    a: "Parallel builds APIs for AI agents. Its research API takes a question
+      and searches the web for the answer. The answer can be one fact or a
+      list, and it cites its sources. Parallel also sells web search, an API
+      that reads pages, and two tools for building lists: FindAll and Entity
+      Search."
   - q: "Is Parallel good for building lead lists?"
-    a: "Not in our tests. On four local business lists, Parallel's Task API
-      returned 17 to 200 rows in eight to fourteen minutes. Exa returned
-      more every time. DataForSEO returned 826 to 3,959 in seconds."
+    a: "Not in our tests. We asked for local businesses in four cities.
+      Parallel's research API found 17 to 200 per city, in eight to fourteen
+      minutes. Exa found more every time. DataForSEO found 826 to 3,959, in
+      seconds."
   - q: "What is Parallel best at?"
-    a: "Research on rows you already have. Searching within a company's
-      domain, it ranked the right page first on 4 of 5 sites in one to three
-      seconds. Its base Task processor solved 5 of 5 hard lookups."
-  - q: "How much does the Parallel Task API cost?"
-    a: "From $5 per 1,000 runs for lite to $300 for ultra. Base costs $10.
-      Larger ultra tiers cost up to $2,400 per 1,000."
+    a: "Researching companies you already know. It answered 5 of 5 hard
+      questions about companies, in 22 to 63 seconds, for about a cent each."
+  - q: "How much does Parallel's research API cost?"
+    a: "From $5 per 1,000 questions at the lightest level to $300 at ultra.
+      The level we recommend for company research, base, costs $10. The
+      largest levels cost up to $2,400 per 1,000."
   - q: "Exa or Parallel?"
-    a: "For building lists, Exa. It returned more rows in less time in all
-      four of our local scenarios. For cited research answers per row,
-      Parallel's Task API was the most reliable we measured. We didn't
-      benchmark Exa on that job."
+    a: "For building lists, Exa. It found more businesses in less time in all
+      four of our tests. For cited answers about one company at a time,
+      Parallel's research API was the most reliable we measured. We didn't
+      test Exa on that job."
 ---
 
 {/*
@@ -219,6 +222,20 @@ less detail, less of Parallel's own site, the company's story):
   picture is a frame from a Kleiner Perkins interview that parallel.ai/press
   shows as a tile, cropped to the face. CHECK before publishing: it is
   another publisher's image.
+REVISION OF 2026-12-04 (Florian: less assumed knowledge, no "rows", plain
+names, introduce the list test and its two kinds of tool, pipe0 as the place
+to use all of them):
+- "Task" is called the research API on the page; "processor" is a level.
+  Lists are "lists of companies and people" or "go-to-market lists".
+- The research test is framed against pipe0's basic research agent, which
+  only uses web search. The 4 of 5 is the measurement of Parallel's Search
+  with a domain filter, the web search that agent runs on. The agent itself
+  was not run.
+- Answers as lists: the list test used the research API (pro, ultra) to
+  return lists of businesses, so "the answer can be a list" holds.
+- Alternatives table: the pipe0 entity search row moved into the note
+  "Parallel and pipe0". FindAll is not in pipe0's catalog, so the note does
+  not name it.
 */}
 
 <Section title="How Parallel works.">
@@ -226,18 +243,19 @@ less detail, less of Parallel's own site, the company's story):
 <Passage
   title="What is Parallel?"
   figure="Index"
-  shows="Scattered dots stand for pages on the web. They are filed into a block, a search index. A question then picks out the few pages that match. Parallel's Search works this way."
+  shows="Scattered dots stand for pages on the web. They are filed into a block, a search index. A question then picks out the few pages that match. Parallel's research API works this way."
 >
 
-Parallel Web Systems builds web APIs for AI agents. It is a web research
-API: your software asks a question, and Parallel reads the web for the
-answer.
+Parallel Web Systems is a company that builds APIs for AI agents. Its core
+product is a **research API**. Parallel calls it Task.
 
-Search returns ranked excerpts for a stated objective. Extract reads pages.
-Task answers a research question with a structured and cited result. Two
-more parts, FindAll and Entity Search, build lists.
+The research API takes a question and searches the web for the answer. The
+answer can be one fact, such as who runs a company. It can also be a list,
+such as the barbershops in a city. Every answer cites its sources.
 
-Search answers from **Parallel's own index of the web**.
+Parallel also sells plain web search, an API that reads web pages, and two
+tools for building lists. They all answer from Parallel's own index of the
+web.
 
 </Passage>
 
@@ -263,19 +281,17 @@ Palo Alto, California. Agrawal is CEO.
 </Passage>
 
 <Passage
-  title="What is a processor?"
+  title="How deep should the research go?"
   figure="Bars"
   data={{ unit: " USD", rows: [{ label: "Lite", value: 5, tone: "tool" }, { label: "Base", value: 10, tone: "tool" }, { label: "Pro", value: 100, tone: "tool" }, { label: "Ultra", value: 300, tone: "tool" }] }}
-  shows="Four bars, the price of 1,000 Task runs in US dollars for four of the nine processors: 5 for lite, 10 for base, 100 for pro and 300 for ultra."
+  shows="Four bars, the price of 1,000 questions to the research API in US dollars at four of its nine levels: 5 for lite, 10 for base, 100 for pro and 300 for ultra."
 >
 
-A processor is the engine that runs a Task. You pick one for each run.
+You choose how deep the research API looks. There are nine levels. Parallel
+calls them processors.
 
-**A higher processor researches deeper, takes longer, and costs more**.
-There are nine. Lite costs $5 per 1,000 runs. Ultra costs $300.
-
-Every Task answer carries its sources, the reasoning and a confidence
-level. So a person or an agent can check it.
+**A higher level researches deeper, takes longer, and costs more.** The
+lightest, lite, costs $5 per 1,000 questions. Ultra costs $300.
 
 </Passage>
 
@@ -290,74 +306,81 @@ A search takes an objective. You can hold it to certain domains and dates.
 
 </Section>
 
-<Section title="Web research.">
+<Section title="Researching companies.">
 
 <Note title="What we tested">
 
-We reviewed Parallel for the two go-to-market jobs teams bring to us:
-researching the rows on a list, and building a new list from a prompt.
-
-We tested finding a specific page or fact per company with Search and Task.
-We tested local business lists with Task pro and ultra, FindAll and Entity
-Search. We compared speed and cost against Exa, DataForSEO, Crustdata and
-Amplemarket.
-
-We did not score Monitor, Chat and the Responses API. We did not score
-Extract at volume as a crawler.
+Teams bring us two go-to-market jobs. The first is research: one question
+about each company on a list they already have. The second is building a new
+list of companies or people. We tested Parallel on both.
 
 </Note>
 
 <Passage
-  title="What is Parallel best at?"
+  title="How good is Parallel at company research?"
   figure="Share"
   dated="Tested in August 2026."
-  data={{ parts: [{ label: "Right page ranked first", hit: 4, of: 5 }, { label: "Solved by Task base", hit: 5, of: 5 }] }}
-  shows="Two blocks of a hundred cells. In the first, four fifths are filled: Search ranked the right page first on 4 of 5 company websites. In the second, all are filled: the base Task processor answered 5 of 5 lookups."
+  data={{ parts: [{ label: "Right page first, web search only", hit: 4, of: 5 }, { label: "Answered by Parallel's research API", hit: 5, of: 5 }] }}
+  shows="Two blocks of a hundred cells. In the first, four fifths are filled: web search alone put the right page first for 4 of 5 companies. In the second, all are filled: Parallel's research API answered all five."
 >
 
-Researching the rows you already have. Most go-to-market research is one
-question per company: who runs it, where its pricing page is, which tools
-it uses.
+Most go-to-market research is one question per company: who runs it, where
+its pricing page is, which tools it uses.
 
-We tried five company websites. One had almost no search footprint. We
-searched within each company's own domain. Search ranked **the right page
-first on 4 of 5 sites**, in one to three seconds.
+We asked about five companies. One of them barely shows up in search. We
+compared Parallel with pipe0's basic research agent, which only uses web
+search. Web search put the right page first for 4 of 5 companies, in one to
+three seconds.
 
-The base Task processor **answered all five**, in 22 to 63 seconds for a
-cent each. One answer was a small company's imprint page at an unguessable
-path.
+Parallel's research API **answered all five**, in 22 to 63 seconds, for
+about a cent each. One answer was a small company's imprint page at a path
+nobody would guess.
 
 </Passage>
 
-<Note title="Which Parallel processor should you use?">
+<Note title="Which level should you use?">
 
-Base for research questions. Skip lite and the fast search modes for facts.
+Base, the second level, for questions about companies. In our tests the
+lightest level missed the hard case base answered, and it saved little time.
 
-In our tests, lite missed exactly the hard case base solved, and it saved
-little time. Turbo search answered a company revenue question with the
-company's acquisition price.
-
-Fast modes are for finding pages, not for reading facts off them. Pick the
-processor and the mode for the question.
+Parallel's fastest search mode answered a revenue question with the
+company's acquisition price. The fast modes find pages. They are not for
+reading facts off them.
 
 </Note>
 
 </Section>
 
-<Section title="List building.">
+<Section title="Building lists of companies and people.">
+
+<Note title="How we tested list building" art="test">
+
+We asked each tool for the same four lists of local businesses: barbershops
+in New York City, HVAC contractors in Dallas–Fort Worth, event venues in
+Chicago, and property managers in Miami.
+
+The tools work in two ways. Parallel and Exa are research agents: you
+describe the list in plain words, and they search their index of the web.
+DataForSEO and company databases such as Crustdata are filter searches: you
+pick a category and a place, and they look it up in a fixed database.
+
+For Parallel we used the research API at two levels, pro and ultra.
+
+</Note>
 
 <Passage
-  title="Can Parallel build lead lists?"
+  title="How good is Parallel at building lists?"
   figure="Bars"
   dated="Tested in October 2026."
-  data={{ unit: " rows", rows: [{ label: "Parallel Task, smallest list", value: 17, tone: "tool" }, { label: "Parallel Task, largest list", value: 200, tone: "tool" }, { label: "DataForSEO, smallest list", value: 826 }, { label: "DataForSEO, largest list", value: 3959 }] }}
-  shows="Four bars, the smallest and the largest list each tool returned: 17 and 200 rows for Parallel's Task API, 826 and 3,959 rows for DataForSEO."
+  data={{ unit: "", rows: [{ label: "Parallel, shortest list", value: 17, tone: "tool" }, { label: "Parallel, longest list", value: 200, tone: "tool" }, { label: "DataForSEO, shortest list", value: 826 }, { label: "DataForSEO, longest list", value: 3959 }] }}
+  shows="Four bars, how many businesses the shortest and the longest list held: 17 and 200 from Parallel's research API, 826 and 3,959 from DataForSEO."
 >
 
-Not well. Task runs returned **17 to 200 local businesses per list**.
-DataForSEO returned 826 to 3,959, in seconds.
+Not good. Parallel's research API found **17 to 200 businesses per city**.
+Exa, the other research agent, found more in all four cities.
 
-Exa's agent returned more rows than Parallel on all four lists.
+DataForSEO, a filter search over map listings, found 826 to 3,959. It took
+seconds.
 
 </Passage>
 
@@ -367,51 +390,54 @@ Exa's agent returned more rows than Parallel on all four lists.
   title="How long does a list take?"
   figure="Bars"
   dated="Tested in October 2026."
-  data={{ unit: " min", rows: [{ label: "Parallel Task, fastest list", value: 8, tone: "tool" }, { label: "Parallel Task, slowest list", value: 14, tone: "tool" }, { label: "Exa agent, fastest list", value: 3 }, { label: "Exa agent, slowest list", value: 6 }] }}
-  shows="Four bars, the fastest and the slowest list for each tool in minutes: 8 and 14 for Parallel's Task API, 3 and 6 for Exa's agent."
+  data={{ unit: " s", rows: [{ label: "Parallel, slowest list", value: 830, tone: "tool" }, { label: "Exa, slowest list", value: 336 }, { label: "DataForSEO, slowest list", value: 15 }] }}
+  shows="Three bars, the slowest of the four lists for each tool, in seconds: 830 for Parallel's research API, 336 for Exa and 15 for DataForSEO."
 >
 
-Task pro and ultra took **eight to fourteen minutes per list**. That was
-slower than any other tool we compared. Exa's agent took three to six
+Parallel took **eight to fourteen minutes per list**. That was slower than
+any other tool we compared. Exa, the other research agent, took three to six
 minutes.
 
-That is too long for an interactive step, or for a 10-minute limit.
+DataForSEO searches a fixed database with filters. It returned each list in
+**two to fifteen seconds**.
+
+Fourteen minutes is too long for a step someone waits on. It is also longer
+than the 10-minute limit many automation tools set.
 
 </Passage>
 
-<ListBenchmark chart="time" highlight="parallel" />
-
 <Passage
-  title="Does a higher processor fix it?"
+  title="Does deeper research help?"
   figure="Share"
   dated="Tested in October 2026."
-  data={{ parts: [{ label: "Ultra rows inside New York", hit: 55, of: 100 }] }}
-  shows="A block of a hundred cells, one for each percent of the New York barbershops the ultra processor returned. 55 are filled: 55% of the rows were inside the city."
+  data={{ parts: [{ label: "Ultra results inside New York", hit: 55, of: 100 }] }}
+  shows="A block of a hundred cells, one for each percent of the New York barbershops the ultra level returned. 55 are filled: 55% of them were inside the city."
 >
 
-No. The ultra processor returned fewer New York City barbershops than pro.
-Only **55% of them were in the city**.
+No. At the ultra level, Parallel found fewer New York barbershops than at
+pro. Only **55% of them were in the city**.
 
 </Passage>
 
 <Passage
-  title="How do FindAll and Entity Search do?"
+  title="What about FindAll and Entity Search?"
   figure="Bars"
   dated="Tested in October 2026."
-  data={{ unit: " rows", rows: [{ label: "FindAll, Chicago venues", value: 24, tone: "tool" }, { label: "Entity Search, smallest list", value: 81, tone: "tool" }, { label: "Entity Search, largest list", value: 158, tone: "tool" }] }}
-  shows="Three bars, the rows one run returned: 24 verified Chicago venues from FindAll, and 81 to 158 companies from Entity Search."
+  data={{ unit: "", rows: [{ label: "FindAll, Chicago venues", value: 24, tone: "tool" }, { label: "Entity Search, shortest list", value: 81, tone: "tool" }, { label: "Entity Search, longest list", value: 158, tone: "tool" }] }}
+  shows="Three bars, how many results one call returned: 24 checked Chicago event venues from FindAll, and 81 to 158 companies from Entity Search."
 >
 
-Both build lists from a description in plain language. They sit at opposite
-ends.
+Parallel sells two more tools that are built only for lists. They work
+differently from the research API.
 
-FindAll searches the web for candidates. Then it checks each candidate
-against your conditions. Only candidates that meet every condition count as
-matches. It returned 24 Chicago event venues, all verified.
+FindAll searches the web for candidates. Then it checks each one against
+your conditions, such as "hosts corporate events". It found 24 event venues
+in Chicago, each one checked.
 
-Entity Search is fast. It returned **81 to 158 companies in two to five
-seconds**. But the rows are company profiles without an address or a phone
-number. And it stops well short of large lists.
+Entity Search looks up companies that match a description. It is fast:
+**81 to 158 companies in two to five seconds**. But it returns a name, a
+website and a description, with no address or phone number. And it stops
+well short of a large list.
 
 </Passage>
 
@@ -424,25 +450,24 @@ number. And it stops well short of large lists.
 | Free credit | $5 a month. It needs a card on file. |
 | Search | $5 per 1,000 requests in basic and advanced mode, with 10 results. Turbo and fast mode cost $1 per 1,000. |
 | Extract | $1 per 1,000 URLs. It returns page contents as excerpts or full markdown. |
-| Task | $5 to $300 per 1,000 runs: lite $5, base $10, pro $100, ultra $300. You pay per successful run. |
+| Research API | $5 to $300 per 1,000 questions: lite $5, base $10, pro $100, ultra $300. You pay only for answered questions. |
 | FindAll | Base costs $0.25 per run plus $0.03 per match. The higher tiers cost more. |
 | Entity Search | $5 per 1,000 requests. A request includes 100 companies. It is in beta. |
 
 <Passage
-  title="What did a run cost us?"
+  title="What did a list cost us?"
   figure="Bars"
   dated="Tested in October 2026."
-  data={{ unit: " USD", rows: [{ label: "FindAll, 24 venues", value: 1.15, tone: "tool" }, { label: "Task ultra, one list", value: 0.3, tone: "tool" }, { label: "Task pro, one list", value: 0.1, tone: "tool" }, { label: "Entity Search, one call", value: 0.008, tone: "tool" }] }}
-  shows="Four bars, what one run cost us in US dollars: 1.15 for FindAll's 24 venues, 0.30 for a Task ultra list, 0.10 for a Task pro list, and at most 0.008 for an Entity Search call."
+  data={{ unit: " USD", rows: [{ label: "FindAll, 24 venues", value: 1.15, tone: "tool" }, { label: "Research API ultra, one list", value: 0.3, tone: "tool" }, { label: "Research API pro, one list", value: 0.1, tone: "tool" }, { label: "Entity Search, one call", value: 0.008, tone: "tool" }] }}
+  shows="Four bars, what one call cost us in US dollars: 1.15 for FindAll's 24 venues, 0.30 for a list from the research API at ultra, 0.10 at pro, and at most 0.008 for an Entity Search call."
 >
 
-Research is fairly priced. Search costs $5 per 1,000 requests. A Task base
-run costs $0.01.
+Company research is fairly priced. A question at the base level costs a
+cent.
 
-Verified list rows are expensive. FindAll's 24 Chicago venues cost us
-$1.15. That is **about $48 per 1,000 rows**.
-
-An Entity Search call cost under a cent.
+Checked lists are expensive. FindAll's 24 Chicago venues cost us $1.15.
+That is **about $48 per 1,000 businesses**. An Entity Search call cost under
+a cent.
 
 </Passage>
 
@@ -454,21 +479,20 @@ An Entity Search call cost under a cent.
 
 | Alternative | Pick it when |
 | --- | --- |
-| [pipe0 company entity search](/docs/search-catalog/companies:entitysearch:parallel/1) | You want Parallel's Entity Search in a sheet, followed by enrichment pipes on the companies it finds. |
-| [Exa](/reviews/exa) | You want a prompt-based list of a few hundred rows in minutes, not a quarter of an hour. |
-| [DataForSEO](/reviews/dataforseo) | Your list is local businesses: thousands of rows per city in seconds. |
-| [Crustdata](/reviews/crustdata) | Filters can describe your companies, from headcount to tech stack. |
+| [Exa](/reviews/exa) | You want a list of a few hundred businesses from a plain description, in minutes rather than a quarter of an hour. |
+| [DataForSEO](/reviews/dataforseo) | Your list is local businesses: thousands per city, in seconds. |
+| [Crustdata](/reviews/crustdata) | Filters can describe the companies you want, from headcount to tech stack. |
 
 <ListBenchmark chart="fit" highlight="parallel" />
 
 <Note title="Parallel and pipe0">
 
-pipe0 runs its web search, page extraction and company entity search on
-Parallel. Its research agent uses the Task API for questions that need a
-deeper look.
+pipe0 gives you the best tool for every search. Parallel's web search and
+Entity Search, Exa's list builder, DataForSEO's local business search and
+company databases such as Crustdata all work inside pipe0.
 
-New local and company lists go to DataForSEO, the company databases or Exa
-instead.
+You pick the right one for each job. Then you research and enrich what it
+finds in the same place.
 
 </Note>
 

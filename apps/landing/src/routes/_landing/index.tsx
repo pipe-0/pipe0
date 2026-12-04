@@ -15,7 +15,6 @@ import { LandingValue } from "@/components/landing/landing-value";
 import {
   Band,
   GridCtas,
-  HeroActions,
   SectionHead,
   type,
 } from "@/components/grid";
@@ -212,9 +211,7 @@ function Home() {
           </>
         }
       >
-        <HeroActions className="mt-8">
-          <GridCtas className="justify-center" />
-        </HeroActions>
+        <GridCtas className="mt-8 justify-center" />
       </FilmHero>
 
       {/* ===== Product film — the one saturated surface near the top, and

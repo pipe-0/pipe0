@@ -286,8 +286,6 @@ export function Header() {
 
   return (
     <header
-      // Read by `.header-cta` in globals.css, for the same reason.
-      data-settling={settling ? "" : undefined}
       className={cn(
         // Clicks beside the floating bar go to the page under it.
         "landing pointer-events-none sticky top-0 z-50 w-full border-b",
@@ -376,8 +374,7 @@ export function Header() {
             </nav>
           </div>
 
-          {/* Log in, and Start free once the hero's own has scrolled away
-              (`.header-cta` in globals.css). */}
+          {/* Log in, and Start free. */}
           <div className="hidden items-center md:flex">
             <a
               href={appInfo.links.loginUrl}
@@ -386,41 +383,31 @@ export function Header() {
             >
               Log in
             </a>
-            <div className="header-cta">
-              {/* Room inside the clip for the button's shadow. */}
-              <div className="-my-1 py-1 pr-px">
-                <a
-                  href={appInfo.links.signupUrl}
-                  rel="nofollow"
-                  className={cn(
-                    "ml-2 inline-flex h-9 items-center whitespace-nowrap rounded-[8px] border px-4 text-[14px] font-medium",
-                    buttonSkin.primary,
-                  )}
-                >
-                  Start free
-                </a>
-              </div>
-            </div>
+            <a
+              href={appInfo.links.signupUrl}
+              rel="nofollow"
+              className={cn(
+                "ml-2 inline-flex h-9 items-center whitespace-nowrap rounded-[8px] border px-4 text-[14px] font-medium",
+                buttonSkin.primary,
+              )}
+            >
+              Start free
+            </a>
           </div>
 
-          {/* Mobile: the menu, and the primary action under the same rule
-              as on desktop, both at the logo's 36px height so the bar
-              balances. */}
+          {/* Mobile: the primary action and the menu, both at the logo's
+              36px height so the bar balances. */}
           <div className="flex items-center md:hidden">
-            <div className="header-cta">
-              <div className="-my-1 py-1 pl-px">
-                <a
-                  href={appInfo.links.signupUrl}
-                  rel="nofollow"
-                  className={cn(
-                    "mr-2 inline-flex h-9 items-center whitespace-nowrap rounded-[8px] border px-3.5 text-[14px] font-medium",
-                    buttonSkin.primary,
-                  )}
-                >
-                  Start free
-                </a>
-              </div>
-            </div>
+            <a
+              href={appInfo.links.signupUrl}
+              rel="nofollow"
+              className={cn(
+                "mr-2 inline-flex h-9 items-center whitespace-nowrap rounded-[8px] border px-3.5 text-[14px] font-medium",
+                buttonSkin.primary,
+              )}
+            >
+              Start free
+            </a>
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
                 <button

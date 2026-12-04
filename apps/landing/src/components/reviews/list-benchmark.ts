@@ -141,7 +141,7 @@ export const RESULTS: Result[] = [
   { product: "parallel-entity", scenario: "chicago", rows: 85, seconds: 3, costUsd: 0.005, note: "companies only: no address or phone" },
   { product: "parallel-entity", scenario: "miami", rows: 158, seconds: 3, costUsd: 0.008, note: "companies only: no address or phone" },
 
-  { product: "parallel-findall", scenario: "chicago", rows: 24, seconds: 380, costUsd: 1.15, note: "every row verified" },
+  { product: "parallel-findall", scenario: "chicago", rows: 24, seconds: 380, costUsd: 1.15, note: "every one checked" },
 
   { product: "crustdata", scenario: "nyc", rows: 26, note: "about 8 are NYC barbershops" },
   { product: "crustdata", scenario: "dfw", rows: 280, note: "about half are HVAC contractors" },
@@ -317,9 +317,9 @@ export const FIT_MATRIX: {
     job: "Local businesses by category",
     example: "Barbershops in New York City",
     cells: {
-      dataforseo: { fit: "best", why: "826 to 3,959 rows per city in seconds" },
-      exa: { fit: "good", why: "146 to 341 rows in 3 to 6 minutes" },
-      parallel: { fit: "weak", why: "17 to 200 rows in 8 to 14 minutes" },
+      dataforseo: { fit: "best", why: "826 to 3,959 businesses per city in seconds" },
+      exa: { fit: "good", why: "146 to 341 businesses in 3 to 6 minutes" },
+      parallel: { fit: "weak", why: "17 to 200 businesses in 8 to 14 minutes" },
       database: { fit: "weak", why: "26 barbershops, most of them noise" },
     },
   },
@@ -327,7 +327,7 @@ export const FIT_MATRIX: {
     job: "Phone, hours and rating per location",
     example: "HVAC contractors to call",
     cells: {
-      dataforseo: { fit: "best", why: "80 to 96% of rows with a phone" },
+      dataforseo: { fit: "best", why: "80 to 96% of businesses with a phone" },
       exa: { fit: "mixed", why: "97% with a phone in Dallas, 8% in NYC" },
       parallel: { fit: "weak", why: "Entity Search returns no phone" },
       database: { fit: "none", why: "No phone per location" },
@@ -348,18 +348,18 @@ export const FIT_MATRIX: {
     example: "Exhibitors at a trade show",
     cells: {
       dataforseo: { fit: "none", why: "No event or membership data" },
-      exa: { fit: "good", why: "A few hundred accurate rows per run, never the full list" },
+      exa: { fit: "good", why: "A few hundred accurate entries per run, never the full list" },
       parallel: { fit: "untested", why: "FindAll fits the shape; not run" },
       database: { fit: "none", why: "No exhibited-at filter" },
     },
   },
   {
-    job: "One researched answer per row",
+    job: "One researched answer per company",
     example: "The imprint page of a small company",
     cells: {
       dataforseo: { fit: "none", why: "Not a web research tool" },
       exa: { fit: "untested", why: "Not benchmarked for this" },
-      parallel: { fit: "best", why: "Task base solved 5 of 5, in 22 to 63 s" },
+      parallel: { fit: "best", why: "Answered 5 of 5, in 22 to 63 s" },
       database: { fit: "none", why: "Not a web research tool" },
     },
   },
@@ -368,9 +368,6 @@ export const FIT_MATRIX: {
 const fmtInt = (n: number) => n.toLocaleString("en-US");
 const fmtUsd = (n: number) =>
   n < 0.1 ? `$${n.toFixed(3)}` : n < 10 ? `$${n.toFixed(2)}` : `$${n.toFixed(0)}`;
-const fmtSeconds = (s: number) =>
-  s < 90 ? `${s} s` : `${(s / 60).toFixed(1).replace(/\.0$/, "")} min`;
-
 /** "1.8–2.2 min", "$0.46–1.23": the shared unit printed once. */
 export function formatRange(
   [min, max]: [number, number],
@@ -384,11 +381,10 @@ export function formatRange(
   return `${a} – ${b}`;
 }
 
-export const format = { int: fmtInt, usd: fmtUsd, seconds: fmtSeconds };
+export const format = { int: fmtInt, usd: fmtUsd };
 
 export type ChartName =
   | "rows"
-  | "time"
   | "cost"
   | "nyc"
   | "fill"
@@ -405,7 +401,7 @@ export function listBenchmarkMarkdown(chart: ChartName): string {
   switch (chart) {
     case "rows":
       return [
-        `Unique rows returned per scenario (pipe0 benchmark, ${LIST_BENCHMARK_PERIOD}).`,
+        `Businesses found per list, duplicates removed (pipe0 benchmark, ${LIST_BENCHMARK_PERIOD}).`,
         "",
         `| Product | ${SCENARIOS.map((s) => s.short).join(" | ")} |`,
         `| --- | ${SCENARIOS.map(() => "---").join(" | ")} |`,
@@ -417,22 +413,11 @@ export function listBenchmarkMarkdown(chart: ChartName): string {
           return `| ${product(key).name} | ${cells.join(" | ")} |`;
         }),
       ].join("\n");
-    case "time":
-      return [
-        "Time per run, from the vendor's own timestamps.",
-        "",
-        "| Product | Time per run |",
-        "| --- | --- |",
-        ...RANGE_CHART_PRODUCTS.map((key) => {
-          const r = range(key, (x) => x.seconds);
-          return `| ${product(key).name} | ${r ? formatRange(r, fmtSeconds) : "–"} |`;
-        }),
-      ].join("\n");
     case "cost":
       return [
-        "What pipe0 paid per 1,000 rows, before margin.",
+        "What pipe0 paid per 1,000 businesses, before margin.",
         "",
-        "| Product | USD per 1,000 rows |",
+        "| Product | USD per 1,000 businesses |",
         "| --- | --- |",
         ...RANGE_CHART_PRODUCTS.map((key) => {
           const r = range(key, costPerThousand);
@@ -443,7 +428,7 @@ export function listBenchmarkMarkdown(chart: ChartName): string {
       return [
         `NYC barbershops against New York State's licence list of ${fmtInt(NYC_LICENSED_BARBERSHOPS)} shops.`,
         "",
-        "| Product | Rows | Matching a licensed shop | Note |",
+        "| Product | Businesses | Matching a licensed shop | Note |",
         "| --- | --- | --- | --- |",
         ...NYC_REGISTRY.map(
           (r) =>
@@ -452,7 +437,7 @@ export function listBenchmarkMarkdown(chart: ChartName): string {
       ].join("\n");
     case "fill":
       return [
-        "DataForSEO rows with a phone number and a website, per scenario.",
+        "DataForSEO businesses with a phone number and a website, per list.",
         "",
         "| Scenario | Phone | Website |",
         "| --- | --- | --- |",
@@ -463,7 +448,7 @@ export function listBenchmarkMarkdown(chart: ChartName): string {
       ].join("\n");
     case "overlap":
       return [
-        "Share of Exa ultra's rows that DataForSEO also returned.",
+        "Share of Exa ultra's businesses that DataForSEO also returned.",
         "",
         "| Scenario | Also in DataForSEO |",
         "| --- | --- |",

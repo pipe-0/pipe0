@@ -55,8 +55,6 @@ export function ListBenchmark({
   switch (chart) {
     case "rows":
       return <RowsChart highlight={highlight} />;
-    case "time":
-      return <TimeChart highlight={highlight} />;
     case "cost":
       return <CostChart highlight={highlight} />;
     case "nyc":
@@ -390,7 +388,7 @@ function RowsChart({ highlight }: { highlight?: Vendor }) {
       title="How many businesses each tool finds"
       caption="All four lists share one scale."
       legend={vendorLegend(highlight)}
-      note="Company databases count every row they returned. Most were neighbouring businesses such as suppliers, software and planners."
+      note="Company databases count everything they returned. Most were neighbouring businesses such as suppliers, software and planners."
     >
       <Cells columns={2}>
         {SCENARIOS.map((s) => (
@@ -417,7 +415,11 @@ function RowsChart({ highlight }: { highlight?: Vendor }) {
   );
 }
 
-/** Time and cost: min-to-max spans per product, grouped by how it works. */
+/**
+ * Cost per product, grouped by how it works. Every bar starts at
+ * the left edge so the products compare at a glance: solid up to the cheapest
+ * list, faded on to the dearest.
+ */
 function RangeChart({
   title,
   caption,
@@ -427,7 +429,6 @@ function RangeChart({
   scale,
   label,
   ticks,
-  marker,
 }: {
   title: string;
   caption: string;
@@ -437,7 +438,6 @@ function RangeChart({
   scale: (v: number) => number;
   label: (span: [number, number]) => string;
   ticks: { at: number; label: string }[];
-  marker?: number;
 }) {
   return (
     <Frame
@@ -451,7 +451,6 @@ function RangeChart({
           <Cell
             key={group.label}
             heading={group.label}
-            marker={marker}
             foot={
               i === RANGE_CHART_GROUPS.length - 1 ? (
                 <Axis ticks={ticks} />
@@ -470,11 +469,18 @@ function RangeChart({
                   title={`${product(key).name}: ${label(span)}`}
                 >
                   <Fill
-                    from={scale(span[0])}
-                    to={scale(span[1])}
+                    to={scale(span[0])}
                     skin={skinFor(key, highlight)}
                     min="8px"
                   />
+                  <span style={{ opacity: 0.35 }}>
+                    <Fill
+                      from={scale(span[0])}
+                      to={scale(span[1])}
+                      skin={skinFor(key, highlight)}
+                      min="0px"
+                    />
+                  </span>
                 </Row>
               );
             })}
@@ -509,37 +515,15 @@ function Axis({ ticks }: { ticks: { at: number; label: string }[] }) {
   );
 }
 
-function TimeChart({ highlight }: { highlight?: Vendor }) {
-  const MAX = 900;
-  return (
-    <RangeChart
-      title="How long a list takes"
-      caption="Each bar runs from the fastest list to the slowest. The line marks 10 minutes."
-      note="Past 10 minutes, a run doesn't fit an interactive workflow or the step limit most automation tools set."
-      highlight={highlight}
-      measure={(r) => r.seconds}
-      scale={(s) => Math.min(s / MAX, 1)}
-      label={(span) => formatRange(span, format.seconds)}
-      marker={600 / MAX}
-      ticks={[
-        { at: 0, label: "0" },
-        { at: 300 / MAX, label: "5 min" },
-        { at: 600 / MAX, label: "10 min" },
-        { at: 1, label: "15 min" },
-      ]}
-    />
-  );
-}
-
 function CostChart({ highlight }: { highlight?: Vendor }) {
   // Log scale from 1 cent to $100 per 1,000 rows: four decades.
   const scale = (usd: number) =>
     Math.min(Math.max((Math.log10(usd) + 2) / 4, 0), 1);
   return (
     <RangeChart
-      title="What 1,000 rows cost"
-      caption="Vendor prices before any reseller margin. Each step on the scale is ten times the one before."
-      note="Per-run pricing makes a short list expensive per row. Parallel Entity is the cheapest per row, but its rows are company profiles without an address or a phone."
+      title="What 1,000 businesses cost"
+      caption="Solid up to the cheapest list, faded up to the dearest. Vendor prices before any reseller margin. Each step on the scale is ten times the one before."
+      note="Per-run pricing makes a short list expensive per business. Parallel Entity is the cheapest per business, but it returns company profiles without an address or a phone."
       highlight={highlight}
       measure={costPerThousand}
       scale={scale}

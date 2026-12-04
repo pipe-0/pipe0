@@ -5,7 +5,6 @@ import {
   ButtonLink,
   Cell,
   Cells,
-  HeroActions,
   SectionHead,
 } from "@/components/grid";
 import { PageHero } from "@/components/landing-shell";
@@ -94,9 +93,7 @@ function GoogleWorkspaceIntegration() {
         actions={
           <div className="flex flex-col items-center gap-6">
             <div className="flex flex-col items-center gap-4 sm:flex-row">
-              <HeroActions>
-                <ButtonLink to={appInfo.links.signupUrl}>Start free</ButtonLink>
-              </HeroActions>
+              <ButtonLink to={appInfo.links.signupUrl}>Start free</ButtonLink>
               <Link
                 to="/docs/$"
                 params={{ _splat: "connections" }}

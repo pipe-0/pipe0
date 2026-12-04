@@ -64,6 +64,7 @@ import {
   ProxyTool,
   TableTool,
 } from "@/components/features/mcp-page/figures";
+import { CountryCoverage } from "@/components/reviews/country-coverage-charts";
 import { ListBenchmark } from "@/components/reviews/list-benchmark-charts";
 import { TechBenchmark } from "@/components/reviews/tech-benchmark-charts";
 
@@ -158,4 +159,5 @@ export const articleParts = {
   ...findings,
   ListBenchmark,
   TechBenchmark,
+  CountryCoverage,
 };
