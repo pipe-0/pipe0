@@ -19,7 +19,6 @@ import {
 } from "@/components/ui/tooltip";
 import { appInfo } from "@/lib/const";
 import { getSearchDocsURI } from "@/lib/search/get-search-docs-uri";
-import { hasHighVolume, lowestManagedCredit } from "@/lib/pricing/high-volume";
 import {
   isUsageMeteredSearch,
   USAGE_METERED_LABEL,
@@ -29,6 +28,7 @@ import {
 } from "@/lib/utils";
 import {
   getDefaultSearchOutputFields,
+  getLoweestSearchCreditAmount,
   searchCatalog,
   SearchCatalogEntry,
   SearchCatalogTableData,
@@ -60,19 +60,6 @@ import {
 } from "lucide-react";
 import { type ComponentType, type ReactNode, useMemo } from "react";
 import "@pipe0/react/styles";
-
-function getSearchCost(entry: SearchCatalogTableData): {
-  lowest: number;
-  isDiscounted: boolean;
-} {
-  const credits = entry.cost.credits;
-  const base = credits?.default ?? 0;
-  if (!credits || !hasHighVolume(credits)) {
-    return { lowest: base, isDiscounted: false };
-  }
-  const lowest = lowestManagedCredit(credits);
-  return { lowest, isDiscounted: lowest < base };
-}
 
 function getSearchUnit(entry: SearchCatalogTableData): string {
   if (entry.cost.mode === "per_result") return "result";
@@ -348,7 +335,7 @@ function DocsActiveFiltersStrip({
 // search/filter results view so both render identically.
 function CatalogRow({ card }: { card: SearchCardData }) {
   const entry = card.entry;
-  const { lowest: credits, isDiscounted } = getSearchCost(entry);
+  const credits = getLoweestSearchCreditAmount(entry);
   const isNew = (entry.tags as string[]).includes("new");
   const outputFields: CatalogFieldList = getDefaultSearchOutputFields(
     card.searchId,
@@ -365,7 +352,6 @@ function CatalogRow({ card }: { card: SearchCardData }) {
       priceLabel={
         isUsageMeteredSearch(entry) ? USAGE_METERED_LABEL : undefined
       }
-      priceFrom={isDiscounted}
       billableUnit={getSearchUnit(entry)}
       isNew={isNew}
       isDeprecated={!!entry.lifecycle?.deprecatedOn}

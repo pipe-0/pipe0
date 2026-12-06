@@ -16,7 +16,7 @@ import type { OperationRow } from "@/lib/catalog-entry.server";
  * only, and billing and connection move to a line under the provider.
  */
 const COLS =
-  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 sm:grid-cols-[minmax(0,1fr)_140px_140px_120px]";
+  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 sm:grid-cols-[minmax(0,1fr)_140px_140px_160px]";
 
 export function ProviderTable({ rows }: { rows: OperationRow[] }) {
   return (
@@ -25,7 +25,7 @@ export function ProviderTable({ rows }: { rows: OperationRow[] }) {
         <span>Provider</span>
         <span className="max-sm:hidden">Billing</span>
         <span className="max-sm:hidden">Connection</span>
-        <span className="text-right">Cost</span>
+        <span className="text-right">Cost (credits)</span>
       </div>
       <div className="divide-y divide-[var(--rule)]">
         {rows.map(({ operation, provider, billing, connections, note, price }) => (

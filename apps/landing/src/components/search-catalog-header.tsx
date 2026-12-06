@@ -109,16 +109,16 @@ export function SearchCatalogHeader({
             <div className="overflow-hidden rounded-[10px] border border-[var(--rule)]">
               {/* Phones get provider and cost only; billing and connection
                   move to a line under the provider. */}
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-[var(--rule)] bg-[var(--well)] px-3 py-2 text-[12px] font-medium text-muted-foreground sm:grid-cols-[minmax(0,1fr)_140px_140px_140px]">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-[var(--rule)] bg-[var(--well)] px-3 py-2 text-[12px] font-medium text-muted-foreground sm:grid-cols-[minmax(0,1fr)_140px_140px_160px]">
                 <span>Provider</span>
                 <span className="max-sm:hidden">Billing</span>
                 <span className="max-sm:hidden">Connection</span>
                 <span className="flex items-center justify-end gap-1.5">
-                  Cost
+                  Cost (credits)
                   <InlineDocsBadge href={docsLinkPaths.searchBilling} />
                 </span>
               </div>
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-3 py-2.5 text-sm sm:grid-cols-[minmax(0,1fr)_140px_140px_140px]">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-3 py-2.5 text-sm sm:grid-cols-[minmax(0,1fr)_140px_140px_160px]">
                 <div className="flex min-w-0 items-center gap-2">
                   <Avatar
                     className="size-7 rounded-md"

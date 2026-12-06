@@ -50,9 +50,50 @@
 # The markdown twins were served from these paths before.
 /llms.mdx/docs /docs.mdx 308
 
+# The catalogs lived under /resources until the docs moved (2026-02). Search
+# engines still send people there. Entries whose id was renamed or removed get a
+# line each; every other old entry keeps its id, so the wildcards below map it.
+/resources/pipe-catalog   /docs/pipe-catalog   308
+/resources/search-catalog /docs/search-catalog 308
+/resources/pipe-catalog/company%3Alookalikes%3Acompanyenrich/1                    /docs/pipe-catalog/company:lookalikes:companyenrich/2 308
+/resources/pipe-catalog/company%3Atechstack%3Abuiltwith/1                         /docs/pipe-catalog/company:techstack:builtwith/2 308
+/resources/pipe-catalog/json%3Aextract/1                                          /docs/pipe-catalog/json:extract:multi/1 308
+/resources/pipe-catalog/people%3Aemail%3Avalidate%3Amillionverifier/1             /docs/pipe-catalog/person:email:validate:millionverifier/1 308
+/resources/pipe-catalog/people%3Aemail%3Avalidate%3Azerobounce/1                  /docs/pipe-catalog/email:validate:zerobounce/1 308
+/resources/pipe-catalog/people%3Avalidate%3Aemail%3Azerobounce/1                  /docs/pipe-catalog/email:validate:zerobounce/1 308
+/resources/pipe-catalog/people%3Aidentity%3Aemail%3Awaterfall/1                   /docs/pipe-catalog/person:identity:email:waterfall/2 308
+/resources/pipe-catalog/people%3Amatch%3Arole%3Awaterfall/1                       /docs/pipe-catalog/role:waterfall/1 308
+/resources/pipe-catalog/people%3Amobilenumber%3Aprofessionalprofile%3Awaterfall/1 /docs/pipe-catalog/person:mobile:profileurl:waterfall/1 308
+/resources/pipe-catalog/people%3Amobilenumber%3Aworkemail%3Awaterfall/1           /docs/pipe-catalog/person:mobile:workemail:waterfall/1 308
+/resources/pipe-catalog/people%3Aphone%3Aworkemail%3Awaterfall/1                  /docs/pipe-catalog/person:mobile:workemail:waterfall/1 308
+/resources/pipe-catalog/people%3Aname%3Ajoin/1                                    /docs/pipe-catalog/person:name:join/1 308
+/resources/pipe-catalog/people%3Aposts%3Acrustdata/1                              /docs/pipe-catalog/person:posts:content:crustdata/1 308
+/resources/pipe-catalog/people%3Aprofessionalprofileurl%3Aname/1                  /docs/pipe-catalog/person:profileurl:name/1 308
+/resources/pipe-catalog/people%3Aprofileurl%3Aname/1                              /docs/pipe-catalog/person:profileurl:name/1 308
+/resources/pipe-catalog/sheet%3Aappend/1                                          /docs/pipe-catalog/row:append:sheet/1 308
+/resources/pipe-catalog/sheet%3Aappend%3Asheet/1                                  /docs/pipe-catalog/row:append:sheet/1 308
+/resources/pipe-catalog/sheet%3Aexpandappend/1                                    /docs/pipe-catalog/row:expandappend:sheet/1 308
+/resources/pipe-catalog/website%3Aextract%3Afirecrawl/1                           /docs/pipe-catalog/website:extract:parallel/1 308
+/resources/pipe-catalog/website%3Ascrape%3Afirecrawl/1                            /docs/pipe-catalog/website:markdown:parallel/1 308
+/resources/pipe-catalog/company%3Amatch%3Alogodev/1                               /docs/pipe-catalog 308
+/resources/pipe-catalog/people%3Aidentity%3Aamplemarket/1                         /docs/pipe-catalog 308
+/resources/pipe-catalog/people%3Amatch%3Aamplemarket/1                            /docs/pipe-catalog 308
+/resources/pipe-catalog/people%3Aprofile%3Aworkemail%3Acrustdata/1                /docs/pipe-catalog 308
+/resources/pipe-catalog/website%3Amaplinks%3Afirecrawl/1                          /docs/pipe-catalog 308
+/resources/pipe-catalog/website%3Ascrapelist%3Afirecrawl/1                        /docs/pipe-catalog 308
+/resources/search-catalog/companies%3Aprofiles%3Aexa/1                            /docs/search-catalog 308
+/resources/search-catalog/companies%3Aprofiles%3Aicypeas/1                        /docs/search-catalog 308
+/resources/search-catalog/people%3Aemployees%3Aleadmagic/1                        /docs/search-catalog 308
+/resources/search-catalog/people%3Aprofiles%3Aclado/1                             /docs/search-catalog 308
+/resources/search-catalog/people%3Aprofiles%3Aclado/2                             /docs/search-catalog 308
+/resources/search-catalog/people%3Aprofiles%3Aexa/1                               /docs/search-catalog 308
+/resources/search-catalog/people%3Aprofiles%3Aicypeas/1                           /docs/search-catalog 308
+
 # One canonical form: no page ends in a slash.
 /*/ /:splat 308
 
+/resources/pipe-catalog/*     /docs/pipe-catalog/:splat   308
+/resources/search-catalog/*   /docs/search-catalog/:splat 308
 /docs/pipes/pipes-catalog/*   /docs/pipe-catalog/:splat   308
 /docs/pipes-catalog/*         /docs/pipe-catalog/:splat   308
 /docs/search/search-catalog/* /docs/search-catalog/:splat 308

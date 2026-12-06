@@ -33,7 +33,7 @@ import {
 import { appInfo } from "@/lib/const";
 import { PIPE_CATEGORY_COLORS } from "@/lib/pipes/category-colors";
 import { getPipeDocsURI } from "@/lib/pipes/get-pipe-docs-uri";
-import { getPipeLowestPrice } from "@/lib/pipes/get-pipe-starting-price";
+import { getPipeStartingPrice } from "@/lib/pipes/get-pipe-starting-price";
 import { getPipeProvidersInWaterfallOrder } from "@/lib/pipes/provider-order";
 import { cn, copyToClipboard, formatCredits } from "@/lib/utils";
 import {
@@ -396,8 +396,8 @@ const PipeCard = ({
 }) => {
   const { addColumnFilter } = usePipeCatalogContext();
   const pipeId = tableEntry.pipeId;
-  const { lowest: pipeStartingPrice, isDiscounted } = useMemo(
-    () => getPipeLowestPrice(pipeId),
+  const { credits: pipeStartingPrice, from } = useMemo(
+    () => getPipeStartingPrice(pipeId),
     [pipeId],
   );
 
@@ -428,7 +428,7 @@ const PipeCard = ({
             </CardTitle>
             <span className="shrink-0 pt-0.5 text-[12.5px] tabular-nums text-muted-foreground">
               {pipeStartingPrice
-                ? `${isDiscounted ? "from " : ""}${formatCredits(pipeStartingPrice)} cr`
+                ? `${from ? "from " : ""}${formatCredits(pipeStartingPrice)} cr`
                 : "Free"}
             </span>
           </div>
@@ -585,7 +585,7 @@ function Featured() {
 function CatalogRow({ card }: { card: PipeCardData }) {
   const entry = card.entry;
   const providers = getPipeProvidersInWaterfallOrder(card.pipeId);
-  const { lowest: credits, isDiscounted } = getPipeLowestPrice(card.pipeId);
+  const { credits, from } = getPipeStartingPrice(card.pipeId);
   const isNew = (entry.tags as string[]).includes("new");
   const inputFields: CatalogFieldList =
     entry.inputFieldMode === "static"
@@ -605,7 +605,7 @@ function CatalogRow({ card }: { card: PipeCardData }) {
       inputFields={inputFields}
       outputFields={outputFields}
       credits={credits}
-      priceFrom={isDiscounted}
+      priceFrom={from}
       isNew={isNew}
       isDeprecated={!!entry.lifecycle?.deprecatedOn}
     />

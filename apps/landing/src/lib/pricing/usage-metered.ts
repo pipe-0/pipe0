@@ -12,8 +12,8 @@
  * Searches only. Every PIPE declares `billableOperations`, so the same test
  * would be true for all of them and mean nothing.
  *
- * Typed STRUCTURALLY rather than against @pipe0/base's unions, matching
- * `effective-credits.ts`, so it compiles on an older pinned base too.
+ * Typed STRUCTURALLY rather than against @pipe0/base's unions, so it compiles
+ * on an older pinned base too.
  */
 type SearchEntryLike = {
   billableOperations?: Record<string, unknown> | null;

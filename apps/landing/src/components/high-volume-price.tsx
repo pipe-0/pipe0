@@ -7,14 +7,16 @@ import {
 } from "@/components/ui/popover";
 import type { PriceView } from "@/lib/catalog-entry.server";
 import { formatCredits } from "@/lib/utils";
-import { Info } from "lucide-react";
+import { ArrowRight, Info } from "lucide-react";
 
 /**
- * Cost cell for the pipe/search catalog detail tables. Keeps the standard
- * price as the headline and, when the operation is high-volume eligible, adds a
- * muted "high volume from X" line with a popover breaking down every tier.
- * Alignment is inherited from the parent cell (right-aligned for pipes,
- * left-aligned for searches).
+ * Cost cell for the pipe/search catalog detail tables, one line. The column
+ * header names the unit. When the operation is high-volume eligible, the
+ * price reads as a step down: the standard price muted, an arrow, then the
+ * cheapest tier, with a popover breaking down every tier. Screen-reader text
+ * names both prices and the unit, so a page read as text (an agent's fetch)
+ * still says which number is which. Alignment is inherited from the parent cell
+ * (right-aligned for pipes, left-aligned for searches).
  */
 export function HighVolumePriceCell({
   price,
@@ -27,28 +29,34 @@ export function HighVolumePriceCell({
     return <span className="text-muted-foreground">n/a</span>;
   }
 
-  if (!price.highVolume) {
+  if (price.highVolumeFrom === null) {
+    // The trailing spacer is the info icon's width, so plain prices line up
+    // with the high-volume prices in the rows above and below.
     return (
-      <div>
-        {formatCredits(price.standard) || "Free"}
-        <span className="text-muted-foreground ml-1">{unit}</span>
-      </div>
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+        <span>
+          {formatCredits(price.standard) || "Free"}
+          <span className="sr-only"> {unit}</span>
+        </span>
+        <span aria-hidden className="size-3.5" />
+      </span>
     );
   }
 
   return (
-    <div className="space-y-0.5">
-      <div className="text-xs text-muted-foreground line-through">
-        {formatCredits(price.standard)} {unit}
-      </div>
-      <div className="inline-flex items-center gap-1">
-        <span>
-          {formatCredits(price.lowest)}
-          <span className="text-muted-foreground ml-1">{unit}</span>
-        </span>
-        <HighVolumePricePopover price={price} unit={unit} />
-      </div>
-    </div>
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+      <span className="text-muted-foreground">
+        <span className="sr-only">Standard price: </span>
+        {formatCredits(price.standard)}
+        <span className="sr-only"> {unit}, high volume from </span>
+      </span>
+      <ArrowRight aria-hidden className="size-3 text-muted-foreground/60" />
+      <span>
+        {formatCredits(price.highVolumeFrom)}
+        <span className="sr-only"> {unit}</span>
+      </span>
+      <HighVolumePricePopover price={price} unit={unit} />
+    </span>
   );
 }
 
@@ -85,7 +93,7 @@ function HighVolumePricePopover({
           </p>
         </div>
         <div className="divide-y">
-          <TierRow label="Default" price={standard} unit={unit} muted />
+          <TierRow label="Standard" price={standard} unit={unit} muted />
           {tiers.map((tier) => (
             <TierRow
               key={tier.level}

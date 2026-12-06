@@ -13,24 +13,27 @@ import {
   getPipeProvidersInWaterfallOrder,
   sortByWaterfallOrder,
 } from "@/lib/pipes/provider-order";
+import { getPipeStartingPrice } from "@/lib/pipes/get-pipe-starting-price";
 import {
-  effectiveCredits,
-  isPlatformPaid,
-} from "@/lib/pricing/effective-credits";
-import { isUsageMeteredSearch } from "@/lib/pricing/usage-metered";
+  isUsageMeteredSearch,
+  USAGE_METERED_LABEL,
+} from "@/lib/pricing/usage-metered";
 import { docsImage } from "@/lib/source.server";
 import {
   getDefaultOutputFields,
   getDefaultSearchOutputFields,
   getField,
+  getOperationPrice,
   getPipeDefaultPayload,
   getPipeEntry,
+  getPipeOperationPrices,
   getSearchDefaultPayload,
   getSearchEntry,
   pipeCatalog,
   providerCatalog,
   requirementToInputFields,
   searchCatalog,
+  type OperationPrice,
   type PipeId,
   type SearchId,
 } from "@pipe0/base";
@@ -51,6 +54,8 @@ export type CatalogPage = {
   snippet: { title: string; description: string };
   /** The page as text, the only copy agents read. */
   markdown: string;
+  /** The starting price in words, for the catalog index's markdown twin. */
+  price: string;
   deprecation: Deprecation | null;
 };
 
@@ -100,6 +105,32 @@ function getSearchDeprecation(entry: ReturnType<typeof getSearchEntry>) {
     replacedBy,
     replacedBy && getSearchEntry(replacedBy).docPath,
   );
+}
+
+const CONNECTION_FEE_URL =
+  "https://pipe0.com/docs/connections#custom-connection-billing";
+
+const BILLING_PREAMBLE = `The standard price is what every account pays. A high-volume price applies only after you enroll the operation under Billing > High volume pricing: https://pipe0.com/docs/billing#high-usage-billing. Run on your own connection, an operation costs the custom connection fee instead: ${CONNECTION_FEE_URL}`;
+
+/**
+ * A pipe operation that only runs on your own connection has no price of its
+ * own, but every run still pays the flat custom connection fee (pipe runner).
+ * Own-connection-only searches are the exception: they are free.
+ */
+const CONNECTION_FEE_ONLY = `runs on your own connection, custom connection fee only: ${CONNECTION_FEE_URL}`;
+
+const credits = (amount: number) =>
+  `${amount} ${amount === 1 ? "credit" : "credits"}`;
+
+/** One price as words, e.g. "standard 4 credits per operation, high volume from 3". */
+function priceText(price: OperationPrice, unit: string): string {
+  if (price.standard === null) return CONNECTION_FEE_ONLY;
+  const standard = `standard ${credits(price.standard)} per ${unit}`;
+  if (price.ownConnection) return `${standard}, billed on your own connection`;
+  const highVolume = price.highVolume.at(-1)?.credits;
+  return highVolume === undefined
+    ? standard
+    : `${standard}, high volume from ${highVolume}`;
 }
 
 function generatePipeMarkdown(pipeId: PipeId): string {
@@ -167,32 +198,28 @@ function generatePipeMarkdown(pipeId: PipeId): string {
     lines.push("");
   }
 
-  // Billable Operations — deprecated providers keep their billing
-  // definitions for stored payloads but are never offered or billed.
+  // Billing: the same per-provider prices as the HTML table and the agent's
+  // get_pipe_schema, both prices named so neither can be mistaken for the other.
   const billableOps = sortByWaterfallOrder(
     pipeId,
-    Object.entries(entry.billableOperations).filter(
-      ([, opDef]) =>
-        !(entry.deprecatedProviders as readonly string[]).includes(
-          (opDef as { provider: string }).provider,
-        ),
-    ),
-    ([, opDef]) => (opDef as { provider: string }).provider,
+    getPipeOperationPrices(entry),
+    (op) => op.provider,
   );
   if (billableOps.length > 0) {
     lines.push("## Billing");
     lines.push("");
-    for (const [opName, opDef] of billableOps) {
-      const provider = (providerCatalog as any)[opDef.provider];
-      // `credits` is a tier OBJECT (or null for BYO ops — platform-paid ones
-      // carry their price in `userConnectionCredits` instead); read the
-      // effective per-unit default, never interpolate the raw value.
-      const perUnit = effectiveCredits(opDef)?.default;
-      const platformPaidSuffix = isPlatformPaid(opDef)
-        ? ", billed on your own connection"
-        : "";
+    lines.push(BILLING_PREAMBLE);
+    lines.push("");
+    for (const op of billableOps) {
+      const provider = providerCatalog[op.provider];
+      const billed = op.mode === "onSuccess" ? "billed on success" : op.mode === "always" ? "billed always" : null;
       lines.push(
-        `- ${opName}: ${provider?.label || opDef.provider}, ${perUnit ?? 0} credits per operation (${opDef.mode})${platformPaidSuffix}`,
+        `- **${provider?.label ?? op.provider}** (\`${op.billableOperation}\`): ${[
+          priceText(op, "operation"),
+          billed,
+        ]
+          .filter(Boolean)
+          .join(", ")}`,
       );
     }
     lines.push("");
@@ -242,6 +269,12 @@ function generatePipeMarkdown(pipeId: PipeId): string {
   return lines.join("\n");
 }
 
+const SEARCH_UNITS = {
+  per_result: "result",
+  per_search: "search",
+  per_page: "page",
+} as const;
+
 function generateSearchMarkdown(searchId: SearchId): string {
   const entry = getSearchEntry(searchId);
   const lines: string[] = [];
@@ -269,15 +302,10 @@ function generateSearchMarkdown(searchId: SearchId): string {
     lines.push("");
   }
 
-  // Cost. Platform-paid entries (e.g. X) have `credits: null` but a real
-  // per-unit price in `userConnectionCredits` — never read `credits.default`
-  // directly here.
+  // Cost, read through getOperationPrice: platform-paid entries (e.g. X) have
+  // `credits: null` but a real per-unit price in `userConnectionCredits`.
   lines.push("## Pricing");
   lines.push("");
-  const perUnit = effectiveCredits(entry.cost)?.default;
-  const platformPaidSuffix = isPlatformPaid(entry.cost)
-    ? " (billed on your own connection)"
-    : "";
   // Usage-metered: `cost.credits.default` is 0 display metadata, so the
   // per-unit branches below would publish "0 credits per search" for a search
   // that bills real credits. The operations ARE the price.
@@ -287,26 +315,21 @@ function generateSearchMarkdown(searchId: SearchId): string {
     for (const [operation, def] of Object.entries(
       entry.billableOperations ?? {},
     )) {
-      const credits = effectiveCredits(def)?.default;
+      const credits = def && getOperationPrice(def).standard;
       if (credits == null) continue;
       const note = (def as { note?: string }).note;
       lines.push(
         `  - \`${operation}\`: ${credits} credits${note ? ` — ${note}` : ""}`,
       );
     }
-  } else if (entry.cost.mode === "per_result") {
-    lines.push(`- Billing mode: Per Result`);
-    lines.push(
-      `- Cost: ${perUnit ?? 0} credits per result${platformPaidSuffix}`,
-    );
-  } else if (entry.cost.mode === "per_search") {
-    lines.push(`- Billing mode: Per Search`);
-    lines.push(
-      `- Cost: ${perUnit ?? 0} credits per search${platformPaidSuffix}`,
-    );
-  } else if (entry.cost.mode === "per_page") {
-    lines.push(`- Billing mode: Per Page`);
-    lines.push(`- Cost: ${perUnit ?? 0} credits per page${platformPaidSuffix}`);
+  } else if (entry.cost.mode) {
+    const unit = SEARCH_UNITS[entry.cost.mode];
+    lines.push(`- Billing mode: Per ${unit}`);
+    lines.push(`- Cost: ${priceText(getOperationPrice(entry.cost), unit)}`);
+    lines.push("");
+    lines.push(BILLING_PREAMBLE);
+  } else {
+    lines.push("- Cost: free, runs on your own connection");
   }
   lines.push("");
 
@@ -384,6 +407,29 @@ function deprecatedDescription(id: string, successor: string | null) {
     : `${id} is deprecated and has no current replacement. Do not use it in new work.`;
 }
 
+/** "from 3 credits per operation, high volume from 2", the HTML header's figure in words. */
+function pipePrice(pipeId: PipeId): string {
+  const ops = getPipeOperationPrices(getPipeEntry(pipeId));
+  const starting = getPipeStartingPrice(pipeId);
+  if (!starting.credits) {
+    return ops.length > 0 && ops.every((op) => op.standard === null)
+      ? CONNECTION_FEE_ONLY
+      : "free";
+  }
+  const tiers = ops.flatMap((op) => op.highVolume.map((tier) => tier.credits));
+  const standard = `${starting.from ? "from " : ""}${credits(starting.credits)} per operation`;
+  return tiers.length > 0
+    ? `${standard}, high volume from ${Math.min(...tiers)}`
+    : standard;
+}
+
+function searchPrice(searchId: SearchId): string {
+  const entry = getSearchEntry(searchId);
+  if (isUsageMeteredSearch(entry)) return USAGE_METERED_LABEL.toLowerCase();
+  if (!entry.cost.mode) return "free, runs on your own connection";
+  return priceText(getOperationPrice(entry.cost), SEARCH_UNITS[entry.cost.mode]);
+}
+
 function pipePage(pipeId: PipeId): CatalogPage {
   const entry = getPipeEntry(pipeId);
   const deprecation = getPipeDeprecation(entry);
@@ -411,6 +457,7 @@ function pipePage(pipeId: PipeId): CatalogPage {
           ),
         },
     markdown: generatePipeMarkdown(pipeId),
+    price: pipePrice(pipeId),
     deprecation,
   };
 }
@@ -440,6 +487,7 @@ function searchPage(searchId: SearchId): CatalogPage {
           ),
         },
     markdown: generateSearchMarkdown(searchId),
+    price: searchPrice(searchId),
     deprecation,
   };
 }
@@ -448,6 +496,50 @@ export const catalogPages: CatalogPage[] = [
   ...(Object.keys(pipeCatalog) as PipeId[]).map(pipePage),
   ...(Object.keys(searchCatalog) as SearchId[]).map(searchPage),
 ];
+
+/**
+ * The markdown twin of /docs/pipe-catalog and /docs/search-catalog. The HTML
+ * index is an interactive table, so its authored MDX has no body; this lists
+ * every current entry with its link and starting price, then the deprecated
+ * ids and what replaced them.
+ */
+export function catalogIndexMarkdown(kind: CatalogPage["kind"]): string {
+  const title = kind === "pipe" ? "Pipe Catalog" : "Search Catalog";
+  const plural = kind === "pipe" ? "pipes" : "searches";
+  const pages = catalogPages.filter((page) => page.kind === kind);
+  const lines = [
+    `# ${title} (/docs/${kind}-catalog)`,
+    "",
+    kind === "pipe"
+      ? "Every pipe, with its starting price. A pipe runs one or more providers; its page lists each provider's price."
+      : "Every search, with its price.",
+    "",
+    BILLING_PREAMBLE,
+    "",
+    "Each page is also served as markdown: append .mdx to its URL.",
+    "",
+    `## Current ${plural}`,
+    "",
+  ];
+  for (const page of pages) {
+    if (page.deprecation) continue;
+    lines.push(
+      `- [${page.title}](https://pipe0.com${page.url}): ${page.price}. ${page.description}`,
+    );
+  }
+  const deprecated = pages.filter((page) => page.deprecation);
+  if (deprecated.length > 0) {
+    lines.push("", `## Deprecated ${plural} (do not use)`, "");
+    for (const { id, deprecation } of deprecated) {
+      lines.push(
+        deprecation?.replacedBy
+          ? `- ${id} → use [${deprecation.replacedBy}](https://pipe0.com${deprecation.replacedByPath})`
+          : `- ${id} → no current replacement`,
+      );
+    }
+  }
+  return lines.join("\n");
+}
 
 export function catalogPage(slugs: string[]) {
   const url = `/docs/${slugs.join("/")}`;

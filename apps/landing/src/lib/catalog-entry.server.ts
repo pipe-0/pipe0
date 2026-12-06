@@ -2,21 +2,13 @@ import {
   resolveCurrentPipe,
   resolveCurrentSearch,
 } from "@/lib/catalog-lifecycle";
-import {
-  getPipeLowestPrice,
-  getPipeStartingPrice,
-} from "@/lib/pipes/get-pipe-starting-price";
+import { getPipeStartingPrice } from "@/lib/pipes/get-pipe-starting-price";
 import {
   getPipeProvidersInWaterfallOrder,
   sortByWaterfallOrder,
 } from "@/lib/pipes/provider-order";
 import { validateSnippet } from "@/lib/pipes/validate-snippet";
 import { videoCatalog as pipeVideos } from "@/lib/pipes/video-catalog";
-import { effectiveCredits } from "@/lib/pricing/effective-credits";
-import {
-  hasHighVolume,
-  lowestManagedCredit,
-} from "@/lib/pricing/high-volume";
 import {
   isUsageMeteredSearch,
   USAGE_METERED_LABEL,
@@ -25,24 +17,26 @@ import { providerTileColor } from "@/lib/provider-tile";
 import { videoCatalog as searchVideos } from "@/lib/search/video-catalog";
 import { formatCredits } from "@/lib/utils";
 import {
-  type BillableOperationDef,
+  type BillableOperations,
   collectRequirementFields,
   type FieldName,
   getDefaultOutputFields,
   getDefaultSearchOutputFields,
   getField,
   getPipeDefaultPayload,
+  getOperationPrice,
   getPipeEntry,
+  getPipeOperationPrices,
   getPipePayloadFormConfig,
   getSearchDefaultPayload,
   getSearchEntry,
   getSearchPayloadFormConfig,
   getSearchVersion,
-  listTiers,
-  type ManagedCredits,
+  type OperationPrice,
   type PipeCategory,
   type PipeId,
   type PipeInputField,
+  type PipeOperationPrice,
   pipesSnippetCatalog,
   providerCatalog,
   type ProviderName,
@@ -74,36 +68,35 @@ function providerView(name: ProviderName | undefined) {
   };
 }
 
-function priceView(credits: ManagedCredits | null) {
-  return (
-    credits && {
-      standard: credits.default,
-      lowest: lowestManagedCredit(credits),
-      highVolume: hasHighVolume(credits),
-      tiers: listTiers(credits),
-    }
-  );
+/** Null when pipe0 bills nothing (free on your own connection). */
+function priceView(price: OperationPrice) {
+  if (price.standard === null) return null;
+  return {
+    standard: price.standard,
+    highVolumeFrom: price.highVolume.at(-1)?.credits ?? null,
+    tiers: price.highVolume,
+  };
 }
 
 export type PriceView = ReturnType<typeof priceView>;
 
-function operationRow([operation, def]: [string, BillableOperationDef]) {
-  const provider = providerCatalog[def.provider];
+function operationRow(op: PipeOperationPrice, operations: BillableOperations) {
+  const provider = providerCatalog[op.provider];
   return {
-    operation,
-    provider: providerView(def.provider)!,
+    operation: op.billableOperation,
+    provider: providerView(op.provider)!,
     billing:
-      def.mode === "onSuccess"
+      op.mode === "onSuccess"
         ? "On success"
-        : def.mode === "always"
+        : op.mode === "always"
           ? "Always"
           : "n/a",
     connections: [
       ...(provider.hasManagedConnections ? ["Managed"] : []),
       ...(provider.allowsUserConnections ? ["User"] : []),
     ],
-    note: def.note,
-    price: priceView(effectiveCredits(def)),
+    note: operations[op.billableOperation]?.note,
+    price: priceView(op),
   };
 }
 
@@ -252,7 +245,7 @@ export function pipeEntryData(pipeId: PipeId) {
   const exampleProvider = entry.allowedUserConnectionProviders?.[0];
   const formConfig = pipeFormConfig(snippet);
   const outputFields = getDefaultOutputFields(entry);
-  const { lowest } = getPipeLowestPrice(pipeId);
+  const starting = getPipeStartingPrice(pipeId);
 
   return {
     id: pipeId,
@@ -264,8 +257,8 @@ export function pipeEntryData(pipeId: PipeId) {
     versions: (sortPipeCatalogByBasePipe()[entry.basePipe] ?? []).map((v) =>
       versionLink(v.pipeId, getPipeEntry(v.pipeId)),
     ),
-    price: getPipeStartingPrice(pipeId)
-      ? `from ${formatCredits(lowest)} cr / result`
+    price: starting.credits
+      ? `${starting.from ? "from " : ""}${formatCredits(starting.credits)} cr / result`
       : "Free",
     notice: entry.notice,
     deprecatedOn,
@@ -273,18 +266,11 @@ export function pipeEntryData(pipeId: PipeId) {
       id: successor,
       docPath: getPipeEntry(successor).docPath,
     },
-    // Deprecated providers keep their billing definitions (stored payloads
-    // still reference them) but are never offered or billed — hide them.
     operations: sortByWaterfallOrder(
       pipeId,
-      Object.entries(entry.billableOperations).filter(
-        ([, def]) =>
-          !(entry.deprecatedProviders as readonly string[]).includes(
-            (def as BillableOperationDef).provider,
-          ),
-      ),
-      ([, def]) => (def as BillableOperationDef).provider,
-    ).map((row) => operationRow(row as [string, BillableOperationDef])),
+      getPipeOperationPrices(entry),
+      (op) => op.provider,
+    ).map((op) => operationRow(op, entry.billableOperations)),
     inputs:
       entry.inputFieldMode === "static"
         ? {
@@ -330,7 +316,7 @@ export function searchEntryData(searchId: SearchId) {
   // `cost.credits` is 0 and is display metadata only. Everything price-shaped
   // branches on this rather than printing that 0 as a real price.
   const usageMetered = isUsageMeteredSearch(entry);
-  const credits = effectiveCredits(entry.cost);
+  const price = getOperationPrice(entry.cost);
   const unit =
     entry.cost.mode === "per_result"
       ? "result"
@@ -369,8 +355,8 @@ export function searchEntryData(searchId: SearchId) {
     ),
     price: usageMetered
       ? USAGE_METERED_LABEL
-      : credits
-        ? `from ${formatCredits(lowestManagedCredit(credits))} cr / ${unit}`
+      : price.standard
+        ? `${formatCredits(price.standard)} cr / ${unit}`
         : "Free",
     notice: entry.notice,
     deprecatedOn,
@@ -383,7 +369,7 @@ export function searchEntryData(searchId: SearchId) {
       ...(entry.hasManagedConnection ? ["Managed"] : []),
       ...(entry.allowsUserConnection ? ["User"] : []),
     ],
-    cost: usageMetered ? null : priceView(credits),
+    cost: usageMetered ? null : priceView(price),
     costLabel: usageMetered ? USAGE_METERED_LABEL : undefined,
     costNote: usageMetered
       ? entry.cost.info
@@ -391,9 +377,10 @@ export function searchEntryData(searchId: SearchId) {
         ? "1 page = 100 records"
         : undefined,
     operations: usageMetered
-      ? Object.entries(entry.billableOperations ?? {}).map((row) =>
-          operationRow(row as [string, BillableOperationDef]),
-        )
+      ? getPipeOperationPrices({
+          billableOperations: entry.billableOperations ?? {},
+          deprecatedProviders: [],
+        }).map((op) => operationRow(op, entry.billableOperations ?? {}))
       : [],
     outputFieldMode: entry.outputFieldMode,
     outputs:
