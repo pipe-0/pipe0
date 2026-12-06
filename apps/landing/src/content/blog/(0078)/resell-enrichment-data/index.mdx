@@ -1,0 +1,218 @@
+---
+title: "Reselling Enrichment Data: What pipe0 Allows"
+date: 2026-12-06
+category: Sales data
+cover: /media/blog/covers/resell-enrichment-data-2026-12.jpg
+tags:
+    - data licensing
+    - enrichment API
+excerpt: "Build pipe0 data into your product, sell an API on top of it or
+  resell it to clients. Two things are off limits: a cross-user cache and
+  extracting the database."
+faq:
+    - q: "Can I resell data from pipe0?"
+      a: "Yes. You can build pipe0 into a product you sell, sell an API on top
+        of it, or deliver enriched data to your clients. Two things are not
+        allowed: answering one user's request with another user's result,
+        and extracting a provider's database."
+    - q: "Can I cache enrichment results from pipe0?"
+      a: "You can store results for the user or company that requested
+        them and show them to that user as often as you like. You cannot keep
+        a shared cache that answers one user's request with a result another
+        user paid a lookup for."
+    - q: "Do my customers have to accept pipe0's terms?"
+      a: "No. Your own terms with them have to carry the limits on pipe0 data:
+        no cross-user cache, no extraction, business use only. If they resell
+        the data, they pass the same limits on. Nothing else on your
+        platform changes."
+    - q: "Who handles a GDPR request about data delivered by pipe0?"
+      a: "The data source answers for how it collected the data, and only it
+        can remove someone from its database. The company that used the data
+        answers for why it used it. pipe0 retrieves the data as that
+        company's processor, tells the person which customers and sources
+        were involved, and passes the request on."
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE
+- Allowed and forbidden uses: Florian, 2026-12-06. Allowed: using the data
+  yourself, building it into products including CRMs and enrichment
+  services offered to others, API-based products, reselling the data
+  yourself, storing it for the user who requested it, showing it to end
+  users. Forbidden: extracting the database, a cross-user cache. A reseller
+  passes the limits on to its customers, recursively, for pipe0 data only.
+- No commitment or extra agreement needed for any of it: Florian,
+  2026-12-04 (MarketSizer reply).
+- Provider agreements: Florian, 2026-12-04. Providers are vetted on a call
+  and agree in writing that pipe0 may resell their data.
+- Purpose limits: DPA 20261014, section 15.2.
+- GDPR requests: DPA 20261014 sections 3.1 to 3.3 (customer is controller,
+  pipe0 processor, Data Sources independent controllers under their own
+  terms and privacy notice), 6.4 (customer acts on objections within 30
+  days), 11.1 (pipe0 refers requests to the customer and the Data Source);
+  privacy policy 20261113 section 6A (what pipe0 does with a request; only
+  the source can remove someone from its database). Florian, 2026-12-06:
+  this is how past complaints were handled.
+- Opening pitch: Florian, 2026-12-06. He wrote "data provider"; the post
+  says "data API" because the ToS (3.2) and DPA (3.3) say pipe0 supplies no
+  data of its own, which the GDPR section relies on. "More than 50 data
+  providers" and "billed only when a provider finds something": brain
+  positioning README.
+
+[NEEDS: the live terms still say the opposite. ToS 20261030 section 5.1
+allows "your own internal business purposes" only, and section 5.2 and DPA
+section 15.2 forbid making Output Data available to third parties. Keep
+draft: true until the new terms version is published, then link it in the
+last section.]
+[NEEDS: Google Maps, X, Exa and DataForSEO: their standard terms forbid
+resale. Confirm pipe0 has agreements with them before the post says resale
+is agreed with every provider.]
+[NEEDS: some providers attach their own rules (Google Maps: only place IDs
+may be stored, coordinates for 30 days). Decide whether the post names them
+and where the catalog shows them. Held: the post doesn't mention them yet.]
+[NEEDS: counsel to read the sample clause before publishing.]
+*/}
+
+At pipe0, we're building the most reliable, highest-quality B2B data API in
+the world: one API in front of more than 50 curated and benchmarked data
+providers, billed only when a provider finds something. Many products are
+built on it, through our API, our MCP server and the pipe0 dashboard.
+
+In this blog post, we want to clarify which use cases are permitted and
+which are not. This post is easier to digest than our legal documents, and
+we have tried our best to make the examples as clear as possible. However,
+keep in mind that only our [terms of service](/resources/legal/terms-of-service)
+and [privacy policy](/resources/legal/privacy-policy) are binding documents.
+
+## What you can build
+
+Every use below is allowed on any pipe0 plan, without a separate agreement
+or a commitment.
+
+| What you do | Example |
+| --- | --- |
+| Use the data yourself | Your team enriches leads and sends them to HubSpot |
+| Build it into your product | A CRM fills in job titles as users add contacts |
+| Store the results | The CRM keeps the fields on the contact record |
+| Show results to your users | In your app, in an export or through your API |
+| Sell an API on top of pipe0 | Your API calls pipe0 for each customer request |
+| Resell the data yourself | An agency builds a lead list for a client |
+
+Competing with us is allowed too. If you build an enrichment service or a
+CRM that sells against pipe0, you can still run it on the
+[pipe0 API](/enrichment-api).
+
+## Forbidden: a cross-user cache [#cross-user-cache]
+
+Keep every result for the user who asked. Never use it to answer another
+user.
+
+<Figure
+  name="SharedCache"
+  title="Two users, two lookups"
+  id="two-users-two-lookups"
+  seconds={7}
+  shows="End user A asks your product for a person. The request goes to
+    pipe0 and the answer is stored in A's copy. End user B asks for the same
+    person. A dashed line from A's copy to B's copy is crossed out: no
+    reuse. B's request goes to pipe0 instead, and the answer is stored in
+    B's own copy."
+>
+
+A second user who asks for the same person gets a lookup of their own,
+never the first user's copy.
+
+</Figure>
+
+A user is a company, not a seat. Everyone on one customer's team shares its
+records.
+
+## Forbidden: extracting the database [#extraction]
+
+Run searches and pipes to answer a need, not to copy a provider's database.
+
+<Figure
+  name="Extraction"
+  title="Answering needs, not copying"
+  id="answering-needs"
+  seconds={6}
+  shows="Two copies of a provider's database, a hundred cells each. On the
+    left, single cells light up one at a time, each a lookup that answers a
+    request. On the right, the cells fill row by row as someone copies the
+    whole database, and the copy is crossed out."
+>
+
+Paging through every result of a broad search to build your own dataset is
+extraction. Enriching the two million contacts in your CRM is not.
+
+</Figure>
+
+## When you resell, pass the limits on [#pass-it-on]
+
+If your customers get pipe0 data from you, the two limits apply to them as
+well. Your terms with them have to say so. If they resell the data, their
+terms with their own customers say the same, as far as the data travels.
+
+<Figure
+  name="PassedOn"
+  title="The limits travel with the data"
+  id="limits-travel"
+  seconds={6}
+  shows="pipe0 on the left, then your API, then two of your customers, then
+    two users of each customer. pipe0's data flows from step to step. Each
+    box it reaches gets a small sheet of terms, the same limits pipe0's own
+    box starts with."
+>
+
+Your API can serve as many customers as you like, and they can serve their
+own users. Each step hands on the data together with the same limits.
+
+</Figure>
+
+This covers the data that comes from pipe0 and nothing else. Data your
+customers bring themselves, or buy elsewhere, stays under whatever terms
+they have for it.
+
+Two more limits travel with the data. It is for starting and managing
+business relationships, as our [data processing agreement](/resources/legal/dpa)
+puts it. It may not decide whether someone gets credit, a job, insurance or
+housing, and it may not be used for consumer marketing.
+
+A clause like this one in your terms covers all of it:
+
+```text title="A clause for your terms"
+Data we deliver to you that comes from pipe0 may be stored for, and shown
+to, the person or company that requested it. You may not use it to answer
+requests from anyone else, keep it in a store shared across your users or
+customers, or use it to copy a data provider's database. You may use it
+only to start or manage business relationships, not to decide on anyone's
+credit, employment, insurance or housing, and not for consumer marketing.
+If you pass the data on, you must bind the recipient to this clause.
+```
+
+## When someone files a GDPR request [#gdpr]
+
+Sooner or later, someone asks where you got their details, or asks you to
+delete them. Three parties are involved, and each answers for its own part.
+
+| Who | Answers for | Where the request goes |
+| --- | --- | --- |
+| The data source | How it collected the data | The source's own opt-out |
+| The company using the data | Why it uses it, and the legal basis | That company: you or your customer |
+| pipe0 | Delivering the data on that company's instruction | privacy@pipe0.com |
+
+pipe0 is not the controller of the data it delivers. We retrieve it on our
+customer's instruction, as their processor, and keep no database of our
+own. Each data source collects its data under its own terms and privacy
+notice, and only the source can remove someone from its database.
+
+When a request reaches us, we tell the person which of our customers
+retrieved their details and which sources they came from. We pass the
+objection on to those customers and point the person to each source's
+opt-out. Our customers act on it within 30 days. If you resell, you pass it
+on to the customers who got the data from you, the same way the limits
+travel.
