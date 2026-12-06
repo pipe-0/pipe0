@@ -64,6 +64,8 @@ import {
   ProxyTool,
   TableTool,
 } from "@/components/features/mcp-page/figures";
+import { History } from "./tech-history-figures";
+import { FuzzyMatch, Resolved } from "./reverse-lookup-figures";
 import { CountryCoverage } from "@/components/reviews/country-coverage-charts";
 import { ListBenchmark } from "@/components/reviews/list-benchmark-charts";
 import { TechBenchmark } from "@/components/reviews/tech-benchmark-charts";
@@ -117,6 +119,11 @@ export const figures = {
   Meters,
   RecordRange,
   WhoAnswers,
+  // Drawn for the BuiltWith API post.
+  History,
+  // Drawn for the reverse email lookup post.
+  FuzzyMatch,
+  Resolved,
   // From the comparison pages: the other tool's mark in a corner.
   FirstAnswer: versus(FirstAnswer),
   Loop: versus(Loop),

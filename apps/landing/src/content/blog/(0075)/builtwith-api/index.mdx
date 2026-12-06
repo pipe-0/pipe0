@@ -1,0 +1,433 @@
+---
+title: "BuiltWith API: Tech Stack History, Pricing, Alternatives"
+date: 2026-12-04
+category: Sales data
+cover: /media/blog/covers/builtwith-api-2026-12.jpg
+excerpt: "The BuiltWith API looks up the technology behind a website. Each
+  tool comes with the dates it was first and last seen. What it costs, and
+  how it compares."
+description: "The BuiltWith API looks up the technology behind a website,
+  with the dates each tool was first and last seen. Cost and alternatives."
+tags:
+  - technographics
+  - API
+  - pricing
+draft: false
+authors:
+  - name: Florian
+    title: Founder
+faq:
+  - q: "Do BuiltWith API credits expire?"
+    a: "No. Credits roll over. They stay usable even after you cancel a plan
+      or subscription. One exception: credits bought without an account sit
+      on an access token, which lasts 24 hours by default."
+  - q: "Does BuiltWith have a free API?"
+    a: "Partly. The Free API tells you how many technologies a site uses in
+      each category, but not their names. The Trends API is free too. A full
+      lookup costs one credit."
+  - q: "Can I use BuiltWith API data in my own product?"
+    a: "Yes. You can show BuiltWith data to your own customers, without
+      attribution or an extra fee. You can't resell it as a dataset or use it
+      to build a competitor to BuiltWith."
+sourcesChecked: 2026-12-04
+sources:
+  - title: "BuiltWith API reference for agents (pricing, credits, endpoints)"
+    url: https://api.builtwith.com/llms.txt
+    group: BuiltWith
+  - title: BuiltWith plans
+    url: https://builtwith.com/plans
+    group: BuiltWith
+  - title: BuiltWith Domain API
+    url: https://api.builtwith.com/domain-api
+    group: BuiltWith
+  - title: BuiltWith APIs
+    url: https://api.builtwith.com/
+    group: BuiltWith
+  - title: BuiltWith review
+    url: https://pipe0.com/reviews/builtwith
+    group: pipe0
+  - title: pipe0 pricing
+    url: https://pipe0.com/pricing
+    group: pipe0
+  - title: "pipe0 docs: tech stack lookup"
+    url: https://pipe0.com/docs/pipe-catalog/company:techstack:builtwith/2
+    group: pipe0
+  - title: DataForSEO pricing
+    url: https://dataforseo.com/pricing
+    group: Alternatives
+  - title: "DataForSEO docs: Domain Technologies"
+    url: https://docs.dataforseo.com/v3/domain_analytics/technologies/domain_technologies/live/
+    group: Alternatives
+  - title: Wappalyzer pricing
+    url: https://www.wappalyzer.com/pricing/
+    group: Alternatives
+  - title: "Wappalyzer docs: lookup API"
+    url: https://www.wappalyzer.com/docs/api/v2/lookup/
+    group: Alternatives
+  - title: TheirStack pricing
+    url: https://theirstack.com/en/pricing
+    group: Alternatives
+  - title: "TheirStack docs: how it sources tech stack data"
+    url: https://theirstack.com/en/docs/data/technographic/how-we-source-tech-stack-data
+    group: Alternatives
+  - title: Amplemarket pricing
+    url: https://www.amplemarket.com/pricing
+    group: Alternatives
+  - title: Sumble pricing
+    url: https://sumble.com/pricing
+    group: Alternatives
+  - title: "Sumble docs: organization tech stack"
+    url: https://docs.sumble.com/api/core-data/organizations/organization-tech-stack
+    group: Alternatives
+  - title: "Sumble docs: credits"
+    url: https://docs.sumble.com/get-started/credits
+    group: Alternatives
+  - title: "HG Insights docs: understanding HG data"
+    url: https://data-docs.hginsights.com/v2/guides/understanding-hg-data
+    group: Alternatives
+  - title: "Similarweb docs: Technologies dataset"
+    url: https://developers.similarweb.com/docs/website-technologies-dataset
+    group: Alternatives
+---
+
+{/*
+SECOND PASS 2026-12-04 (Florian): the tech benchmark is back as a Chart at
+the top of the alternatives (tech-benchmark.ts, October 2026, 20 domains,
+6 categories: BuiltWith 66/80 and 68/90, Amplemarket 62/80 and 71/90,
+DataForSEO 10/80 and 13/90). The code tabs and the `technologies` line
+are back under the pipe0 section.
+
+REWRITE 2026-12-04 (Florian: too number-focused, missed what the reader
+wants). Modelled on (0074)/email-to-linkedin: what the API does (a dated
+tech lookup, adoption and drops, trends), what it costs in one short
+table, the alternatives as a ToolTable, pipe0 in two paragraphs. Cut: the
+volume price ladder, the subscription table, x402 detail, the other-APIs
+table, rate limits, the flag-name paragraph, the 502/424 counts, the code
+tabs, the own-key paragraph, our test percentages in the comparison. The
+facts below still back every line. New figure History
+(features/review/tech-history-figures.tsx): an invented store, not data.
+The previous version is in git history if needed.
+
+OPEN
+- [NEEDS: does company:techstack:builtwith@2 charge its 2 credits when
+  BuiltWith has no record of a domain? The catalog says "2 credits/row";
+  Amplemarket's company match says "1.5 credits/row on success". The post
+  claims neither.]
+- [NEEDS: HG Insights' pricing pages answered 403 on 2026-12-04, so no
+  price is stated for it.]
+- Kept out on purpose: Clay's tech stack column (4 Data Credits + 3
+  Actions in its calculator, read 2026-12-02 for clay-pricing, not re-read
+  today); vendor accuracy, coverage and dataset-size claims (BuiltWith's
+  "541 million domains", Wappalyzer's, Similarweb's "5,000 technologies"
+  is stated as what the dataset covers, a description, not a quality
+  claim).
+
+FACT BASE, read 2026-12-04
+
+BuiltWith, api.builtwith.com/llms.txt:
+- "One API credit is one website lookup. Credits never expire: they roll
+  over, accumulate, and remain usable after a plan or subscription is
+  cancelled."
+- One-off packs, minimum 2,000, any quantity to 10,000,000: 2,000 $99
+  ($0.0495); 10,000 $259 ($0.0259); 50,000 $659 ($0.0132); 150,000 $1,309
+  ($0.0087); 500,000 $2,884 ($0.0058); 1,000,000 $3,934 ($0.0039);
+  2,000,000 $5,884; 5,000,000 $11,584; 10,000,000 $19,084 ($0.0019).
+  Cumulative: first 2,000 $99, then $0.02 each to 10,000, $0.01 to 50,000,
+  $0.0065 to 150,000, $0.0045 to 500,000, $0.0021 to 1,000,000, $0.00195
+  to 2,000,000, $0.0019 to 5,000,000, $0.0015 to 10,000,000, $0.001
+  beyond. Check: 20,000 credits = $259 + 10,000 x $0.01 = $359, which
+  matches (0064)'s "about $0.018 at 20,000 credits for $359".
+- "API credit subscriptions (monthly, cancel anytime, API only): Starter
+  10,000 credits for $149; Pro 50,000 for $399; Scale 200,000 for $999."
+  Per lookup 1.49, 0.80, 0.50 cents.
+- "Usage plans ... add reports, lead lists, exports and Lists API access,
+  and include API credits each month: Basic $295 with 2,000; Pro $495 with
+  20,000; Team $995 with 100,000. Yearly plans include twelve times the
+  monthly credits." "The Pro usage plan and the Pro credit subscription
+  are different products." Team: $995 / 100,000 = about 1 cent.
+- "Without an account: $0.50 for 10 lookups by card (Stripe MPP) or
+  $0.0495 per call in USDC (x402)." Guest tokens "default to 24 hours",
+  "token_hours from 1 to 720"; "expired guest access cannot spend
+  remaining credits". x402 on Base, USDC; x402 units do not expire.
+- "Lists/prospect searches require a plan; a small lookup-credit purchase
+  does not grant Lists access." Live Feed API "Requires an active plan."
+- Credits per endpoint: WhoAmI and Usage "no API credits used"; Trends API
+  "Credits: free"; VAT API "1 API credit for each domain that returns
+  registration data"; Ask API "Each lookup uses 1 API credit"; Vector
+  Search "Uses 1 API credit per search"; Relationships API "1 credit per
+  API key/domain across all pages while the local cache is active"
+  (10-minute window). Domain API: one credit per website looked up (the
+  general rule). Free API: "summary counts and update ranges for
+  technology groups" (listed as "Free API" with a free badge on
+  api.builtwith.com).
+- Bulk Domain API: max lookups "currently 5000"; "results are deleted
+  after first successful access".
+- Licence: "you may build API data into your own product and show it to
+  your own customers, with no attribution and no separate licence fee ...
+  You may not resell or redistribute the data as a dataset, rebuild the
+  BuiltWith database, or build a substitute for BuiltWith."
+BuiltWith, api.builtwith.com/domain-api: "Maximum 8 concurrent requests -
+  with maximum of 10 requests per second - please ensure you remain below
+  this or you will get 429 errors. For rate limit removals contact us
+  about dedicated endpoint solutions." Multi-lookup "up to 16 domains";
+  high-throughput call with HIDETEXT/NOMETA/NOPII/NOATTR "64 Root Domains
+  or Subdomains Only Per Lookup". "LIVEONLY yes Only return technologies
+  considered to be live." "TRUST yes ... uses additional API Credit."
+BuiltWith, builtwith.com/plans: Basic $295, Pro $495, Team $995 a month;
+  yearly "2 months free"; "the minimum term is 1 month for monthly plans
+  and 1 year for yearly plans"; free individual site lookups.
+  (kb.builtwith.com plans-and-pricing-explained still says Team "$9950
+  per year or $950 a month"; the plans page and llms.txt say $995. Not
+  cited.)
+
+Our benchmark (reviews/builtwith/index.mdx and
+components/reviews/tech-benchmark.ts, October 2026, 20 domains): category
+checks found, BuiltWith live 66/80 SaaS (83%), 68/90 stores (76%);
+Amplemarket 62/80 (78%), 71/90 (79%); DataForSEO 10/80 (13%), 13/90 (14%).
+Share of all-time entries seen in the last 90 days 15-45%. Magento still
+listed on two Shopify stores, last seen 2019 and 2020. Store A 502 entries
+-> 124 after pipe0's filter, store B 424 -> 120. Amplemarket: no
+detection dates, conflicting shop platforms on 3 of 10 stores.
+
+Live check, December 4, 2026: pipe0 run f8hv2552ejdg6akil3z7erzq,
+company:techstack:builtwith@2 with technologies=currently_in_use on
+allbirds.com, posthog.com, snocks.com (production, 6 credits). Tools
+returned: 136, 111, 158. snocks.com no longer lists Magento.
+Used to confirm the pipe and its defaults; the counts are not on the page.
+
+pipe0 (pipe0.com/pricing, routes/_landing/pricing.tsx): pay as you go
+$0.035 a credit, "Credits never expire", "No subscription"; $49 for 1,600
+a month ($0.031); $149 for 5,000 ($0.030); $349 for 12,000 ($0.029).
+2 credits = 7.0, 6.2, 6.0, 5.8 cents. Own key: "0.05 credits, or 0.001 on
+plans above $300 a month" per call (pipe0.com/docs/connections: "0.05
+credits per pipe run", "0.001 credits per pipe run" above $300). Catalog
+(get_pipe_schema, 2026-12-04): "2 credits/row", connector optional,
+provider builtwith; default currently_in_use; non-technology signals left
+out; technologies_by_tag groups. "100+ enrichments and searches" is
+evidence.md F.
+
+DataForSEO (dataforseo.com/pricing): Technologies "From $0.012 / task",
+"$50 minimum top-up", "Balance never expires", no subscription. Docs: "up
+to 10000 API calls per minute".
+Wappalyzer (wappalyzer.com/pricing): Pro $250, Business $450 (20,000
+included API credits), Enterprise $850+ a month; "API credits included in
+plans expire after 60 days"; "Credits purchased in bundles expire after
+365 days"; "You need a plan to access lead lists, APIs, and CRM
+integrations". Lookup docs: "A Business plan is required to use this
+feature"; "1 credit per URL" cached; "5 credits per URL when using
+live=true with recursive=true"; "10 requests per second (up to 10 URLs
+per request)". $450 / 20,000 = 2.25 cents.
+TheirStack (theirstack.com/en/pricing): "Technographics / buying intents
+lookups: 3 credits each"; 1,500 credits $19 a month (one-time $21.11) to
+5,000,000 $5,500 a month; "Credits are only consumed when the API returns
+data"; paid credits "remain in your account for up to 12 months after
+purchase"; free 350 a month. 3 x $19/1,500 = 3.8 cents; 3 x
+$5,500/5,000,000 = 0.33 cents. Docs: "We source our tech usage data from
+job postings." "A technology that is not mentioned is not a technology
+that is absent."
+Amplemarket (amplemarket.com/pricing): Startup "$600/mo" on an annual
+term, Growth and Elite custom. Technologies are part of its company
+match in pipe0, 1.5 credits on success (catalog).
+Sumble (sumble.com/pricing, docs): Free 75 credits a day; Pro $99 per user
+a month (300 a day, 6,000 a month); Enterprise custom; API on every plan.
+Organization tech stack: "1 credit per technology returned", restricted to
+technologies "confirmed are actually in use", "not merely what its job
+posts or employee profiles mention in passing". Purchased credits expire
+after 3 months. 10 requests a second.
+HG Insights (data-docs.hginsights.com): enrich returns firmographics,
+spend ("IT spending and budget data"), technographics ("Technology
+installations and usage"), AI spend, contracts ("vendor, deal value,
+start/end dates"); "The fields and endpoints available depend on your
+subscription plan."
+Similarweb (developers.similarweb.com): Technologies dataset "available
+exclusively through selected subscription plans", "Reach out to your
+Account Manager", "more than 5,000 diverse technologies",
+installation_date and uninstalled_date, "Updated daily", Batch API.
+*/}
+
+The BuiltWith API finds the technologies used by a website. It takes a
+company's domain as input and returns the technologies it has detected on
+that site, grouped by category: payments, analytics, chat and more.
+
+If you're considering BuiltWith to analyze the technologies a company uses,
+this post is for you. It looks at BuiltWith's coverage, costs and
+competitors. Whichever vendor you choose in the end, it should help you
+decide. So, keep reading.
+
+## How BuiltWith works [#history]
+
+BuiltWith returns the full history of a company's detected technologies by
+default. Each technology comes with two dates: when BuiltWith first detected
+it, and when it last detected it.
+
+Use the dates to detect technology change: a store moving from Magento to
+Shopify, or a company adding the Meta Ads pixel.
+
+<Figure
+  name="History"
+  title="A store's stack over the years"
+  seconds={6}
+  shows="Four tools on a line of years from 2014 to today. Each grows as a
+    bar from the year it was first seen. Magento stops in 2020 and Hotjar in
+    2023, and both turn grey: the store dropped them. Shopify, from 2020, and
+    Klarna, from 2022, run to today. Magento's first and last seen dates are
+    marked."
+>
+
+Each bar runs from the first time BuiltWith saw a tool to the last time. A
+bar that ends before today is a tool the site stopped using.
+
+</Figure>
+
+By default, a lookup returns every technology BuiltWith has ever seen on a
+site, even ones removed years ago. If you only want what the site uses
+today, BuiltWith ships with a `LIVEONLY` flag.
+
+## What it costs [#cost]
+
+Each lookup costs one credit. You can buy credits without a plan, and they
+never expire.
+
+| Option | Price | What you get |
+| --- | --- | --- |
+| Credit pack | From $99 for 2,000 credits | About 5¢ a lookup, under 1¢ in bulk |
+| API subscription | From $149 a month | 10,000 credits a month or more, cancel any time |
+| Usage plan | $295 to $995 a month | Lead lists and reports in BuiltWith's app, credits included |
+
+If you only need lookups, buy credits. The usage plans are for building
+lead lists inside BuiltWith's app. AI agents can also pay per lookup without
+an account, at about 5 cents each.
+
+## BuiltWith alternatives [#alternatives]
+
+We tested BuiltWith against Amplemarket and DataForSEO. We gave each tool
+the websites of 10 SaaS companies and 10 online stores. Then we asked simple
+questions. Which CRM does the company use? Which payment provider? Which
+email, review and analytics tools? Which ad pixels? The chart shows how often
+each tool knew the answer.
+
+<Chart title="How often each tool knew the answer">
+
+| Tool | SaaS companies | Online stores |
+| --- | --- | --- |
+| BuiltWith | 83% | 76% |
+| Amplemarket | 78% | 79% |
+| DataForSEO | 13% | 14% |
+
+</Chart>
+
+BuiltWith and Amplemarket know about as much. But only BuiltWith tells you
+when it saw each tool, so only BuiltWith shows you trends.
+
+Tech stack tools get their data in one of two ways. BuiltWith, Wappalyzer
+and DataForSEO read websites. TheirStack and Sumble read job posts.
+
+<Figure name="Detect" title="What a website shows" id="alternatives-figure" shows="A web page is read from top to bottom. Four marks in the page stand for the tools it was built with. Each one that is recognized is set down in a list beside the page.">
+A website crawler sees what a page loads: the shop platform, the payment
+buttons, the chat widget, analytics and ad pixels.
+
+It can't see what runs behind the website, like the data warehouse, the ERP
+or the cloud provider. Job posts often name those. But only when the company
+is hiring, and only if the post says so.
+</Figure>
+
+So use a crawler to find companies by what their website runs, like Shopify
+stores that offer Klarna. Use job posts to find back-office software.
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Wappalyzer](https://www.wappalyzer.com) | Reads websites, like BuiltWith. API access needs the $450-a-month Business plan. Plan credits expire after 60 days. |
+| [DataForSEO](/reviews/dataforseo) | Reads websites, for about a cent a lookup. Mostly finds what a site is built on, not the tools sales teams care about. |
+| [Amplemarket](/reviews/amplemarket) | A sales platform. Its company records list technologies, back-office tools included. No dates. |
+| [TheirStack](https://theirstack.com) | Reads job posts. Sees back-office software a crawler can't, but only at companies that are hiring. From $19 a month. |
+| [Sumble](https://sumble.com) | Reads job posts and employee profiles. Returns only tools it can confirm are in use. Free for 75 credits a day. |
+| [HG Insights](https://hginsights.com) | Installed technology, IT spend and contract dates. Sold as a subscription. |
+| [Similarweb](https://www.similarweb.com) | Technologies with the dates they were installed and removed. Only on selected subscription plans. |
+
+</ToolTable>
+
+For a closer look, read
+[BuiltWith vs Amplemarket](/blog/builtwith-vs-amplemarket),
+[BuiltWith vs DataForSEO](/blog/builtwith-vs-dataforseo), or our full
+[BuiltWith review](/reviews/builtwith).
+
+## BuiltWith in pipe0 [#pipe0]
+
+pipe0 runs BuiltWith lookups for you. You don't need a BuiltWith account. A
+lookup costs about 7 cents.
+
+By default, pipe0 returns only the tools a site uses today. It removes
+entries that aren't tools, and groups the rest by category.
+
+You can use BuiltWith in our visual tables or via the API.
+
+<Tabs items={["pipe0 SDK", "Python", "cURL"]} defaultIndex={2}>
+<Tab value="pipe0 SDK">
+
+```typescript
+import { Pipe0 } from "@pipe0/client";
+
+const pipe0 = new Pipe0({ apiKey: process.env.PIPE0_API_KEY });
+
+const result = await pipe0.pipes.pipe({
+  config: { environment: "production" },
+  pipes: [
+    {
+      pipe_id: "company:techstack:builtwith@2",
+      config: { technologies: "currently_in_use" },
+    },
+  ],
+  input: [{ id: "1", company_domain: "allbirds.com" }],
+});
+console.log(result);
+```
+
+</Tab>
+<Tab value="Python">
+
+```python
+import requests
+
+response = requests.post(
+    "https://api.pipe0.com/v1/pipes/run/sync",
+    headers={"Authorization": f"Bearer {API_KEY}"},
+    json={
+        "config": {"environment": "production"},
+        "pipes": [
+            {
+                "pipe_id": "company:techstack:builtwith@2",
+                "config": {"technologies": "currently_in_use"},
+            },
+        ],
+        "input": [{"id": "1", "company_domain": "allbirds.com"}],
+    },
+)
+print(response.json())
+```
+
+</Tab>
+<Tab value="cURL">
+
+```bash
+curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "config": { "environment": "production" },
+  "pipes": [
+    {
+      "pipe_id": "company:techstack:builtwith@2",
+      "config": { "technologies": "currently_in_use" }
+    }
+  ],
+  "input": [{ "id": "1", "company_domain": "allbirds.com" }]
+}'
+```
+
+</Tab>
+</Tabs>
+
+To include tools seen in the last year, set `technologies` to
+`last_12_months`. For the full history, use `ever_detected`.

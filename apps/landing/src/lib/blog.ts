@@ -125,8 +125,11 @@ export function blogCategory(slug: string) {
 }
 
 export function blogPost(slug: string) {
-  // Drafts 404 like missing pages.
-  const post = posts.find((p) => p.slug === slug && p.data.draft !== true);
+  // Drafts 404 like missing pages, except in dev, where they open by URL
+  // for review. They stay out of every list either way.
+  const post = posts.find(
+    (p) => p.slug === slug && (import.meta.env.DEV || p.data.draft !== true),
+  );
   return post && { post, related: relatedPosts(post, 2) };
 }
 

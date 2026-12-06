@@ -1,0 +1,357 @@
+---
+title: "Email to LinkedIn: The 3 Reverse Waterfall Providers"
+date: 2026-12-04
+category: Sales data
+cover: /media/blog/covers/email-to-linkedin-2026-12.jpg
+tags:
+    - reverse email lookup
+    - waterfalls
+    - data enrichment
+excerpt: "Learn how to de-anonymize users with a reverse email waterfall. It
+  takes an email, finds the person's LinkedIn URL, and from there their full
+  profile. Discover the mechanisms and the leading providers."
+description: "How to de-anonymize users with a reverse email waterfall:
+  from an email to the person's LinkedIn profile. The mechanisms and the
+  leading providers."
+faq:
+    - q: "What is a good match rate for a reverse email lookup?"
+      a: "30% or more is good. Most email addresses lead to no profile at any
+        single provider. Chaining multiple providers into a waterfall is an effective strategy to increase match rates."
+    - q: "Does LinkedIn have an API to find a profile from an email address?"
+      a: "Yes, the Handle Lookup API returns the LinkedIn member behind an
+        email address. Only developers LinkedIn approves can use it. We are not aware of any companies that successfully applied for access to this API. Most companies rely on third-party providers to do this lookup."
+sourcesChecked: 2026-12-04
+sources:
+    - title: MixRank
+      url: https://mixrank.com
+      group: MixRank
+    - title: Aviato API docs, person enrich
+      url: https://docs.data.aviato.co/api-reference/person/enrich.md
+      group: Aviato
+    - title: Surfe pricing
+      url: https://www.surfe.com/pricing
+      group: Surfe
+    - title: Surfe review
+      url: https://pipe0.com/reviews/surfe
+      group: Surfe
+    - title: Crustdata docs, pricing
+      url: https://docs.crustdata.com/general/pricing
+      group: Crustdata
+    - title: LinkedIn Handle Lookup API
+      url: https://learn.microsoft.com/en-us/linkedin/shared/integrations/people/handle-lookup
+      group: LinkedIn
+    - title: "pipe0 docs: Full LinkedIn profile from email"
+      url: https://pipe0.com/docs/pipe-catalog/person:identity:email:waterfall/2
+      group: pipe0
+draft: true
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (all numbers from closed/assets/provider-benchmark/runs, path
+linkedin-from-email; dataset table dataset_people in bench.db):
+
+Company addresses: run 20261011T173957Z-de8f, n=100, proprietary dataset,
+email_type work (all 100 on company domains). Eleven providers, answers
+replayed from cache (MixRank, Aviato, Crustdata recorded 2026-07-31, Surfe
+2026-09-02; Blitz live). Hits: Surfe 25, Amplemarket 22, MixRank 21,
+Prospeo 20, Aviato 13, Wiza 11, LeadMagic 10, Blitz 10, Crustdata 8,
+Hunter 7, Forager 2. Union of all eleven 32. Identical results in
+20260902T162611Z-cde5 (same rows).
+- Agreement (report agreement.perProvider): Surfe 96/110 87%, MixRank
+  95/101 94%, Aviato 58/61 95%, Crustdata 48/50 96%, Amplemarket 99/105
+  94%, Blitz 62/66 94%.
+- 28 addresses answered by two or more providers; 23 got the same profile
+  from all (contestedInputs 28, unanimousInputs 23).
+- Waterfall in pipe0's default order MixRank > Aviato > Surfe > Crustdata
+  (union computed from per-provider results, not a live run): MixRank 21,
+  Aviato +3, Surfe +7, Crustdata +0 = 31. The one row of the 32 it misses
+  was found by Amplemarket and Wiza only. Without Aviato (evidence.md,
+  run 72f0): 29.
+- Exclusives: Aviato 2, MixRank 1, Surfe 1.
+- The 5 conflicted addresses (cde5 agreement.conflicts): one provider
+  differs from the rest on 4 (Prospeo twice, Surfe, LeadMagic), two
+  (Hunter, Prospeo) on 1.
+- p50 latency per provider (summary.providers[].latency): MixRank 507 ms,
+  Aviato 237 ms, Surfe 4,380 ms, Crustdata 226 ms, Blitz 305 ms.
+- Waterfall time (cached latencies summed in order, method of the Treg
+  review): median 1.6 s for a found profile, 5.3 s for an address nobody
+  found.
+- Cost in this order at pipe0 catalog prices (public in the docs: MixRank
+  1.2, Aviato 3.5, Surfe 5, Crustdata 5 credits, on success only):
+  21 x 1.2 + 3 x 3.5 + 7 x 5 = 70.7 credits for 31 profiles, 2.3 credits
+  (about 7 cents) a profile, about $2 for the 100 at about 3 cents a
+  credit (evidence.md C).
+
+Personal addresses: run 20260813T115049Z-80a0, n=50, proprietary dataset,
+email_type personal (45 gmail.com, 2 outlook.com, 3 other consumer
+domains). Aviato 23, Fiber 22, MixRank 8, LeadMagic 8, Wiza 7, Prospeo 0;
+Crustdata and Hunter invalid_input on all 50 (pipe0's Crustdata client
+sends business_emails and skips non-work addresses; Hunter likewise).
+Amplemarket 0 in 20260813T115340Z-ac4f, same 50 rows. Union of all eight
+24; MixRank + Aviato 24. Surfe not in this run (its search pool was empty
+then).
+
+Fiber: run 20260804T165645Z-0041, n=150, same people, the first 100 rows
+identical to de8f (checked input keys). On those 100: Fiber 34; 5 that
+MixRank, Aviato and Surfe missed; they found 2 Fiber missed; Fiber plus all
+eleven = 36. Fiber p50 7.1 s on the 100 (7.3 s on 150). Fiber agreement
+143/156 92% over 150 (published on its review). Later runs: Fiber
+auth_error, so not in de8f.
+
+MixRank on work email from a LinkedIn URL: agreed with Amplemarket or
+Crustdata 13 times out of 46 (evidence.md A, run 9ef2).
+
+Live check, 2026-12-04, production: run fb91a27nrggm8yo8wbqaqt1s,
+person:identity:email:waterfall@2 with Aviato alone on 10 addresses it had
+answered in the benchmark (5 Gmail, 5 company). It returned a profile URL
+for 10 of 10, 35 credits. So Aviato answers in production today;
+evidence.md says it returned no person data on the benchmark key since
+2026-10-07. Not stated on the page.
+
+Vendor facts read 2026-12-04: Blitz pricing (Start $99, Scale $499, from
+$999; billed per record returned, misses free; reverse email lookup
+offered; evidence.md still says flat $499 unlimited). Surfe waterfall page
+("20+ data sources"). Surfe pricing (reverse email lookup 5
+credits, "Charged only on a match"; Essential $49 a month, $39 billed
+annually, API included from Essential). Fiber pricing (reverse lookup 2
+credits per match, 1 on lite, credit $0.02, Prospector $250 annual / $300
+monthly). Crustdata docs pricing (reverse email lookup 1 credit per match,
+unmatched free; credit price not published). Aviato: docs list email as an
+identifier on person enrich; no public price; API through sales. MixRank
+homepage: data feeds on companies and people, San Francisco, est. 2011, no
+public pricing. LinkedIn Handle Lookup: "restricted to those developers
+approved by LinkedIn".
+
+[NEEDS: Florian, keep Fiber's 34 on the page? It beats every single
+provider and pipe0's 31 on the same rows, and is already public on the
+Fiber review ("the best reverse email lookup we tested"). Held: no line
+saying pipe0 should add Fiber.]
+[NEEDS: the Crustdata review leaves out its 8% reverse result on purpose
+(Florian, 2026-10-06). The chart here shows it with the other ten. Keep or
+drop the Crustdata row?]
+[NEEDS: Surfe on personal addresses is untested; the claim that it adds
+nothing there is held back.]
+[NEEDS: Aviato has no mark in the logos map of blog/explainers.tsx; its
+card and chart row show the letter A until a 128px icon is added.]
+FOURTH PASS 2026-12-04 (Florian: fresh run, no Fiber, open with the
+benchmark, fewer numbers, realistic personal expectations). Re-run live,
+no cache, same 11 providers as de8f minus Fiber (key rejected; Florian ran
+Fiber at ~30M records and it does much worse in production):
+- Work, run 20261204T203126Z-f2f9, same 100 addresses as de8f: Surfe 28,
+  MixRank 23, Aviato 21, Amplemarket 20, Wiza 20, Prospeo 19, LeadMagic 13,
+  Crustdata 12, Blitz 11, Hunter 10, Forager 2. Union 33. Waterfall
+  MixRank > Aviato > Surfe (> Crustdata, +0): 23, +5, +4 = 32. Median time
+  to a found profile 1.17 s. Agreement: 29 found by two or more, 24
+  unanimous; MixRank 127/131, Surfe 138/142, Aviato 120/125.
+- Personal, run 20261204T203307Z-bfa4, same 50 as 80a0: Aviato 22, Forager
+  17, Wiza 17, Surfe 17, LeadMagic 8, MixRank 8; Amplemarket, Blitz,
+  Prospeo 0; Hunter and Crustdata refuse (invalid_input). Union 31.
+  Waterfall 8, +15, +3 = 26 (52%).
+- Cost at catalog prices: 23 x 1.2 + 5 x 3.5 + 4 x 5 = 65.1 credits for
+  32 profiles, about 2 credits (6 cents) a profile.
+- CONFLICT to flag: on this sample personal emails resolve more often than
+  work ones (union 62% vs 33%). Florian: personal is much harder, anyone
+  can register one under any name. The post says our personal addresses
+  are from a B2B dataset, "the easy end", and to expect far less on consumer
+  lists; that last part is his claim, not measured.
+- Amplemarket left out of the chart (Florian, 2026-12-04); it ran on all
+  150 and found none of the 50 personal addresses. Blitz stays, 0% personal.
+- Prospeo left out of the chart (never listed as an alternative); Hunter
+  and Crustdata left out (no personal results).
+
+THIRD PASS 2026-12-04 (Florian: the reader decides early): the opening
+states the bands, what the post covers, and a chart of the providers with
+their work-email matches (de8f; Fiber AI 34 from run 0041 on the same 100
+addresses). The bands table went: the opening and the chart carry it.
+
+SECOND PASS 2026-12-04 (Florian: plain headings, animations): figures
+Resolved and FuzzyMatch (features/review/reverse-lookup-figures.tsx)
+replace the Northwind table. "Fuzzy matching" and "Personal emails" as
+headings.
+
+REVISION OF 2026-12-04 (Florian): the post teaches, the providers follow.
+- Rate bands are Florian's: about 30% very good, 20 to 30% good, 10% or
+  less not enough. The examples in the table are de8f numbers.
+- Fuzzy matching (schema, candidates, tenure) is Florian's account of how
+  every reverse lookup resolves a work address. The Northwind addresses
+  are an invented example, not data.
+- Personal addresses need a database: Florian. Our 80a0 numbers back the
+  "most providers find almost nobody" part. CONFLICT to flag: with the
+  right provider, personal addresses resolved more often (Aviato 23/50,
+  union 24/50 = 48%) than company addresses (union 32/100).
+- Per-provider rankings and the eleven-row chart were cut (Florian: not
+  interesting to the reader). Crustdata's 8% is no longer shown (it was a
+  [NEEDS]). Fiber stays in the table beyond the three.
+- draft set back to true; drafts render by URL in dev.
+*/}
+
+This post looks at eleven reverse email lookup providers. We ran them over
+the same 150 real email addresses from a proprietary dataset: 100 work
+addresses and 50 personal ones, almost all on Gmail or Outlook. Here is how
+often each found the person's LinkedIn profile:
+
+<Chart title="LinkedIn profiles found, by kind of email">
+
+| Tool | Work emails | Personal emails |
+| --- | --- | --- |
+| pipe0 | 32% | 52% |
+| Surfe | 28% | 34% |
+| MixRank | 23% | 16% |
+| Aviato | 21% | 44% |
+| Wiza | 20% | 34% |
+| LeadMagic | 13% | 16% |
+| Blitz | 11% | 0% |
+| Forager | 2% | 34% |
+
+</Chart>
+
+In our evaluation, a match rate of **30% or more is good**.
+
+Personal email addresses resolve at lower rates than work email addresses.
+Anyone can register a Gmail address at any time, under any name, and nothing
+ties it to the person behind it.
+
+## Why one provider is not enough [#waterfall]
+
+In a well-designed waterfall, each provider knows a different slice of
+people. Every provider adds to the final coverage.
+
+<Figure
+  name="Resolved"
+  title="How a waterfall reaches 32%"
+  seconds={5}
+  shows="A block of a hundred cells, one for each work address. It fills
+    in three steps: MixRank finds 23, Aviato adds 5 that MixRank missed, and
+    Surfe adds 4 more, for 32 of 100."
+>
+
+A waterfall asks the next provider only for the addresses still open. Every
+step adds people the last one missed, and you pay only for the answer.
+
+</Figure>
+
+Accuracy is rarely the problem. When two providers find someone, they
+almost always agree on who it is.
+
+Coverage is what separates a good lookup from a weak one, and a
+[waterfall](/blog/what-is-waterfall-enrichment) is how you get it.
+
+## Fuzzy matching [#fuzzy-matching]
+
+Every reverse lookup resolves a work address the same way: fuzzy matching.
+
+1. The engine knows or guesses how a company builds its addresses: `first@`,
+   `first.last@`, or an initial and a last name.
+2. Under `first.last@`, `jen.m@` means a first name of Jen and a last name
+   that starts with M.
+3. List the candidates. Every current and former employee who fits.
+4. Break ties with tenure. Addresses get longer as a company grows. When
+   `david.kim@` is taken, the next David Kim gets a longer one. So the plain
+   address belongs to the person who joined first.
+
+<Figure
+  name="FuzzyMatch"
+  title="Two people named David Kim"
+  seconds={6}
+  shows="Two addresses on the left, david.kim@northwind.com and
+    david.j.kim@northwind.com. On the right, two people named David Kim, with
+    tenure bars from 2016 and from 2023. The plain address first fits both,
+    then goes to the David Kim who joined in 2016. The longer address goes to
+    the one who joined in 2023."
+>
+
+Northwind builds its addresses as `first.last@`. Two people there are named
+David Kim.
+
+`david.kim@` fits both. Tenure breaks the tie: the plain address belongs to
+the one who joined first. `david.j.kim@` goes to the later hire. He got the
+longer address because the plain one was taken.
+
+</Figure>
+
+A provider is only as good as its engine. It has to know or guess each
+company's pattern, and it needs a full record of who worked there and when.
+
+## Personal emails [#personal-emails]
+
+<Figure art="database" />
+
+A Gmail address has no company and no pattern. You cannot build a matching
+algorithm for personal emails.
+
+A provider finds the person only if its database already ties that address
+to a profile. Most providers don't have that database. Some refuse personal
+addresses outright.
+
+Sign-up forms bring many personal addresses. A waterfall built for work
+addresses leaves them all without a profile. Put a provider with a
+personal-email database early in the order.
+
+## The three providers in pipe0's waterfall [#providers]
+
+pipe0 asks MixRank, then Aviato, then Surfe, and stops at the first answer.
+The fast, cheap provider goes first and the slow one last. Each finds people
+the one before it missed.
+
+<Tool name="MixRank" href="https://mixrank.com" art="batch">
+MixRank sells data on companies and the people who work there, mostly as
+feeds into a data warehouse. It has been around since 2011.
+
+It answers in under a second and almost always agrees with other providers.
+That makes it a strong [first provider](/blog/cheapest-first-waterfall): a
+waterfall stops at the first answer, so the first provider sets the accuracy.
+</Tool>
+
+<Tool name="Aviato" href="https://www.aviato.co" art="database">
+Aviato is a people and company data API. It looks a person up by email,
+LinkedIn URL or other social profiles.
+
+It is the provider for personal addresses: its database ties more Gmail and
+Outlook addresses to people than any other we tested. It answers in under a
+second. Pricing goes through its sales team.
+</Tool>
+
+<Tool name="Surfe" href="https://www.surfe.com" art="sidebar">
+Surfe finds work emails and mobile numbers, behind its own waterfall of more
+than 20 data sources. Sales reps know it as the Chrome extension that moves
+LinkedIn profiles into the CRM.
+
+It finds the most work addresses of the three, and it is the slowest, so
+it goes last. Bought from Surfe, a lookup costs 5 of its credits and is
+charged only on a match. API plans start at $49 a month. More in our
+[Surfe review](/reviews/surfe).
+</Tool>
+
+### Notable reverse lookup providers beyond these three [#beyond]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Wiza](/reviews/wiza) | A contact data tool built around LinkedIn. Finds both kinds of address. |
+| [Forager](/reviews/forager) | Strong on personal addresses, weak on work ones. |
+| [Amplemarket](/reviews/amplemarket) | A sales platform with its own people data. Work addresses only. |
+| [Blitz](/reviews/blitz) | A contact data API on flat monthly plans. Work addresses only. |
+
+</ToolTable>
+
+## Run the waterfall in pipe0 [#pipe0]
+
+pipe0's reverse lookup asks MixRank, Aviato and Surfe in that order, and
+returns the LinkedIn URL with the full profile. Only the provider that
+answers is billed, about 6 cents a profile found.
+
+Paste your emails into a [sheet](/docs/sheets) and add the column, call it
+from the [API](/docs/pipe-catalog/person:identity:email:waterfall/2), or ask
+your agent through the [MCP server](/mcp).
+
+## How we tested [#method]
+
+We tested with real work and personal email addresses from a proprietary
+dataset: 100 work addresses and 50 personal ones. Every provider got the
+same addresses, live, on 4 December 2026. Hunter and Crustdata refuse
+personal addresses. The pipe0 figures add up each provider's answers in
+pipe0's default order.

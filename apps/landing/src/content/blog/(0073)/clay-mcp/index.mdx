@@ -1,0 +1,323 @@
+---
+title: "Clay MCP: What It Does, Why It's Slow, and What It Costs"
+date: 2026-12-04
+category: Engineering
+cover: /media/blog/covers/clay-mcp-2026-12.jpg
+tags:
+    - Clay
+    - MCP
+    - AI agents
+excerpt: "Clay's MCP lets Claude and ChatGPT search Clay's data and run its
+  enrichments at app prices. It works a list one call at a time, so long
+  lists get slow."
+faq:
+    - q: "Is the Clay MCP free?"
+      a: "Connecting is free on every Clay plan, the Free plan included, and the MCP adds no fee. The work costs the same Data Credits and Actions as in the Clay app. The Free plan allows 100 search results every 30 days and no phone numbers. Connecting Clay to Claude for the first time adds 500 free credits."
+    - q: "What tools does the Clay connector in Claude have?"
+      a: "Anthropic's connector directory lists seven: find-and-enrich-contacts-at-company, find-and-enrich-list-of-contacts, find-and-enrich-company, add-contact-data-points, add-company-data-points, get-credits-available and get-existing-search. Functions that a workspace admin has enabled for MCP run through the same connection."
+    - q: "Is the clay-mcp package on npm the Clay MCP?"
+      a: "No. The npm package @clayhq/clay-mcp comes from clay.earth, a personal contacts app made by a different company. Clay's MCP for GTM data is a hosted server you connect to from Claude, ChatGPT or another client with your Clay sign-in. Nothing is installed."
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+sourcesChecked: 2026-12-04
+sources:
+    - title: Clay MCP
+      url: https://www.clay.com/mcp
+      group: Clay
+    - title: "Clay docs: MCP in Clay"
+      url: https://university.clay.com/docs/mcp-settings
+      group: Clay
+    - title: "Clay docs: MCP for Reps vs. Agent Plugin"
+      url: https://university.clay.com/docs/mcp-for-reps-vs-agent-plugin
+      group: Clay
+    - title: "Clay docs: Clay MCP in ChatGPT"
+      url: https://university.clay.com/docs/clay-mcp-in-chatgpt
+      group: Clay
+    - title: "Clay docs: using Clay in Claude"
+      url: https://university.clay.com/docs/using-clay-in-claude
+      group: Clay
+    - title: "Clay docs: using Clay in ChatGPT"
+      url: https://university.clay.com/docs/using-clay-in-chatgpt
+      group: Clay
+    - title: "Clay docs: MCP troubleshooting and FAQs"
+      url: https://university.clay.com/docs/mcp-troubleshooting-and-faqs
+      group: Clay
+    - title: "Clay docs: connect your platform to Clay MCP"
+      url: https://university.clay.com/docs/connect-to-clay-mcp
+      group: Clay
+    - title: "Clay docs: API and CLI"
+      url: https://university.clay.com/docs/clay-api-cli
+      group: Clay
+    - title: "Clay docs: Actions and Data Credits"
+      url: https://university.clay.com/docs/actions-data-credits
+      group: Clay
+    - title: Clay pricing
+      url: https://www.clay.com/pricing
+      group: Clay
+    - title: "Clay developer docs: Routines API"
+      url: https://developers.clay.com/routines/api.md
+      group: Clay
+    - title: "Clay developer docs: batch runs"
+      url: https://developers.clay.com/routines/batch-runs.md
+      group: Clay
+    - title: Clay connector in Claude's directory
+      url: https://claude.com/connectors/clay
+      group: Others
+    - title: "@clayhq/clay-mcp on npm"
+      url: https://www.npmjs.com/package/@clayhq/clay-mcp
+      group: Others
+    - title: pipe0 MCP server
+      url: https://pipe0.com/mcp
+      group: pipe0
+---
+
+{/*
+FACT BASE, read on 2026-12-04 from Clay's own pages unless marked.
+
+NEEDS (claims held back until these exist):
+- [NEEDS: a timed Clay MCP run. Same list, e.g. 100 and 1,000 contacts with a
+  work email, through MCP for Reps in Claude and through pipe0's MCP: minutes,
+  tool calls, tokens. Until then the post states the mechanism only, no
+  seconds, no multiple.]
+- [NEEDS: the agent's token cost on that run, so the cost section can price
+  the model's side, not only Clay's meters.]
+- [NEEDS: one thing Florian saw break when he drove Clay over MCP, if he has
+  used it. Would replace the second paragraph of #why-slow.]
+- [NEEDS: which search cap applies to MCP for Reps. clay.com/mcp says "return
+  up to 1,000 People Search results"; the Claude and ChatGPT guides say
+  "groups of 20 ... up to 100 results total" in the chat view. The post
+  says 20 a page and leaves the total out.]
+
+Two servers (university.clay.com: mcp-for-reps-vs-agent-plugin,
+clay-mcp-in-chatgpt, using-clay-in-claude, using-clay-in-chatgpt,
+mcp-settings):
+- Clay MCP: "a ChatGPT app that connects ChatGPT to your Clay workspace with
+  your own Clay sign-in"; "carries the same tools as the Clay CLI ...
+  packaged for chat". Needs "Editor or Admin access". Search ("structured
+  filters over Clay's GTM dataset"), Audiences (look up, count, segments),
+  "Run Clay-managed functions and your own custom functions on a single
+  record or in bulk", "start runs, check their status, and cancel them",
+  build and edit Workflows ("runs one record at a time"), read tables
+  ("Tables are read-only from ChatGPT"; listing and reading rows need a paid
+  or trial plan; multi-table queries need API table sync, Enterprise),
+  Sequencer, Signals. "available on every Clay plan, including Free and
+  Trial". Search limits shared with CLI and API: Free 50 a request, 100 per
+  30 days; Trial 50, 10,000 per 14 days; Flex 500, 50,000 per 30 days; paid
+  self-serve 500, 1,000,000 per 30 days; legacy paid 1,000,000 a year;
+  Enterprise 500, 10,000,000 per 30 days.
+- MCP for Reps: "Built for AEs, SDRs, and CSMs"; "Runs in Claude, ChatGPT,
+  Microsoft Copilot, Glean, Claude Code, and Codex"; "Contact and company
+  search, enrichment, account questions, and the Functions and workflows
+  your team enables". Admins set a monthly credit budget per rep; "Can a rep
+  build their own Function? No". Sales Rep permission type = MCP-only
+  access. "it cannot browse tables, view raw workspace data" (mcp-settings
+  FAQ). Credit controls "available on all modern paid plans (Launch,
+  Growth, Enterprise) and Legacy Enterprise"; Audiences controls
+  Enterprise. In ChatGPT listed as "Clay for Reps"; in Claude the connector
+  is "Clay". Results "in groups of 20 ... up to 100 results total" (chat
+  view). 500 free credits on the first Claude connection.
+- clay.com/pricing: "Clay MCP for Reps ... Included" in all four plan
+  columns; custom functions not on Free; phone numbers from Launch.
+- Agent plugin: "does not include an MCP server" (CLI and skills, Claude
+  Code, Codex, Cursor). Cursor is Grok Build since 2026-11-30.
+- Hosted server, OAuth with the Clay sign-in, Dynamic Client Registration
+  for other clients; a session stays valid for 14 days of inactivity
+  (connect-to-clay-mcp). Viewers can't connect (troubleshooting).
+- Claude directory (claude.com/connectors/clay): seven tools, names in the
+  FAQ.
+
+How runs complete:
+- Rep apps: "Everything runs on a Clay table behind the scenes, so actions
+  taken through Claude count as Clay actions" (using-clay-in-claude, same
+  in ChatGPT). Results "live in the chat session unless explicitly opened
+  in Clay"; "Open in Clay" creates a table (troubleshooting FAQ).
+- CSV over MCP (troubleshooting FAQ, verbatim): "Not via a direct upload,
+  but in Claude you can share a CSV in the conversation and Claude will
+  call the Function once per row. There's no dedicated bulk-upload
+  mechanism via MCP; for true bulk processing, use Clay directly."
+- "designed for researching and enriching contacts one at a time (rather
+  than processing bulk data)" (using-clay-in-chatgpt, rep app).
+- Routines API (developers.clay.com/routines/api.md): POST
+  /routines/{id}/run with up to 100 items, results endpoint answers 202
+  "in_progress" until complete, results paged by cursor; optional webhook.
+  Batch runs (batch-runs.md): upload JSONL to a presigned URL, start, fetch
+  progress and a result URL. Workflows (Alpha) "avoid the 50,000 row
+  limit". Rate limit 300 requests a minute per workspace (rate-limits.md).
+  The post does not say how many items one MCP run takes: not documented.
+- Agent steps: each tool call is one step of the agent, a model call over
+  the conversation so far (our explainer /blog/what-is-an-agent-turn).
+
+Cost:
+- "Work a rep triggers from their AI tool draws on the same Actions and Data
+  Credits as the same work run inside Clay. There's no separate MCP
+  allowance and no MCP surcharge." "One prompt can turn into more than one
+  charged operation ... spend per prompt more variable than a single
+  enrichment in a table" (mcp-settings). Same in clay-mcp-in-chatgpt and
+  clay-api-cli FAQ.
+- "each ChatGPT interaction typically uses 20–100 credits depending on the
+  enrichments you request" (using-clay-in-chatgpt). At Launch's $125 for
+  2,500 credits = 5 cents a credit: $1 to $5.
+- 1,000 contacts with a work email and a phone number: 6,000 Data Credits
+  and 6,000 Actions by Clay's calculator (1 + 3 and 5 + 3), $350 a month on
+  Launch. Same method and numbers as /blog/clay-pricing (#estimate). Plans
+  re-read on clay.com/pricing today: Launch $185, Growth $495, 2,500 and
+  6,000 credits, 15,000 and 40,000 Actions, unchanged.
+- Credit budgets: monthly, reset on the 1st at midnight UTC, hard block at
+  the limit; the CLI and API have none yet ("Credit budgets aren't available
+  on the developer platform yet").
+- Agent tokens: billed by the AI provider, not Clay. No number (NEEDS).
+
+pipe0:
+- Run of 12,537 results, 4 enrichment columns, 7 minutes, started over MCP
+  as one effect run: evidence.md section I ("runs on pipe0 sheets", not
+  customers).
+- About 3 cents an email and 10 cents a phone number: Florian's standard,
+  evidence.md H. 1,000 of each = $130 (competitors.md, 2026-11-25).
+- Stateless calls return small lists in the response; sheets up to 2M rows
+  (positioning README).
+
+Not used: the old local `clay mcp` command that search results still show
+(developers.clay.com/concepts/mcp.md and cli/reference/mcp.md are 404
+today); third-party Clay connectors (Composio, Gumloop, Workato).
+*/}
+
+Clay's MCP connects Claude, ChatGPT, and other agents to a Clay workspace.
+In Claude, an agent searches Clay's people and company data, runs
+enrichments, and calls the functions an admin has enabled.
+
+It is built for a few accounts at a time, not for lists. Share a CSV and
+Claude enriches it one row per call, because [Clay](/blog/what-is-clay) is a
+table and its MCP is a remote control for that table.
+
+## Clay has two MCP servers [#two-servers]
+
+Clay splits agent access by job. The _Clay MCP_ is for people who build in
+Clay. _MCP for Reps_ is for sellers who run what the builders made.
+
+| | Clay MCP | MCP for Reps |
+| --- | --- | --- |
+| Built for | Builders with Editor or Admin access | AEs, SDRs, and CSMs |
+| Runs in | ChatGPT | Claude, ChatGPT, Copilot, Glean, Claude Code, Codex |
+| Searches | People and companies, 500 results a page | People and companies, 20 results a page |
+| Runs | Clay's functions and your own | Enrichment, plus functions an admin enabled |
+| Builds | Workflows, segments, sequences, signals | Nothing; functions are built in Clay |
+| Tables | Read-only | Cannot browse tables |
+| Plans | Every plan, Free included | Every plan; credit budgets from Launch |
+
+Both are hosted. You connect with your Clay sign-in and install nothing.
+
+For a rep who looks up a few accounts a day, MCP for Reps does its job well.
+Clay's providers and the functions the ops team built sit inside the chat,
+and an admin decides what each rep may run and spend.
+
+Coding agents have a third way in. Clay's plugin for Claude Code, Codex, and
+Grok Build installs [the Clay CLI](/blog/clay-cli) and has no MCP server.
+
+## The MCP is a remote control for a table [#remote-control]
+
+<Figure art="table" />
+
+Clay's data model is built around a table. Each row is a company or a
+person, each column a step that calls a provider or a model, and each cell
+holds a result. The table is the program and the data at once (more in
+[the stateful data model](/blog/stateful-enrichment-data-model)).
+
+The MCP leaves that model as it is and hands the agent a way to operate it
+from outside. Clay's guide for its rep app says so: "Everything runs on a
+Clay table behind the scenes."
+
+A search returns rows into the conversation, a page at a time. A function
+runs on Clay's side; for a run on many records, the agent starts it, checks
+its status until it is done, and reads the results back. The agent cannot
+write to your Clay tables. Results stay in the chat, so there is no list your
+team can open, unless someone clicks Open in Clay and turns them into a
+table.
+
+## Why a long list gets slow [#why-slow]
+
+<Figure name="TableTool" title="Where it breaks for agents" id="why-slow-agents" tools={["Claude", "Codex"]} shows="The agent goes from its context to a table on a server and back, one row a trip, and is worn out before it is through.">
+The list sits in the agent's context. The work happens in a table on
+Clay's servers. Every row crosses between the two, and every crossing is a
+step of the agent.
+
+**A list of 1,000 rows is 1,000 trips.**
+</Figure>
+
+Clay documents this itself. Share a CSV with Claude, its help center says,
+and Claude "will call the Function once per row." The next sentence reads:
+"There's no dedicated bulk-upload mechanism via MCP; for true bulk
+processing, use Clay directly." Its ChatGPT guide calls the rep app
+"designed for researching and enriching contacts one at a time (rather than
+processing bulk data)."
+
+So a CSV of 1,000 contacts becomes 1,000 function calls. Each call is a
+[step of the agent](/blog/what-is-an-agent-turn): a model call that reads
+the whole conversation so far, then a tool call, then a result appended to
+the conversation. The conversation grows with every row, so each step
+reads more than the one before.
+
+The builder app in ChatGPT can run a function on many search results at
+once. That saves calls, but the run is asynchronous, so the agent polls for
+its status, and the results still come back through the conversation.
+
+For volume, Clay points to its own surfaces: a table in the app, or a batch
+run from the CLI or API, which uploads a file of inputs and runs it on
+Clay's side. Workflows, still in Alpha, also get around the 50,000-row
+limit of a table.
+
+## What the Clay MCP costs [#cost]
+
+The MCP adds no fee. Work an agent starts spends the same Data Credits and
+Actions as the same work in the app, on the
+[two meters of Clay's pricing](/blog/clay-pricing).
+
+One request can spend more than it looks. The agent picks the tools, so
+one question can run a search, enrich what it finds, and call a function,
+each charged as it runs. Clay puts a typical interaction in its ChatGPT rep
+app at 20 to 100 Data Credits. Launch, at $185 a month, includes 2,500
+credits for $125, which makes a credit 5 cents and an interaction $1 to $5.
+
+A full list costs the same as in a table. A work email and a phone number for
+1,000 contacts need about 6,000 Data Credits and 6,000 Actions by Clay's own
+calculator. On Launch that means the 6,000-credit tier ($290) plus the smallest
+Actions tier ($60): a $350 month. The agent's own tokens come on top, billed by
+your AI provider, and they grow with every row that passes through the
+conversation.
+
+What each plan allows over MCP:
+
+| | Free | Launch and Growth | Enterprise |
+| --- | --- | --- | --- |
+| Search results per 30 days | 100 | 1,000,000 | 10,000,000 |
+| Phone numbers | No | Yes | Yes |
+| Custom functions | No | Yes | Yes |
+| Read tables | No | Yes | Yes, with joins |
+| Credit budget per rep | No | Yes | Yes |
+
+A rep who reaches the budget is blocked until the first of the next month,
+midnight UTC, unless an admin raises it. The CLI and API have no budgets
+per person yet. Connecting Clay to Claude for the first time adds 500 free
+credits.
+
+## A stateless alternative for agents [#stateless]
+
+pipe0 gives the agent a contract instead of a remote control. The agent writes
+the whole job into one request: the records, and the enrichments to run on them.
+A small list comes back enriched in the response. A large one goes into a pipe0
+sheet in one call, and the sheet runs it while the agent waits on a single
+status. On pipe0 sheets, an agent started a run of 12,537 results across four
+enrichment columns over MCP, in one call, and it finished in 7 minutes.
+
+<Figure name="Contract" title="Why it works for agents" id="stateless-agents" tools={["Claude", "Codex", "Grok"]} shows="A slim contract in the agent's context, its cells connected by lines to the columns of a large table outside. The table fills while the agent works with the contract alone.">
+The job is small enough to sit in the agent's context. The rows are not,
+and they don't need to be.
+
+**One request runs the list, however many rows it has.** Sheets hold up to
+2 million.
+</Figure>
+
+At about 3 cents an email and 10 cents a phone number, the 1,000 contacts above
+cost about $130 in usage on pipe0, and misses are free. Agents connect through
+its [MCP server](/mcp) or the API.

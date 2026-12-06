@@ -1,0 +1,395 @@
+---
+title: "4 Best Google Ad Library APIs for Competitor Ads (2026)"
+date: 2026-12-04
+category: Sales data
+cover: /media/blog/covers/google-ad-library-api-2026-12.jpg
+tags:
+    - API
+    - sales signals
+    - ads
+excerpt: "How to get a competitor's Google ads by API. Google offers no API
+  for its Ads Transparency Center. Here are four APIs that get them, with
+  prices."
+faq:
+    - q: "How do I get a company's YouTube ads by API?"
+      a: "YouTube ads sit in the Google Ads Transparency Center as video
+        creatives under the advertiser's account. SerpApi and SearchApi take a
+        platform filter set to YouTube. pipe0's Google ads lookup returns them
+        with the format video, next to the company's search and image ads."
+    - q: "Where can I download Google's political ad data?"
+      a: "Google publishes election ads from verified advertisers in its
+        Political Ads Transparency Report, also available as the BigQuery
+        public dataset google_political_ads. It starts in 2018 and keeps ads
+        for seven years. It holds no commercial ads."
+sourcesChecked: 2026-12-04
+sources:
+    - title: Ads transparency (Google Advertising Policies Help)
+      url: https://support.google.com/adspolicy/answer/13733850
+      group: Google
+    - title: Ads Transparency Center dataset README
+      url: https://storage.googleapis.com/ads-transparency-center/api-data/README.txt
+      group: Google
+    - title: Getting started with the Political Ads Transparency Report dataset
+      url: https://cloud.google.com/blog/topics/developers-practitioners/how-get-started-political-ads-transparency-report-dataset
+      group: Google
+    - title: Google Ads API forum, "Google Ads Transparency Center"
+      url: https://groups.google.com/g/adwords-api/c/ajtctkqokEc
+      group: Google
+    - title: Google Ads lookup (pipe0 docs)
+      url: https://pipe0.com/docs/pipe-catalog/ads:google:waterfall/1
+      group: pipe0
+    - title: Google Ads Transparency Center API
+      url: https://serpapi.com/google-ads-transparency-center-api
+      group: SerpApi
+    - title: Google Ads Transparency Center Ad Details API
+      url: https://serpapi.com/google-ads-transparency-center-ad-details
+      group: SerpApi
+    - title: SerpApi pricing
+      url: https://serpapi.com/pricing
+      group: SerpApi
+    - title: Google Ads Transparency Center API docs
+      url: https://www.searchapi.io/docs/google-ads-transparency-center-api
+      group: SearchApi
+    - title: Google Ads Transparency Center Ad Details API docs
+      url: https://www.searchapi.io/docs/google-ads-transparency-center-ad-details-api
+      group: SearchApi
+    - title: SearchApi pricing
+      url: https://www.searchapi.io/pricing
+      group: SearchApi
+    - title: Live Google Ads Search Advanced
+      url: https://docs.dataforseo.com/v3/serp/google/ads_search/live/advanced.md
+      group: DataForSEO
+    - title: DataForSEO Ads Transparency API pricing
+      url: https://dataforseo.com/apis/serp-api/ads-transparency-api
+      group: DataForSEO
+    - title: Google Ads Transparency Center Scraper & API
+      url: https://apify.com/scrapesage/google-ads-transparency-scraper
+      group: Apify
+    - title: Adyntel pricing
+      url: https://adyntel.com/#pricing
+      group: Adyntel
+    - title: Google Ads Search API reference
+      url: https://leadmagic.io/docs/v1/reference/google-ads-search
+      group: LeadMagic
+    - title: LeadMagic pricing
+      url: https://leadmagic.io/pricing
+      group: LeadMagic
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+Fact base, read 2026-12-04.
+
+Reader: developer or GTM engineer (personas 1 and 3) who wants the Google
+ads a company runs (Search, YouTube, Display; commercial) via an API, for an
+"is running Google ads" signal or competitor research.
+Question: "Is there a Google ad library API?" Also asked as "Google Ads
+Transparency Center API", "get competitor Google ads by domain API",
+"YouTube ad library API".
+Gap: the top results (SerpApi docs, Apify actors, the Google Ads API forum
+thread, a dev.to post of 2026-11-18, a daily.dev post) all say "no official
+API, BigQuery covers the EEA, use a scraper". None says that the list and
+the text are two calls with two prices, that "has ads" is not "running ads",
+or that a domain lookup returns other advertisers' ads, and none shows real
+output for named companies.
+
+Google:
+- support.google.com/adspolicy/answer/13733850: "Google provides API access
+  to data about ads served in the EEA in the Ads Transparency Center." "Google
+  may provide regulators and self-regulatory organizations with API access to
+  existing data from the Ads Transparency Center about ads served outside of
+  the EEA." Repository covers Search, Display, Gmail, YouTube; search by
+  advertiser or website name, filter by date and location.
+- README (storage.googleapis.com/ads-transparency-center/api-data): two
+  datasets "for free download", also in BigQuery public data
+  (google_ads_transparency_center). creative_stats = advertisers that served
+  ads in the EEA or Turkey; fields: advertiser_id, creative_id,
+  creative_page_url, ad_format_type, disclosed and legal name, location,
+  verification status, region_stats (first_shown, last_shown, times_shown
+  bounds), audience_selection_approach_info, topic, ad grants, ad_funded_by.
+  No headline, body, landing page or domain. first_shown before 2023-03-01
+  is reported as 2023-03-01.
+- Political dataset (Google Cloud blog, 2023-01-25):
+  bigquery-public-data.google_political_ads, election ads by verified
+  advertisers across Google Ads, YouTube and DV360; begins 2018, retains ads
+  7 years.
+- Google Ads API forum, 2024-07-15, Google Ads API Forum Advisor: "there is
+  no corresponding API for this yet."
+- adstransparency.google.com/terms returned a CAPTCHA page to curl and an
+  empty shell to WebFetch; terms text not read, so the post says nothing
+  about whether scraping is allowed.
+
+Vendors (own pages, 2026-12-04):
+- SerpApi: engine google_ads_transparency_center, advertiser_id or text
+  ("typically domain-related"), region, platform (incl. YOUTUBE),
+  creative_format, dates, num default 40. List returns ids, format, first
+  and last shown, links; text via google_ads_transparency_center_ad_details
+  (headline, long_headline, snippet, call_to_action, link, images, video,
+  regions with times_shown). Pricing: free 250 searches; Starter $25 for
+  1,000. "empty result sets will both count as 1 search"; failed searches
+  don't count.
+- SearchApi: engine google_ads_transparency_center, advertiser_id or domain,
+  region, platform, ad_format, time_period, num default 40 max 100. List has
+  no text; ad details engine returns title, snippet, description,
+  call_to_action, links, images, video, regions and impression ranges.
+  Developer $40 for 10,000 searches; 100 free requests; failed requests not
+  billed.
+- DataForSEO: ads_search (live/advanced exists), target domain or up to 25
+  advertiser_ids, platform, format, dates from 2018-05-31, depth default 40.
+  Items: format, preview_image, preview_url, first_shown, last_shown,
+  verified, advertiser_id, creative_id, title (= advertiser name). No ad copy.
+  Price page: standard queue ~5 min $0.0006 per SERP of 40 results, priority
+  $0.0012.
+- Apify scrapesage/google-ads-transparency-scraper (most users of the actors
+  found: 1,622 in 30 days, 4,541 total, from the Apify store API): domains,
+  advertiserIds, queries; ad events $0.002 per ad, adText $0.002 per ad
+  where found, detail $0.003, advertiser summary $0.003.
+- LeadMagic: POST /v1/ads/google-ads-search, company_domain or company_name,
+  limit 1-100; "1 credit per ad returned", "FREE if no ads found". Plans:
+  Essential $99 a month for 5,000 credits (about 2 cents a credit).
+- ScrapingDog: advertiser_id or text (keyword or domain); 5 API credits a
+  request. ScrapeCreators: domain or advertiser_id; 1 credit for the default
+  list, 25 credits with get_ad_details.
+- pipe0 ads:google:waterfall@1: company_domain -> google_ad_list,
+  google_ad_count; provider LeadMagic; 0.5 credits per ad returned (the
+  catalog label says "0.5 credits/row on success", billing in code is per
+  creative); limit default 25, max 50; no charge when no ads. Credit about
+  3 cents (evidence.md C). Field description: "Copy is read off creative
+  screenshots and can carry OCR damage."
+
+Cost table, smallest paid plan, rounded:
+- One company, yes or no (one list call, or one ad): pipe0 0.5 cr x 3c =
+  1.5c; SerpApi $25/1,000 = 2.5c; SearchApi $40/10,000 = 0.4c; DataForSEO
+  $0.0006 = 0.06c; Apify $0.002 = 0.2c; LeadMagic 1 cr x $99/5,000 = 2c.
+- 25 ads with text: pipe0 12.5 cr = 37.5c; SerpApi 1 + 25 = 26 searches =
+  65c; SearchApi 26 = 10.4c; DataForSEO no text; Apify 25 x ($0.002 +
+  $0.002) = 10c; LeadMagic 25 cr = 49.5c.
+
+pipe0 checks, production, 2026-12-04:
+- Run ksljgvmfta1xypn2667303hu: 10 domains, default limit 25. All 10
+  returned ads, 238 in total, 119 credits. Ads shown since 2026-11-04
+  (last_shown_at): hubspot 19/19, monday 25/25, notion 24/24, clay 15/24,
+  apollo 25/25, stripe 25/25, gong 25/25, zapier 25/25, linear 8/21 (8 last
+  shown Nov 30 to Dec 4, the other 13 between Mar 27 and Aug 13), basecamp
+  0/25 (latest 2026-09-14). Apollo: 5 advertiser ids, all landing on
+  apollo.io. first_shown_at present on 99 of 238 ads. Lists come back
+  sorted by last_shown_at, newest first (all 10). OCR: Stripe's first ad is
+  Japanese with spaces between words; "Al" for "AI" in Notion, Gong and
+  Apollo ads.
+- Run afiblviqlgvk4rrnpt28640v: limit 1 on 8 domains, 3 credits. Basecamp's
+  first ad is the 2026-09-14 one (newest-first holds at limit 1). Attio,
+  PostHog, Treg, pipe0 shown Dec 3-4; deepline.com and berkshirehathaway.com
+  no_result (not mentioned in the post). craigslist.org returned a mobile
+  mechanic's ad.
+- Run mig9ys01bc1ni2253i3hgoqc: craigslist.org, limit 5, 2.5 credits. Five
+  ads from two advertiser ids (AR01614874872565989377 x4,
+  AR10258030998490972161 x1): auto repair, brakes, mechanics, towing, all
+  landing on craigslist.org pages.
+
+REWRITE 2026-12-06 in the arc of writing-blog-posts section 0a, after
+Florian's edits on the Meta post: open on the reader's problem, promise,
+Google's own offer and where it stops, four key APIs as cards (pipe0,
+LeadMagic, SerpApi, Apify), the rest in a notable table (SearchApi,
+DataForSEO, Adyntel). Cut: the table of Google sources, the ten-company
+table, first-shown coverage (99 of 238), the sandbox note. Adyntel: Google
+ads from the Transparency Center (homepage FAQ), 1 credit per call that
+returns data, plans from $44 a month; its Google endpoint was not read.
+
+[NEEDS: cover image (Florian).]
+[NEEDS: logos for SerpApi, SearchApi and Apify if the provider table should
+become a ToolTable; plain markdown for now. ScrapingDog and ScrapeCreators
+were cut after the blind read (credit prices with no dollar value).]
+[NEEDS: OK to show pipe0's per-ad price. The catalog label reads "0.5
+credits/row on success" but the pipe bills 0.5 credits per ad returned; the
+post states per ad.]
+*/}
+
+In this post, we'll walk you through how to get a company's Google ads
+through an API. This includes the ads a company runs on Google Search, YouTube and Google's
+other sites. Companies often use these ads to research their competitors: which
+products they push, which messages they test, and how long a campaign
+runs. Others use them for inspiration for their own ads, or to see which
+companies are paying for ads right now.
+
+Google shows every advertiser's ads on a public website, but it offers no
+API for them. We explain what Google does publish and where it stops. Then
+we walk you through four APIs for Google ads: pipe0,
+LeadMagic, SerpApi and Apify. We compare what you send them, what comes
+back and what it costs. So keep reading.
+
+## Google's Ads Transparency Center [#official]
+
+Google publishes its ads in the
+[Ads Transparency Center](https://adstransparency.google.com), a website
+where anyone can search the ads of any advertiser. It covers Google Search,
+YouTube, Display and Gmail. You search by advertiser or website, then
+filter by date and location.
+
+Google offers no API for the Ads Transparency Center.
+
+Next to the website, Google publishes two datasets you can download or
+query in BigQuery. One holds election ads. The other holds ads shown in
+the European Economic Area and Turkey, without their text or landing page.
+
+Ads that fall into neither category don't show up in these datasets.
+
+## Four APIs that read the Ads Transparency Center [#apis]
+
+The third-party APIs in this post get their data from the Ads Transparency
+Center website.
+
+<Tool name="pipe0" href="https://pipe0.com" art="uses">
+pipe0 finds a company's Google ads from its domain. You run the lookup in a
+pipe0 sheet (visually), through the API or from an AI agent.
+
+The lookup runs on LeadMagic and returns each ad's text in the list, read
+off the ad's preview image. That saves a call per ad, but the text can
+carry reading errors, such as "Al" for "AI". It returns up to 25 ads by
+default, newest first, and charges per ad. A company with no ads costs
+nothing.
+</Tool>
+
+<Tool name="LeadMagic" href="https://leadmagic.io" art="list">
+LeadMagic is a B2B data API for work emails, mobile numbers and company
+data. Its Google ads search takes a company's domain or name and returns
+up to 100 ads, with their text.
+
+It charges one credit per ad returned and nothing when a company runs no
+ads.
+</Tool>
+
+<Tool name="SerpApi" href="https://serpapi.com/google-ads-transparency-center-api" art="batch">
+SerpApi is an API for Google search results. Its Ads Transparency Center
+API takes a domain or an advertiser ID and returns 40 ads per search by
+default. A filter narrows the list to one platform, such as YouTube.
+
+Each ad's text takes one more search. SerpApi counts a search that finds
+no ads.
+</Tool>
+
+<Tool name="Apify" href="https://apify.com/scrapesage/google-ads-transparency-scraper" art="web">
+Apify is a marketplace of web scrapers. Its most-used Ads Transparency
+Center scraper takes domains, advertiser IDs or search terms.
+
+It charges per ad scraped, plus a little more per ad for the text.
+</Tool>
+
+### Notable tools beyond this list [#left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| SearchApi | A search results API. Takes a domain or an advertiser ID, from $40 a month. |
+| DataForSEO | A search data API. Cheapest per list, with a preview image instead of the text. |
+| Adyntel | An ad data API for Google, Meta, LinkedIn and TikTok, from $44 a month. |
+
+</ToolTable>
+
+## What a company's Google ads tell you [#what-ads-show]
+
+A company's Google ads can be used to analyze its customer acquisition strategy,
+messages, and budget. The dates show whether it still advertises.
+
+One company can advertise from several advertiser accounts. Apollo's ads
+came from five, all linking to apollo.io.
+
+A lookup by domain returns the ads that link to that domain. For most
+companies, those are their own ads. For a marketplace, they are often its
+users' ads. When we looked up craigslist.org, the newest ads came from two
+businesses selling auto repair and towing, not from Craigslist. For
+marketplaces and app stores, look up the advertiser ID instead.
+
+For sales teams, a company running Google ads is paying for growth right
+now. Our post on [sales signals](/blog/sales-signals) explains the
+different types of signals and how to turn them into campaigns.
+
+Meta keeps its ads in a separate library. The same question for Facebook
+and Instagram is answered in
+[the best Meta Ad Library APIs](/blog/meta-ad-library-api).
+
+## Get Google ads in pipe0 [#pipe0]
+
+You can run the Google ads lookup on a list in
+[a pipe0 sheet](/docs/sheets) (visually), or call it through the API. To
+check whether a company still advertises, set the limit to 1: pipe0
+returns the newest ad first. The request, for two domains:
+
+<Tabs items={["pipe0 SDK", "Python", "cURL"]} defaultIndex={2}>
+<Tab value="pipe0 SDK">
+
+```typescript
+import { Pipe0 } from "@pipe0/client";
+
+const pipe0 = new Pipe0({ apiKey: process.env.PIPE0_API_KEY });
+
+const result = await pipe0.pipes.pipe({
+  config: { environment: "sandbox" },
+  pipes: [
+    {
+      pipe_id: "ads:google:waterfall@1",
+      config: { limit: 1 },
+    },
+  ],
+  input: [
+    { id: "1", company_domain: "basecamp.com" },
+    { id: "2", company_domain: "linear.app" },
+  ],
+});
+console.log(result);
+```
+
+</Tab>
+<Tab value="Python">
+
+```python
+import os
+import requests
+
+response = requests.post(
+    "https://api.pipe0.com/v1/pipes/run/sync",
+    headers={"Authorization": f"Bearer {os.environ['PIPE0_API_KEY']}"},
+    json={
+        "config": {"environment": "sandbox"},
+        "pipes": [
+            {
+                "pipe_id": "ads:google:waterfall@1",
+                "config": {"limit": 1},
+            }
+        ],
+        "input": [
+            {"id": "1", "company_domain": "basecamp.com"},
+            {"id": "2", "company_domain": "linear.app"},
+        ],
+    },
+)
+print(response.json())
+```
+
+</Tab>
+<Tab value="cURL">
+
+```bash
+curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \
+  -H "Authorization: Bearer $PIPE0_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "config": { "environment": "sandbox" },
+  "pipes": [
+    {
+      "pipe_id": "ads:google:waterfall@1",
+      "config": { "limit": 1 }
+    }
+  ],
+  "input": [
+    { "id": "1", "company_domain": "basecamp.com" },
+    { "id": "2", "company_domain": "linear.app" }
+  ]
+}'
+```
+
+</Tab>
+</Tabs>

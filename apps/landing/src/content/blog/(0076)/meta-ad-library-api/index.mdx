@@ -1,0 +1,362 @@
+---
+title: "5 Best Meta Ad Library APIs for Competitor Ads (2026)"
+date: 2026-12-04
+category: Sales data
+cover: /media/blog/covers/meta-ad-library-api-2026-12.jpg
+excerpt: "How to get a competitor's Facebook and Instagram ads by API. Meta's
+  official API leaves most commercial ads out. Here are four APIs that
+  don't, with prices."
+tags:
+    - Meta ads
+    - sales signals
+    - API
+faq:
+    - q: "Can I get the ad spend of a brand's Facebook ads?"
+      a: "No. Meta publishes spend and impressions only for ads about social
+        issues, elections or politics, as ranges. For commercial ads it
+        publishes neither, not in the API and not on the Ad Library website.
+        Any spend figure for a brand's Meta ads is an estimate."
+    - q: "How long do ads stay in the Meta Ad Library?"
+      a: "Ads about social issues, elections or politics stay for seven years.
+        Ads delivered in the EU stay for one year after their last impression.
+        Other commercial ads are shown while they run."
+    - q: "Do I need to verify my identity to use the Meta Ad Library API?"
+      a: "Yes. You need a Facebook account that has passed Meta's identity
+        confirmation, a Meta for Developers account and an app that issues
+        the access token. The ID check can take from a few days to a few
+        weeks."
+sourcesChecked: 2026-12-04
+sources:
+    - title: "Ad Library API reference (ads_archive)"
+      url: https://developers.facebook.com/docs/graph-api/reference/ads_archive/
+      group: Meta
+    - title: "ArchivedAd fields"
+      url: https://developers.facebook.com/docs/graph-api/reference/archived-ad/
+      group: Meta
+    - title: "Ad Library tools"
+      url: https://transparency.meta.com/researchtools/ad-library-tools
+      group: Meta
+    - title: "A better way to learn about ads on Facebook"
+      url: https://about.fb.com/news/2019/03/a-better-way-to-learn-about-ads/
+      group: Meta
+    - title: "Meta ads pipe"
+      url: https://pipe0.com/docs/pipe-catalog/ads:meta:waterfall/1
+      group: pipe0
+    - title: "pipe0 pricing"
+      url: https://pipe0.com/pricing
+      group: pipe0
+    - title: "Meta ads search reference"
+      url: https://leadmagic.io/docs/v1/reference/meta-ads-search
+      group: LeadMagic
+    - title: "LeadMagic pricing"
+      url: https://leadmagic.io/pricing
+      group: LeadMagic
+    - title: "Company ads endpoint"
+      url: https://docs.scrapecreators.com/v1/facebook/adLibrary/company/ads
+      group: ScrapeCreators
+    - title: "ScrapeCreators pricing"
+      url: https://scrapecreators.com/#pricing
+      group: ScrapeCreators
+    - title: "Meta Ad Library API docs"
+      url: https://www.searchapi.io/docs/meta-ad-library-api
+      group: SearchAPI
+    - title: "SearchAPI pricing"
+      url: https://www.searchapi.io/pricing
+      group: SearchAPI
+    - title: "Meta Ad Library API"
+      url: https://serpapi.com/meta-ad-library-api
+      group: SerpApi
+    - title: "SerpApi pricing"
+      url: https://serpapi.com/pricing
+      group: SerpApi
+    - title: "Meta ad library endpoint"
+      url: https://docs.adyntel.com/ad-libraries/meta
+      group: Adyntel
+    - title: "Adyntel pricing"
+      url: https://adyntel.com/#pricing
+      group: Adyntel
+    - title: "Facebook Ads Library Scraper"
+      url: https://apify.com/apify/facebook-ads-scraper
+      group: Apify
+    - title: "Apify pricing"
+      url: https://apify.com/pricing
+      group: Apify
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+Fact base, read 2026-12-04.
+
+Meta
+- ads_archive reference (Graph API v27.0): ad_reached_countries note, quoted
+  verbatim: "Ads that did not reach any location in the EU will only return
+  if they are about social issues, elections or politics." ad_type values:
+  ALL, EMPLOYMENT_ADS, FINANCIAL_PRODUCTS_AND_SERVICES_ADS (replaces
+  CREDIT_ADS), HOUSING_ADS, POLITICAL_AND_ISSUE_ADS. search_terms max 100
+  chars, search_page_ids up to 10. No quota published; error 613 = rate limit.
+  The reference does not mention App Review or identity confirmation.
+- ArchivedAd: spend, impressions, currency, bylines, demographic_distribution,
+  delivery_by_region, estimated_audience_size = political/issue only.
+  eu_total_reach, beneficiary_payers = EU ads. target_ages/gender/locations,
+  age_country_gender_reach_breakdown = UK & EU ads, plus political ads in
+  Brazil. No image or video URL fields; ad_snapshot_url displays the ad.
+- transparency.meta.com Ad Library tools: website searches "all active ads";
+  political ads kept 7 years; EU ads archived one year after last impression.
+- about.fb.com 2019: API access = Facebook Identity Confirmation + developer
+  account + platform terms; ID confirmation "can take up to a few weeks".
+- facebook.com/ads/library/api answered 403 to every fetch; access steps are
+  from the 2019 post and agree with third-party guides (a few days).
+
+Vendors (own pages, 2026-12-04)
+- Apify apify/facebook-ads-scraper: input Page URLs, Ad Library URLs and
+  search URLs. $5.80 / 1,000 ads Free, $5.00 Starter, $4.20 Scale, $3.40
+  Business. Apify Starter $19/mo.
+- SearchAPI engine=meta_ad_library: q, page_id, country (default ALL),
+  ad_type, active_status... total_results on the first page. $40/mo for
+  10,000 requests; 100 free requests.
+- SerpApi meta_ad_library: q or page_id, up to 30 ads a page. $25/mo for
+  1,000 searches; free plan 250 a month.
+- ScrapeCreators /v1/facebook/adLibrary/company/ads: pageId or companyName
+  ("companyName is a convenience lookup and may select the wrong company"),
+  1 credit per request. $47 for 25,000 credits, pay as you go, no expiry.
+- LeadMagic /v1/ads/meta-ads-search: company_domain (preferred) or
+  company_name, limit 1-100, 1 credit per ad returned, free if none.
+  Essential $99/mo for 5,000 credits.
+- Adyntel (read 2026-12-06): POST api.adyntel.com/facebook takes
+  company_domain, facebook_url or facebook_page_id; filters country_code,
+  media_type, active_status (default active), publisher_platforms;
+  continuation_token pages, all_ads + webhook_url returns every ad. About 30
+  ads a call; per ad: body text, CTA, link_url, original_image_url,
+  video_hd_url, start_date, end_date, publisher_platform, page_name. 1 credit
+  per call that returns data, even "0 ads"; 204 (no Page found) is free.
+  Plans $44/mo for 5,000 credits, $179 for 25,000, $321 for 50,000; 50 free
+  credits. Also Google, LinkedIn and TikTok ads.
+- pipe0 ads:meta:waterfall@1: company_domain in; meta_ad_list +
+  meta_ad_count out. Docs page: 0.5 credits per operation, on success; the
+  catalog bills one operation per ad kept, limit default 25, max 50. Provider
+  LeadMagic. $49/mo for 1,600 credits ($0.031 per credit), about 1.5 cents
+  an ad.
+
+Live check: run bnem3frrkhffhym1kh72gsw0, production, 2026-12-04, limit 10.
+hubspot.com, shopify.com, notion.so, canva.com, monday.com, gymshark.com,
+stripe.com: 10 ads each, all active, one Page each (HubSpot 6039999393,
+Shopify 20409006880, Notion 825120160874613, Canva 373884039318606,
+monday.com 314197722000030, Gymshark 129669023798560, Stripe
+175383762511776). allbirds.com, gong.io, clay.com: no result (not stated in
+the prose; we did not check whether they run ads). 35 credits for 70 ads.
+Earliest first_shown_at among the ten per company: HubSpot 2026-10-08,
+Shopify 2026-10-09, Notion 2026-11-07, Canva 2026-11-01, monday.com
+2026-05-12, Gymshark 2026-07-02, Stripe 2026-03-11. HubSpot UTM campaign
+string copied from one landing_page_url in the run.
+
+[NEEDS: OK to name LeadMagic as the source behind pipe0's Meta ads lookup.
+The public docs page names it; the post does too.]
+[NEEDS: the MCP list_pipes label says "0.5 credits/row on success"; the docs
+page and the run (35 credits for 70 ads) bill 0.5 per ad. The post says per
+ad. Fix the label.]
+[NEEDS: cover image.]
+
+Website as source (checked 2026-12-06): Apify's README "extracts data from
+the Meta Ad Library ... beyond what official APIs provide"; SerpApi "allows
+you to scrape ads from the Meta Ad Library". LeadMagic, Adyntel, SearchAPI
+and ScrapeCreators don't say how they collect; they return active
+commercial ads worldwide in the website's own shape (ad_archive_id,
+snapshot), which the official API does not serve. Adyntel calls itself "a
+drop-in alternative to the official Meta Ad Library API".
+
+REWRITE 2026-12-06, Florian: open on the reader's problem (finding
+competitors' ads), promise what the post covers, then the official API and
+why it falls short, then a few key options (pipe0, LeadMagic, Adyntel,
+Apify), the rest as notable tools. The curl block for ads_archive and the
+field table were cut: the reader is not looking for Meta's docs. The table
+of ten companies was cut; the run backs the HubSpot and Notion examples.
+*/}
+
+In this post, we'll walk you through how to get a company's Facebook and
+Instagram ads through an API. Companies use these ad APIs to research their
+competitors: which products they push, which messages they test, and how
+long a campaign runs. Others use them for inspiration for their own ads, or
+to see which accounts are spending on paid social right now.
+
+This post compares five APIs. The first is Meta's own, which leaves out
+most commercial ads. We explain what it returns and where it stops. Then we
+walk you through four APIs that get you a brand's ads: pipe0, LeadMagic,
+Adyntel and Apify. We compare what you send them, what comes back and what
+it costs, so you can pick the one that fits your job. So keep reading.
+
+## Meta's official Ad Library API [#official-api]
+
+Meta offers an official API for looking up ads: the
+[Ad Library API](https://www.facebook.com/ads/library/api/). You send it a
+search term or an advertiser, and it sends back the ads that match.
+
+Meta built the Ad Library API for transparency research, not for marketers.
+It returns two kinds of ads: ads about social issues, elections or
+politics, from any country, and ads that reached the European Union. Ads
+that fall into neither category don't show up.
+
+Even the ads it does return lack what most people want. There are no images
+or videos, only a link that displays the ad. Additionally, spend is never
+published.
+
+Access takes a Facebook account that has passed Meta's identity check, a
+developer account and an app. The ID check can take a few weeks.
+
+## Four APIs that read the Ad Library website [#apis]
+
+Next to the official API, there's an official
+[Ad Library](https://www.facebook.com/ads/library/) website, run by Meta.
+Here, anyone can search for the active ads of any advertiser, from any
+country, commercial ads included.
+
+The third-party APIs in this post get their data from the official Ad
+Library. Apify and SerpApi say outright that they scrape it.
+
+The official Ad Library finds ads by keyword or by the Facebook Page that
+ran them, never by company.
+
+So before you pick an API, check what it needs from you. Some take a
+company's website, such as clay.com, and find its Facebook Page for you.
+Others need the Page itself, which you look up in the Ad Library by hand.
+For a few competitors you already know, that is a one-time job.
+
+| Service | You send | Price |
+| --- | --- | --- |
+| [pipe0](/docs/pipe-catalog/ads:meta:waterfall/1) | Company domain | About 1.5¢ per ad, plans from $49 a month |
+| [LeadMagic](https://leadmagic.io) | Company domain or name | About 2¢ per ad, plans from $99 a month |
+| [Adyntel](https://adyntel.com) | Domain, Page URL or Page ID | About 0.9¢ per call of 30 ads, plans from $44 a month |
+| [Apify](https://apify.com/apify/facebook-ads-scraper) | Page or Ad Library URL | 0.5¢ per ad, plans from $19 a month |
+
+<Tool name="pipe0" href="https://pipe0.com" art="uses">
+pipe0 finds a company's Meta ads from its domain. You run the lookup in a
+sheet, through the API or from an AI agent, next to pipe0's other company
+and contact lookups.
+
+The lookup runs on a waterfall and keeps an ad only when its Page name or its
+landing page ties back to the company. That drops other advertisers' ads.
+It returns up to 25 ads per company by default, 50 at most, and charges per
+ad kept. A company with no ads costs nothing.
+</Tool>
+
+<Tool name="LeadMagic" href="https://leadmagic.io" art="list">
+LeadMagic is a B2B data API for work emails, mobile numbers and company
+data. Its Meta ads search takes a company's domain or name and returns up
+to 100 ads per request.
+
+It charges one credit per ad returned and nothing when a company runs no
+ads.
+</Tool>
+
+<Tool name="Adyntel" href="https://adyntel.com" art="webhook">
+Adyntel is an API for ad data from Meta, Google, LinkedIn and TikTok. Its
+Meta endpoint takes a domain, a Facebook Page URL or a Page ID. Each call
+returns about 30 ads with their text, image and video links, landing pages
+and dates.
+
+A token pages through the rest, or a webhook receives every ad a company
+runs. Adyntel charges one credit per call that returns data, which makes it
+the cheapest per ad here.
+</Tool>
+
+<Tool name="Apify" href="https://apify.com/apify/facebook-ads-scraper" art="web">
+Apify is a marketplace of web scrapers. Its Facebook Ads Library Scraper
+takes the Ad Library's own links: a Page, a search, or a results page with
+filters for country, status, media type and dates.
+
+You get whatever the website shows for that link, and pay per ad scraped.
+It fits competitor research, where you know the Pages.
+</Tool>
+
+### Notable tools beyond this list [#left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| ScrapeCreators | A social media data API. Takes a Page ID or a company name, about 0.2¢ a request. |
+| SearchAPI | A search results API. Takes a keyword or a Page ID, from $40 a month. |
+| SerpApi | A search results API. Takes a keyword or a Page ID, from $25 a month. |
+
+</ToolTable>
+
+## What a company's ads tell you [#what-ads-show]
+
+A company's ads can be used to analyze a company's acquisition strategies,
+messages and budget. The start dates of ads also point to how much effort a
+company puts into experimentation.
+
+When we looked up Notion's ads on December 4, all ten we got back had
+started in November. The landing page shows which product or market the
+budget is behind. The count separates a company testing one ad from one
+running dozens.
+
+The tracking code on a landing page can name the campaign. One of HubSpot's
+reads `BrandStrategy_VideoViews_EN_NAM_NAM_GBC_AnnoyinglyGood-Q4-2026`: the
+goal (video views), the region (North America), the quarter and the theme.
+
+For sales teams, a company running Meta ads is a third-party signal: anyone
+can see it. Our post on [sales signals](/blog/sales-signals) explains the
+different types of signals and how to turn them into campaigns.
+
+Google keeps its ads in a separate library. The same question for Google is
+answered in [the Google Ad Library API](/blog/google-ad-library-api).
+
+## Get Meta ads in pipe0 [#pipe0]
+
+You can run the Meta ads lookup on a list in
+[a pipe0 sheet](/docs/sheets) (visually), or call it through the API. The
+request, for one domain:
+
+<Tabs items={["pipe0 SDK", "Python", "cURL"]} defaultIndex={2}>
+<Tab value="pipe0 SDK">
+
+```typescript
+import { Pipe0 } from "@pipe0/client";
+
+const pipe0 = new Pipe0({ apiKey: process.env.PIPE0_API_KEY });
+
+const result = await pipe0.pipes.pipe({
+  config: { environment: "sandbox" },
+  pipes: [{ pipe_id: "ads:meta:waterfall@1", config: { limit: 10 } }],
+  input: [{ id: "1", company_domain: "hubspot.com" }],
+});
+console.log(result);
+```
+
+</Tab>
+<Tab value="Python">
+
+```python
+import requests
+
+response = requests.post(
+    "https://api.pipe0.com/v1/pipes/run/sync",
+    headers={"Authorization": f"Bearer {API_KEY}"},
+    json={
+        "config": {"environment": "sandbox"},
+        "pipes": [{"pipe_id": "ads:meta:waterfall@1", "config": {"limit": 10}}],
+        "input": [{"id": "1", "company_domain": "hubspot.com"}],
+    },
+)
+print(response.json())
+```
+
+</Tab>
+<Tab value="cURL">
+
+```bash
+curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "config": { "environment": "sandbox" },
+  "pipes": [{ "pipe_id": "ads:meta:waterfall@1", "config": { "limit": 10 } }],
+  "input": [{ "id": "1", "company_domain": "hubspot.com" }]
+}'
+```
+
+</Tab>
+</Tabs>

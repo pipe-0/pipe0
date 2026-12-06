@@ -133,6 +133,23 @@ const logos: Record<string, string> = {
   Scrubby: "/media/reviews/logos/scrubby.png",
   Surfe: "/media/reviews/logos/surfe.png",
   Tomba: "/media/reviews/logos/tomba.png",
+  Aviato: "/media/reviews/logos/aviato.png",
+  Blitz: "/media/reviews/logos/blitz.png",
+  Prospeo: "/media/reviews/logos/prospeo.png",
+  // Tech-stack data.
+  Sumble: "/media/reviews/logos/sumble.png",
+  "HG Insights": "/media/reviews/logos/hginsights.png",
+  Similarweb: "/media/reviews/logos/similarweb.png",
+  Wappalyzer: "/media/reviews/logos/wappalyzer.png",
+  TheirStack: "/media/reviews/logos/theirstack.png",
+  // Ad library APIs. SearchApi writes its name both ways.
+  Meta: "/media/reviews/logos/meta.png",
+  Adyntel: "/media/reviews/logos/adyntel.png",
+  Apify: "/media/reviews/logos/apify.png",
+  SearchAPI: "/media/reviews/logos/searchapi.png",
+  SearchApi: "/media/reviews/logos/searchapi.png",
+  SerpApi: "/media/reviews/logos/serpapi.png",
+  ScrapeCreators: "/media/reviews/logos/scrapecreators.png",
   // Post screenshot tools.
   TwitterShots: "/media/reviews/logos/twittershots.png",
   "10015 Tools": "/media/reviews/logos/10015.png",
@@ -178,7 +195,7 @@ const anchor = (tool: string) =>
 
 /** A tool's mark. The post's prose sizes every image; this keeps its own. */
 function Mark({ tool, size = 16 }: { tool: string; size?: number }) {
-  const logo = logos[tool];
+  const logo = logos[toolOf(tool) ?? tool];
   const square = { width: size, height: size };
   return logo ? (
     <img
@@ -912,26 +929,67 @@ export function Matrix({ children }: { children: ReactNode }) {
 /**
  * Bars, one per tool, as wide as the figures: the tool's mark and name, a
  * bar, the number. pipe0's bar is indigo, the others are hatched, as in the
- * site's other charts. Written as a markdown table of two columns, the tool
- * and its number; the second column's name is the chart's title.
+ * site's other charts. Written as a markdown table: the tool, then its
+ * number. With one number column, that column's name is the chart's title.
+ * With more, each column is a series (work and personal emails, say): every
+ * tool gets a bar per series, the later ones lighter, named in a legend, and
+ * the title comes from `title`.
  */
-export function Chart({ children }: { children: ReactNode }) {
+export function Chart({
+  title,
+  children,
+}: {
+  title?: string;
+  children: ReactNode;
+}) {
   const { head, rows } = readTable(children);
-  const bars = rows.map(([tool, value]) => ({
+  const series = head.slice(1).map(textOf);
+  const bars = rows.map(([tool, ...values]) => ({
     tool: textOf(tool),
-    said: textOf(value),
-    value: Number(textOf(value).replace(/[^\d.]/g, "")),
+    values: values.map((value) => ({
+      said: textOf(value),
+      value: Number(textOf(value).replace(/[^\d.]/g, "")),
+    })),
   }));
-  const max = Math.max(...bars.map((bar) => bar.value));
-  const title = textOf(head[1]);
+  const max = Math.max(...bars.flatMap((bar) => bar.values.map((v) => v.value)));
+  const heading = title ?? series[0];
+  const several = series.length > 1;
+  /* The first series full strength, the later ones lighter. */
+  const shade = (i: number) => (i === 0 ? 1 : 0.4);
   return (
     <figure
       className={cn("not-prose my-12 overflow-hidden", box)}
-      aria-label={`${title}: ${bars.map((bar) => `${bar.tool} ${bar.said}`).join(", ")}.`}
+      aria-label={`${heading}: ${bars
+        .map(
+          (bar) =>
+            `${bar.tool} ${bar.values
+              .map((v, i) => (several ? `${series[i]} ${v.said}` : v.said))
+              .join(", ")}`,
+        )
+        .join("; ")}.`}
     >
       <div className="px-8 py-9 md:px-10">
-        <p className="!m-0 text-[16px] font-medium text-foreground">{title}</p>
-        <div className="mt-7 space-y-6">
+        <p className="!m-0 text-[16px] font-medium text-foreground">{heading}</p>
+        {several ? (
+          <p
+            className={cn(
+              "!m-0 mt-3 flex flex-wrap gap-x-5 gap-y-1 text-muted-foreground",
+              type.small,
+            )}
+          >
+            {series.map((name, i) => (
+              <span key={name} className="flex items-center gap-2">
+                <span
+                  aria-hidden
+                  className={cn("h-3 w-5", radius.bar)}
+                  style={{ ...barSkin.lose, opacity: shade(i) }}
+                />
+                {name}
+              </span>
+            ))}
+          </p>
+        ) : null}
+        <div className={cn("mt-7", several ? "space-y-5" : "space-y-6")}>
           {bars.map((bar) => {
             const us = bar.tool === "pipe0";
             return (
@@ -947,23 +1005,32 @@ export function Chart({ children }: { children: ReactNode }) {
                     {bar.tool}
                   </span>
                 </span>
-                <span className="flex min-w-0 items-center gap-2.5">
-                  <span
-                    className={cn("h-6 shrink-0", radius.bar)}
-                    style={{
-                      /* The longest bar leaves room for its number. */
-                      width: `max(calc((100% - 6rem) * ${bar.value / max}), 3px)`,
-                      ...(us ? barSkin.win : barSkin.lose),
-                    }}
-                  />
-                  <span
-                    className={cn(
-                      "whitespace-nowrap tabular-nums",
-                      us ? "font-medium text-foreground" : "text-muted-foreground",
-                    )}
-                  >
-                    {bar.said}
-                  </span>
+                <span className="flex min-w-0 flex-col gap-1">
+                  {bar.values.map((v, i) => (
+                    <span
+                      key={series[i]}
+                      className="flex min-w-0 items-center gap-2.5"
+                    >
+                      <span
+                        className={cn(several ? "h-3.5" : "h-6", "shrink-0", radius.bar)}
+                        style={{
+                          /* The longest bar leaves room for its number. */
+                          width: `max(calc((100% - 6rem) * ${v.value / max}), 3px)`,
+                          ...(us ? barSkin.win : barSkin.lose),
+                          opacity: shade(i),
+                        }}
+                      />
+                      <span
+                        className={cn(
+                          "whitespace-nowrap tabular-nums",
+                          several && type.small,
+                          us ? "font-medium text-foreground" : "text-muted-foreground",
+                        )}
+                      >
+                        {v.said}
+                      </span>
+                    </span>
+                  ))}
                 </span>
               </div>
             );
