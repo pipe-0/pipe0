@@ -1,7 +1,8 @@
 /**
- * The grounds a post card can stand on. Each is a diagonal gradient with a
- * few soft colour blooms over it, drawn on the canvas. The swatches in the
- * picker are drawn by the same function, so a swatch is the ground in small.
+ * The grounds a screenshot tool's card can stand on. Each is a diagonal
+ * gradient with a few soft colour blooms over it, drawn on the canvas. The
+ * swatches in the picker are drawn by the same function, so a swatch is the
+ * ground in small.
  */
 export type Background = {
   id: string;

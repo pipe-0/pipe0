@@ -1,4 +1,13 @@
-import { paintBackground, type Background } from "./backgrounds";
+import type { Background } from "@/lib/screenshot/backgrounds";
+import {
+  drawText,
+  fit,
+  loadImage,
+  mark,
+  measure,
+  paintStage,
+  roundRect,
+} from "@/lib/screenshot/canvas";
 import type { PlatformSpec } from "./platforms";
 import type {
   LinkCard,
@@ -11,9 +20,8 @@ import type {
 } from "./types";
 
 /**
- * Draws a post as a card on a coloured ground, on a canvas. The canvas the
- * page shows is the image that downloads, so the preview and the file never
- * differ.
+ * Draws a post as a card on a coloured ground, on a canvas, with the parts
+ * every screenshot tool shares (lib/screenshot/canvas.ts).
  *
  * Sizes are CSS pixels at 1x; `scale` multiplies all of them. The card is
  * set in the platform's own system font stack, the same one x.com falls back
@@ -23,11 +31,8 @@ import type {
 const FONT =
   '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 const CARD_WIDTH = 600;
-const FRAME = 64;
 const PAD = 28;
 const CONTENT = CARD_WIDTH - PAD * 2;
-/** pipe0's mark in the card's bottom right corner. */
-const MARK = "pipe0.com";
 
 const colors = {
   card: "#ffffff",
@@ -36,7 +41,6 @@ const colors = {
   link: "#1d9bf0",
   rule: "#eff3f4",
   border: "#cfd9de",
-  mark: "#9aa6b2",
   empty: "#eff3f4",
 };
 
@@ -56,25 +60,6 @@ function postImageUrls(post: QuotedPost): string[] {
   ].filter((url): url is string => Boolean(url));
 }
 
-function loadImage(url: string) {
-  return new Promise<HTMLImageElement | null>((resolve) => {
-    const img = new Image();
-    // The image hosts allow cross-origin reads; without this the canvas
-    // would be tainted and could not be exported.
-    img.crossOrigin = "anonymous";
-    const timer = setTimeout(() => resolve(null), 8000);
-    img.onload = () => {
-      clearTimeout(timer);
-      resolve(img);
-    };
-    img.onerror = () => {
-      clearTimeout(timer);
-      resolve(null);
-    };
-    img.src = url;
-  });
-}
-
 /** Loads every image the post draws that `images` does not hold yet. */
 export async function loadPostImages(post: SocialPost, images: Images) {
   const urls = [
@@ -87,13 +72,6 @@ export async function loadPostImages(post: SocialPost, images: Images) {
 
 /* ---- Text -------------------------------------------------------------- */
 
-let measurer: CanvasRenderingContext2D | null = null;
-function measure(text: string, f: string) {
-  measurer ??= document.createElement("canvas").getContext("2d")!;
-  measurer.font = f;
-  return measurer.measureText(text).width;
-}
-
 type Piece = { text: string; link?: boolean; x: number };
 type Line = Piece[];
 
@@ -101,14 +79,6 @@ const lineWidth = (line: Line, f: string) => {
   const last = line.at(-1);
   return last ? last.x + measure(last.text, f) : 0;
 };
-
-/** Shortens `text` with an ellipsis until it fits `max`. */
-function fit(text: string, f: string, max: number) {
-  if (measure(text, f) <= max) return text;
-  const chars = Array.from(text);
-  while (chars.length > 0 && measure(`${chars.join("")}…`, f) > max) chars.pop();
-  return `${chars.join("").trimEnd()}…`;
-}
 
 const graphemes = (text: string) =>
   Array.from(new Intl.Segmenter().segment(text), (s) => s.segment);
@@ -183,18 +153,6 @@ function wrap(
 
 type Op = (ctx: CanvasRenderingContext2D) => void;
 
-function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
-}
-
 /** Draws `img` to cover the box, cropped from its centre. */
 function drawCover(
   ctx: CanvasRenderingContext2D,
@@ -223,24 +181,6 @@ function drawCover(
     w,
     h,
   );
-}
-
-/** Text whose box starts at `top` and is `height` tall, centred in it. */
-function drawText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  x: number,
-  top: number,
-  height: number,
-  f: string,
-  color: string,
-  align: CanvasTextAlign = "left",
-) {
-  ctx.font = f;
-  ctx.fillStyle = color;
-  ctx.textAlign = align;
-  ctx.textBaseline = "middle";
-  ctx.fillText(text, x, top + height / 2 + 0.5);
 }
 
 function drawLines(
@@ -664,7 +604,7 @@ export function renderPost(
       ctx.fillRect(0, 0, CONTENT, 1);
       const rowTop = 17;
       const markFont = font(500, 13);
-      const markWidth = measure(MARK, markFont);
+      const markWidth = measure(mark.text, markFont);
       let x = 0;
       for (const stat of post.stats) {
         const n = theme.count(stat.value);
@@ -675,39 +615,20 @@ export function renderPost(
         drawText(ctx, label, x + measure(n, font(700, 15)), rowTop, 20, font(400, 15), colors.muted);
         x += w + 16;
       }
-      drawText(ctx, MARK, CONTENT, rowTop, 20, markFont, colors.mark, "right");
+      drawText(ctx, mark.text, CONTENT, rowTop, 20, markFont, mark.color, "right");
     },
   });
   y += 17 + 20 + PAD - 4;
 
-  const cardHeight = Math.ceil(y);
-  const width = CARD_WIDTH + FRAME * 2;
-  const height = cardHeight + FRAME * 2;
-  canvas.width = Math.round(width * scale);
-  canvas.height = Math.round(height * scale);
-
-  const ctx = canvas.getContext("2d")!;
-  ctx.setTransform(scale, 0, 0, scale, 0, 0);
-  ctx.imageSmoothingQuality = "high";
-  paintBackground(ctx, background, width, height);
-
-  // The card, lifted off the ground by a soft shadow.
-  ctx.save();
-  roundRect(ctx, FRAME, FRAME, CARD_WIDTH, cardHeight, 24);
-  ctx.shadowColor = "rgba(16, 24, 48, 0.14)";
-  ctx.shadowBlur = 48;
-  ctx.shadowOffsetY = 20;
-  ctx.fillStyle = colors.card;
-  ctx.fill();
-  ctx.shadowColor = "rgba(16, 24, 48, 0.06)";
-  ctx.shadowBlur = 3;
-  ctx.shadowOffsetY = 1;
-  ctx.fill();
-  ctx.restore();
-
+  const ctx = paintStage(
+    canvas,
+    background,
+    { width: CARD_WIDTH, height: Math.ceil(y), fill: colors.card },
+    scale,
+  );
   for (const block of blocks) {
     ctx.save();
-    ctx.translate(FRAME + PAD, FRAME + block.top);
+    ctx.translate(PAD, block.top);
     block.draw(ctx);
     ctx.restore();
   }

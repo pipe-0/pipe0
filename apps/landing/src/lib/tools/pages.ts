@@ -24,6 +24,14 @@ export const toolPages = [
       "Free LinkedIn post screenshot generator, always free and with no sign-up. Paste a link to a public post and download a clean image of it.",
   },
   {
+    slug: "google-search-console-screenshot-generator",
+    name: "Search Console screenshot generator",
+    icon: "/media/website/logos/google-search-console.png",
+    title: "Free Google Search Console screenshot generator",
+    description:
+      "Free Google Search Console screenshot generator, always free and with no sign-up. Upload your performance export and download it as a clean image or an animated video.",
+  },
+  {
     slug: "lemlist-api-key-encoder",
     name: "Lemlist API key encoder",
     icon: "/media/reviews/logos/lemlist.png",
