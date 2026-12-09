@@ -87,10 +87,14 @@ const READING = "-25% 0px -25% 0px";
  * screen, and never starts a second time: a figure plays once and then it
  * is still, so nothing moves beside somebody who has stopped to read. With
  * reduced motion it does not play and shows its last frame.
+ *
+ * A figure that is not shown yet (one behind a tab) passes `ready` as
+ * false, and its run starts when it is shown.
  */
 export function usePlayOnce(
   ref: RefObject<HTMLElement | null>,
   seconds: number,
+  ready = true,
 ) {
   const progress = useMotionValue(0);
   const reduced = useReducedMotion();
@@ -108,7 +112,7 @@ export function usePlayOnce(
       progress.set(1);
       return;
     }
-    if (!onScreen) {
+    if (!onScreen || !ready) {
       run.current?.pause();
       return;
     }
@@ -120,7 +124,7 @@ export function usePlayOnce(
         ease: "linear",
       });
     }
-  }, [reached, onScreen, reduced, progress, seconds]);
+  }, [reached, onScreen, ready, reduced, progress, seconds]);
 
   useEffect(() => () => run.current?.stop(), []);
 

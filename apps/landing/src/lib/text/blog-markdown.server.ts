@@ -2,6 +2,7 @@ import { formatDate, lastRevised } from "@/components/blog/blog-utils";
 import { authorDisplayName, authorUrl, getAuthor } from "@/lib/authors";
 import { blog } from "@/lib/collections.server";
 import { getBaseUrl } from "@/lib/utils";
+import { waysAsMarkdown } from "@/components/blog/ways-request";
 import { attribute, passagesAsMarkdown } from "./review-markdown.server";
 
 /* What stands inside a component comes back indented, and markdown reads an
@@ -39,8 +40,12 @@ export function explainersAsMarkdown(text: string) {
       // "## A heading [#its-id]"
       .replace(/^(#{2,4} .*?) \[#[\w-]+\]$/gm, "$1")
       .replace(
-        /<(Matrix|ToolTable|Chart)>([\s\S]*?)<\/\1>/g,
-        (_, __, table: string) => flush(table),
+        /<(Matrix|ToolTable|Chart)\b([^>]*)>([\s\S]*?)<\/\1>/g,
+        (_, __, attributes: string, table: string) => {
+          // A chart's title says what its numbers count.
+          const title = attribute(attributes, "title");
+          return `${title ? `**${title}**\n\n` : ""}${flush(table)}`;
+        },
       )
       .replace(
         /[ \t]*<Side\b([^>]*)>([\s\S]*?)<\/Side>\n*/g,
@@ -87,6 +92,18 @@ export function explainersAsMarkdown(text: string) {
             .filter(Boolean)
             .join("\n\n");
         },
+      )
+      // One lookup in a sheet, from an agent and as a request.
+      .replace(
+        /[ \t]*<Ways\b([^>]*)>([\s\S]*?)<\/Ways>/g,
+        (_, attributes: string, table: string) =>
+          waysAsMarkdown({
+            pipe: attribute(attributes, "pipe") ?? "",
+            config: attribute(attributes, "config")?.replace(/&#x22;/g, '"'),
+            environment: attribute(attributes, "environment"),
+            ask: attribute(attributes, "ask") ?? "",
+            table,
+          }),
       )
       // Code in tabs, one language each: the language names its block.
       .replace(

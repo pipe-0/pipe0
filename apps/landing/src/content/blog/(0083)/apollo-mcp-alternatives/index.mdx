@@ -1,0 +1,207 @@
+---
+title: "Apollo MCP Alternatives: 4 Sales Data MCP Servers (2026)"
+date: 2026-12-09
+category: Sales data
+cover: /media/blog/covers/apollo-mcp-2026-12.jpg
+tags:
+    - MCP
+    - AI agents
+    - Apollo
+excerpt: "Alternatives to Apollo's MCP server: where one database stops for an
+  AI agent, and four MCP servers that get sales data in a different way."
+description: "Alternatives to the Apollo MCP server: where one database stops
+  for an agent, and four MCP servers that get sales data differently."
+faq:
+    - q: "Is there an official Apollo MCP server?"
+      a: "Yes. Apollo runs a hosted MCP server of its own. It works with
+        Claude, ChatGPT, Codex, Claude Code and other clients, and connects
+        with your Apollo sign-in or, for clients without a browser, a master
+        API key."
+    - q: "Does the Apollo MCP cost credits?"
+      a: "Some tools do. People search, contacts, lists and sequence
+        enrollment are free. Enriching a person costs one credit for the
+        email, about 2 cents on the Basic plan, plus 8 credits if a mobile
+        number comes back."
+    - q: "Can an agent use Apollo's MCP server and another one together?"
+      a: "Yes. Claude, ChatGPT and most other clients connect to several MCP
+        servers at once, so an agent can search in Apollo and enrich with a
+        second server. The agent carries the records from one to the other
+        in its conversation."
+sourcesChecked: 2026-12-09
+sources:
+    - title: "Apollo: MCP server"
+      url: https://docs.apollo.io/docs/apollo-mcp.md
+      group: Apollo
+    - title: "Apollo: API pricing"
+      url: https://docs.apollo.io/docs/api-pricing.md
+      group: Apollo
+    - title: "Apollo: People Enrichment"
+      url: https://docs.apollo.io/reference/people-enrichment.md
+      group: Apollo
+    - title: "Apollo: use waterfall enrichment"
+      url: https://knowledge.apollo.io/hc/en-us/articles/34071121664781-Use-Waterfall-Enrichment
+      group: Apollo
+    - title: Apollo pricing
+      url: https://www.apollo.io/pricing
+      group: Apollo
+    - title: Apollo review
+      url: https://pipe0.com/reviews/apollo
+      group: Apollo
+    - title: Amplemarket MCP server
+      url: https://knowledge.amplemarket.com/articles/8022685319-connecting-to-the-amplemarket-mcp-server
+      group: Amplemarket
+    - title: Amplemarket pricing
+      url: https://www.amplemarket.com/pricing
+      group: Amplemarket
+    - title: ZoomInfo MCP tools
+      url: https://docs.gtm.ai/docs/available-mcp-tools
+      group: ZoomInfo
+    - title: Connect to ZoomInfo MCP
+      url: https://docs.gtm.ai/docs/connect-to-zoominfo-mcp
+      group: ZoomInfo
+    - title: MCP in Clay
+      url: https://university.clay.com/docs/mcp-settings
+      group: Clay
+    - title: Clay MCP in ChatGPT
+      url: https://university.clay.com/docs/clay-mcp-in-chatgpt
+      group: Clay
+    - title: Crustdata MCP
+      url: https://docs.crustdata.com/general/mcp
+      group: Others
+    - title: Cognism MCP server
+      url: https://docs.cognism.com/docs/mcp-server
+      group: Others
+    - title: AI Ark MCP
+      url: https://docs.ai-ark.com/docs/mcp
+      group: Others
+    - title: Databar MCP server
+      url: https://docs.databar.ai/mcp-server
+      group: Others
+    - title: Deepline MCP setup
+      url: https://deepline.com/docs/mcp/setup
+      group: Others
+draft: true
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (2026-12-09)
+
+Florian has not tested Apollo's MCP server himself, so nothing on the page is
+first-hand about it. An earlier draft ("Apollo MCP: What It Does, What It Costs,
+Where It Stops") was a guide to the server; he asked for a short post about
+alternatives instead. Apollo's side is from Apollo's own pages only.
+
+Apollo (docs apollo-mcp.md, updated 2026-11-30; api-pricing; pricing page):
+- Hosted server, OAuth or X-Api-Key for clients without a browser (a master
+  key). Announced 2026-02-24 as a Claude connector; ChatGPT app 2026-04-29.
+  Clients: ChatGPT, Claude, Perplexity, Replit, Cursor, Codex, Claude Code, VS
+  Code/Copilot, Gemini.
+- Free: people search, contacts, lists, deals, tasks, sequence enrollment. Paid:
+  people enrichment 1 credit (email) + 8 if a mobile is returned, company search
+  1 a page, company enrichment 1.
+- Basic $49 per seat per month (annual) with 2,500 credits: 1.96 cents a credit.
+  So an email is about 2 cents and an email with a mobile about 18 cents (our
+  arithmetic). Professional $79 with 4,000 credits gives the same rate.
+- Bulk match: up to 10 people per request. 1,000 contacts = 100 calls (our
+  arithmetic).
+- Waterfall: Basic and up; Apollo is always the first source and cannot be
+  moved; an admin orders third-party sources from Apollo's marketplace list.
+  The MCP server exposes Apollo's own search and enrichment, not workflows or
+  Sheets.
+- Florian's thesis (founder claim): Apollo is a single database with limited
+  orchestration. Written gain-framed.
+
+Alternatives (vendors' own pages, read 2026-12-02 for /blog/best-mcp-servers-gtm
+unless marked):
+- pipe0: people search over Amplemarket and Crustdata; waterfalls ordered by
+  benchmarks; sheets, schedules, HubSpot, Salesforce, lemlist, Instantly; 84%
+  work emails on 120 LinkedIn profiles (post 0079); plans from $49 a month
+  (evidence.md C).
+- Amplemarket: MCP with Searcher, enrichment, lead lists, sequences, workflows.
+  Startup $600 a month for two users, annual term (pricing page).
+- ZoomInfo: needs a ZoomInfo license; 19 tools to search, enrich and research
+  companies and contacts, intent, scoops, news; enrich up to 25 records a call.
+- Clay: the Clay MCP reads tables, builds workflows and runs functions; "Tables
+  are read-only from ChatGPT"; "Work costs the same credits and actions as the
+  equivalent work done in the Clay app."
+- Crustdata: MCP with companies, people and contacts, jobs, social and web;
+  batch tools for a list; usage-based.
+- Cognism: company and people search and match; "One per person not revealed
+  before", nothing else consumes credits.
+- AI Ark: people_search, company_search, email_finder, mobile_phone_finder.
+- Databar: 160+ data providers; an agent creates tables, adds columns and
+  attaches enrichments and waterfalls over MCP.
+- Treg: 4,300+ endpoints, 140+ providers, one credential, prepaid balance.
+- Deepline: CLI and MCP server; a Play is a workflow the agent writes as code.
+- MCP clients connect to several servers at once (Claude, ChatGPT, Claude Code,
+  Codex connector settings).
+*/}
+
+Apollo's MCP server connects Claude, ChatGPT and other agents. An agent can search Apollo's database for people and companies, enrich
+contacts, and add them to sequences.
+
+If you're exploring alternatives to the Apollo MCP server, this post is for you.
+
+## Four alternatives to look at [#alternatives]
+
+Each tool below gives an agent people search and enrichment over MCP. They
+differ in where the data comes from and where a list lives.
+
+You can also run one next to Apollo. Most agents connect to several MCP servers
+at once.
+
+<Tool name="pipe0" href="https://pipe0.com" art="uses">
+pipe0 gives your agent people search, enrichment and actions across many
+providers through one MCP server. People search runs over Amplemarket and
+Crustdata. Email and phone waterfalls are ordered by our benchmarks and show
+which provider found each answer.
+
+A list runs as one job outside the agent's conversation, in a sheet (visually)
+or over the API, and can write to HubSpot, Salesforce, lemlist or Instantly on a
+schedule. Our waterfalls found a work email for 84% of the LinkedIn profiles in
+[our email test](/blog/find-email-from-linkedin). Plans start at $49 a month.
+</Tool>
+
+<Tool name="Amplemarket" href="https://www.amplemarket.com" art="sequence">
+Amplemarket is a sales platform with its own people data and multichannel
+sequences. Like Apollo, it is one database with outreach built in. Its MCP
+server covers search, enrichment, lead lists and sequences.
+
+Plans start at $600 a month for two users. More in our [Amplemarket
+review](/reviews/amplemarket).
+</Tool>
+
+<Tool name="ZoomInfo" href="https://www.zoominfo.com" art="batch">
+ZoomInfo is an enterprise database with intent data and company news. Its MCP
+server has 19 tools to search, enrich and research companies and contacts. It
+enriches up to 25 records a call.
+
+It needs a ZoomInfo license. More in our [ZoomInfo review](/reviews/zoominfo).
+</Tool>
+
+<Tool name="Clay" href="https://www.clay.com" art="templates">
+Clay is a table-based tool for enrichment, with the largest template library
+and the most integrations. Its MCP server reads tables and runs functions built
+in Clay. Tables are read-only through it.
+
+Work over MCP costs the same credits as in the Clay app. More in our [Clay MCP
+post](/blog/clay-mcp).
+</Tool>
+
+### Notable sales data MCP servers beyond these four [#beyond]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Crustdata](/reviews/crustdata) | A people and company data API with batch tools for lists. |
+| Cognism | A contact database. One credit per person revealed, searches free. |
+| [AI Ark](/reviews/ai-ark) | A people and company database with email and mobile finders. |
+| Databar | A spreadsheet on 160+ data providers. Agents build its tables and waterfalls. |
+| [Treg](/reviews/treg) | A gateway to 4,300+ endpoints at 140 providers, on one prepaid balance. |
+| [Deepline](/reviews/deepline) | A CLI and MCP server where the agent writes workflows as code. |
+
+</ToolTable>

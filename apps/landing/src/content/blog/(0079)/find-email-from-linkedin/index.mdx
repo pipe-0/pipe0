@@ -64,7 +64,7 @@ sources:
     - title: "pipe0 docs: Work email from LinkedIn profile"
       url: https://pipe0.com/docs/pipe-catalog/person:workemail:profileurl:waterfall/1
       group: pipe0
-draft: true
+draft: false
 authors:
     - name: Florian
       title: Founder
@@ -103,6 +103,12 @@ work-email-from-linkedin, first 120 rows (order id).
   79%. The two outliers (Aviato, MixRank) are not named on the page.
 - Cost: pipe0 production, 30 days to 2026-11-25: 1.69 credits per result for
   this pipe, about 5 cents (evidence.md H).
+- Input figure (Florian, 2026-12-09: "roughly 60% vs 80% for a good waterfall"):
+  pipe0 production, 30 days to 2026-12-08, work email waterfalls, distinct
+  inputs: 83% found from a LinkedIn URL, 63% from name and domain. Not from the
+  120-profile benchmark, which has no comparable name-and-domain run.
+- Rate limits (Florian, 2026-12-09): a waterfall reserves capacity with every
+  provider in the chain, so the strictest one sets the pace.
 
 Vendor facts read 2026-12-09:
 - LinkedIn: primary email visible to 1st-degree connections by default, member
@@ -134,18 +140,20 @@ the Treg review.]
 [NEEDS: the two low-agreement providers stay unnamed. Name them?]
 */}
 
-A LinkedIn email finder takes a person's LinkedIn profile URL and returns their work
-email address.
+A LinkedIn email finder takes a person's LinkedIn profile URL and returns their
+work email address.
 
-Sales teams and recruiters use this enrichment to generate lists for email outreach.
+Sales teams and recruiters use this enrichment to generate lists for email
+outreach.
 
-If you're exploring email enrichment providers that work off LinkedIn profile URLs, this post
-is for you. It explains how email finders get an address LinkedIn doesn't show
-you. This blog will also show you why asking several providers in a row (waterfall enrichment) finds more people than asking a single provider. Lastly, we look at 
-how to tell whether an address is right.
+If you're exploring email enrichment providers that work off LinkedIn profile
+URLs, this post is for you. It explains how email finders get an address
+LinkedIn doesn't show you. It also shows you why asking several providers in a
+row (waterfall enrichment) finds more people than asking a single provider.
+Lastly, we look at how to tell whether an address is right.
 
-We ran twelve providers over the
-same 120 LinkedIn profiles. Here is how often the main ones found a work email:
+We ran twelve providers over the same 120 LinkedIn profiles. Here is how often
+the main ones found a work email:
 
 <Chart title="Work emails found for 120 LinkedIn profiles">
 
@@ -167,24 +175,48 @@ for each person.
 
 <Figure art="finder" />
 
-LinkedIn Sales Navigator natively shows a member's email address to their first-degree connections, and
-only if the member allows it. There is no API to retrieve a person's email address.
+LinkedIn Sales Navigator natively shows a member's email address to their
+first-degree connections, and only if the member allows it. There is no API to
+retrieve a person's email address.
 
-To find a person's email reliably you have to turn to third-party provider.
+To find a person's email reliably, you have to turn to a third-party provider.
 
-Typically, you can choose to search for a persons email address with their name and current employer's 
-domain or their LinkedIn profile URL as input.
+Typically, you can search for a person's email address with their name and
+current employer's domain, or with their LinkedIn profile URL.
 
-On average using the LinkedIn profile URL as input will yield ~20% more results.
+On average, using the LinkedIn profile URL as input finds an email for 20 more
+people in every 100.
 
-[Show figure of find rates between using name + domain as input vs LinkedIn url: Roughly 60% vs 80% for a good waterfall]
+<Figure
+  name="Bars"
+  title="Work emails found, by input"
+  id="input-figure"
+  data={{
+    unit: "%",
+    rows: [
+      { label: "LinkedIn profile URL", value: 80, tone: "tool" },
+      { label: "Name and company domain", value: 60 },
+    ],
+  }}
+  shows="Two bars on one scale, the share of people a waterfall finds a work
+    email for: about 80% when it starts from a LinkedIn profile URL, about 60%
+    when it starts from a name and a company domain."
+>
+
+Across a month of lookups in pipe0, a waterfall found a work email for about 80%
+of LinkedIn profile URLs, and for about 60% of names with a company domain.
+
+</Figure>
 
 ## Why one provider is not enough [#waterfall]
 
-Most third-party providers have somewhat unique datasets. This is especially true 
-for providers that hold themselves to a certain standard [Link to a blog post that explain this. That shows that the datasets for cheaper providers overlap significantly].
+Most third-party providers have somewhat unique datasets. This is especially
+true for providers that hold themselves to a certain standard. The datasets of
+cheaper providers [overlap significantly](/blog/long-waterfalls).
 
-The most straightforward way to increase find-rates is to chain multiple providers together. This is called a waterfall (link to post)
+The most straightforward way to increase find rates is to chain multiple
+providers together. This is called a
+[waterfall](/blog/what-is-waterfall-enrichment).
 
 <Figure
   name="Resolved"
@@ -204,14 +236,17 @@ The most straightforward way to increase find-rates is to chain multiple provide
     add 22 that Wiza missed, for 101 of 120."
 >
 
-pipe0's waterfall asks Wiza first, then Amplemarket, Surfe and Crustdata. Each
-step finds people the one before it missed. [Add links to thise providers]
+pipe0's waterfall asks [Wiza](/reviews/wiza) first, then
+[Amplemarket](/reviews/amplemarket), [Surfe](/reviews/surfe) and
+[Crustdata](/reviews/crustdata). Each step finds people the one before it
+missed.
 
 </Figure>
 
 ## Speed against coverage [#speed]
 
-A waterfall finds more people, but it takes longer. You trade speed for coverage.
+A waterfall finds more people, but it takes longer. You trade speed for
+coverage.
 
 <Figure
   name="Tradeoff"
@@ -223,12 +258,13 @@ A waterfall finds more people, but it takes longer. You trade speed for coverage
 >
 
 A single provider answers once. A waterfall can ask four providers before it
-gives up on a person. 
+gives up on a person.
 
 </Figure>
 
 The fastest providers in our test answered in under half a second. In the
-waterfall, the median email took 5.7 seconds. Additionally, rate limits are also normalized among providers.
+waterfall, the median email took 5.7 seconds. Rate limits are also normalized
+across providers, so a waterfall runs at the pace of its strictest provider.
 
 ## Is the address right? [#accuracy]
 
@@ -348,71 +384,15 @@ review](/reviews/treg).
 
 ## Find emails from LinkedIn profiles in pipe0 [#pipe0]
 
-Paste your profile URLs into a [sheet](/docs/sheets) and add the work email
-column. Or call the waterfall from your code:
+<Ways
+  pipe="person:workemail:profileurl:waterfall@1"
+  ask="Find the work emails for these LinkedIn profiles."
+>
 
-<Tabs items={["pipe0 SDK", "Python", "cURL"]} defaultIndex={2}>
-<Tab value="pipe0 SDK">
+| LinkedIn profile `profile_url` | Work email |
+| --- | --- |
+| https://www.linkedin.com/in/lucia-ferraro | lucia@fernhill.com |
+| https://www.linkedin.com/in/noah-becker | noah@oakridge.so |
+| https://www.linkedin.com/in/amara-okafor | amara@vireo.app |
 
-```typescript
-import { Pipe0 } from "@pipe0/client";
-
-const pipe0 = new Pipe0({ apiKey: process.env.PIPE0_API_KEY });
-
-const result = await pipe0.pipes.pipe({
-  config: { environment: "production" },
-  pipes: [{ pipe_id: "person:workemail:profileurl:waterfall@1" }],
-  input: [
-    {
-      id: "1",
-      profile_url: "https://www.linkedin.com/in/jane-doe",
-    },
-  ],
-});
-console.log(result);
-```
-
-</Tab>
-<Tab value="Python">
-
-```python
-import requests
-
-response = requests.post(
-    "https://api.pipe0.com/v1/pipes/run/sync",
-    headers={"Authorization": f"Bearer {API_KEY}"},
-    json={
-        "config": {"environment": "production"},
-        "pipes": [{"pipe_id": "person:workemail:profileurl:waterfall@1"}],
-        "input": [
-            {
-                "id": "1",
-                "profile_url": "https://www.linkedin.com/in/jane-doe",
-            },
-        ],
-    },
-)
-print(response.json())
-```
-
-</Tab>
-<Tab value="cURL">
-
-```bash
-curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \
-  -H "Authorization: Bearer $API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-  "config": { "environment": "production" },
-  "pipes": [{ "pipe_id": "person:workemail:profileurl:waterfall@1" }],
-  "input": [
-    { "id": "1", "profile_url": "https://www.linkedin.com/in/jane-doe" }
-  ]
-}'
-```
-
-</Tab>
-</Tabs>
-
-Your AI agent can do the same through the [MCP server](/mcp): "find the work
-emails for these LinkedIn profiles."
+</Ways>

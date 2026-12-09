@@ -8,7 +8,7 @@ tags:
     - waterfalls
     - data enrichment
 excerpt: "How to find a mobile number from a LinkedIn profile: where phone
-  finders get numbers, why most find the same ones, and what order costs."
+  finders get numbers, why cheaper ones overlap, and what order costs."
 description: "Find a mobile number from a LinkedIn profile. We tested 8
   providers on 200 profiles: coverage, overlap, accuracy and price."
 faq:
@@ -61,7 +61,7 @@ sources:
     - title: "pipe0 docs: Mobile number from LinkedIn profile"
       url: https://pipe0.com/docs/pipe-catalog/person:mobile:profileurl:waterfall/1
       group: pipe0
-draft: true
+draft: false
 authors:
     - name: Florian
       title: Founder
@@ -118,21 +118,28 @@ Vendor facts read 2026-12-09:
   for 5,000 credits. Kaspr: Starter $49 with 100 phones a month. Lusha: 5
   credits per phone, from $49.90/mo. RocketReach: phones from Pro + Phone,
   $99/mo.
+- Example numbers in the closing <Ways> are from ranges reserved for fiction
+  (US 555-01xx, UK 07700 900xxx).
 - TCPA: consent needed for autodialed or prerecorded calls to wireless numbers,
   no B2B exemption (47 CFR 64.1200(a)(1)(iii)); Facebook v. Duguid narrowed
   "autodialer"; DNC rules cover wireless (64.1200(e)). GDPR wording kept general
   on purpose (EUR-Lex quotes unverified).
 */}
 
-A phone number finder takes a person's LinkedIn profile and returns their mobile
-number. Sales teams use one to call prospects directly, and to reach the people
-who never answer an email.
+A LinkedIn phone number finder takes a person's LinkedIn profile URL and returns
+their mobile number.
 
-If you want to call the people you find on LinkedIn, this post is for you. It
-explains where phone finders get numbers LinkedIn doesn't show, why most
-providers find the same numbers, and how the order of providers decides what you
-pay. We ran eight providers over the same 200 LinkedIn profiles. Here is how
-often the main ones found a mobile number:
+Sales teams and recruiters use this enrichment to generate lists for phone
+outreach.
+
+If you're exploring phone enrichment providers that work off LinkedIn profile
+URLs, this post is for you. It explains where phone finders get a number
+LinkedIn doesn't show you. It also shows you why cheaper providers find the same
+numbers, and how the order of providers decides what you pay. Lastly, we look at
+how to tell whether a number is right.
+
+We ran eight providers over the same 200 LinkedIn profiles. Here is how often
+the main ones found a mobile number:
 
 <Chart title="Mobile numbers found for 200 LinkedIn profiles">
 
@@ -154,18 +161,28 @@ almost everyone, the weakest for about one person in seven.
 
 <Figure art="database" />
 
-LinkedIn rarely has the number. A phone number a member adds for account
-security never shows on the profile, and adding one to Contact info is optional.
-LinkedIn has no API that returns it.
+LinkedIn rarely shows a member's phone number. A number added for account
+security never shows on the profile, and adding one to the contact info is
+optional. There is no API to retrieve a person's phone number.
 
-So phone finders work from their own databases. An email can be built from a
-company's pattern and checked against its mail server. A mobile number can't. A
-provider has the number on file, or it doesn't.
+To find a person's mobile number reliably, you have to turn to a third-party
+provider.
 
-That makes the database the whole product. Two providers with different sources
-find different people. Two that buy from the same source find the same people.
+Typically, you can search for a person's mobile number with their LinkedIn
+profile URL or with their work email.
 
-## Most providers find the same numbers [#overlap]
+Phone finders answer from their own databases. A mobile number can't be guessed
+the way an email address can. A provider has the number on file, or it doesn't.
+
+## Cheaper providers find the same numbers [#overlap]
+
+The most straightforward way to increase find rates is to chain multiple
+providers together. This is called a
+[waterfall](/blog/what-is-waterfall-enrichment).
+
+Most third-party providers have somewhat unique datasets. This is especially
+true for providers that hold themselves to a certain standard. The datasets of
+cheaper providers overlap significantly.
 
 <Figure
   name="Sieves"
@@ -214,8 +231,9 @@ that.
     missed, and Crustdata adds 2, for 193 of 200."
 >
 
-pipe0's phone waterfall asks Wiza first, then Surfe, then Crustdata. Surfe only
-gets the people Wiza missed.
+pipe0's phone waterfall asks [Wiza](/reviews/wiza) first, then
+[Surfe](/reviews/surfe), then [Crustdata](/reviews/crustdata). Surfe only gets
+the people Wiza missed.
 
 </Figure>
 
@@ -226,8 +244,8 @@ average number about 30% cheaper than asking Surfe alone, and finds two more
 people.
 
 The order also sets the speed. The median number in the waterfall took 3.2
-seconds. A profile nobody has took 24 seconds, because all three providers were
-asked.
+seconds. Rate limits are also normalized across providers, so a waterfall runs
+at the pace of its strictest provider.
 
 ## Is the number right? [#accuracy]
 
@@ -307,80 +325,15 @@ More in our [Treg review](/reviews/treg).
 
 ## Find mobile numbers in pipe0 [#pipe0]
 
-Paste your profile URLs into a [sheet](/docs/sheets) and add the mobile number
-column. Or call the waterfall from your code:
+<Ways
+  pipe="person:mobile:profileurl:waterfall@1"
+  ask="Find the mobile numbers for these LinkedIn profiles."
+>
 
-<Tabs items={["pipe0 SDK", "Python", "cURL"]} defaultIndex={2}>
-<Tab value="pipe0 SDK">
+| LinkedIn profile `profile_url` | Mobile number |
+| --- | --- |
+| https://www.linkedin.com/in/lucia-ferraro | +1 415 555 0142 |
+| https://www.linkedin.com/in/noah-becker | +1 646 555 0173 |
+| https://www.linkedin.com/in/amara-okafor | +44 7700 900158 |
 
-```typescript
-import { Pipe0 } from "@pipe0/client";
-
-const pipe0 = new Pipe0({ apiKey: process.env.PIPE0_API_KEY });
-
-const result = await pipe0.pipes.pipe({
-  config: { environment: "production" },
-  pipes: [{ pipe_id: "person:mobile:profileurl:waterfall@1" }],
-  input: [
-    {
-      id: "1",
-      profile_url: "https://www.linkedin.com/in/jane-doe",
-    },
-  ],
-});
-console.log(result);
-```
-
-</Tab>
-<Tab value="Python">
-
-```python
-import requests
-
-response = requests.post(
-    "https://api.pipe0.com/v1/pipes/run/sync",
-    headers={"Authorization": f"Bearer {API_KEY}"},
-    json={
-        "config": {"environment": "production"},
-        "pipes": [{"pipe_id": "person:mobile:profileurl:waterfall@1"}],
-        "input": [
-            {
-                "id": "1",
-                "profile_url": "https://www.linkedin.com/in/jane-doe",
-            },
-        ],
-    },
-)
-print(response.json())
-```
-
-</Tab>
-<Tab value="cURL">
-
-```bash
-curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \
-  -H "Authorization: Bearer $API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-  "config": { "environment": "production" },
-  "pipes": [{ "pipe_id": "person:mobile:profileurl:waterfall@1" }],
-  "input": [
-    { "id": "1", "profile_url": "https://www.linkedin.com/in/jane-doe" }
-  ]
-}'
-```
-
-</Tab>
-</Tabs>
-
-Your AI agent can do the same through the [MCP server](/mcp): "find mobile
-numbers for these LinkedIn profiles."
-
-## How we tested [#method]
-
-We took 200 LinkedIn profiles from a dataset of people in ten job families
-across twelve countries, and asked every provider for each person's mobile
-number. The answers were collected between August and October 2026. Treg ran out
-of credit after 97 profiles, so its figure covers those. The pipe0 figure adds
-up each provider's answers in pipe0's default order. Two numbers count as the
-same when their last nine digits match.
+</Ways>

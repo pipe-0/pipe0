@@ -1,8 +1,10 @@
-import { motion } from "motion/react";
+import { motion, type MotionValue } from "motion/react";
 import {
   Children,
   isValidElement,
+  useId,
   useRef,
+  useState,
   type RefObject,
   type ReactElement,
   type ReactNode,
@@ -11,6 +13,15 @@ import { kindArt, ROWS, SECONDS } from "@/components/blog/kind-art";
 import { LinkedInIcon } from "@/components/blog/share-actions";
 import { toolArt } from "@/components/blog/tool-art";
 import {
+  AgentView,
+  CodeView,
+  SheetView,
+  waysSeconds,
+  type WaysTable,
+} from "@/components/blog/ways";
+import { waysCode } from "@/components/blog/ways-request";
+import { Terminal, Tiles } from "@/components/features/compare/ahead";
+import {
   caption,
   Plate,
   Strip,
@@ -18,6 +29,7 @@ import {
   usePlayOnHover,
   W,
 } from "@/components/features/compare/blueprint";
+import { OurPaint, Plug } from "@/components/features/review/art";
 import { figures } from "@/components/features/review/article";
 import { Paper } from "@/components/features/review/passage";
 import { barSkin, radius, Tick, type } from "@/components/grid";
@@ -52,6 +64,9 @@ import { cn } from "@/lib/utils";
  *   say Yes, Partly or No.
  * - `<ToolTable>`: tools and one sentence on each.
  * - `<Chart>`: one number per tool, as bars.
+ * - `<Ways>`: one lookup in pipe0's three places, behind three tabs: in a
+ *   sheet, from an agent, and as a request. The table is the example's
+ *   rows, and the sheet, the conversation and the code are made from it.
  *
  * Figures come by name from the list the reviews use
  * (features/review/article.tsx) and play once when the reader reaches them.
@@ -206,6 +221,11 @@ const anchor = (tool: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+
+/** A link in a card's grey text: underlined, so it reads as one, and ink
+ *  under the pointer. */
+const linked =
+  "[&_a]:underline [&_a]:decoration-[var(--rule-strong)] [&_a]:underline-offset-4 [&_a]:transition-colors hover:[&_a]:text-foreground";
 
 /** A tool's mark. The post's prose sizes every image; this keeps its own. */
 function Mark({ tool, size = 16 }: { tool: string; size?: number }) {
@@ -364,7 +384,9 @@ function Beside({
         >
           {title}
         </h3>
-        <div className={cn(type.body, "mt-7 flex flex-col gap-3 [&>p]:!m-0")}>
+        <div
+          className={cn(type.body, "mt-7 flex flex-col gap-3 [&>p]:!m-0", linked)}
+        >
           {children}
         </div>
         {tools && (
@@ -667,7 +689,7 @@ export function Tool({
           className={cn(
             type.body,
             "mt-7 flex flex-col gap-3 [&>p]:!m-0",
-            "[&_a]:underline [&_a]:decoration-[var(--rule-strong)] [&_a]:underline-offset-4 [&_a]:transition-colors hover:[&_a]:text-foreground",
+            linked,
           )}
         >
           {children}
@@ -1050,6 +1072,217 @@ export function Chart({
             );
           })}
         </div>
+      </div>
+    </figure>
+  );
+}
+
+/* ---- One lookup, three ways ---------------------------------------------------- */
+
+/* The agents the conversation names at its foot, as on /mcp. */
+const agents = ["Claude", "Codex", "Grok"];
+
+/** What stands in front of a value a reader brings: a profile's network. */
+const markOf = (value: string) =>
+  /\blinkedin\.com\//.test(value) ? <Mark tool="LinkedIn" size={16} /> : null;
+
+/** A column as a post heads it: its name, and for a column the request
+ *  sends, the API's name of the field after it, as code. */
+function columnOf(heading: ReactNode) {
+  const parts = Children.toArray(heading);
+  const field = parts.find(isValidElement);
+  return {
+    label: textOf(parts.filter((part) => part !== field)).trim(),
+    field: field && textOf(field),
+  };
+}
+
+/** A view behind a tab. It plays once, the first time its tab is shown. */
+function Played({
+  on,
+  seconds,
+  children,
+}: {
+  on: boolean;
+  seconds: number;
+  children: (progress: MotionValue<number>) => ReactNode;
+}) {
+  const view = useRef<HTMLDivElement>(null);
+  const progress = usePlayOnce(view, seconds, on);
+  return (
+    <div ref={view} className="grid min-w-0 [&>*]:min-w-0">
+      {children(progress)}
+    </div>
+  );
+}
+
+/**
+ * One lookup in the three places pipe0 runs it, behind three tabs: in a
+ * sheet, from an AI agent through the MCP server, and as a request from
+ * code. For the place in a post that says "here is how you do this in
+ * pipe0", so that it does not read as an API only.
+ *
+ * Written around a markdown table of the example's rows:
+ *
+ *     <Ways pipe="person:workemail:profileurl:waterfall@1"
+ *           ask="Find the work emails for these LinkedIn profiles.">
+ *
+ *     | LinkedIn profile `profile_url` | Work email |
+ *     | --- | --- |
+ *     | https://www.linkedin.com/in/lucia-ferraro | lucia@fernhill.com |
+ *
+ *     </Ways>
+ *
+ * A column headed with a field's name in backticks is one the reader
+ * brings, and the request sends it under that name. A column without one
+ * is what pipe0 adds. The sheet, the conversation and the code in three
+ * languages are made from the table, so a post about another lookup needs
+ * its pipe, its question and its rows, and nothing else.
+ *
+ * `pipe` takes several ids, separated by commas; `config` is the settings
+ * of a single pipe, as JSON; `environment` is production unless given.
+ */
+export function Ways({
+  pipe,
+  config,
+  environment,
+  ask,
+  children,
+}: {
+  pipe: string;
+  config?: string;
+  environment?: string;
+  /** What the reader asks the agent, as they would type it. */
+  ask: string;
+  children: ReactNode;
+}) {
+  const id = useId();
+  const [shown, setShown] = useState(0);
+  const { head, rows } = readTable(children);
+  const table: WaysTable = {
+    columns: head.map(columnOf),
+    rows: rows.map((row) => row.map(textOf)),
+  };
+  const sent = table.columns.flatMap((column, c) => (column.field ? [c] : []));
+  const code = waysCode({
+    pipe,
+    config,
+    environment,
+    fields: sent.map((c) => table.columns[c].field!),
+    rows: table.rows.map((row) => sent.map((c) => row[c])),
+  });
+  const names = (columns: WaysTable["columns"]) =>
+    columns.map((column) => column.label).join(" and ");
+  const brought = names(table.columns.filter((column) => column.field));
+  const added = names(table.columns.filter((column) => !column.field));
+  const [first] = pipe.split(",");
+
+  const ways = [
+    {
+      name: "Sheet",
+      icon: <Tiles />,
+      link: { href: "/docs/sheets", name: "Sheets docs" },
+      shows: `A pipe0 sheet with a column ${brought}. pipe0 adds the column ${added} and fills it in for every row.`,
+      seconds: waysSeconds.sheet(table.rows.length),
+      view: (progress: MotionValue<number>) => (
+        <SheetView table={table} mark={markOf} progress={progress} />
+      ),
+    },
+    {
+      name: "MCP",
+      icon: <Plug />,
+      link: { href: "/mcp", name: "MCP server" },
+      shows: `A conversation with an AI agent that has pipe0's MCP server. Asked "${ask}", it answers with a table: ${brought}, and ${added} beside it.`,
+      seconds: waysSeconds.agent(table.rows.length),
+      view: (progress: MotionValue<number>) => (
+        <AgentView
+          ask={ask}
+          table={table}
+          mark={markOf}
+          answers={<Mark tool="pipe0" size={22} />}
+          agents={<ToolList tools={agents} plain />}
+          progress={progress}
+        />
+      ),
+    },
+    {
+      name: "API",
+      icon: <Terminal />,
+      link: {
+        href: `/docs/pipe-catalog/${first.trim().replace("@", "/")}`,
+        name: "API reference",
+      },
+      shows: "The same lookup as one request to the pipe0 API.",
+      seconds: 0,
+      view: () => <CodeView code={code} />,
+    },
+  ];
+
+  return (
+    <figure className={cn("not-prose my-12 overflow-hidden", box)}>
+      <div className="flex items-stretch border-b border-[var(--rule)]">
+        <div role="tablist" aria-label="Where to run it" className="flex">
+          {ways.map((way, i) => {
+            const on = i === shown;
+            return (
+              <button
+                key={way.name}
+                type="button"
+                role="tab"
+                id={`${id}-tab-${i}`}
+                aria-selected={on}
+                aria-controls={`${id}-view-${i}`}
+                onClick={() => setShown(i)}
+                className={cn(
+                  // The tab that is shown is of one piece with its view:
+                  // it has the view's ground and no line under it.
+                  "-mb-px flex h-14 items-center gap-2.5 border-b border-r border-[var(--rule)] pl-4 pr-5 text-[16px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:pl-5 sm:pr-6",
+                  on
+                    ? "border-b-[var(--well)] bg-[var(--well)] text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "transition-[filter,opacity] [&_svg]:size-7",
+                    !on && "opacity-60 grayscale",
+                  )}
+                >
+                  <OurPaint>{way.icon}</OurPaint>
+                </span>
+                {way.name}
+              </button>
+            );
+          })}
+        </div>
+        <a
+          href={ways[shown].link.href}
+          className={cn(type.small, quiet, "ml-auto self-center px-6 max-sm:hidden")}
+        >
+          {ways[shown].link.name}
+        </a>
+      </div>
+      {/* Every view stays in the page. From tablet width up they stand one
+          on top of another, so the card keeps its height from tab to tab;
+          on a phone, where that height would be mostly empty ground, each
+          has its own. */}
+      <div className="grid bg-[var(--well)] [&>*]:min-w-0 [&>*]:[grid-area:1/1]">
+        {ways.map((way, i) => (
+          <div
+            key={way.name}
+            role="tabpanel"
+            id={`${id}-view-${i}`}
+            aria-labelledby={`${id}-tab-${i}`}
+            inert={i !== shown}
+            className={cn("grid", i !== shown && "invisible max-sm:hidden")}
+          >
+            <p className={caption}>{way.shows}</p>
+            <Played on={i === shown} seconds={way.seconds}>
+              {way.view}
+            </Played>
+          </div>
+        ))}
       </div>
     </figure>
   );

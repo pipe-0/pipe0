@@ -66,7 +66,7 @@ sources:
     - title: X API pricing
       url: https://docs.x.com/x-api/getting-started/pricing
       group: X
-draft: true
+draft: false
 authors:
     - name: Florian
       title: Founder
@@ -105,6 +105,21 @@ Community MCP servers:
   restricted or banned".
 - Zernio: hosted LinkedIn connector for posting and post analytics, first 2
   accounts free then $6 per account per month.
+
+General agents with a browser (read 2026-12-09):
+- Claude in Chrome: a browser extension on paid plans; "reads the page you're
+  signed in to, then clicks, types, and fills forms" (claude.com/chrome). Also
+  reached from the Claude desktop app and Claude Code.
+- ChatGPT: Atlas was retired in July 2026 and its browsing moved into ChatGPT
+  Work. The ChatGPT extension for Chrome acts in open tabs in Work mode (sends
+  messages, fills forms) since 2026-10-15 (TechCrunch 2026-07-09, PPC Land). The
+  desktop app also has a cloud browser on OpenAI's servers.
+- Grok Bot (launched 2026-08-11): works "from a persistent cloud computer with a
+  browser"; signs in with saved logins and keeps the session
+  (docs.grok.com/grok-bot/computer-and-apps). Not the user's own IP.
+- Florian (founder claim, 2026-12-09): these agents are not dedicated LinkedIn
+  tools but can open a browser and use LinkedIn on your behalf; to avoid being
+  blocked they typically work through your own IP.
 
 Apify:
 - Actors published by outside developers; pay per event or per usage; Apify
@@ -160,21 +175,22 @@ per credit, evidence.md):
   7 days back; people:followers:x@1. No X connection needed.
 */}
 
-An AI agent with access to LinkedIn can research the people and companies you
-sell to. Ask Claude, ChatGPT or Grok who leads sales at a company, what a
-prospect posted last week, or who reacted to a competitor's launch, and it
-answers from live data instead of guessing.
+An AI agent with access to LinkedIn can research the people you sell to.
+
+Ask Claude, ChatGPT or Grok who leads sales at a company, what they posted last
+week, or who reacted to a competitor's launch post.
+
+With the correct MCP server, your agent answers these questions from live data
+instead of guessing.
 
 If you want to connect your agent to LinkedIn, this post is for you. We cover
 what LinkedIn's own API allows, and the three ways people get LinkedIn data into
-an agent today: community MCP servers that drive your own account, scrapers from
-the Apify marketplace, and managed data providers with an API. We compare what
-each costs, what breaks, and what it means for your account.
+an agent today.
 
 ## The kinds of LinkedIn data [#data]
 
-LinkedIn data comes in a few kinds, and each answers a different question. A
-provider that covers one rarely covers them all.
+LinkedIn data comes in a few kinds. Each type of data answers different
+questions.
 
 | Data | What an agent can do with it |
 | --- | --- |
@@ -186,21 +202,17 @@ provider that covers one rarely covers them all.
 | Job postings | See which roles a company is hiring for. |
 
 Profiles and people search build lead lists. Posts, reactions and job postings
-are [signals](/blog/sales-signals): they tell you when to reach out, and what to
-say.
+are [signals](/blog/sales-signals). LinkedIn signals tell you when to reach out,
+and what to say.
 
 ## LinkedIn's own API [#official]
 
-LinkedIn has an official API, but it doesn't return other people's data. Without
-LinkedIn's approval, an app can read the profile of the member who signs in, and
-post on their behalf. That's it.
+LinkedIn has an official API. Access is heavily restricted. Even if access is
+granted, other people's data is usually not included.
 
-The partner programs go further, but they are closed to most teams. The Sales
-Navigator API takes no new partners. The Community Management API manages your
-company page, not anyone else's.
-
-LinkedIn has no MCP server of its own for this either. Its one connector in
-Claude's directory, LinkedIn Hiring Pro, posts a free job.
+LinkedIn has no MCP server of its own for any kind of data retrieval. The only
+connector maintained by the LinkedIn team is LinkedIn Hiring Pro. It can post a
+free job.
 
 LinkedIn's User Agreement forbids scraping and bots, and LinkedIn enforces it.
 Proxycurl, a popular LinkedIn profile API, shut down in July 2025 after LinkedIn
@@ -211,15 +223,15 @@ are three.
 
 <Contrast>
 <Side title="Your own account" art="agent" href="#own-account" tools={["LinkedIn"]}>
-An MCP server drives a browser signed in to your LinkedIn account. The agent
-sees what you see.
+An MCP server or the agent's own browser uses LinkedIn signed in as you. The
+agent sees what you see.
 </Side>
 <Side title="Scrapers" art="runner" href="#scrapers" tools={["Apify", "HarvestAPI"]}>
 Scripts on a marketplace read public LinkedIn pages and return the data. You pay
 per record.
 </Side>
 <Side title="Managed providers" art="database" href="#managed" tools={["pipe0", "Crustdata", "Bright Data"]}>
-A company sells LinkedIn data over an API, from its own database or fetched
+A company sells people data over an API, from its own database or fetched
 live.
 </Side>
 </Contrast>
@@ -234,17 +246,20 @@ company pages, search people and posts, send messages and connection requests.
 It costs nothing and sees everything your account sees. It's the right tool for
 one person's research, a profile at a time.
 
-It is also your account doing the work. LinkedIn's terms forbid it, and the
-project's README warns that accounts using it can be restricted or banned. Speed
-is a browser's speed, so a list of a thousand profiles takes hours, and every
-lookup leaves a trace on your account.
+General agents can do the same. Claude, ChatGPT and Grok Bot aren't dedicated
+LinkedIn tools, but each can open a browser and use LinkedIn on your behalf.
+
+To avoid being blocked, they typically work through your own browser. Claude and
+ChatGPT do it with a Chrome extension, so every page is opened with your login
+and from your IP address. Grok Bot signs in as you from a computer in the cloud.
 
 ## Scrapers from a marketplace [#scrapers]
 
-Apify is a marketplace of scrapers, called _actors_, that read public LinkedIn
-pages and return the data as JSON. Most are built by independent developers, who
-set the price and keep 80%. Apify's MCP server can load any actor as a tool for
-your agent.
+Apify is the most popular marketplace for LinkedIn scraping tools. Most of
+Apify's LinkedIn scrapers are built by independent developers, who set the price
+and keep 80% of the profits.
+
+Apify's MCP server can load any actor as a tool for your agent.
 
 The best-known LinkedIn actors come from HarvestAPI, which needs no LinkedIn
 account and charges $4 per 1,000 profiles and $2 per 1,000 posts.
@@ -268,9 +283,7 @@ fixes it. Until then, you look for another one.
 
 A scraper is only as reliable as the one person who maintains it. Apify flags an
 actor as "under maintenance" when more than half its daily test runs fail for
-three days, and deprecates it if it still fails two weeks later. Your pipeline
-stops in the meantime, and you scramble to find another actor that returns the
-same fields in the same shape.
+three days, and deprecates it if it still fails two weeks later.
 
 That makes scrapers cheap and fiddly. They suit a one-off pull. A workflow that
 runs every day needs someone to watch it.

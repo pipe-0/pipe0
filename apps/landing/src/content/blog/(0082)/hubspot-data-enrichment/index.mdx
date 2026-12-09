@@ -60,7 +60,7 @@ sources:
     - title: "lemlist: integrate HubSpot with lemlist"
       url: https://help.lemlist.com/en/articles/10308771-integrate-hubspot-with-lemlist
       group: lemlist
-draft: true
+draft: false
 authors:
     - name: Florian
       title: Founder
@@ -100,12 +100,21 @@ HubSpot native:
   shone. Written gain-framed: what it fills, then what it leaves.
 
 Clay: HubSpot integration imports objects, creates, looks up (max 200), updates
-by object ID; associations, lists, sequences; no upsert and no HubSpot trigger
-in the docs. CRM sync from Growth, $446/mo annual ($495 monthly), 250k-record
-cap. Data credits from $0.05.
+by object ID; associations, lists, sequences; no upsert, no delete and no
+HubSpot trigger in the docs. Imported records refresh by Auto-update, "every 24
+hours by default" (clay.com/guides/how-to-sync-hubspot-data, 2026-06-08). CRM
+sync from Growth, $446/mo annual ($495 monthly), 250k-record cap. Data credits
+from $0.05.
 Hightouch: reverse ETL; HubSpot destination upsert/update/insert matched on
 email, domain or hs_object_id; free tier 2 active syncs; no enrichment product.
-Polytomic: bidirectional ETL and sync, from $500/mo.
+Polytomic: bidirectional ETL and sync, from $500/mo. Polytomic Enrich (since
+2024-05-15) attaches an enrichment provider to a model: ZoomInfo, Apollo.io,
+PredictLeads, Harmonic and others (docs enrich-overview); Amplemarket person and
+company enrichment, with optional reveal of emails and phone numbers
+(polytomic.com/integrations/amplemarket). Enriched fields sync like any other
+column, on every run. The provider is connected with the user's own API key.
+Florian (2026-12-09): sync tools like Polytomic connect to enrichment providers
+such as Amplemarket to add properties during the sync.
 Census: being acquired by Fivetran (signed 2025-05-01); getcensus.com redirects
 to fivetran.com.
 Freckle: now a command-line tool for building GTM workflows from a coding agent,
@@ -137,15 +146,17 @@ pipe0 (closed packages/base catalog, read 2026-12-09):
 */}
 
 Data enrichment keeps your HubSpot records complete: every contact with a job
-title, seniority, company size, a working email and a phone number, without
-anyone typing them in. Done well, it runs on its own, for every new contact and
-every old one that changes.
+title, seniority, company size, a working email and a phone number.
 
-If you want to automate enrichment in HubSpot, this post is for you. We start
-with what HubSpot's own enrichment fills and where it stops. Then we compare the
-three ways teams fill the rest: tools that run enrichment steps, tools that sync
-data into HubSpot, and AI agents that set up both. We cover prices and what each
-needs to keep running.
+Done well, it runs on its own, for every new contact and every old one that
+changes.
+
+If you want to automate enrichment in HubSpot, this post is for you.
+
+We start with what HubSpot's own enrichment fills and where it stops. Then we
+compare the three ways teams fill the rest: tools that run enrichment steps,
+tools that sync data into HubSpot, and AI agents that set up both. We cover
+prices and what each needs to keep running.
 
 ## HubSpot's own enrichment [#native]
 
@@ -196,9 +207,10 @@ contact is created.
 
 They reach any provider you want, and you decide the logic. In return, you build
 and maintain each flow. Clay's HubSpot integration can create, look up and
-update records, but it has no upsert and no HubSpot trigger, so keeping both
-sides in step is up to you. Clay's CRM sync starts on the $446-a-month Growth
-plan.
+update records, but it has no upsert or delete. It also has no HubSpot trigger:
+a new or changed contact doesn't start a run in Clay. The table picks up changes
+on a schedule instead, every 24 hours by default. Clay's CRM sync starts on the
+$446-a-month Growth plan.
 
 ## Sync tools [#sync]
 
@@ -210,8 +222,12 @@ records by email or domain, and update or create them on a schedule. HubSpot has
 its own Snowflake sync too, in beta on Data Hub Enterprise.
 
 They are the right choice when your best data already sits in a warehouse:
-product usage, billing, support tickets. They don't find data you don't have. A
-missing email stays missing until something else finds it.
+product usage, billing, support tickets.
+
+Some sync tools can also add properties during the sync. Polytomic connects to
+enrichment providers such as Amplemarket, Apollo and ZoomInfo, and fills in
+their data on each record as it moves. You bring your own account with the
+provider.
 
 ## Enrichment and sync in one place [#both]
 
@@ -226,13 +242,13 @@ missing email stays missing until something else finds it.
 >
 
 The tool that finds the data also writes it back and passes it on. There is no
-second tool to keep in step.
+second tool to keep in sync.
 
 </Figure>
 
 Most teams end up with both kinds: an orchestration tool to find the data and a
-sync tool to move it. That's two tools to pay for, and two places where a change
-can break.
+sync tool to move it. That's two tools to pay for and learn, and two places
+where a change can break.
 
 The newer approach puts both in one tool and lets an AI agent set it up. You
 describe the job in a sentence: "every morning, find a work email and mobile for
@@ -288,7 +304,7 @@ Plans with CRM integration start at $99 a month.
 
 | Tool | What it is |
 | --- | --- |
-| Polytomic | Two-way sync between warehouses and apps, from $500 a month. |
+| Polytomic | Two-way sync between warehouses and apps, with enrichment on the way. From $500 a month. |
 | [FullEnrich](/reviews/fullenrich) | A waterfall service with a HubSpot app that enriches contact lists. |
 | [Apollo](/reviews/apollo) | A sales platform with a HubSpot app that fills missing fields on a schedule. |
 | [ZoomInfo](/reviews/zoominfo) | A contact database with a HubSpot app for instant and scheduled enrichment. |

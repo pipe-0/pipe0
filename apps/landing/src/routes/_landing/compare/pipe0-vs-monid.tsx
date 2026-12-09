@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   Ahead,
   OpenBox,
-  Terminal,
   Tiles,
   type AheadFeature,
 } from "@/components/features/compare/ahead";
@@ -36,10 +35,16 @@ import { absoluteUrl, seo } from "@/lib/seo";
  * gives an agent one key and one balance for thousands of data APIs. It has
  * no test section, because we have not benchmarked Monid. Monid's side is
  * taken from its own pages (sources below, read December 2026): a run calls
- * one endpoint, the agent picks it and retries with another, each endpoint
- * declares its own output, most endpoints carry "0 Markup", and the
- * connector engine is MIT-licensed on GitHub. Monid makes no cheapest-first
- * routing claim, so this page does not make one for it.
+ * one endpoint, the agent picks it and retries with another (the skill says
+ * "Try another endpoint that fits before leaving a value empty", not which
+ * one; "The endpoint is chosen per call" and nothing is saved between
+ * calls), discover shows price, health and latency and nothing on accuracy,
+ * each endpoint declares its own output, most endpoints carry "0 Markup",
+ * and the connector engine is MIT-licensed on GitHub. Its llms.txt names
+ * "automatic failover" for when a provider throttles; that is not a
+ * waterfall over empty answers. Monid makes no cheapest-first routing
+ * claim, so this page does not make one for it. The 84% and 69% are from
+ * our email benchmark (/blog/find-email-from-linkedin).
  *
  * Writing rules and the list the sitemap reads: src/lib/compare/pages.ts.
  */
@@ -59,11 +64,6 @@ const ahead: AheadFeature[] = [
     name: "Breadth of tools",
     what: "4,400+ tools from 112+ providers behind one key.",
     icon: <Tiles />,
-  },
-  {
-    name: "Price before the call",
-    what: "Every endpoint shows its price before it runs.",
-    icon: <Terminal />,
   },
   {
     name: "Open-source connectors",
@@ -167,7 +167,7 @@ function MonidPage() {
         art={<Friends them="Monid" />}
         wide
         title="Comparing pipe0 and Monid."
-        lede="Monid hands an agent one key and one prepaid balance for 4,400+ tools, and every call shows its price before it runs. Each call still reaches a single provider. pipe0 chains the providers that won our benchmarks, so one request keeps looking until one of them has the answer."
+        lede="Monid hands an agent one key and one prepaid balance for 4,400+ tools. Each call reaches a single provider, and the agent works out the rest. pipe0 chains the providers that won our benchmarks, so one request keeps looking until one of them has the answer."
       />
 
       {/* ===== Limitations ===== */}
@@ -185,66 +185,6 @@ function MonidPage() {
           <Limitation
             n={1}
             them="Monid"
-            title="One call reaches one provider"
-            seconds={5}
-            figure={Cover}
-            shows="A square stands for everyone you are looking for. One circle, the single provider a Monid run calls, covers part of it. Three more circles, the further providers in pipe0's waterfall, cover the rest."
-          >
-            <Said by="Monid">
-              A run calls one endpoint from one provider. When it comes back
-              empty, Monid&apos;s agent skill tells the agent to try another
-              endpoint. The <Term is="waterfall">waterfall</Term> is the
-              agent&apos;s to build, call by call.
-            </Said>
-            <Said by="pipe0">
-              One request runs a waterfall. It tries the providers in the order
-              our benchmarks set and stops at the first answer. You pay only for
-              the provider that found it.
-            </Said>
-          </Limitation>
-
-          <Limitation
-            n={2}
-            them="Monid"
-            title="A catalog is not a recommendation"
-            seconds={5}
-            figure={Sifted}
-            shows="Two fields of small dots, each a catalog of tools. Monid's stays as it is. Over pipe0's a line passes, and behind it only nine dots are left: the providers that passed a benchmark."
-          >
-            <Said by="Monid">
-              Monid gives agents 4,400+ tools from 112+ providers. Its discover
-              step can point to a cheaper endpoint and shows each one&apos;s
-              health and latency. Whether the data is right is up to you.
-            </Said>
-            <Said by="pipe0">
-              We benchmark providers and add the ones that are world-class at
-              something, at custom rates. You get fewer tools, and every one has
-              earned its place.
-            </Said>
-          </Limitation>
-
-          <Limitation
-            n={3}
-            them="Monid"
-            title="Every provider answers in its own shape"
-            seconds={5}
-            figure={Shapes}
-            shows="Four answers from four providers. Passed on as they come, each has a different shape and they end in a heap. Brought to one shape by pipe0, they stack into a neat block."
-          >
-            <Said by="Monid">
-              A run returns the endpoint&apos;s own output. Each endpoint has
-              its own contract, so the agent learns the shape of every answer
-              one endpoint at a time.
-            </Said>
-            <Said by="pipe0">
-              Every answer is brought to a composable shape. Field names carry
-              from one provider to the next.
-            </Said>
-          </Limitation>
-
-          <Limitation
-            n={4}
-            them="Monid"
             title="Retrieval is not orchestration"
             seconds={8}
             figure={Pieces}
@@ -259,6 +199,71 @@ function MonidPage() {
               pipe0 is the orchestrator. One request chains searches,
               enrichments, and checks. Each step feeds the next. It runs the
               same way every time.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={2}
+            them="Monid"
+            title="A catalog says nothing about data quality"
+            seconds={5}
+            figure={Sifted}
+            shows="Two fields of small dots, each a catalog of tools. Monid's stays as it is. Over pipe0's a line passes, and behind it only nine dots are left: the providers that passed a benchmark."
+          >
+            <Said by="Monid">
+              Monid gives agents 4,400+ tools from 112+ providers. Its discover
+              step shows each endpoint&apos;s price, health and latency. It
+              doesn&apos;t show how accurate the data is. Finding that out is up
+              to you.
+            </Said>
+            <Said by="pipe0">
+              We benchmark providers for coverage and accuracy before we add
+              them. Only the ones that are world-class at something get in, at
+              custom rates. You get fewer tools, and every one has earned its
+              place.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={3}
+            them="Monid"
+            title="The agent builds every waterfall itself"
+            seconds={5}
+            figure={Cover}
+            shows="A square stands for everyone you are looking for. One circle, the single provider a Monid run calls, covers part of it. Three more circles, the further providers in pipe0's waterfall, cover the rest."
+          >
+            <Said by="Monid">
+              A run calls one endpoint from one provider. When it comes back
+              empty, Monid&apos;s agent skill tells the agent to try another
+              endpoint. It doesn&apos;t say which one. The agent builds the{" "}
+              <Term is="waterfall">waterfall</Term> itself, call by call, every
+              time.
+            </Said>
+            <Said by="pipe0">
+              Waterfalls are a first-class concept in pipe0. They are how we
+              return highly accurate data: one request tries the providers in
+              the order our benchmarks set and stops at the first answer. On 120
+              LinkedIn profiles, that found a work email for 84%, against 69%
+              for the best single provider.
+            </Said>
+          </Limitation>
+
+          <Limitation
+            n={4}
+            them="Monid"
+            title="Every provider answers in its own shape"
+            seconds={5}
+            figure={Shapes}
+            shows="Four answers from four providers. Passed on as they come, each has a different shape and they end in a heap. Brought to one shape by pipe0, they stack into a neat block."
+          >
+            <Said by="Monid">
+              A run returns the endpoint&apos;s own output. Each endpoint has
+              its own contract, so the agent learns the shape of every answer
+              one endpoint at a time.
+            </Said>
+            <Said by="pipe0">
+              Every answer is brought to a composable shape. Field names carry
+              from one provider to the next.
             </Said>
           </Limitation>
 
