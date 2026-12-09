@@ -6,7 +6,7 @@ import type { BlogIndexData } from "@/lib/blog";
 import { cn, getBaseUrl } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@/components/image";
-import { PostByline, PostFeed, type FeedPost } from "./post-feed";
+import { PostByline, PostFeed, PostLabel, type FeedPost } from "./post-feed";
 import { SummarizeActions } from "./share-actions";
 import { PreferredSourceButton } from "./preferred-source-button";
 
@@ -141,11 +141,7 @@ function FeaturedPost({ post }: { post: FeedPost }) {
         className="aspect-[16/9] w-full min-w-0 flex-[1.1_1_360px] rounded-lg object-cover ring-1 ring-fd-foreground/10 transition-opacity group-hover:opacity-90"
       />
       <div className="flex flex-[1_1_300px] flex-col">
-        {post.category && (
-          <span className="text-[13px] font-medium text-fd-primary">
-            {post.category}
-          </span>
-        )}
+        <PostLabel post={post} />
         <h2 className="font-blog mt-1.5 text-[26px] font-bold leading-[1.18] tracking-[-0.01em] text-fd-foreground text-pretty md:text-[30px]">
           {post.title}
         </h2>

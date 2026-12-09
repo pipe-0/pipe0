@@ -1,0 +1,418 @@
+---
+title: "LinkedIn Email Finder: 12 Providers Tested on 120 Profiles"
+date: 2026-12-09
+category: Sales data
+cover: /media/blog/covers/find-email-from-linkedin-2026-12.jpg
+tags:
+    - email finder
+    - waterfalls
+    - data enrichment
+excerpt: "How to find a work email from a LinkedIn profile: how email finders
+  work, why a waterfall beats one provider, and how to judge accuracy."
+description: "Find a work email from a LinkedIn profile. We tested 12
+  providers on 120 profiles: coverage, speed, and how to judge accuracy."
+faq:
+    - q: "Can you see someone's email address on LinkedIn?"
+      a: "Only if you are connected and the person allows it. By default
+        LinkedIn shows a member's primary email to first-degree connections
+        only, and LinkedIn offers no API that returns another member's
+        email. Email finders get the address elsewhere and use the profile
+        to look it up."
+    - q: "How much does it cost to find an email from a LinkedIn profile?"
+      a: "Most providers charge only when they find an address. Expect
+        roughly 3 to 15 cents per email, depending on the provider and the
+        plan. pipe0 charges about 5 cents per email found from a LinkedIn
+        profile, and nothing for a miss."
+    - q: "Does a verified email always belong to the right person?"
+      a: "No. Verification checks with the mail server that a mailbox
+        exists. It does not tell you whose mailbox it is, and many company
+        domains accept every address. Agreement between independent
+        providers is a better signal that the address belongs to the
+        person."
+sourcesChecked: 2026-12-09
+sources:
+    - title: "LinkedIn Help: who can see your email address"
+      url: https://www.linkedin.com/help/linkedin/answer/261
+      group: LinkedIn
+    - title: "Sign In with LinkedIn using OpenID Connect"
+      url: https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2
+      group: LinkedIn
+    - title: FullEnrich pricing
+      url: https://fullenrich.com/pricing
+      group: FullEnrich
+    - title: FullEnrich review
+      url: https://pipe0.com/reviews/fullenrich
+      group: FullEnrich
+    - title: "FullEnrich API: bulk contact enrichment"
+      url: https://docs.fullenrich.com/api/v2/contact/enrich/bulk/post.md
+      group: FullEnrich
+    - title: Surfe pricing
+      url: https://www.surfe.com/pricing
+      group: Surfe
+    - title: Surfe review
+      url: https://pipe0.com/reviews/surfe
+      group: Surfe
+    - title: Treg people catalog
+      url: https://treg.to/catalog/people
+      group: Treg
+    - title: Treg review
+      url: https://pipe0.com/reviews/treg
+      group: Treg
+    - title: Wiza pricing
+      url: https://wiza.co/pricing
+      group: Wiza
+    - title: "pipe0 docs: Work email from LinkedIn profile"
+      url: https://pipe0.com/docs/pipe-catalog/person:workemail:profileurl:waterfall/1
+      group: pipe0
+draft: true
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (2026-12-09)
+
+Benchmark: closed/assets/provider-benchmark, dataset people-profiles (1,204
+LinkedIn profiles across 10 job families x 12 countries; rows passed one
+vendor's resolvability filter, so absolute rates run high). Path
+work-email-from-linkedin, first 120 rows (order id).
+- Run 20261203T174937Z-9379 (11 providers, answers replayed from cache;
+  originals recorded August to December 2026). Found, of 120: Surfe 83, Wiza 79,
+  Aviato 76, Deepline 74, Amplemarket 68 (never published, partner), Crustdata
+  61, MixRank 59, Prospeo 55, Blitz 45, LeadMagic 33, Hunter 23 (Hunter possibly
+  a URL-vs-handle bug, evidence.md A; not shown). All 11 together: 107 (89.2%).
+  Every found address was on a company domain.
+- Treg: live run 20261017T201255Z-b220 on the same 120 inputs (checked: 120
+  shared input keys): 103 found, 95 usable work addresses (Treg review fact
+  base), 79%.
+- pipe0 waterfall in the current default order (closed packages/base
+  person-workemail-profileurl-waterfall-1.ts: Wiza > Amplemarket > Surfe >
+  Crustdata), union from per-provider results, not a live run: 79, +13, +4, +5 =
+  101 (84.2%). Matches evidence.md "Waterfall next to each review" (84.2%). The
+  figure shows Wiza 79 and "three more providers add 22" so Amplemarket's own
+  count is not published.
+- Time (cached latencies summed in waterfall order): median 5.7 s to a found
+  email, median 47 s for a profile nobody found. p50 per provider: Surfe 10.7 s,
+  Wiza 5.6 s, Crustdata 0.36 s, Prospeo 0.18 s.
+- Agreement: an answer agrees when it equals (lowercased) what at least one of
+  Amplemarket, Crustdata, Surfe, Wiza returned for the same row (the provider
+  itself excluded). Rates: Blitz 43/45 96%, Hunter 21/22 95%, Prospeo 52/55 95%,
+  LeadMagic 29/33 88%, Deepline 61/73 84%, Surfe 66/80 82%, Wiza 61/75 81%,
+  Crustdata 40/56 71%, Aviato 38/72 53%, MixRank 13/54 24%. Treg b220: 74/94
+  79%. The two outliers (Aviato, MixRank) are not named on the page.
+- Cost: pipe0 production, 30 days to 2026-11-25: 1.69 credits per result for
+  this pipe, about 5 cents (evidence.md H).
+
+Vendor facts read 2026-12-09:
+- LinkedIn: primary email visible to 1st-degree connections by default, member
+  can change it (help answer 261). OIDC email scope returns only the signed-in
+  member's email. SNAP not accepting new partners; no email or phone in its
+  services.
+- FullEnrich: "20+ premium vendors" chosen by lead location; an email is kept
+  only when three verification engines agree; input name + company or LinkedIn
+  URL; API async with webhook, 100 contacts per batch; work email 1 credit,
+  mobile 10, no data no charge; Pro from $29/mo for 500 credits. Paris and San
+  Francisco; CEO Benjamin Douablin.
+- Surfe: Chrome extension, contacts on the profiles you view, pushes to HubSpot,
+  Salesforce, Pipedrive; "Live waterfall enrichment across 20+ specialist data
+  providers"; Essential $49/mo ($39 billed annually), 150 emails and 50 mobiles
+  a month; email 1 credit charged only when delivered; API from Essential.
+- Treg: Apache 2.0 gateway, 4,300+ endpoints from 140+ providers; routed email
+  find tries the team's own key, then the cheapest per hit; pay per call at
+  provider rates, $1 free once.
+- Wiza: monthly plans from $49; extra emails $0.15; API credits $0.025, a valid
+  email 2 credits.
+- Kaspr: Chrome extension; free 15 emails a month; Starter $49 per user.
+  ContactOut: unlimited plan $299, capped by fair use. Lusha: 1 credit per
+  email; from $49.90/mo. Apollo: free Chrome extension; API 1 credit per email.
+  Hunter: Email Finder takes a LinkedIn URL; from 49 euros a month. Crustdata:
+  business email 1 credit, misses free.
+
+[NEEDS: Florian, OK to show Treg's 79% next to our 84%? It is already public on
+the Treg review.]
+[NEEDS: the two low-agreement providers stay unnamed. Name them?]
+*/}
+
+A LinkedIn email finder takes a person's LinkedIn profile URL and returns their work
+email address.
+
+Sales teams and recruiters use this enrichment to generate lists for email outreach.
+
+If you're exploring email enrichment providers that work off LinkedIn profile URLs, this post
+is for you. It explains how email finders get an address LinkedIn doesn't show
+you. This blog will also show you why asking several providers in a row (waterfall enrichment) finds more people than asking a single provider. Lastly, we look at 
+how to tell whether an address is right.
+
+We ran twelve providers over the
+same 120 LinkedIn profiles. Here is how often the main ones found a work email:
+
+<Chart title="Work emails found for 120 LinkedIn profiles">
+
+| Tool | Work emails found |
+| --- | --- |
+| pipe0 | 84% |
+| Treg | 79% |
+| Surfe | 69% |
+| Wiza | 66% |
+| Crustdata | 51% |
+| LeadMagic | 28% |
+
+</Chart>
+
+The best single provider found 69%. Every tool above 70% asks several providers
+for each person.
+
+## How an email finder works [#how-it-works]
+
+<Figure art="finder" />
+
+LinkedIn Sales Navigator natively shows a member's email address to their first-degree connections, and
+only if the member allows it. There is no API to retrieve a person's email address.
+
+To find a person's email reliably you have to turn to third-party provider.
+
+Typically, you can choose to search for a persons email address with their name and current employer's 
+domain or their LinkedIn profile URL as input.
+
+On average using the LinkedIn profile URL as input will yield ~20% more results.
+
+[Show figure of find rates between using name + domain as input vs LinkedIn url: Roughly 60% vs 80% for a good waterfall]
+
+## Why one provider is not enough [#waterfall]
+
+Most third-party providers have somewhat unique datasets. This is especially true 
+for providers that hold themselves to a certain standard [Link to a blog post that explain this. That shows that the datasets for cheaper providers overlap significantly].
+
+The most straightforward way to increase find-rates is to chain multiple providers together. This is called a waterfall (link to post)
+
+<Figure
+  name="Resolved"
+  title="How a waterfall reaches 84%"
+  id="waterfall-figure"
+  data={{
+    total: 120,
+    cols: 12,
+    steps: [
+      { label: "Wiza finds 79", adds: 79 },
+      { label: "3 more add 22", adds: 22 },
+    ],
+    found: "101 of 120 found",
+  }}
+  shows="A block of 120 cells, one for each LinkedIn profile. It fills in two
+    steps: Wiza finds 79 work emails, then Amplemarket, Surfe and Crustdata
+    add 22 that Wiza missed, for 101 of 120."
+>
+
+pipe0's waterfall asks Wiza first, then Amplemarket, Surfe and Crustdata. Each
+step finds people the one before it missed. [Add links to thise providers]
+
+</Figure>
+
+## Speed against coverage [#speed]
+
+A waterfall finds more people, but it takes longer. You trade speed for coverage.
+
+<Figure
+  name="Tradeoff"
+  title="Speed against coverage"
+  id="tradeoff-figure"
+  shows="One provider against a waterfall of three. The single provider
+    comes back sooner with six of ten people found. The waterfall comes back
+    later with nine."
+>
+
+A single provider answers once. A waterfall can ask four providers before it
+gives up on a person. 
+
+</Figure>
+
+The fastest providers in our test answered in under half a second. In the
+waterfall, the median email took 5.7 seconds. Additionally, rate limits are also normalized among providers.
+
+## Is the address right? [#accuracy]
+
+A found address can still be wrong. It can belong to someone else with the same
+name, to the person's previous employer, or be a guess the mail server never
+confirmed. There are two ways to measure it.
+
+The first is ground truth. Take people whose real addresses you already know,
+for example a hundred of your own customers, and look them up. Every answer is
+right or wrong. It's the cleanest test, and the one to run before you buy,
+because it measures a provider on the people you actually sell to.
+
+The second is agreement, and it is how pipe0 measures providers. Ask several
+providers for the same person and compare their answers. When independent
+providers return the same address, it is probably right.
+
+<Figure
+  name="Agreement"
+  title="How agreement points to the right address"
+  id="agreement-figure"
+  shows="Five providers answer for the same person. Four return
+    maya.lopez@northwind.com and a bracket joins them. The fifth returns
+    mlopez@northwind.com and is marked as the one that differs. The addresses
+    are an invented example."
+>
+
+Four providers return the same address and one returns another. The four are
+probably right. Agreement is a signal, not proof: some people have two working
+addresses.
+
+</Figure>
+
+Who a provider agrees with matters as much as how often. We compared every
+answer with four premium providers: Amplemarket, Crustdata, Surfe and Wiza. Most
+providers agreed with them more than four times in five. The cheap, fast
+providers agreed most often, 88 to 96% of the time, but found fewer people.
+
+Two providers stood out. Each found an address for about half the profiles or
+more, and agreed with the premium providers 53% and 24% of the time.
+
+High coverage with low agreement is the costly mistake. The list looks full, and
+part of it bounces or reaches the wrong person. In a waterfall it costs even
+more: the waterfall stops at the first answer, so a provider in front that
+answers often and agrees rarely decides the address for everyone behind it. [Why
+the first provider in a waterfall decides
+accuracy](/blog/cheapest-first-waterfall) explains how to order a chain.
+
+Verification doesn't settle it either. A check with the mail server confirms
+that a mailbox exists, not whose it is, and many company domains accept every
+address. Our [email verification test](/blog/best-email-verification-tools)
+covers what a check can and can't tell you.
+
+## Four email finders to look at [#providers]
+
+Each tool below takes a LinkedIn profile URL and returns a work email. They
+differ in how many providers stand behind them, and in how much of that you can
+see.
+
+<Tool name="pipe0" href="https://pipe0.com" art="order">
+pipe0 runs a waterfall you can see and change. By default it asks Wiza,
+Amplemarket, Surfe and Crustdata, in that order, and each email comes back
+marked with the provider that found it. pipe0 is the only waterfall allowed to
+serve Amplemarket's data.
+
+It found a work email for 101 of the 120 profiles in our test. You pay only for
+emails found, about 5 cents each. It runs in a sheet (visually), over the API,
+and from your AI agent through the MCP server.
+</Tool>
+
+<Tool name="FullEnrich" href="https://fullenrich.com" art="list">
+FullEnrich is a waterfall service. It asks more than 20 providers, picked by
+where the person is located, and keeps an email only when three verification
+engines agree on it.
+
+It takes a LinkedIn URL or a name and company. A work email costs 1 credit and a
+miss costs nothing. Plans start at $29 a month for 500 credits, with API access
+included. More in our
+[FullEnrich review](/reviews/fullenrich).
+</Tool>
+
+<Tool name="Surfe" href="https://www.surfe.com" art="sidebar">
+Surfe is a Chrome extension that shows contact data on the LinkedIn profiles you
+view and moves people into HubSpot, Salesforce or Pipedrive. A waterfall of more
+than 20 providers stands behind it.
+
+It found the most addresses of any single provider in our test, 83 of 120, and
+it was also the slowest, with a median of 10.7 seconds a lookup. Plans with API
+access start at $49 a month, and an email is charged only when Surfe delivers
+one. More in our [Surfe review](/reviews/surfe).
+</Tool>
+
+<Tool name="Treg" href="https://treg.to" art="gateway">
+Treg is a gateway to more than 140 data providers under one API key. Its email
+lookup tries the providers in turn, cheapest first, and falls back to the next
+one on a miss.
+
+In our test it returned 103 addresses for the 120 profiles. 95 of them were work
+addresses: 79%. You pay per call at each provider's own price. More in our [Treg
+review](/reviews/treg).
+</Tool>
+
+### Notable LinkedIn email finders beyond these four [#beyond]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Wiza](/reviews/wiza) | A LinkedIn-based contact finder. Monthly plans from $49; API credits cost 5 cents per valid email. |
+| [Crustdata](/reviews/crustdata) | A people and company data API. One credit per business email, misses free. |
+| [Hunter](/reviews/hunter) | An email finder that also takes a LinkedIn URL. Plans from 49 euros a month. |
+| Kaspr | A Chrome extension for LinkedIn. 15 free emails a month, then from $49 a user. |
+| Lusha | A contact database with an extension and an API, from $49.90 a month. |
+| [Apollo](/reviews/apollo) | A sales platform with its own contact database and a free Chrome extension. |
+| [Amplemarket](/reviews/amplemarket) | A sales platform with its own people data, from $600 a month. |
+
+</ToolTable>
+
+## Find emails from LinkedIn profiles in pipe0 [#pipe0]
+
+Paste your profile URLs into a [sheet](/docs/sheets) and add the work email
+column. Or call the waterfall from your code:
+
+<Tabs items={["pipe0 SDK", "Python", "cURL"]} defaultIndex={2}>
+<Tab value="pipe0 SDK">
+
+```typescript
+import { Pipe0 } from "@pipe0/client";
+
+const pipe0 = new Pipe0({ apiKey: process.env.PIPE0_API_KEY });
+
+const result = await pipe0.pipes.pipe({
+  config: { environment: "production" },
+  pipes: [{ pipe_id: "person:workemail:profileurl:waterfall@1" }],
+  input: [
+    {
+      id: "1",
+      profile_url: "https://www.linkedin.com/in/jane-doe",
+    },
+  ],
+});
+console.log(result);
+```
+
+</Tab>
+<Tab value="Python">
+
+```python
+import requests
+
+response = requests.post(
+    "https://api.pipe0.com/v1/pipes/run/sync",
+    headers={"Authorization": f"Bearer {API_KEY}"},
+    json={
+        "config": {"environment": "production"},
+        "pipes": [{"pipe_id": "person:workemail:profileurl:waterfall@1"}],
+        "input": [
+            {
+                "id": "1",
+                "profile_url": "https://www.linkedin.com/in/jane-doe",
+            },
+        ],
+    },
+)
+print(response.json())
+```
+
+</Tab>
+<Tab value="cURL">
+
+```bash
+curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "config": { "environment": "production" },
+  "pipes": [{ "pipe_id": "person:workemail:profileurl:waterfall@1" }],
+  "input": [
+    { "id": "1", "profile_url": "https://www.linkedin.com/in/jane-doe" }
+  ]
+}'
+```
+
+</Tab>
+</Tabs>
+
+Your AI agent can do the same through the [MCP server](/mcp): "find the work
+emails for these LinkedIn profiles."

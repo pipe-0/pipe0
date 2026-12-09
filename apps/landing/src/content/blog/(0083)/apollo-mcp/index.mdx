@@ -1,0 +1,253 @@
+---
+title: "Apollo MCP: What It Does, What It Costs, Where It Stops"
+date: 2026-12-09
+category: Sales data
+cover: /media/blog/covers/apollo-mcp-2026-12.jpg
+tags:
+    - MCP
+    - AI agents
+    - Apollo
+excerpt: "Apollo's MCP server lets Claude and ChatGPT search Apollo, enrich
+  contacts and load sequences: what it does, what costs credits, and why
+  it is one database."
+description: "Apollo's MCP lets Claude and ChatGPT search, enrich and load
+  sequences. What each tool costs, its limits, and how it compares."
+faq:
+    - q: "Is there an official Apollo MCP server?"
+      a: "Yes. Apollo runs a hosted MCP server of its own. It
+        works with Claude, ChatGPT, Codex, Claude Code and other clients,
+        and connects with OAuth or, for clients without a browser, a master
+        API key."
+    - q: "Does the Apollo MCP cost credits?"
+      a: "Some tools do. People search, contacts, lists, deals, tasks and
+        sequence enrollment are free. Company search costs a credit a page,
+        and enriching a person costs a credit for the email plus 8 if a
+        mobile number comes back."
+    - q: "Why does the Apollo MCP return an access error?"
+      a: "Free Apollo accounts registered with a personal email address
+        can't use search, enrichment or contact matching through the MCP.
+        A work email or a paid plan fixes it. Clients that connect with an
+        API key also need a master key, not a scoped one."
+sourcesChecked: 2026-12-09
+sources:
+    - title: "Apollo: MCP server"
+      url: https://docs.apollo.io/docs/apollo-mcp.md
+      group: Apollo
+    - title: "Apollo: API pricing"
+      url: https://docs.apollo.io/docs/api-pricing.md
+      group: Apollo
+    - title: "Apollo: People API Search"
+      url: https://docs.apollo.io/reference/people-api-search.md
+      group: Apollo
+    - title: "Apollo: People Enrichment"
+      url: https://docs.apollo.io/reference/people-enrichment.md
+      group: Apollo
+    - title: "Apollo: use waterfall enrichment"
+      url: https://knowledge.apollo.io/hc/en-us/articles/34071121664781-Use-Waterfall-Enrichment
+      group: Apollo
+    - title: "Apollo: Sheets overview"
+      url: https://knowledge.apollo.io/hc/en-us/articles/48990429289997-Sheets-Overview
+      group: Apollo
+    - title: Apollo pricing
+      url: https://www.apollo.io/pricing
+      group: Apollo
+    - title: Apollo review
+      url: https://pipe0.com/reviews/apollo
+      group: Apollo
+    - title: apolloio/apollo-mcp-plugin
+      url: https://github.com/apolloio/apollo-mcp-plugin
+      group: Apollo
+draft: true
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (2026-12-09, research read first-hand unless marked)
+
+MCP: hosted at mcp.apollo.io/mcp, Streamable HTTP; OAuth 2.0 or X-Api-Key header
+for clients without a browser; headless needs a MASTER key (scoped key gets 403
+ENDPOINT_ACCESS_DENIED) (docs apollo-mcp.md, updated 2026-11-30). Announced
+2026-02-24 as a beta Claude connector; ChatGPT app 2026-04-29 (Apollo review
+fact base). Announcement: no bulk delete or bulk update. Clients: ChatGPT,
+Claude, Perplexity, Replit, Cursor, Codex, Claude Code, VS Code/Copilot, Gemini.
+Plugin apolloio/apollo-mcp-plugin v0.1.2 with /apollo:prospect,
+/apollo:enrich-lead, /apollo:sequence-load, /apollo:analytics.
+Tools: people search, company search, people match and bulk match, org enrich
+and bulk enrich, contacts create, sequences search/add/remove, email accounts,
+analytics; docs add deals, tasks, lists, custom objects, conversations, one-off
+emails, validation.
+Credits: free = people search, contact search, contact/account create and
+update, deals, tasks, lists, sequence enrollment. Paid = company search 1 per
+page, people enrichment 1 (email) + 8 if a mobile is returned, org enrichment 1,
+job postings 1 per page, email validation up to 1, phone validation 8. Docs
+recommend "Approval required" for credit-spending tools.
+Free accounts on a personal email cannot use people/company search, enrichment
+or matching through the MCP. Our own test on 2026-12-01 with a free account
+returned 403 API_INACCESSIBLE (consistent with the docs; cause not confirmed by
+Apollo).
+People API Search: 0 credits, no emails or phones, last names obfuscated, max
+50,000 results (100 per page, 500 pages). Bulk match: up to 10 people per
+request; mobile reveal async via webhook. 1,000 contacts = 100 bulk calls (our
+arithmetic).
+Plans: Free $0 (75 credits a month); Basic $49 per seat per month annual / $65
+monthly, 2,500 credits a month; Professional $79 / $99, 4,000; Organization
+custom. Credits pooled, no rollover. Email 1 credit, mobile 8.
+Data model: People = Apollo's database; Contacts = people saved in your Apollo;
+accounts, lists, sequences. Workflows: trigger, conditions, actions; 200+ apps
+via Pipedream (OpenAI, Anthropic, Hunter, ZeroBounce, Snowflake, Postgres);
+limits 2/5/50/500 by plan. Apollo Sheets: beta, "only available to select
+people"; AI, formula, lookup, HTTP request, integration and enrichment columns;
+schedules. CSV enrichment up to 100,000 rows; waterfall off above 50,000.
+Waterfall: Basic and up; Apollo is always the first source and cannot be moved;
+admin orders third-party sources from 20 marketplace sources (Bouncer, Bytemine,
+ClearoutPhone, ContactOut, Datagma, Dropcontact, Enrichley, Findymail, Global
+Database, Hunter, Icypeas, LeadMagic, Limadata, Prospeo, SMARTe, Swordfish,
+Trestle, upcell, Wiza, ZeroBounce); only listed sources; every source that
+returns data charges.
+Company: founded 2015 by Tim Zheng and Ray Li; Matt Curl CEO since Feb 2026; San
+Francisco.
+Community MCP servers: lkm1developer/apollo-io-mcp-server 40 stars;
+thevgergroup/apollo-io-mcp 19; edwardchoh/apollo-io-mcp-server 16. All wrap the
+REST API with your key.
+Florian's thesis (founder claim): Apollo is not a full orchestrator; it is a
+single database with limited orchestration and a very simple table-based data
+model. Written gain-framed, with Sheets and workflows credited.
+No Apollo accuracy benchmark of our own; Apollo's 98%/91% vendor numbers never
+printed. Independent tests (Anymail Finder, BounceZero) are run by vendors of
+competing products: not used.
+*/}
+
+Apollo's MCP server connects Claude, ChatGPT and other agents to your Apollo
+account. An agent can search Apollo's database for people and companies, enrich
+contacts, and add them to sequences, from a chat.
+
+If you use Apollo and want your agent to prospect with it, this post is for you.
+We cover what the server can do, which tools cost credits, and the errors you're
+likely to hit first. Then we look at how Apollo is built underneath, because
+that decides what an agent can do with it, and at the tools teams pair it with.
+
+## What the Apollo MCP server does [#tools]
+
+Apollo hosts the server itself. It launched as a Claude
+connector in February 2026 and now works with ChatGPT, Claude Code, Codex and
+most other clients. You connect with your Apollo sign-in, or with an API key for
+clients without a browser.
+
+It reaches most of Apollo. Here is what each group of tools does and what it
+costs:
+
+| Tools | What they do | Credits |
+| --- | --- | --- |
+| People search | Find people by title, company and location | Free |
+| Company search | Find companies by size, industry and more | 1 a page |
+| People enrichment | Email and mobile for a person, 10 at a time | 1, plus 8 for a mobile |
+| Company enrichment | Company details from a domain | 1 a company |
+| Contacts, lists, deals, tasks | Save and update records in your Apollo | Free |
+| Sequences | Add contacts to a sequence, or remove them | Free |
+
+A credit costs about 2 cents on Apollo's Basic plan, which starts at $49 a seat
+a month with 2,500 credits. An email costs one credit and a mobile nine, and
+nothing is charged when Apollo finds nothing.
+
+Three things trip agents up at the start:
+
+- People search returns no emails or phone numbers, and shortens last names.
+  Every person you want to contact needs an enrichment call.
+- A free account registered with a personal email can't search or enrich through
+  the MCP. When we connected one, every search came back with an access error.
+- A client that connects with an API key needs a master key. A key scoped to
+  some endpoints is refused.
+
+## Apollo is one database [#one-database]
+
+<Figure art="database" />
+
+Apollo's data model is built around its own database. _People_ are everyone in
+Apollo's database. _Contacts_ are the people you saved. Each is a record with
+Apollo's fields, kept in lists, enrolled in sequences and synced to your CRM.
+Our post on [Clay alternatives](/blog/clay-alternatives) explains how data
+models like this shape what a tool can do.
+
+<Figure
+  name="OneSource"
+  title="Where it stops for agents"
+  id="one-database-agents"
+  tools={["Claude", "Codex"]}
+  shows="One provider's dataset drawn as a circle inside the square of
+    everyone you look for. The people inside the circle are found; the
+    people outside it are not."
+>
+
+Every answer the agent gets comes from Apollo's database. A person Apollo
+doesn't know stays unknown, however the agent asks.
+
+</Figure>
+
+Apollo has built orchestration around that database. Its waterfall asks up to 20
+outside providers when Apollo has no email or phone number, from the Basic plan
+up. Its workflows can call more than 200 other apps. Apollo Sheets, a table with
+AI, formula and HTTP request columns, is in beta for selected users.
+
+But the database stays at the center. In the waterfall, Apollo always answers
+first and can't be moved, and you choose only from the providers Apollo lists.
+The MCP server exposes Apollo's own search and enrichment, not the workflows or
+Sheets.
+
+So the agent does the orchestration. To combine Apollo with another provider,
+check a contact against your CRM, or score a list, it calls one tool after
+another and carries the results in its conversation. People enrichment takes ten
+people per call, so a list of 1,000 contacts is 100 calls, each a [step of the
+agent](/blog/what-is-an-agent-turn) that rereads everything before it.
+
+For a rep researching a few accounts a day, that's fine. For a pipeline that
+runs every morning over thousands of contacts, the agent needs something that
+does the work outside its conversation. Our post on [MCP servers for
+GTM](/blog/best-mcp-servers-gtm) explains the kinds of server that do.
+
+## Three tools to look at [#alternatives]
+
+<Tool name="pipe0" href="https://pipe0.com" art="uses">
+pipe0 gives your agent people search, enrichment and actions across many
+providers through one MCP server. People search runs over Amplemarket and
+Crustdata; email and phone waterfalls are ordered by our benchmarks and show
+which provider found each answer.
+
+A list runs as one job outside the agent's conversation, in a sheet (visually)
+or over the API, and can write to HubSpot, Salesforce, lemlist or Instantly on a
+schedule. Our waterfalls found a work email for 84% of the LinkedIn profiles in
+[our email test](/blog/find-email-from-linkedin).
+</Tool>
+
+<Tool name="Apollo" href="https://www.apollo.io" art="sequence">
+Apollo is a sales platform with its own contact database, sequences, a dialer
+and CRM sync. Its MCP server brings search, enrichment and sequences into
+Claude, ChatGPT and coding agents.
+
+It was founded in 2015 by Tim Zheng and Ray Li. Plans start at $49 a seat a
+month, and a free plan includes 75 credits a month. More in our [Apollo
+review](/reviews/apollo).
+</Tool>
+
+<Tool name="Clay" href="https://www.clay.com" art="templates">
+Clay is a table-based interface for enrichment with the largest library of data
+providers. Its MCP servers let agents search people and companies and run
+functions built in Clay.
+
+An agent works one row per call, as with Apollo. More in our [Clay MCP
+post](/blog/clay-mcp).
+</Tool>
+
+### Notable sales data MCP servers beyond these three [#beyond]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Crustdata](/reviews/crustdata) | A people and company data API with its own MCP server. |
+| [Amplemarket](/reviews/amplemarket) | A sales platform with its own people data and an MCP server. |
+| [ZoomInfo](/reviews/zoominfo) | A contact database with an MCP server for its customers. |
+| apollo-io-mcp-server | A community MCP server that wraps Apollo's API with your own key. |
+
+</ToolTable>

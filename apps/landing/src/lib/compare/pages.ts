@@ -55,6 +55,13 @@ export const comparePages = [
       "An open gateway that routes cheapest first vs benchmark-ordered waterfalls on a unified data model",
   },
   {
+    slug: "pipe0-vs-monid",
+    logo: "/media/reviews/logos/monid.png",
+    competitor: "Monid",
+    llmsLine:
+      "One key for 4,400+ tools, one provider per call, vs benchmark-ordered waterfalls on a unified data model",
+  },
+  {
     slug: "pipe0-vs-deepline",
     logo: "/media/website/logos/replaced-deepline.png",
     competitor: "Deepline",

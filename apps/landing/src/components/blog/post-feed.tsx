@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -18,6 +19,8 @@ export type FeedPost = {
   authorMeta?: string;
   /** Section label shown above the title. */
   category?: string;
+  /** Only ever true under the dev server, which lists drafts for review. */
+  draft?: boolean;
 };
 
 const BATCH = 9;
@@ -60,11 +63,7 @@ function PostCard({ post }: { post: FeedPost }) {
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         className="aspect-[2/1] w-full rounded-lg object-cover ring-1 ring-fd-foreground/10 transition-opacity group-hover:opacity-90"
       />
-      {post.category && (
-        <span className="mt-4 text-[13px] font-medium text-fd-primary">
-          {post.category}
-        </span>
-      )}
+      <PostLabel post={post} className="mt-4" />
       <h3 className="font-blog mt-1.5 text-[19px] font-bold leading-[1.25] tracking-[-0.005em] text-fd-foreground text-pretty transition-colors group-hover:text-fd-primary">
         {post.title}
       </h3>
@@ -75,6 +74,28 @@ function PostCard({ post }: { post: FeedPost }) {
       )}
       <PostByline post={post} className="mt-3.5" />
     </Link>
+  );
+}
+
+/** The line above a card's title: its category, and a draft pill when the
+ *  dev server lists a draft. */
+export function PostLabel({
+  post,
+  className,
+}: {
+  post: FeedPost;
+  className?: string;
+}) {
+  if (!post.category && !post.draft) return null;
+  return (
+    <div className={cn("flex items-center gap-2", className)}>
+      {post.draft && <Badge variant="secondary">Draft</Badge>}
+      {post.category && (
+        <span className="text-[13px] font-medium text-fd-primary">
+          {post.category}
+        </span>
+      )}
+    </div>
   );
 }
 

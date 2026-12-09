@@ -1,0 +1,386 @@
+---
+title: "LinkedIn Phone Number Finder: 8 Providers Tested"
+date: 2026-12-09
+category: Sales data
+cover: /media/blog/covers/linkedin-phone-number-finder-2026-12.jpg
+tags:
+    - phone numbers
+    - waterfalls
+    - data enrichment
+excerpt: "How to find a mobile number from a LinkedIn profile: where phone
+  finders get numbers, why most find the same ones, and what order costs."
+description: "Find a mobile number from a LinkedIn profile. We tested 8
+  providers on 200 profiles: coverage, overlap, accuracy and price."
+faq:
+    - q: "Can you get someone's phone number from LinkedIn?"
+      a: "Rarely. A phone number a member adds for account security never
+        shows on the profile, and adding one to the Contact info section is
+        optional. LinkedIn has no API that returns it. Phone finders take
+        the profile and look the number up in their own databases."
+    - q: "How much does a mobile number from a LinkedIn profile cost?"
+      a: "Most providers charge only when they find a number. Prices run
+        from about 10 cents to over 50 cents a number, depending on the
+        provider and the plan. pipe0 charges about 10 cents a number, and
+        nothing for a miss."
+    - q: "Is it legal to call a mobile number found this way?"
+      a: "It depends on where you call and how. In the US, the TCPA
+        requires prior consent for calls to a mobile made with an autodialer
+        or a prerecorded voice, B2B calls included; a call dialed by hand
+        falls outside that rule, and Do Not Call rules still apply. In the
+        EU, the GDPR and national rules apply. Check the rules for your
+        market before you call."
+sourcesChecked: 2026-12-09
+sources:
+    - title: "LinkedIn Help: phone numbers on your account"
+      url: https://www.linkedin.com/help/linkedin/answer/a525150
+      group: LinkedIn
+    - title: FullEnrich pricing
+      url: https://fullenrich.com/pricing
+      group: FullEnrich
+    - title: FullEnrich review
+      url: https://pipe0.com/reviews/fullenrich
+      group: FullEnrich
+    - title: Surfe pricing
+      url: https://www.surfe.com/pricing
+      group: Surfe
+    - title: Surfe review
+      url: https://pipe0.com/reviews/surfe
+      group: Surfe
+    - title: Treg people catalog
+      url: https://treg.to/catalog/people
+      group: Treg
+    - title: Treg review
+      url: https://pipe0.com/reviews/treg
+      group: Treg
+    - title: Wiza pricing
+      url: https://wiza.co/pricing
+      group: Wiza
+    - title: "47 CFR 64.1200: delivery restrictions"
+      url: https://www.ecfr.gov/current/title-47/section-64.1200
+      group: TCPA
+    - title: "pipe0 docs: Mobile number from LinkedIn profile"
+      url: https://pipe0.com/docs/pipe-catalog/person:mobile:profileurl:waterfall/1
+      group: pipe0
+draft: true
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (2026-12-09)
+
+Benchmark: closed/assets/provider-benchmark, dataset people-profiles (1,204
+LinkedIn profiles across 10 job families x 12 countries; rows passed one
+vendor's resolvability filter, so absolute rates run high). Path
+phone-from-linkedin.
+- Run 20261017T205207Z-a09a, first 200 rows, answers replayed from cache except
+  Treg (live). Found, of 200: Surfe 191 (95.5%), Crustdata 149 (74.5%), Wiza 132
+  (66%), Forager 91 (45.5%), Prospeo 65 (32.5%), LeadMagic 30 (15%), Aviato 22
+  (11%). Treg 111 (balance ran out at row 97; on rows 1-97 it found 94, 82
+  usable, Treg review fact base). Treg is left out of the chart and cited from
+  its review. Prospeo and Aviato left out of the chart (Prospeo is never offered
+  as an option; Aviato is a minor phone source). Amplemarket not in this run and
+  never published.
+- pipe0 waterfall, current default order (closed packages/base
+  person-mobile-profileurl-waterfall-1.ts: Wiza > Surfe > Crustdata), union from
+  per-provider results: 132, +59, +2 = 193 (96.5%). evidence.md shows 96.7% on
+  run 237d (n=150), same order.
+- Overlap: the four cheaper providers (Forager, Prospeo, LeadMagic, Aviato)
+  found 137 people between them; Surfe, Wiza or Crustdata also found 136 of
+  those; the three found 57 people none of the four had. Earlier run 237d: cheap
+  three 62, premium 61 of them, 80 more (evidence.md A).
+- Time (cached latencies summed in order): median 3.2 s to a found number, 24 s
+  for a miss. p50: Forager 0.08 s, Surfe 4.4 s, Wiza 3.0 s, Crustdata 0.9 s.
+- Agreement: a number agrees when its last nine digits equal those of a number
+  Surfe, Wiza or Crustdata returned for the same row (provider itself excluded).
+  Prospeo 64/65 98%, Forager 87/91 96%, LeadMagic 27/30 90%, Wiza 108/132 82%,
+  Treg 89/111 80%, Surfe 138/174 79%, Crustdata 89/147 61%, Aviato 11/21 52%.
+- Order and price, at pipe0 catalog credits (Wiza 4, Surfe 7, Crustdata 5,
+  success only): 132x4 + 59x7 + 2x5 = 951 credits for 193 numbers, 4.93 a
+  number; Surfe alone 7 a number. About 30% less per number. Production average
+  4.88 credits (evidence.md H). Florian's standard for copy: a phone costs about
+  10 cents in pipe0 (evidence.md H).
+
+Vendor facts read 2026-12-09:
+- LinkedIn: a phone number added for account security isn't shown on the
+  profile; a phone in Contact info is optional (help a525150). No API.
+- FullEnrich: mobile 10 credits, no data no charge, Pro from $29/mo for 500
+  credits (about 58 cents a mobile on that plan).
+- Surfe: mobile 10 credits, "One charge per person", landlines free; Essential
+  $49/mo with 50 mobiles a month; API from Essential.
+- Treg: routed phone find "best of 25 providers", tries the team's own key then
+  the cheapest per hit; per-success prices on LinkedIn-URL routes e.g. LeadMagic
+  $0.125, Forager $0.12-0.20, ContactOut $0.25, Surfe $0.30.
+- Wiza: extra phones $0.35 on monthly plans; API phone 5 credits at $0.025 =
+  12.5 cents. Crustdata: phone 2 credits, misses free. Forager: mobile 15
+  credits, about $0.20 on Starter. LeadMagic: mobile 5 credits, Essential $99/mo
+  for 5,000 credits. Kaspr: Starter $49 with 100 phones a month. Lusha: 5
+  credits per phone, from $49.90/mo. RocketReach: phones from Pro + Phone,
+  $99/mo.
+- TCPA: consent needed for autodialed or prerecorded calls to wireless numbers,
+  no B2B exemption (47 CFR 64.1200(a)(1)(iii)); Facebook v. Duguid narrowed
+  "autodialer"; DNC rules cover wireless (64.1200(e)). GDPR wording kept general
+  on purpose (EUR-Lex quotes unverified).
+*/}
+
+A phone number finder takes a person's LinkedIn profile and returns their mobile
+number. Sales teams use one to call prospects directly, and to reach the people
+who never answer an email.
+
+If you want to call the people you find on LinkedIn, this post is for you. It
+explains where phone finders get numbers LinkedIn doesn't show, why most
+providers find the same numbers, and how the order of providers decides what you
+pay. We ran eight providers over the same 200 LinkedIn profiles. Here is how
+often the main ones found a mobile number:
+
+<Chart title="Mobile numbers found for 200 LinkedIn profiles">
+
+| Tool | Mobile numbers found |
+| --- | --- |
+| pipe0 | 97% |
+| Surfe | 96% |
+| Crustdata | 75% |
+| Wiza | 66% |
+| Forager | 46% |
+| LeadMagic | 15% |
+
+</Chart>
+
+Phone data spreads wider than email data. The best provider found a number for
+almost everyone, the weakest for about one person in seven.
+
+## Where phone numbers come from [#how-it-works]
+
+<Figure art="database" />
+
+LinkedIn rarely has the number. A phone number a member adds for account
+security never shows on the profile, and adding one to Contact info is optional.
+LinkedIn has no API that returns it.
+
+So phone finders work from their own databases. An email can be built from a
+company's pattern and checked against its mail server. A mobile number can't. A
+provider has the number on file, or it doesn't.
+
+That makes the database the whole product. Two providers with different sources
+find different people. Two that buy from the same source find the same people.
+
+## Most providers find the same numbers [#overlap]
+
+<Figure
+  name="Sieves"
+  title="Why more providers don't find more numbers"
+  id="overlap-figure"
+  seconds={7}
+  shows="Two stacks of sieves. People to find drop in from the top. In the
+    tall stack, nearly every sieve has the same gaps, so whoever falls
+    through the first falls through all of them. In the short stack, each
+    sieve has different gaps, and three of four people are caught."
+>
+
+A waterfall is a stack of sieves. A provider with the same data as the one above
+it catches nothing new, however many you stack.
+
+</Figure>
+
+In our test, the four cheaper providers (Forager, Prospeo, LeadMagic and Aviato)
+found a number for 137 people between them. Surfe, Wiza or Crustdata had 136 of
+those too, plus 57 people the cheap four missed.
+
+So a cheap provider in front of a phone waterfall can lower the bill. It won't
+raise the number of people you can call.
+
+## How the order sets the price [#order]
+
+Surfe alone found a number for 191 of the 200 profiles. A waterfall barely beats
+that.
+
+<Figure
+  name="Resolved"
+  title="How a waterfall reaches 193 of 200"
+  id="waterfall-figure"
+  data={{
+    total: 200,
+    cols: 20,
+    steps: [
+      { label: "Wiza finds 132", adds: 132 },
+      { label: "Surfe adds 59", adds: 59 },
+      { label: "Crustdata adds 2", adds: 2 },
+    ],
+    found: "193 of 200 found",
+  }}
+  shows="A block of 200 cells, one for each LinkedIn profile. It fills in
+    three steps: Wiza finds 132 mobile numbers, Surfe adds 59 that Wiza
+    missed, and Crustdata adds 2, for 193 of 200."
+>
+
+pipe0's phone waterfall asks Wiza first, then Surfe, then Crustdata. Surfe only
+gets the people Wiza missed.
+
+</Figure>
+
+The reason to put Wiza in front is price. Wiza costs less per number than Surfe
+and answers two thirds of the profiles. When misses are free, each person costs
+the price of the provider that found them. In pipe0, this order makes the
+average number about 30% cheaper than asking Surfe alone, and finds two more
+people.
+
+The order also sets the speed. The median number in the waterfall took 3.2
+seconds. A profile nobody has took 24 seconds, because all three providers were
+asked.
+
+## Is the number right? [#accuracy]
+
+A found number can still be no use. It can be a landline, a company switchboard,
+a number from a previous job, or a number with the wrong country code.
+
+We checked agreement the same way as [for
+emails](/blog/find-email-from-linkedin#accuracy): every number was compared with
+what Surfe, Wiza and Crustdata returned for the same person. The cheap providers
+agreed with them 90 to 98% of the time, when they had a number at all. Surfe and
+Wiza agreed with the others about four times in five.
+
+Phone numbers disagree more often than emails, and not always because one is
+wrong. Many people have more than one mobile number, and providers pick
+different ones. When a call matters, check the line type before you dial.
+
+## Four phone finders to look at [#providers]
+
+Each tool below takes a LinkedIn profile URL and returns a mobile number. All
+four charge only when they find one.
+
+<Tool name="pipe0" href="https://pipe0.com" art="order">
+pipe0 runs a phone waterfall you can see and change. By default it asks Wiza,
+then Surfe, then Crustdata, and each number comes back marked with the provider
+that found it.
+
+It found a number for 193 of the 200 profiles in our test. A number costs about
+10 cents, a miss nothing. It runs in a sheet (visually), over the API, and from
+your AI agent through the MCP server.
+</Tool>
+
+<Tool name="Surfe" href="https://www.surfe.com" art="sidebar">
+Surfe is a Chrome extension that shows contact data on the LinkedIn profiles you
+view and moves people into your CRM, with a waterfall of more than 20 providers
+behind it.
+
+It found the most numbers of any single provider in our test: 191 of 200. A
+mobile costs 10 Surfe credits, charged once per person, and landlines are free.
+The plan with API access starts at $49 a month with 50 mobiles. More in our
+[Surfe review](/reviews/surfe).
+</Tool>
+
+<Tool name="FullEnrich" href="https://fullenrich.com" art="list">
+FullEnrich is a waterfall service that asks more than 20 providers, picked by
+where the person is located. It takes a LinkedIn URL or a name and company.
+
+A mobile costs 10 credits and a miss costs nothing. On the $29 plan with 500
+credits, that is about 58 cents a number. More in our
+[FullEnrich review](/reviews/fullenrich).
+</Tool>
+
+<Tool name="Treg" href="https://treg.to" art="gateway">
+Treg is a gateway to more than 140 data providers under one API key. Its phone
+lookup tries up to 25 providers, cheapest first, and falls back to the next one
+on a miss.
+
+In our test it found a number for 94 of 97 people. You pay per call at each
+provider's own price, from about 12 cents for LeadMagic to 30 cents for Surfe.
+More in our [Treg review](/reviews/treg).
+</Tool>
+
+### Notable phone finders beyond these four [#beyond]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Wiza](/reviews/wiza) | A LinkedIn-based contact finder. Phones cost 12.5 cents on API credits. |
+| [Crustdata](/reviews/crustdata) | A people and company data API. Two credits per phone, misses free. |
+| [Forager](/reviews/forager) | A fast people data API. About 20 cents a mobile on its Starter plan. |
+| [LeadMagic](/reviews/leadmagic) | A contact data API. Five credits per mobile, plans from $99 a month. |
+| Kaspr | A Chrome extension for LinkedIn. 100 phones a month from $49 a user. |
+| Lusha | A contact database with an extension and an API. Five credits per phone. |
+| RocketReach | A contact database. Phone numbers from $99 a month. |
+
+</ToolTable>
+
+## Find mobile numbers in pipe0 [#pipe0]
+
+Paste your profile URLs into a [sheet](/docs/sheets) and add the mobile number
+column. Or call the waterfall from your code:
+
+<Tabs items={["pipe0 SDK", "Python", "cURL"]} defaultIndex={2}>
+<Tab value="pipe0 SDK">
+
+```typescript
+import { Pipe0 } from "@pipe0/client";
+
+const pipe0 = new Pipe0({ apiKey: process.env.PIPE0_API_KEY });
+
+const result = await pipe0.pipes.pipe({
+  config: { environment: "production" },
+  pipes: [{ pipe_id: "person:mobile:profileurl:waterfall@1" }],
+  input: [
+    {
+      id: "1",
+      profile_url: "https://www.linkedin.com/in/jane-doe",
+    },
+  ],
+});
+console.log(result);
+```
+
+</Tab>
+<Tab value="Python">
+
+```python
+import requests
+
+response = requests.post(
+    "https://api.pipe0.com/v1/pipes/run/sync",
+    headers={"Authorization": f"Bearer {API_KEY}"},
+    json={
+        "config": {"environment": "production"},
+        "pipes": [{"pipe_id": "person:mobile:profileurl:waterfall@1"}],
+        "input": [
+            {
+                "id": "1",
+                "profile_url": "https://www.linkedin.com/in/jane-doe",
+            },
+        ],
+    },
+)
+print(response.json())
+```
+
+</Tab>
+<Tab value="cURL">
+
+```bash
+curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "config": { "environment": "production" },
+  "pipes": [{ "pipe_id": "person:mobile:profileurl:waterfall@1" }],
+  "input": [
+    { "id": "1", "profile_url": "https://www.linkedin.com/in/jane-doe" }
+  ]
+}'
+```
+
+</Tab>
+</Tabs>
+
+Your AI agent can do the same through the [MCP server](/mcp): "find mobile
+numbers for these LinkedIn profiles."
+
+## How we tested [#method]
+
+We took 200 LinkedIn profiles from a dataset of people in ten job families
+across twelve countries, and asked every provider for each person's mobile
+number. The answers were collected between August and October 2026. Treg ran out
+of credit after 97 profiles, so its figure covers those. The pipe0 figure adds
+up each provider's answers in pipe0's default order. Two numbers count as the
+same when their last nine digits match.

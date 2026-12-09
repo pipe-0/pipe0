@@ -1,0 +1,299 @@
+---
+title: "HubSpot Data Enrichment: Native, Clay, Sync Tools or Agents"
+date: 2026-12-09
+category: Sales data
+cover: /media/blog/covers/hubspot-data-enrichment-2026-12.jpg
+tags:
+    - HubSpot
+    - CRM enrichment
+    - AI agents
+excerpt: "How to automate data enrichment in HubSpot: what HubSpot's own
+  enrichment fills, where it stops, and the tools that find and sync the
+  rest."
+description: "Automate HubSpot data enrichment: what native enrichment
+  fills, where it stops, and how Clay, sync tools and AI agents compare."
+faq:
+    - q: "Does HubSpot's data enrichment cost credits?"
+      a: "No. HubSpot's standard data enrichment, formerly Breeze
+        Intelligence, is included in paid plans and uses no HubSpot
+        Credits. Smart properties, buyer intent and the prospecting agent
+        do use credits."
+    - q: "Does HubSpot find email addresses and phone numbers?"
+      a: "No. HubSpot's enrichment fills job titles, seniority, location and
+        company details such as industry and headcount. It needs a work
+        email to start from and does not return a contact's email or mobile
+        number."
+    - q: "Can an AI agent update HubSpot records?"
+      a: "Yes. HubSpot's remote MCP server, generally available since April
+        2026, lets agents such as Claude and ChatGPT read records and
+        create or update contacts, companies and deals with the user's own
+        permissions."
+sourcesChecked: 2026-12-09
+sources:
+    - title: "HubSpot: get started with data enrichment"
+      url: https://knowledge.hubspot.com/records/get-started-with-data-enrichment
+      group: HubSpot
+    - title: "HubSpot: enrich your contact and company data"
+      url: https://knowledge.hubspot.com/records/enrich-your-contact-and-company-data
+      group: HubSpot
+    - title: "HubSpot: remote MCP server is generally available"
+      url: https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available
+      group: HubSpot
+    - title: "HubSpot: sync Snowflake data to HubSpot"
+      url: https://knowledge.hubspot.com/integrations/sync-snowflake-data-to-hubspot
+      group: HubSpot
+    - title: "Clay: HubSpot integration overview"
+      url: https://university.clay.com/docs/hubspot-integration-overview
+      group: Clay
+    - title: Clay pricing
+      url: https://www.clay.com/pricing
+      group: Clay
+    - title: "Hightouch: HubSpot destination"
+      url: https://hightouch.com/docs/destinations/hubspot
+      group: Hightouch
+    - title: Polytomic pricing
+      url: https://www.polytomic.com/pricing
+      group: Polytomic
+    - title: Freckle pricing
+      url: https://www.freckle.io/pricing
+      group: Freckle
+    - title: "lemlist: integrate HubSpot with lemlist"
+      url: https://help.lemlist.com/en/articles/10308771-integrate-hubspot-with-lemlist
+      group: lemlist
+draft: true
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (2026-12-09)
+
+Never describe how Florian ran CRM enrichment at Cursor (NDA).
+
+HubSpot native:
+- Clearbit acquisition closed 2023-12-04. Now called "data enrichment" (formerly
+  Breeze Intelligence); "Data enrichment doesn't use HubSpot Credits" (KB
+  get-started, updated 2026-07-10). Editions: Starter, Pro, Enterprise of the
+  hubs; Smart CRM Pro and Enterprise.
+- Automatic enrichment of new records off by default, per object; continuous
+  enrichment updates monthly; manual up to 100 at a time. Inputs: first name,
+  last name and work email for contacts; domain for companies.
+- Contacts 14 fields (city, country, employment role, seniority, sub role,
+  names, job title, LinkedIn URL, state); companies 28 fields (revenue,
+  industry, employees, description, company phone, address, money raised, web
+  technologies, founded, socials). No contact emails or mobiles (KB
+  enrich-your-contact).
+- Automatic fills blanks only; continuous stops on a property once a user or
+  system edits it.
+- Credits: $0.010 each; smart properties $0.10 per answer, intent $0.10 per
+  company per month, prospecting agent 100 credits per lead.
+- Remote MCP server GA 2026-04-13: read most objects, create/update contacts,
+  companies, deals, tickets, line items, products, activities; OAuth with the
+  user's permissions. Data Agent (INBOUND 2025-09-03): research, smart
+  properties, intent.
+- Snowflake to HubSpot: one-way, scheduled, Data Hub Enterprise, beta. Data Hub
+  Enterprise from $2,000/mo.
+- API limits: Pro 190 per 10 s burst, 625k/day; Enterprise 1M/day.
+- Florian's view (founder claim): reasons not to rely on native: data quality
+  and coverage, ease of use, ability to work with AI, where HubSpot hasn't
+  shone. Written gain-framed: what it fills, then what it leaves.
+
+Clay: HubSpot integration imports objects, creates, looks up (max 200), updates
+by object ID; associations, lists, sequences; no upsert and no HubSpot trigger
+in the docs. CRM sync from Growth, $446/mo annual ($495 monthly), 250k-record
+cap. Data credits from $0.05.
+Hightouch: reverse ETL; HubSpot destination upsert/update/insert matched on
+email, domain or hs_object_id; free tier 2 active syncs; no enrichment product.
+Polytomic: bidirectional ETL and sync, from $500/mo.
+Census: being acquired by Fivetran (signed 2025-05-01); getcensus.com redirects
+to fivetran.com.
+Freckle: now a command-line tool for building GTM workflows from a coding agent,
+40+ providers, CRM and Slack integrations, email waterfalls; Free 250 credits,
+Build $99/mo (CRM integration), Scale $699/mo. Its HubSpot example imports
+customers and tracks job changes to Slack.
+FullEnrich: HubSpot app pushes enriched contacts in (match updates, no match
+creates) and enriches HubSpot lists; automatic enrichment by filter or schedule
+"coming soon".
+Apollo: two-way HubSpot sync plus enrichment app filling missing fields on a
+schedule. ZoomInfo: Inbound Enrich app, quote only. Default: enriches on form
+submit or new record, Growth $12,000/yr. Zapier: HubSpot new contact >
+FullEnrich > update template; Pro $19.99/mo.
+lemlist: native HubSpot sync, fields both ways by default, activities to the
+timeline.
+
+pipe0 (closed packages/base catalog, read 2026-12-09):
+- HubSpot: contacts/companies/deals/owners searches; contact:match,
+  companies:match, deals:match; contact:assert (create-or-update by email,
+  re-runs safe, blanks skipped), company:assert, object:update, object:merge,
+  associations, activity:log, deal:create.
+- Triggers: schedules on sheets; events:webhook@1 stream (a HubSpot workflow
+  webhook can start a run).
+- Sequencers: lead:enroll:lemlist@1, lead:enroll:instantly@1. Warehouses:
+  query:databricks@1, rows:find:databricks@1; Postgres. No Snowflake connector,
+  so Snowflake is not claimed for pipe0.
+- Coverage: work email 84% of 120 LinkedIn profiles, mobile 97% of 200 (posts
+  0079/0080, same benchmark).
+*/}
+
+Data enrichment keeps your HubSpot records complete: every contact with a job
+title, seniority, company size, a working email and a phone number, without
+anyone typing them in. Done well, it runs on its own, for every new contact and
+every old one that changes.
+
+If you want to automate enrichment in HubSpot, this post is for you. We start
+with what HubSpot's own enrichment fills and where it stops. Then we compare the
+three ways teams fill the rest: tools that run enrichment steps, tools that sync
+data into HubSpot, and AI agents that set up both. We cover prices and what each
+needs to keep running.
+
+## HubSpot's own enrichment [#native]
+
+HubSpot enriches records itself. It bought Clearbit in 2023, and Clearbit's data
+now sits inside HubSpot as _data enrichment_, formerly called Breeze
+Intelligence. It's included in paid plans and uses no credits.
+
+It fills 14 properties on a contact and 28 on a company: job title, seniority,
+location and LinkedIn URL for people; industry, headcount, revenue, funding and
+technologies for companies. It can enrich new records automatically, refresh
+them monthly, and fill only the blanks, so it never overwrites what your team
+typed.
+
+It stops at contact data. HubSpot needs a work email to start from, and it
+doesn't return a contact's email or mobile number. The data comes from one
+source, so a contact HubSpot doesn't know stays empty, and you can't add another
+provider behind it.
+
+Agents can work with HubSpot too. Its MCP server lets Claude or ChatGPT read
+records and update them. But the agent only sees what HubSpot holds, so it can't
+find an email that isn't there.
+
+So most teams pair HubSpot with outside tools. There are three kinds.
+
+<Contrast>
+<Side title="Orchestration" art="workflow" href="#orchestration" tools={["Clay", "Zapier", "n8n"]}>
+You build the steps: when a contact appears, ask a provider, write the answer
+back.
+</Side>
+<Side title="Sync" art="destination" href="#sync" tools={["Hightouch", "Polytomic"]}>
+Data you already have, in a warehouse or another tool, is copied into HubSpot on
+a schedule.
+</Side>
+<Side title="Both, set up by an agent" art="engine" href="#both" tools={["pipe0"]}>
+One tool finds the data and keeps HubSpot in sync. You describe the job, and an
+agent sets it up.
+</Side>
+</Contrast>
+
+## Orchestration tools [#orchestration]
+
+<Figure art="workflow" />
+
+Orchestration tools run enrichment as a series of steps. A step reads contacts
+from HubSpot, the next asks a data provider, the last writes the answer back.
+Clay does this in a table; Zapier and n8n do it in a flow that starts when a
+contact is created.
+
+They reach any provider you want, and you decide the logic. In return, you build
+and maintain each flow. Clay's HubSpot integration can create, look up and
+update records, but it has no upsert and no HubSpot trigger, so keeping both
+sides in step is up to you. Clay's CRM sync starts on the $446-a-month Growth
+plan.
+
+## Sync tools [#sync]
+
+<Figure art="destination" />
+
+Sync tools move data you already have. Hightouch and Polytomic copy rows from a
+warehouse such as Snowflake or Databricks into HubSpot, match them to existing
+records by email or domain, and update or create them on a schedule. HubSpot has
+its own Snowflake sync too, in beta on Data Hub Enterprise.
+
+They are the right choice when your best data already sits in a warehouse:
+product usage, billing, support tickets. They don't find data you don't have. A
+missing email stays missing until something else finds it.
+
+## Enrichment and sync in one place [#both]
+
+<Figure
+  name="Roundtrip"
+  title="One tool finds and moves the data"
+  id="roundtrip-figure"
+  seconds={6}
+  shows="A CRM table with three filled contacts. A fourth arrives with only a
+    name. A record leaves for the data providers and comes back, and the
+    contact's email and mobile fill in. Then it goes on to a sequence."
+>
+
+The tool that finds the data also writes it back and passes it on. There is no
+second tool to keep in step.
+
+</Figure>
+
+Most teams end up with both kinds: an orchestration tool to find the data and a
+sync tool to move it. That's two tools to pay for, and two places where a change
+can break.
+
+The newer approach puts both in one tool and lets an AI agent set it up. You
+describe the job in a sentence: "every morning, find a work email and mobile for
+new HubSpot contacts, fill in their title and seniority, and add the ones in our
+target market to the lemlist campaign." The agent builds the steps, the schedule
+and the write-back.
+
+## Four tools to look at [#tools]
+
+<Tool name="pipe0" href="https://pipe0.com" art="uses">
+pipe0 combines enrichment with scheduling and sync. Tell your agent what to keep
+filled in HubSpot, and it sets up the search, the waterfalls, the schedule and
+the write-back, which creates or updates each contact by email and never makes a
+duplicate.
+
+Its waterfalls found a work email for 84% of the LinkedIn profiles in [our email
+test](/blog/find-email-from-linkedin), and a mobile for 97% in [our phone
+test](/blog/linkedin-phone-number-finder). The same run can enroll contacts in
+lemlist or Instantly, read from Databricks or Postgres, or start from a HubSpot
+workflow by webhook. It works in a sheet (visually), over the API, and from your
+agent through the MCP server.
+</Tool>
+
+<Tool name="Clay" href="https://www.clay.com" art="templates">
+Clay is a table-based interface for enrichment, with the largest library of data
+providers and templates. Its HubSpot integration imports records, and creates,
+looks up and updates them.
+
+A table re-runs on a schedule, and CRM sync is capped at 250,000 records on the
+Growth plan, from $446 a month. More in our [Clay review](/reviews/clay).
+</Tool>
+
+<Tool name="Hightouch" href="https://hightouch.com" art="warehouse">
+Hightouch is a reverse ETL tool: it syncs data from your warehouse into HubSpot
+and other tools. It matches records by email, domain or HubSpot ID, and updates
+or creates them on a schedule.
+
+It moves data you already have, rather than finding new data. A free tier allows
+two active syncs; paid prices aren't published.
+</Tool>
+
+<Tool name="Freckle" href="https://www.freckle.io" art="terminal">
+Freckle is a command-line tool for building GTM workflows from a coding agent
+such as Claude Code. It reaches more than 40 data providers, runs email
+waterfalls, and connects to CRMs and Slack.
+
+Plans with CRM integration start at $99 a month.
+</Tool>
+
+### Notable HubSpot enrichment tools beyond these four [#beyond]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| Polytomic | Two-way sync between warehouses and apps, from $500 a month. |
+| [FullEnrich](/reviews/fullenrich) | A waterfall service with a HubSpot app that enriches contact lists. |
+| [Apollo](/reviews/apollo) | A sales platform with a HubSpot app that fills missing fields on a schedule. |
+| [ZoomInfo](/reviews/zoominfo) | A contact database with a HubSpot app for instant and scheduled enrichment. |
+| Default | Enriches and routes new HubSpot records, from $12,000 a year. |
+| Zapier | Flows between apps, with a HubSpot trigger, from $19.99 a month. |
+| n8n | Open-source flows with a HubSpot trigger, self-hosted or in the cloud. |
+
+</ToolTable>

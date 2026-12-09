@@ -1,0 +1,357 @@
+---
+title: "LinkedIn MCP: How to Give Your AI Agent LinkedIn Data"
+date: 2026-12-09
+category: Sales data
+cover: /media/blog/covers/linkedin-mcp-2026-12.jpg
+tags:
+    - MCP
+    - AI agents
+    - LinkedIn
+excerpt: "How to give Claude, ChatGPT or Grok LinkedIn data: what the
+  official API allows, community MCP servers, Apify scrapers and managed
+  data providers."
+description: "Give your AI agent LinkedIn profiles, posts and lead lists:
+  the official API, community MCP servers, Apify scrapers and managed APIs."
+faq:
+    - q: "Is there an official LinkedIn MCP server?"
+      a: "No. LinkedIn publishes one connector in Claude's directory,
+        LinkedIn Hiring Pro, which drafts and posts a single free job. It
+        does not read profiles, posts or lead lists. Every LinkedIn MCP
+        server that does is built by someone else."
+    - q: "Can an AI agent use my LinkedIn account?"
+      a: "Community MCP servers can drive a browser signed in to your own
+        account. LinkedIn's User Agreement forbids bots and scraping
+        software, and LinkedIn can restrict accounts that use them. The
+        servers' own documentation warns about this."
+    - q: "Can I export leads from Sales Navigator to my agent?"
+      a: "No. Sales Navigator has no export to CSV or to an API, apart from
+        CRM sync on the Advanced Plus plan. Data providers such as
+        Crustdata and Amplemarket offer people search with similar filters
+        over an API, which an agent can call directly."
+sourcesChecked: 2026-12-09
+sources:
+    - title: "LinkedIn API: getting access"
+      url: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+      group: LinkedIn
+    - title: LinkedIn User Agreement
+      url: https://www.linkedin.com/legal/user-agreement
+      group: LinkedIn
+    - title: "LinkedIn Help: prohibited software and extensions"
+      url: https://www.linkedin.com/help/linkedin/answer/a1341387
+      group: LinkedIn
+    - title: "Sales Navigator: compare plans"
+      url: https://business.linkedin.com/sell/sales-navigator/compare-plans
+      group: LinkedIn
+    - title: "Sales Navigator Help: exporting leads"
+      url: https://www.linkedin.com/help/sales-navigator/answer/a102031
+      group: LinkedIn
+    - title: "Goodbye, Proxycurl"
+      url: https://nubela.co/blog/goodbye-proxycurl/
+      group: Proxycurl
+    - title: stickerdaniel/linkedin-mcp-server
+      url: https://github.com/stickerdaniel/linkedin-mcp-server
+      group: Community MCP servers
+    - title: "Apify: monetizing Actors"
+      url: https://docs.apify.com/platform/actors/publishing/monetize
+      group: Apify
+    - title: "Apify: Actor testing and maintenance"
+      url: https://docs.apify.com/actors/publishing/test
+      group: Apify
+    - title: HarvestAPI LinkedIn Profile Scraper
+      url: https://apify.com/harvestapi/linkedin-profile-scraper
+      group: HarvestAPI
+    - title: Crustdata pricing
+      url: https://docs.crustdata.com/general/pricing
+      group: Crustdata
+    - title: X API pricing
+      url: https://docs.x.com/x-api/getting-started/pricing
+      group: X
+draft: true
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (2026-12-09)
+
+Official LinkedIn:
+- Open permissions without approval: profile, email (the signed-in member's
+  own), w_member_social (post as that member). Everything else needs approval.
+  Community Management API: company pages and posting; r_member_social closed.
+  SNAP (Sales Navigator API): approval as a partner, "not accepting new
+  applications". learn.microsoft.com getting-access;
+  business.linkedin.com/sales-solutions/partners.
+- Only first-party connector found: LinkedIn Hiring Pro in Claude's directory
+  ("Made by LinkedIn"): drafts and posts one free job, no paid jobs, no
+  applicants. claude.com/connectors/linkedin-hiring-pro.
+- User Agreement 8.2 (effective 2025-11-03): no software "to scrape or copy the
+  Services, including profiles"; no "bots or other unauthorized automated
+  methods". Help a1341387: unauthorized tools may lead to "account restriction"
+  and "may become non-operational without notice".
+- Proxycurl: LinkedIn sued 2025-01-24; Proxycurl shut down 2025-07-04 "to comply
+  with the legal settlement" (nubela.co/blog/goodbye-proxycurl); must delete
+  LinkedIn data obtained without authorization (Social Media Today on the
+  injunction). hiQ v. LinkedIn ended in Dec 2022 with a $500,000 consent
+  judgment and an injunction (Morgan Lewis). Not used in the body beyond
+  Proxycurl.
+
+Community MCP servers:
+- stickerdaniel/linkedin-mcp-server: 4,436 stars (GitHub API 2026-12-09),
+  Apache-2.0, v4.32.0 2026-12-03; drives Chromium (Patchright) with your own
+  LinkedIn session; README lists 27 tools incl. get_person_profile,
+  search_people, get_company_posts, search_posts, send_message,
+  connect_with_person, submit_easy_apply; README warns accounts "can be
+  restricted or banned".
+- Zernio: hosted LinkedIn connector for posting and post analytics, first 2
+  accounts free then $6 per account per month.
+
+Apify:
+- Actors published by outside developers; pay per event or per usage; Apify
+  keeps 20% (docs monetize).
+- Daily tests: "Under maintenance" if more than half the daily test runs in the
+  last 3 days fail; "Deprecated" if still failing 14 days later (docs test).
+- harvestapi/linkedin-profile-scraper: no cookies, $4 per 1,000 profiles in its
+  README ($10 per 1,000 with email), 17,052 monthly users, rating 4.69.
+  linkedin-profile-posts: $2 per 1,000 posts.
+- Apify MCP server mcp.apify.com: search-actors, call-actor, get-dataset-items;
+  actors load as tools.
+- Florian (founder claim, 2026-12-09): actors are maintained by individuals;
+  when one breaks you scramble until you find another, so they are by definition
+  more fiddly than a managed provider run by a trusted company.
+
+Managed providers:
+- HarvestAPI: People and Company data API, pay as you go, no subscriptions
+  (harvestapi.io); endpoints for profiles, lead search, companies, posts,
+  comments, reactions, jobs, groups, events, Ad Library (docs llms.txt); API key
+  only, no cookie.
+- Crustdata: person enrichment 1-14 credits, live 7, people search 0.03 credits
+  a result, live people search 2 a profile, post search 0.5 a post; dollar price
+  per credit not published; has an MCP server.
+- Amplemarket: POST /people/search with name, title, location and company
+  filters.
+- Bright Data: LinkedIn scrapers for profiles, companies, jobs, posts; $1.50 per
+  1,000 records pay-as-you-go.
+- Coresignal: from $49/mo; full record 20 credits, about $0.14 on Growth
+  (agent's calc).
+- People Data Labs: free 100 credits/mo, Pro from $98/mo.
+
+Sales Navigator: Core $119.99/mo, Advanced $159.99/mo; "LinkedIn currently
+doesn't offer the option to export account and lead information from Sales
+Navigator"; CRM sync only on Advanced Plus.
+
+X API: pay per use since 2026; post read $0.005, user read $0.010.
+
+pipe0 (catalog read 2026-12-09 via get_pipe_schema / get_search_schema; $0.0285
+per credit, evidence.md):
+- person:profile:waterfall@2 full LinkedIn profile, Crustdata > Amplemarket (> a
+  third provider), 1-2 credits on success = 3-6 cents.
+- person:posts:content:crustdata@1 a person's recent LinkedIn posts, 2 credits a
+  row = about 6 cents.
+- posts:crustdata@1 live LinkedIn post search by keyword, author, company,
+  mentions; 2 credits a post; max 100 per run.
+- reactors:post:crustdata@1 people who reacted to a post, 14 credits per 100
+  reactors (about 40 cents).
+- people:profiles:amplemarket@2 3 credits per 100 people;
+  people:profiles:crustdata@3 0.11 credits a person (about 0.3 cents), filters
+  incl. recently_changed_jobs, past employers, skills, headline keywords.
+- jobs:crustdata@1 job postings.
+- X: profile:posts:x@1 0.25 credits a post; posts:x@1 search 0.5 credits a post,
+  7 days back; people:followers:x@1. No X connection needed.
+*/}
+
+An AI agent with access to LinkedIn can research the people and companies you
+sell to. Ask Claude, ChatGPT or Grok who leads sales at a company, what a
+prospect posted last week, or who reacted to a competitor's launch, and it
+answers from live data instead of guessing.
+
+If you want to connect your agent to LinkedIn, this post is for you. We cover
+what LinkedIn's own API allows, and the three ways people get LinkedIn data into
+an agent today: community MCP servers that drive your own account, scrapers from
+the Apify marketplace, and managed data providers with an API. We compare what
+each costs, what breaks, and what it means for your account.
+
+## The kinds of LinkedIn data [#data]
+
+LinkedIn data comes in a few kinds, and each answers a different question. A
+provider that covers one rarely covers them all.
+
+| Data | What an agent can do with it |
+| --- | --- |
+| Profiles | Read a person's role, employer, history and skills. |
+| Companies | Read headcount, industry, location and growth. |
+| People search | Build a lead list from filters: title, seniority, company size. |
+| Posts | Read what a person or company published, or search posts by keyword. |
+| Reactions and comments | See who engaged with a post. |
+| Job postings | See which roles a company is hiring for. |
+
+Profiles and people search build lead lists. Posts, reactions and job postings
+are [signals](/blog/sales-signals): they tell you when to reach out, and what to
+say.
+
+## LinkedIn's own API [#official]
+
+LinkedIn has an official API, but it doesn't return other people's data. Without
+LinkedIn's approval, an app can read the profile of the member who signs in, and
+post on their behalf. That's it.
+
+The partner programs go further, but they are closed to most teams. The Sales
+Navigator API takes no new partners. The Community Management API manages your
+company page, not anyone else's.
+
+LinkedIn has no MCP server of its own for this either. Its one connector in
+Claude's directory, LinkedIn Hiring Pro, posts a free job.
+
+LinkedIn's User Agreement forbids scraping and bots, and LinkedIn enforces it.
+Proxycurl, a popular LinkedIn profile API, shut down in July 2025 after LinkedIn
+sued it, and had to delete the data it had collected.
+
+So every way to give an agent LinkedIn data runs outside LinkedIn's API. There
+are three.
+
+<Contrast>
+<Side title="Your own account" art="agent" href="#own-account" tools={["LinkedIn"]}>
+An MCP server drives a browser signed in to your LinkedIn account. The agent
+sees what you see.
+</Side>
+<Side title="Scrapers" art="runner" href="#scrapers" tools={["Apify", "HarvestAPI"]}>
+Scripts on a marketplace read public LinkedIn pages and return the data. You pay
+per record.
+</Side>
+<Side title="Managed providers" art="database" href="#managed" tools={["pipe0", "Crustdata", "Bright Data"]}>
+A company sells LinkedIn data over an API, from its own database or fetched
+live.
+</Side>
+</Contrast>
+
+## MCP servers on your own account [#own-account]
+
+The most popular LinkedIn MCP server on GitHub,
+stickerdaniel/linkedin-mcp-server, has more than 4,400 stars. It opens a browser
+signed in to your LinkedIn account and lets the agent use it: read profiles and
+company pages, search people and posts, send messages and connection requests.
+
+It costs nothing and sees everything your account sees. It's the right tool for
+one person's research, a profile at a time.
+
+It is also your account doing the work. LinkedIn's terms forbid it, and the
+project's README warns that accounts using it can be restricted or banned. Speed
+is a browser's speed, so a list of a thousand profiles takes hours, and every
+lookup leaves a trace on your account.
+
+## Scrapers from a marketplace [#scrapers]
+
+Apify is a marketplace of scrapers, called _actors_, that read public LinkedIn
+pages and return the data as JSON. Most are built by independent developers, who
+set the price and keep 80%. Apify's MCP server can load any actor as a tool for
+your agent.
+
+The best-known LinkedIn actors come from HarvestAPI, which needs no LinkedIn
+account and charges $4 per 1,000 profiles and $2 per 1,000 posts.
+
+<Figure
+  name="Upkeep"
+  title="Who keeps it running"
+  id="upkeep-figure"
+  tools={["Apify"]}
+  seconds={7}
+  shows="Two lanes carry LinkedIn records from left to right. On the scraper's
+    lane, LinkedIn changes its page, the lane cracks and no records arrive
+    until another scraper is found and routes around the crack. On the
+    managed provider's lane, the records keep coming the whole time."
+>
+
+When LinkedIn changes its pages, a scraper stops working until its developer
+fixes it. Until then, you look for another one.
+
+</Figure>
+
+A scraper is only as reliable as the one person who maintains it. Apify flags an
+actor as "under maintenance" when more than half its daily test runs fail for
+three days, and deprecates it if it still fails two weeks later. Your pipeline
+stops in the meantime, and you scramble to find another actor that returns the
+same fields in the same shape.
+
+That makes scrapers cheap and fiddly. They suit a one-off pull. A workflow that
+runs every day needs someone to watch it.
+
+## Managed data providers [#managed]
+
+A managed provider is a company that sells LinkedIn data over an API and keeps
+it working. Some answer from their own database, refreshed on a schedule. Others
+fetch the page live when you ask.
+
+The provider carries the upkeep. When LinkedIn changes a page, fixing it is
+their job, not yours, and the fields you get back keep their shape. You don't
+need a LinkedIn account, so none is at risk.
+
+This is the way to give an agent LinkedIn data it can rely on every day. The
+agent calls one API with one key and gets the same answer format every time.
+
+## Lead lists without Sales Navigator [#sales-navigator]
+
+Sales Navigator is where most teams build lead lists on LinkedIn. It costs
+$119.99 a month per seat, and its lists stay inside it: LinkedIn offers no
+export, apart from a CRM sync on the top plan.
+
+Data providers sell people search with similar filters over an API. Crustdata
+and Amplemarket filter by title, seniority, company size, industry, location,
+past employers and recent job changes. A list built this way is data your agent
+can use: it can enrich each person, score them, and push them to your CRM or
+sequencer in the same run. Our post on [MCP servers for
+GTM](/blog/best-mcp-servers-gtm) explains how the kinds of server handle a
+list like this.
+
+## Four tools to look at [#tools]
+
+<Tool name="pipe0" href="https://pipe0.com" art="uses">
+pipe0 gives your agent LinkedIn and X data through one MCP server and one API
+key. It covers full profiles, a person's recent posts, post search by keyword or
+author, the people who reacted to a post, job postings, and people search over
+Crustdata and Amplemarket.
+
+The same server reaches X: an account's posts, post search and followers.
+Results can go straight into enrichment, your CRM or a sheet (visually). A full
+profile costs 3 to 6 cents, a person in a search under a cent, and you pay only
+for results.
+</Tool>
+
+<Tool name="Crustdata" href="https://crustdata.com" art="live">
+Crustdata is a people and company data API with live LinkedIn data. It answers
+from its own database or fetches a profile fresh, and covers posts, post search
+and people search with a wide set of filters.
+
+It has its own MCP server. Prices are in credits, from 0.03 a person in a search
+to 7 for a live profile; the price of a credit is not published.
+</Tool>
+
+<Tool name="HarvestAPI" href="https://harvestapi.io" art="batch">
+HarvestAPI is a LinkedIn data API with pay-as-you-go pricing and no
+subscription. It covers profiles, companies, lead search, posts, comments,
+reactions, jobs and groups, with an API key and no LinkedIn account.
+
+Its actors are among the most used LinkedIn scrapers on Apify, from $4 per 1,000
+profiles. It has no MCP server of its own; agents reach it through Apify's.
+</Tool>
+
+<Tool name="Apify" href="https://apify.com" art="plays">
+Apify is a marketplace of scrapers with one platform to run them on. Its MCP
+server lets an agent search the marketplace, run an actor and read the results.
+
+It covers almost any site, LinkedIn included. Each actor has its own developer,
+price and output format, so picking a well-maintained one is up to you.
+</Tool>
+
+### Notable LinkedIn data tools beyond these four [#beyond]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Amplemarket](/reviews/amplemarket) | A sales platform with a people search API. |
+| Bright Data | LinkedIn scrapers sold as a service, from $1.50 per 1,000 records. |
+| Coresignal | A database of LinkedIn-sourced records, plans from $49 a month. |
+| People Data Labs | A people and company database API, from $98 a month. |
+| stickerdaniel/linkedin-mcp-server | The most used open-source LinkedIn MCP server, on your own account. |
+
+</ToolTable>

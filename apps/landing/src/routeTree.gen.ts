@@ -47,6 +47,7 @@ import { Route as LandingComparePipe0VsClayRouteImport } from './routes/_landing
 import { Route as LandingComparePipe0VsDeeplineRouteImport } from './routes/_landing/compare/pipe0-vs-deepline'
 import { Route as LandingComparePipe0VsFullenrichRouteImport } from './routes/_landing/compare/pipe0-vs-fullenrich'
 import { Route as LandingComparePipe0VsLandbaseRouteImport } from './routes/_landing/compare/pipe0-vs-landbase'
+import { Route as LandingComparePipe0VsMonidRouteImport } from './routes/_landing/compare/pipe0-vs-monid'
 import { Route as LandingComparePipe0VsTregRouteImport } from './routes/_landing/compare/pipe0-vs-treg'
 import { Route as LandingComparePipe0VsZoominfoRouteImport } from './routes/_landing/compare/pipe0-vs-zoominfo'
 import { Route as LandingIntegrationsGoogleWorkspaceRouteImport } from './routes/_landing/integrations/google-workspace'
@@ -266,6 +267,12 @@ const LandingComparePipe0VsLandbaseRoute =
     path: '/compare/pipe0-vs-landbase',
     getParentRoute: () => LandingRoute,
   } as any)
+const LandingComparePipe0VsMonidRoute =
+  LandingComparePipe0VsMonidRouteImport.update({
+    id: '/compare/pipe0-vs-monid',
+    path: '/compare/pipe0-vs-monid',
+    getParentRoute: () => LandingRoute,
+  } as any)
 const LandingComparePipe0VsTregRoute =
   LandingComparePipe0VsTregRouteImport.update({
     id: '/compare/pipe0-vs-treg',
@@ -419,6 +426,7 @@ export interface FileRoutesByFullPath {
   '/compare/pipe0-vs-deepline': typeof LandingComparePipe0VsDeeplineRoute
   '/compare/pipe0-vs-fullenrich': typeof LandingComparePipe0VsFullenrichRoute
   '/compare/pipe0-vs-landbase': typeof LandingComparePipe0VsLandbaseRoute
+  '/compare/pipe0-vs-monid': typeof LandingComparePipe0VsMonidRoute
   '/compare/pipe0-vs-treg': typeof LandingComparePipe0VsTregRoute
   '/compare/pipe0-vs-zoominfo': typeof LandingComparePipe0VsZoominfoRoute
   '/integrations/google-workspace': typeof LandingIntegrationsGoogleWorkspaceRoute
@@ -477,6 +485,7 @@ export interface FileRoutesByTo {
   '/compare/pipe0-vs-deepline': typeof LandingComparePipe0VsDeeplineRoute
   '/compare/pipe0-vs-fullenrich': typeof LandingComparePipe0VsFullenrichRoute
   '/compare/pipe0-vs-landbase': typeof LandingComparePipe0VsLandbaseRoute
+  '/compare/pipe0-vs-monid': typeof LandingComparePipe0VsMonidRoute
   '/compare/pipe0-vs-treg': typeof LandingComparePipe0VsTregRoute
   '/compare/pipe0-vs-zoominfo': typeof LandingComparePipe0VsZoominfoRoute
   '/integrations/google-workspace': typeof LandingIntegrationsGoogleWorkspaceRoute
@@ -539,6 +548,7 @@ export interface FileRoutesById {
   '/_landing/compare/pipe0-vs-deepline': typeof LandingComparePipe0VsDeeplineRoute
   '/_landing/compare/pipe0-vs-fullenrich': typeof LandingComparePipe0VsFullenrichRoute
   '/_landing/compare/pipe0-vs-landbase': typeof LandingComparePipe0VsLandbaseRoute
+  '/_landing/compare/pipe0-vs-monid': typeof LandingComparePipe0VsMonidRoute
   '/_landing/compare/pipe0-vs-treg': typeof LandingComparePipe0VsTregRoute
   '/_landing/compare/pipe0-vs-zoominfo': typeof LandingComparePipe0VsZoominfoRoute
   '/_landing/integrations/google-workspace': typeof LandingIntegrationsGoogleWorkspaceRoute
@@ -600,6 +610,7 @@ export interface FileRouteTypes {
     | '/compare/pipe0-vs-deepline'
     | '/compare/pipe0-vs-fullenrich'
     | '/compare/pipe0-vs-landbase'
+    | '/compare/pipe0-vs-monid'
     | '/compare/pipe0-vs-treg'
     | '/compare/pipe0-vs-zoominfo'
     | '/integrations/google-workspace'
@@ -658,6 +669,7 @@ export interface FileRouteTypes {
     | '/compare/pipe0-vs-deepline'
     | '/compare/pipe0-vs-fullenrich'
     | '/compare/pipe0-vs-landbase'
+    | '/compare/pipe0-vs-monid'
     | '/compare/pipe0-vs-treg'
     | '/compare/pipe0-vs-zoominfo'
     | '/integrations/google-workspace'
@@ -719,6 +731,7 @@ export interface FileRouteTypes {
     | '/_landing/compare/pipe0-vs-deepline'
     | '/_landing/compare/pipe0-vs-fullenrich'
     | '/_landing/compare/pipe0-vs-landbase'
+    | '/_landing/compare/pipe0-vs-monid'
     | '/_landing/compare/pipe0-vs-treg'
     | '/_landing/compare/pipe0-vs-zoominfo'
     | '/_landing/integrations/google-workspace'
@@ -1032,6 +1045,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LandingComparePipe0VsLandbaseRouteImport
       parentRoute: typeof LandingRoute
     }
+    '/_landing/compare/pipe0-vs-monid': {
+      id: '/_landing/compare/pipe0-vs-monid'
+      path: '/compare/pipe0-vs-monid'
+      fullPath: '/compare/pipe0-vs-monid'
+      preLoaderRoute: typeof LandingComparePipe0VsMonidRouteImport
+      parentRoute: typeof LandingRoute
+    }
     '/_landing/compare/pipe0-vs-treg': {
       id: '/_landing/compare/pipe0-vs-treg'
       path: '/compare/pipe0-vs-treg'
@@ -1224,6 +1244,7 @@ interface LandingRouteChildren {
   LandingComparePipe0VsDeeplineRoute: typeof LandingComparePipe0VsDeeplineRoute
   LandingComparePipe0VsFullenrichRoute: typeof LandingComparePipe0VsFullenrichRoute
   LandingComparePipe0VsLandbaseRoute: typeof LandingComparePipe0VsLandbaseRoute
+  LandingComparePipe0VsMonidRoute: typeof LandingComparePipe0VsMonidRoute
   LandingComparePipe0VsTregRoute: typeof LandingComparePipe0VsTregRoute
   LandingComparePipe0VsZoominfoRoute: typeof LandingComparePipe0VsZoominfoRoute
   LandingIntegrationsGoogleWorkspaceRoute: typeof LandingIntegrationsGoogleWorkspaceRoute
@@ -1248,6 +1269,7 @@ const LandingRouteChildren: LandingRouteChildren = {
   LandingComparePipe0VsDeeplineRoute: LandingComparePipe0VsDeeplineRoute,
   LandingComparePipe0VsFullenrichRoute: LandingComparePipe0VsFullenrichRoute,
   LandingComparePipe0VsLandbaseRoute: LandingComparePipe0VsLandbaseRoute,
+  LandingComparePipe0VsMonidRoute: LandingComparePipe0VsMonidRoute,
   LandingComparePipe0VsTregRoute: LandingComparePipe0VsTregRoute,
   LandingComparePipe0VsZoominfoRoute: LandingComparePipe0VsZoominfoRoute,
   LandingIntegrationsGoogleWorkspaceRoute:

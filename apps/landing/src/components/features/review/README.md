@@ -97,6 +97,9 @@ Principles, no `data`:
 | `Detect` | A web page read top to bottom; the tools found in it are listed beside it. |
 | `Clean` | A list of ten addresses before a send: three that would bounce are taken out, one that cannot be confirmed stays marked open, six are confirmed. |
 | `Checks` | Three addresses through syntax, domain and mailbox checks: one valid, one invalid, one on a catch-all domain that nobody can confirm. |
+| `Agreement` | Five providers answer for one person: four return the same address and a bracket joins them, the fifth differs. The address is an invented example. |
+| `Upkeep` | Two lanes of records. A scraper's lane cracks when the page changes and stays empty until another scraper routes around it; a managed provider's lane keeps flowing. |
+| `Roundtrip` | A new CRM contact goes to the providers and comes back with email and mobile filled, then goes on to a sequence. |
 
 Measurements, with `data`:
 
@@ -104,6 +107,7 @@ Measurements, with `data`:
 | --- | --- | --- |
 | `Share` | `{{ parts: [{ label: "Work emails found", hit: 79, of: 120 }] }}`, one or two parts | Cells out of a hundred, one per percent. |
 | `Bars` | `{{ unit: " s", rows: [{ label: "Wiza", value: 1.2, tone: "tool" }, { label: "pipe0 waterfall", value: 6.8, tone: "pipe0" }] }}`, two to four rows; `tone` is `tool`, `pipe0` or left out | Bars on one scale, the value at each end. |
+| `Resolved` | `{{ total: 120, cols: 12, steps: [{ label: "Wiza finds 79", adds: 79 }, { label: "3 more add 22", adds: 22 }], found: "101 of 120 found" }}`, one to four steps; left out, it draws the reverse-lookup waterfall | A block of cells, one per lookup, filled step by step with a label for each step and the total under a rule. |
 
 People, with `data`:
 

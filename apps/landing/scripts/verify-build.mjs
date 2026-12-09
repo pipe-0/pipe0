@@ -60,6 +60,25 @@ if (startup > 4 * MIB) {
   problems.push(`router loads ${(startup / MIB).toFixed(1)} MiB up front`);
 }
 
+// The dev server lists drafts on the blog index; a build must not. A draft
+// in the sitemap already fails above, as it has no page.
+const BLOG = "src/content/blog";
+const drafts = readdirSync(BLOG, { recursive: true })
+  .filter((file) => file.endsWith("index.mdx"))
+  .filter((file) =>
+    /^draft:\s*true\s*$/m.test(
+      readFileSync(join(BLOG, file), "utf8").split(/^---$/m)[1] ?? "",
+    ),
+  )
+  .map((file) => file.split("/").at(-2));
+const listed = ["blog/index.html", "llms.txt"]
+  .map((file) => readFileSync(join(CLIENT, file), "utf8"))
+  .join("\n");
+for (const slug of drafts) {
+  if (new RegExp(`/blog/${slug}(?![\\w-])`).test(listed))
+    problems.push(`draft is listed: /blog/${slug}`);
+}
+
 // Cloudflare's limit is 64 MiB uncompressed. Gzip is watched as a margin.
 const worker = files(SERVER).filter((file) => file.endsWith(".js"));
 const bytes = Buffer.concat(worker.map((file) => readFileSync(file)));
@@ -74,5 +93,5 @@ if (problems.length > 0) {
 }
 const size = (n) => `${(n / MIB).toFixed(1)} MiB`;
 console.log(
-  `Build verified: ${new Set(urls).size} pages, Worker ${size(bytes.length)} (${size(gzipped)} gzip), router ${size(startup)} up front`,
+  `Build verified: ${new Set(urls).size} pages, ${drafts.length} drafts kept out, Worker ${size(bytes.length)} (${size(gzipped)} gzip), router ${size(startup)} up front`,
 );

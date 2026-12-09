@@ -65,6 +65,8 @@ import {
   TableTool,
 } from "@/components/features/mcp-page/figures";
 import { History } from "./tech-history-figures";
+import { Agreement, Upkeep } from "./contact-finder-figures";
+import { Roundtrip } from "./crm-figures";
 import { FuzzyMatch, Resolved } from "./reverse-lookup-figures";
 import { Extraction, PassedOn, SharedCache } from "./resell-figures";
 import { CountryCoverage } from "@/components/reviews/country-coverage-charts";
@@ -125,6 +127,12 @@ export const figures = {
   // Drawn for the reverse email lookup post.
   FuzzyMatch,
   Resolved,
+  // Drawn for the posts on contact data from a LinkedIn profile.
+  Agreement,
+  // Drawn for the post on LinkedIn data for agents.
+  Upkeep,
+  // Drawn for the post on enriching HubSpot.
+  Roundtrip,
   // Drawn for the post on reselling pipe0 data.
   Extraction,
   PassedOn,

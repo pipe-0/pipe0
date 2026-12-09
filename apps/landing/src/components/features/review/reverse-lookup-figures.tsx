@@ -24,17 +24,41 @@ import type { Drawn } from "./passage";
 
 const line = { stroke: INK, strokeWidth: LINE };
 
-/* ---- A waterfall fills a hundred addresses ---------------------------- */
+/* ---- A waterfall fills a block of lookups ----------------------------- */
 
 /* A hundred work addresses, a cell each. pipe0's waterfall asks MixRank,
    then Aviato for what MixRank missed, then Surfe: 23, then 5 more, then 4
-   more, 32 in all. Beside the block, each provider's share as it lands. */
-const STEPS = [
-  { label: "MixRank finds 23", to: 23, at: 0.1 },
-  { label: "Aviato adds 5", to: 28, at: 0.38 },
-  { label: "Surfe adds 4", to: 32, at: 0.56 },
-];
-const BLOCK = { x: 3, y: 3, size: 1.4 };
+   more, 32 in all. Beside the block, each provider's share as it lands.
+
+   Another post hands its own waterfall in `data`: the lookups, the block's
+   width, and each step as what it adds (the first step is what the first
+   provider finds). Up to four steps fit beside the block. */
+type Waterfall = {
+  total: number;
+  cols: number;
+  steps: { label: string; adds: number }[];
+  /** The last line, under the steps: "32 of 100 found". */
+  found: string;
+};
+const REVERSE: Waterfall = {
+  total: 100,
+  cols: 10,
+  steps: [
+    { label: "MixRank finds 23", adds: 23 },
+    { label: "Aviato adds 5", adds: 5 },
+    { label: "Surfe adds 4", adds: 4 },
+  ],
+  found: "32 of 100 found",
+};
+/* Where each step lands on the run, by how many steps there are. */
+const TIMES: Record<number, number[]> = {
+  1: [0.1],
+  2: [0.1, 0.42],
+  3: [0.1, 0.38, 0.56],
+  4: [0.1, 0.3, 0.46, 0.6],
+};
+/* The block fills a square of fourteen cells across, whatever its width. */
+const BLOCK = { x: 3, y: 3, across: 14 };
 
 /** A word that appears at `at`. */
 function Said({
@@ -52,11 +76,21 @@ function Said({
   );
 }
 
-export function Resolved({ progress }: Drawn) {
+export function Resolved({
+  progress,
+  data,
+}: Drawn & { data?: unknown }) {
+  const waterfall = (data as Waterfall | undefined) ?? REVERSE;
+  const times = TIMES[waterfall.steps.length] ?? TIMES[4];
+  let sum = 0;
+  const steps = waterfall.steps.map((step, i) => {
+    sum += step.adds;
+    return { label: step.label, to: sum, at: times[i] };
+  });
   const filled = useTransform(progress, (p) => {
     let n = 0;
     let from = 0;
-    for (const step of STEPS) {
+    for (const step of steps) {
       n = from + (step.to - from) * ease(span(p, step.at, step.at + 0.16));
       if (p < step.at + 0.16) break;
       from = step.to;
@@ -64,11 +98,15 @@ export function Resolved({ progress }: Drawn) {
     return n;
   });
   const total = useAppear(progress, 0.78, 0.88);
+  const rows = Math.ceil(waterfall.total / waterfall.cols);
+  const size = BLOCK.across / Math.max(waterfall.cols, rows);
+  // The rule under the steps, and the total a cell below it.
+  const under = 5.4 + steps.length * 2.4;
   return (
     <Plate
       over={
         <>
-          {STEPS.map((step, i) => (
+          {steps.map((step, i) => (
             <Said
               key={step.label}
               progress={progress}
@@ -79,8 +117,8 @@ export function Resolved({ progress }: Drawn) {
               {step.label}
             </Said>
           ))}
-          <Word x={19} y={13.6} style={{ opacity: total }}>
-            32 of 100 found
+          <Word x={19} y={under + 1} style={{ opacity: total }}>
+            {waterfall.found}
           </Word>
         </>
       }
@@ -88,14 +126,14 @@ export function Resolved({ progress }: Drawn) {
       <Block
         x={BLOCK.x}
         y={BLOCK.y}
-        cols={10}
-        total={100}
-        size={BLOCK.size}
+        cols={waterfall.cols}
+        total={waterfall.total}
+        size={size}
         filled={filled}
         colour={INDIGO}
       />
       <motion.path
-        d="M19 12.6H25.5"
+        d={`M19 ${under}H25.5`}
         {...line}
         style={{ opacity: total }}
       />

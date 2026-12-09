@@ -31,15 +31,20 @@ const posts: BlogPost[] = contentPages(
   }),
 ).filter((post) => post.path !== SHADOWED_POST);
 
-/** Published posts, newest first. */
+const newestFirst = (a: BlogPost, b: BlogPost) =>
+  new Date(b.data.date ?? 0).getTime() - new Date(a.data.date ?? 0).getTime();
+
+/** Published posts, newest first. Everything that leaves the site reads
+ *  this: the sitemap, RSS, llms.txt, related posts. Never drafts. */
 export function sortedPosts(): BlogPost[] {
-  return posts
-    .filter((post) => post.data.draft !== true)
-    .sort(
-      (a, b) =>
-        new Date(b.data.date ?? 0).getTime() -
-        new Date(a.data.date ?? 0).getTime(),
-    );
+  return posts.filter((post) => post.data.draft !== true).sort(newestFirst);
+}
+
+/** The posts the index, category and author pages list. Under the dev
+ *  server drafts are listed too, marked as drafts, for review; a build
+ *  lists published posts only, so a draft never reaches pipe0.com. */
+function listedPosts(): BlogPost[] {
+  return import.meta.env.DEV ? [...posts].sort(newestFirst) : sortedPosts();
 }
 
 /** Related reading — editors' picks far outweigh topical overlap; newest wins ties. */
@@ -74,11 +79,12 @@ function toFeedPost(post: BlogPost, ratio: number): FeedPost {
         .filter(Boolean)
         .join(" · ") || undefined,
     category: post.data.category,
+    draft: post.data.draft === true,
   };
 }
 
 function indexView(activeCategory?: Category) {
-  const all = sortedPosts();
+  const all = listedPosts();
   const filtered = activeCategory
     ? all.filter((post) => post.data.category === activeCategory)
     : all;
@@ -137,7 +143,7 @@ export function authorPage(slug: string) {
   const author = getAuthorBySlug(slug);
   if (!author) return undefined;
   const key = author.key.toLowerCase();
-  const written = sortedPosts().filter((post) =>
+  const written = listedPosts().filter((post) =>
     post.data.authors?.some((a) => a.name.trim().toLowerCase() === key),
   );
   return {

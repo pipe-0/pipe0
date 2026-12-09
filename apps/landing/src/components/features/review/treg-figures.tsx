@@ -17,6 +17,7 @@ import {
   pinned,
   Plate,
   span,
+  type Tool,
   useAppear,
 } from "@/components/features/compare/blueprint";
 import { Block, cells, Word } from "./kit";
@@ -56,11 +57,12 @@ function Gate({ y, height }: { y: number; height: number }) {
   );
 }
 
-/** Treg's mark, over its gate. */
-function Whose() {
+/** The gateway's mark, over its gate: Treg's, unless a comparison page
+ *  draws the same gate for another gateway (Monid). */
+function Whose({ tool = "Treg" }: { tool?: Tool }) {
   return (
     <Pin x={GATE.x + GATE.w / 2} y={2.5}>
-      <Mark tool="Treg" className={pinned} />
+      <Mark tool={tool} className={pinned} />
     </Pin>
   );
 }
@@ -340,12 +342,16 @@ function Errand({ progress, index }: Drawn & { index: number }) {
   );
 }
 
-export function Pieces({ progress, data }: Drawn & { data?: unknown }) {
+export function Pieces({
+  progress,
+  data,
+  them,
+}: Drawn & { data?: unknown; them?: Tool }) {
   const dizzy = useAppear(progress, 0.88, 0.96);
   // Without a gate it is any agent calling providers directly, not Treg.
   const direct = (data as { direct?: boolean } | undefined)?.direct === true;
   return (
-    <Plate over={direct ? undefined : <Whose />}>
+    <Plate over={direct ? undefined : <Whose tool={them} />}>
       <path
         d={`M5.4 ${AGENT.y}H${GATE.x}${branches}`}
         stroke={GREY}

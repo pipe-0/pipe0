@@ -173,6 +173,20 @@ const logos: Record<string, string> = {
   Wiza: "/media/reviews/logos/wiza.png",
   "People Data Labs": "/media/reviews/logos/peopledatalabs.png",
   ZeroBounce: "/media/reviews/logos/zerobounce.png",
+  // Contact finders, LinkedIn data and CRM syncs (posts of 2026-12-09).
+  Kaspr: "/media/reviews/logos/kaspr.png",
+  ContactOut: "/media/reviews/logos/contactout.png",
+  RocketReach: "/media/reviews/logos/rocketreach.png",
+  HarvestAPI: "/media/reviews/logos/harvestapi.png",
+  "Bright Data": "/media/reviews/logos/brightdata.png",
+  Coresignal: "/media/reviews/logos/coresignal.png",
+  Proxycurl: "/media/reviews/logos/proxycurl.png",
+  Polytomic: "/media/reviews/logos/polytomic.png",
+  Default: "/media/reviews/logos/default.png",
+  Databricks: "/media/reviews/logos/databricks.png",
+  // An open-source project gets the mark of where it lives.
+  "stickerdaniel/linkedin-mcp-server": "/media/reviews/logos/github.png",
+  "apollo-io-mcp-server": "/media/reviews/logos/github.png",
   // The agents a post names, as on /mcp. Cursor has been Grok Build since
   // November 2026 and kept its mark.
   Grok: "/media/website/logos/agent-cursor.svg",

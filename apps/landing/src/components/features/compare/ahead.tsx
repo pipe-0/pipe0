@@ -60,6 +60,7 @@ const palettes: Record<Competitor, Record<Paint, Shade>> = {
   ZoomInfo: { a: ["#ff958c", "#ea2f27", "#ad1711"], b: ink, c: grey },
   FullEnrich: { a: ink, b: grey, c: ["#c9d0ff", "#7f8cf2", "#4a56c4"] },
   Treg: { a: ink, b: grey, c: ["#ffe999", "#ffc83a", "#db9a12"] },
+  Monid: { a: ["#a9b2ff", "#2232ee", "#0d16a6"], b: grey, c: ink },
   Deepline: { a: ["#a99cf0", "#4b3aa8", "#231848"], b: grey, c: ink },
   Landbase: {
     a: ["#7fd9c2", "#17866f", "#0b4a45"],
