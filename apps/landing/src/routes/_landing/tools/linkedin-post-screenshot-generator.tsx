@@ -10,7 +10,7 @@ import {
   webApplicationJsonLd,
 } from "@/components/seo/json-ld";
 import { seo } from "@/lib/seo";
-import { toolImage, toolPages, toolPath } from "@/lib/tools/pages";
+import { toolPages, toolPath } from "@/lib/tools/pages";
 
 const tool = toolPages.find(
   (t) => t.slug === "linkedin-post-screenshot-generator",
@@ -55,7 +55,6 @@ export const Route = createFileRoute(
       documentTitle: "Free LinkedIn post screenshot generator | pipe0",
       description: tool.description,
       path: toolPath(tool.slug),
-      image: toolImage(tool.slug),
       keywords: [
         "free linkedin post screenshot generator",
         "linkedin post screenshot",

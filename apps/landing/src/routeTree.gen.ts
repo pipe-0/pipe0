@@ -16,7 +16,6 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as DocsDotmdxRouteImport } from './routes/docs[.]mdx'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as OgManifestDotjsonRouteImport } from './routes/og-manifest[.]json'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as LandingIndexRouteImport } from './routes/_landing/index'
 import { Route as LandingAiInstructionsRouteImport } from './routes/_landing/ai-instructions'
@@ -27,6 +26,7 @@ import { Route as LandingPrivacyRequestRouteImport } from './routes/_landing/pri
 import { Route as LandingSupportRouteImport } from './routes/_landing/support'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiChatIndexDotjsonRouteImport } from './routes/api/chat-index[.]json'
+import { Route as ApiLinkPreviewRouteImport } from './routes/api/link-preview'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
 import { Route as DataChar123Char125DotjsonRouteImport } from './routes/data/{$}[.]json'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
@@ -56,6 +56,7 @@ import { Route as LandingReviewsSlugRouteImport } from './routes/_landing/review
 import { Route as LandingToolsGoogleSearchConsoleScreenshotGeneratorRouteImport } from './routes/_landing/tools/google-search-console-screenshot-generator'
 import { Route as LandingToolsLemlistApiKeyEncoderRouteImport } from './routes/_landing/tools/lemlist-api-key-encoder'
 import { Route as LandingToolsLinkedinPostScreenshotGeneratorRouteImport } from './routes/_landing/tools/linkedin-post-screenshot-generator'
+import { Route as LandingToolsOpenGraphPreviewRouteImport } from './routes/_landing/tools/open-graph-preview'
 import { Route as LandingToolsTweetScreenshotGeneratorRouteImport } from './routes/_landing/tools/tweet-screenshot-generator'
 import { Route as DocsPipeCatalogIndexRouteImport } from './routes/docs/pipe-catalog/index'
 import { Route as DocsPipeCatalogSplatRouteImport } from './routes/docs/pipe-catalog/$'
@@ -101,11 +102,6 @@ const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OgManifestDotjsonRoute = OgManifestDotjsonRouteImport.update({
-  id: '/og-manifest.json',
-  path: '/og-manifest.json',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -156,6 +152,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
 const ApiChatIndexDotjsonRoute = ApiChatIndexDotjsonRouteImport.update({
   id: '/api/chat-index.json',
   path: '/api/chat-index.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLinkPreviewRoute = ApiLinkPreviewRouteImport.update({
+  id: '/api/link-preview',
+  path: '/api/link-preview',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSearchRoute = ApiSearchRouteImport.update({
@@ -320,6 +321,12 @@ const LandingToolsLinkedinPostScreenshotGeneratorRoute =
     path: '/tools/linkedin-post-screenshot-generator',
     getParentRoute: () => LandingRoute,
   } as any)
+const LandingToolsOpenGraphPreviewRoute =
+  LandingToolsOpenGraphPreviewRouteImport.update({
+    id: '/tools/open-graph-preview',
+    path: '/tools/open-graph-preview',
+    getParentRoute: () => LandingRoute,
+  } as any)
 const LandingToolsTweetScreenshotGeneratorRoute =
   LandingToolsTweetScreenshotGeneratorRouteImport.update({
     id: '/tools/tweet-screenshot-generator',
@@ -399,7 +406,6 @@ export interface FileRoutesByFullPath {
   '/docs.mdx': typeof DocsDotmdxRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/og-manifest.json': typeof OgManifestDotjsonRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ai-instructions': typeof LandingAiInstructionsRoute
   '/enrichment-api': typeof LandingEnrichmentApiRoute
@@ -409,6 +415,7 @@ export interface FileRoutesByFullPath {
   '/support': typeof LandingSupportRoute
   '/api/chat': typeof ApiChatRoute
   '/api/chat-index.json': typeof ApiChatIndexDotjsonRoute
+  '/api/link-preview': typeof ApiLinkPreviewRoute
   '/api/search': typeof ApiSearchRoute
   '/data/{$}.json': typeof DataChar123Char125DotjsonRoute
   '/docs/$': typeof DocsSplatRoute
@@ -435,6 +442,7 @@ export interface FileRoutesByFullPath {
   '/tools/google-search-console-screenshot-generator': typeof LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute
   '/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
   '/tools/linkedin-post-screenshot-generator': typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
+  '/tools/open-graph-preview': typeof LandingToolsOpenGraphPreviewRoute
   '/tools/tweet-screenshot-generator': typeof LandingToolsTweetScreenshotGeneratorRoute
   '/docs/pipe-catalog/$': typeof DocsPipeCatalogSplatRoute
   '/docs/pipe-catalog/{$}.mdx': typeof DocsPipeCatalogChar123Char125DotmdxRoute
@@ -458,7 +466,6 @@ export interface FileRoutesByTo {
   '/docs.mdx': typeof DocsDotmdxRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/og-manifest.json': typeof OgManifestDotjsonRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ai-instructions': typeof LandingAiInstructionsRoute
   '/enrichment-api': typeof LandingEnrichmentApiRoute
@@ -468,6 +475,7 @@ export interface FileRoutesByTo {
   '/support': typeof LandingSupportRoute
   '/api/chat': typeof ApiChatRoute
   '/api/chat-index.json': typeof ApiChatIndexDotjsonRoute
+  '/api/link-preview': typeof ApiLinkPreviewRoute
   '/api/search': typeof ApiSearchRoute
   '/data/{$}.json': typeof DataChar123Char125DotjsonRoute
   '/docs/$': typeof DocsSplatRoute
@@ -494,6 +502,7 @@ export interface FileRoutesByTo {
   '/tools/google-search-console-screenshot-generator': typeof LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute
   '/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
   '/tools/linkedin-post-screenshot-generator': typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
+  '/tools/open-graph-preview': typeof LandingToolsOpenGraphPreviewRoute
   '/tools/tweet-screenshot-generator': typeof LandingToolsTweetScreenshotGeneratorRoute
   '/docs/pipe-catalog/$': typeof DocsPipeCatalogSplatRoute
   '/docs/pipe-catalog/{$}.mdx': typeof DocsPipeCatalogChar123Char125DotmdxRoute
@@ -520,7 +529,6 @@ export interface FileRoutesById {
   '/docs.mdx': typeof DocsDotmdxRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/og-manifest.json': typeof OgManifestDotjsonRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_landing/ai-instructions': typeof LandingAiInstructionsRoute
   '/_landing/enrichment-api': typeof LandingEnrichmentApiRoute
@@ -530,6 +538,7 @@ export interface FileRoutesById {
   '/_landing/support': typeof LandingSupportRoute
   '/api/chat': typeof ApiChatRoute
   '/api/chat-index.json': typeof ApiChatIndexDotjsonRoute
+  '/api/link-preview': typeof ApiLinkPreviewRoute
   '/api/search': typeof ApiSearchRoute
   '/data/{$}.json': typeof DataChar123Char125DotjsonRoute
   '/docs/$': typeof DocsSplatRoute
@@ -557,6 +566,7 @@ export interface FileRoutesById {
   '/_landing/tools/google-search-console-screenshot-generator': typeof LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute
   '/_landing/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
   '/_landing/tools/linkedin-post-screenshot-generator': typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
+  '/_landing/tools/open-graph-preview': typeof LandingToolsOpenGraphPreviewRoute
   '/_landing/tools/tweet-screenshot-generator': typeof LandingToolsTweetScreenshotGeneratorRoute
   '/docs/pipe-catalog/$': typeof DocsPipeCatalogSplatRoute
   '/docs/pipe-catalog/{$}.mdx': typeof DocsPipeCatalogChar123Char125DotmdxRoute
@@ -583,7 +593,6 @@ export interface FileRouteTypes {
     | '/docs.mdx'
     | '/llms-full.txt'
     | '/llms.txt'
-    | '/og-manifest.json'
     | '/sitemap.xml'
     | '/ai-instructions'
     | '/enrichment-api'
@@ -593,6 +602,7 @@ export interface FileRouteTypes {
     | '/support'
     | '/api/chat'
     | '/api/chat-index.json'
+    | '/api/link-preview'
     | '/api/search'
     | '/data/{$}.json'
     | '/docs/$'
@@ -619,6 +629,7 @@ export interface FileRouteTypes {
     | '/tools/google-search-console-screenshot-generator'
     | '/tools/lemlist-api-key-encoder'
     | '/tools/linkedin-post-screenshot-generator'
+    | '/tools/open-graph-preview'
     | '/tools/tweet-screenshot-generator'
     | '/docs/pipe-catalog/$'
     | '/docs/pipe-catalog/{$}.mdx'
@@ -642,7 +653,6 @@ export interface FileRouteTypes {
     | '/docs.mdx'
     | '/llms-full.txt'
     | '/llms.txt'
-    | '/og-manifest.json'
     | '/sitemap.xml'
     | '/ai-instructions'
     | '/enrichment-api'
@@ -652,6 +662,7 @@ export interface FileRouteTypes {
     | '/support'
     | '/api/chat'
     | '/api/chat-index.json'
+    | '/api/link-preview'
     | '/api/search'
     | '/data/{$}.json'
     | '/docs/$'
@@ -678,6 +689,7 @@ export interface FileRouteTypes {
     | '/tools/google-search-console-screenshot-generator'
     | '/tools/lemlist-api-key-encoder'
     | '/tools/linkedin-post-screenshot-generator'
+    | '/tools/open-graph-preview'
     | '/tools/tweet-screenshot-generator'
     | '/docs/pipe-catalog/$'
     | '/docs/pipe-catalog/{$}.mdx'
@@ -703,7 +715,6 @@ export interface FileRouteTypes {
     | '/docs.mdx'
     | '/llms-full.txt'
     | '/llms.txt'
-    | '/og-manifest.json'
     | '/sitemap.xml'
     | '/_landing/ai-instructions'
     | '/_landing/enrichment-api'
@@ -713,6 +724,7 @@ export interface FileRouteTypes {
     | '/_landing/support'
     | '/api/chat'
     | '/api/chat-index.json'
+    | '/api/link-preview'
     | '/api/search'
     | '/data/{$}.json'
     | '/docs/$'
@@ -740,6 +752,7 @@ export interface FileRouteTypes {
     | '/_landing/tools/google-search-console-screenshot-generator'
     | '/_landing/tools/lemlist-api-key-encoder'
     | '/_landing/tools/linkedin-post-screenshot-generator'
+    | '/_landing/tools/open-graph-preview'
     | '/_landing/tools/tweet-screenshot-generator'
     | '/docs/pipe-catalog/$'
     | '/docs/pipe-catalog/{$}.mdx'
@@ -766,10 +779,10 @@ export interface RootRouteChildren {
   DocsDotmdxRoute: typeof DocsDotmdxRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
-  OgManifestDotjsonRoute: typeof OgManifestDotjsonRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiChatIndexDotjsonRoute: typeof ApiChatIndexDotjsonRoute
+  ApiLinkPreviewRoute: typeof ApiLinkPreviewRoute
   ApiSearchRoute: typeof ApiSearchRoute
   DataChar123Char125DotjsonRoute: typeof DataChar123Char125DotjsonRoute
   ResourcesApiReferenceRoute: typeof ResourcesApiReferenceRoute
@@ -826,13 +839,6 @@ declare module '@tanstack/react-router' {
       path: '/llms.txt'
       fullPath: '/llms.txt'
       preLoaderRoute: typeof LlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/og-manifest.json': {
-      id: '/og-manifest.json'
-      path: '/og-manifest.json'
-      fullPath: '/og-manifest.json'
-      preLoaderRoute: typeof OgManifestDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -903,6 +909,13 @@ declare module '@tanstack/react-router' {
       path: '/api/chat-index.json'
       fullPath: '/api/chat-index.json'
       preLoaderRoute: typeof ApiChatIndexDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/link-preview': {
+      id: '/api/link-preview'
+      path: '/api/link-preview'
+      fullPath: '/api/link-preview'
+      preLoaderRoute: typeof ApiLinkPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/search': {
@@ -1108,6 +1121,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LandingToolsLinkedinPostScreenshotGeneratorRouteImport
       parentRoute: typeof LandingRoute
     }
+    '/_landing/tools/open-graph-preview': {
+      id: '/_landing/tools/open-graph-preview'
+      path: '/tools/open-graph-preview'
+      fullPath: '/tools/open-graph-preview'
+      preLoaderRoute: typeof LandingToolsOpenGraphPreviewRouteImport
+      parentRoute: typeof LandingRoute
+    }
     '/_landing/tools/tweet-screenshot-generator': {
       id: '/_landing/tools/tweet-screenshot-generator'
       path: '/tools/tweet-screenshot-generator'
@@ -1253,6 +1273,7 @@ interface LandingRouteChildren {
   LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute: typeof LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute
   LandingToolsLemlistApiKeyEncoderRoute: typeof LandingToolsLemlistApiKeyEncoderRoute
   LandingToolsLinkedinPostScreenshotGeneratorRoute: typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
+  LandingToolsOpenGraphPreviewRoute: typeof LandingToolsOpenGraphPreviewRoute
   LandingToolsTweetScreenshotGeneratorRoute: typeof LandingToolsTweetScreenshotGeneratorRoute
 }
 
@@ -1281,6 +1302,7 @@ const LandingRouteChildren: LandingRouteChildren = {
   LandingToolsLemlistApiKeyEncoderRoute: LandingToolsLemlistApiKeyEncoderRoute,
   LandingToolsLinkedinPostScreenshotGeneratorRoute:
     LandingToolsLinkedinPostScreenshotGeneratorRoute,
+  LandingToolsOpenGraphPreviewRoute: LandingToolsOpenGraphPreviewRoute,
   LandingToolsTweetScreenshotGeneratorRoute:
     LandingToolsTweetScreenshotGeneratorRoute,
 }
@@ -1342,10 +1364,10 @@ const rootRouteChildren: RootRouteChildren = {
   DocsDotmdxRoute: DocsDotmdxRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
-  OgManifestDotjsonRoute: OgManifestDotjsonRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiChatRoute: ApiChatRoute,
   ApiChatIndexDotjsonRoute: ApiChatIndexDotjsonRoute,
+  ApiLinkPreviewRoute: ApiLinkPreviewRoute,
   ApiSearchRoute: ApiSearchRoute,
   DataChar123Char125DotjsonRoute: DataChar123Char125DotjsonRoute,
   ResourcesApiReferenceRoute: ResourcesApiReferenceRoute,

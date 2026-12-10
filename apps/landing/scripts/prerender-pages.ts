@@ -80,7 +80,6 @@ export async function prerenderPages() {
     "/ai-instructions.md",
     "/api/search",
     "/api/chat-index.json",
-    "/og-manifest.json",
     ...data.map((key) => `/data/${key}.json`),
   ];
   return [

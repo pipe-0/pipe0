@@ -32,6 +32,14 @@ export const toolPages = [
       "Free Google Search Console screenshot generator, always free and with no sign-up. Upload your performance export and download it as a clean image or an animated video.",
   },
   {
+    slug: "open-graph-preview",
+    name: "Open Graph preview",
+    icon: "/media/website/logos/open-graph.png",
+    title: "Free Open Graph preview",
+    description:
+      "Free Open Graph preview, always free and with no sign-up. Paste a link and see its picture, title and description as X, LinkedIn, WhatsApp, Slack and four more apps show them.",
+  },
+  {
     slug: "lemlist-api-key-encoder",
     name: "Lemlist API key encoder",
     icon: "/media/reviews/logos/lemlist.png",
@@ -42,4 +50,3 @@ export const toolPages = [
 ];
 
 export const toolPath = (slug: string) => `/tools/${slug}`;
-export const toolImage = (slug: string) => `/og/tools/${slug}`;

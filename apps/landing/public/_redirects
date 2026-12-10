@@ -3,6 +3,13 @@
 # encoded as %3A. Plain paths come first: rules after the first wildcard no
 # longer count as static.
 
+# Every page shares one card since 2026-12. The cards that were rendered per
+# page (/og/*, further down) and the two older ones point at it, so a preview
+# that still asks for its old picture gets the current one. 307: the card's
+# name changes when the card does.
+/opengraph-image                  /media/website/social-card-2026-12.jpg 307
+/resources/opengraph-image-5fam9d /media/website/social-card-2026-12.jpg 307
+
 # Blog slugs corrected (2026-08): both paths shipped with a typo in the folder
 # name, so the old URLs stay redirected.
 /blog/the-history-of-slob           /blog/the-history-of-slop            308
@@ -102,6 +109,8 @@
 
 /docs/pipe-catalog/sheet%3Arow%3Aappend/*       /docs/pipe-catalog/row:append:sheet/:splat       308
 /docs/pipe-catalog/sheet%3Arow%3Aexpandappend/* /docs/pipe-catalog/row:expandappend:sheet/:splat 308
+
+/og/* /media/website/social-card-2026-12.jpg 307
 
 /llms.mdx/docs/*      /docs/:splat.mdx  308
 /llms.mdx/blog/:slug  /blog/:slug.md    308

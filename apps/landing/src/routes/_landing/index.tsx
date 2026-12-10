@@ -1,4 +1,4 @@
-import { seo } from "@/lib/seo";
+import { seo, SITE_DESCRIPTION } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { FilmHero, FilmSky } from "@/components/landing/film-hero";
 import { HeroMorph } from "@/components/landing/hero-morph";
@@ -27,6 +27,8 @@ import {
 } from "@/components/seo/json-ld";
 import { Image } from "@/components/image";
 
+/* What the product is and does, for the structured data. The description
+   people see in a share or a search result is the site's (lib/seo.ts). */
 const homeDescription =
   "Turns any GTM play or data idea into a production system with pipe0. Find and enrich B2B contacts across 50+ providers, build Clay-like tables, and run automations from an agent, the API, or MCP. Pay only for results.";
 
@@ -175,7 +177,7 @@ const trustedLogos: Logo[][] = [
 export const Route = createFileRoute("/_landing/")({
   head: () => {
     const page = seo({
-      description: homeDescription,
+      description: SITE_DESCRIPTION,
       path: "/",
     });
     return {

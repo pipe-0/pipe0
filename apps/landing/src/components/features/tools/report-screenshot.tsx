@@ -2,11 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { type } from "@/components/grid";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  ScreenshotEditor,
-  controlLabel,
-  track,
-} from "@/components/features/tools/screenshot-editor";
+import { controlLabel, track } from "@/components/features/tools/editor";
+import { ScreenshotEditor } from "@/components/features/tools/screenshot-editor";
 import { droppedFiles, readUpload } from "@/lib/performance-report/files";
 import {
   drawnAt,

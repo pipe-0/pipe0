@@ -5,7 +5,6 @@ export const Route = createFileRoute("/resources/api-reference")({
   head: () =>
     seo({
       description: SITE_DESCRIPTION,
-      image: "/resources/opengraph-image-5fam9d",
     }),
   component: ApiReference,
 });

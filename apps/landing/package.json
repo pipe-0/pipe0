@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && tsx scripts/generate-og.tsx && node scripts/verify-build.mjs",
+    "build": "vite build && node scripts/verify-build.mjs",
     "preview": "vite preview",
     "deploy": "pnpm build && wrangler deploy",
     "cf-typegen": "wrangler types",
@@ -75,7 +75,6 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.66.0",
-    "@resvg/resvg-wasm": "2.4.0",
     "@tailwindcss/vite": "4.3.3",
     "@tanstack/eslint-plugin-router": "latest",
     "@types/hast": "^3.0.4",
@@ -84,7 +83,6 @@
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.1.2",
     "eslint": "^9",
-    "satori": "0.25.0",
     "tsx": "latest",
     "typescript": "^5",
     "typescript-eslint": "catalog:",

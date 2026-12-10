@@ -6,7 +6,6 @@ import type {
 } from "@/lib/catalog-entry.server";
 import { openapi, trimPreloaded } from "@/lib/openapi.server";
 import {
-  docsImage,
   isCatalogEntry,
   source,
   type Page,
@@ -53,7 +52,6 @@ export type DocsPageData = {
   full?: boolean;
   /** Search-result title and description, which differ from the on-page heading. */
   snippet: { title: string; description?: string };
-  image: string;
   jsonLd: Record<string, unknown>[];
   preloaded?: Awaited<ReturnType<typeof apiPageData>>;
   pipe?: PipeEntryData;
@@ -76,7 +74,6 @@ async function mdxPage(page: Page): Promise<DocsPageData> {
           : page.data.title,
       description: page.data.description,
     },
-    image: docsImage(page.url),
     jsonLd: structuredData(page, lastModified),
     preloaded: await apiPageData(page),
   };

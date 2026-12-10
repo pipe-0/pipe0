@@ -6,15 +6,7 @@
 /media/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-# Extensionless files keep their URLs from the Next.js site.
-/opengraph-image
-  Content-Type: image/png
-/resources/opengraph-image-5fam9d
-  Content-Type: image/png
-/og/blog/*
-  Content-Type: image/png
-/og/tools/*
-  Content-Type: image/png
+# An extensionless file needs its type stated.
 /api/search
   Content-Type: application/json
 

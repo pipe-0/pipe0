@@ -18,7 +18,6 @@ import {
   isUsageMeteredSearch,
   USAGE_METERED_LABEL,
 } from "@/lib/pricing/usage-metered";
-import { docsImage } from "@/lib/source.server";
 import {
   getDefaultOutputFields,
   getDefaultSearchOutputFields,
@@ -555,7 +554,6 @@ export function catalogDocsPage(slugs: string[]): DocsPageData | null {
     path: page.url,
     title: page.title,
     snippet: page.snippet,
-    image: docsImage(page.url),
     jsonLd: [
       breadcrumbJsonLd([
         { name: "Docs", url: "/docs" },

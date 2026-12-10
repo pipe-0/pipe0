@@ -10,7 +10,7 @@ import {
   webApplicationJsonLd,
 } from "@/components/seo/json-ld";
 import { seo } from "@/lib/seo";
-import { toolImage, toolPages, toolPath } from "@/lib/tools/pages";
+import { toolPages, toolPath } from "@/lib/tools/pages";
 
 const tool = toolPages.find(
   (t) => t.slug === "google-search-console-screenshot-generator",
@@ -56,7 +56,6 @@ export const Route = createFileRoute(
       documentTitle: "Free Google Search Console screenshot generator | pipe0",
       description: tool.description,
       path: toolPath(tool.slug),
-      image: toolImage(tool.slug),
       keywords: [
         "free google search console screenshot generator",
         "google search console screenshot generator",

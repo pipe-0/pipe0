@@ -6,7 +6,8 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { card, dotsStyle, radius, type } from "@/components/grid";
+import { radius } from "@/components/grid";
+import { Editor, controlLabel } from "@/components/features/tools/editor";
 import { Button } from "@/components/ui/button";
 import {
   backgrounds,
@@ -15,16 +16,6 @@ import {
 } from "@/lib/screenshot/backgrounds";
 import { VideoUnsupported } from "@/lib/screenshot/video";
 import { cn } from "@/lib/utils";
-
-export function track(event: string, properties: Record<string, unknown>) {
-  // posthog-js is loaded on demand (lib/posthog.client.ts).
-  void import("posthog-js").then(({ default: posthog }) => {
-    if (posthog.__loaded) posthog.capture(event, properties);
-  });
-}
-
-/** A control's name above it. */
-export const controlLabel = cn(type.small, "font-medium text-foreground");
 
 /** A small round sample of a ground, drawn by the same code as the image. */
 function Swatch({
@@ -60,14 +51,11 @@ function Swatch({
 }
 
 /**
- * The editor every screenshot tool is: what the image is made from and how
- * it looks in a sidebar, the image on a stage beside it. A tool brings its
- * own input (a link, a file) and draws into `canvas`; the ground, the
- * download and the copy are the same for all of them. A tool whose image
- * can move also gets a button for its video.
- *
- * On a phone the stage sits between the input and the rest, so the image is
- * in view right after the input is given.
+ * The editor of a screenshot tool: the image on the stage, and under the
+ * tool's input how it looks. A tool brings its own input (a link, a file)
+ * and draws into `canvas`; the ground, the download and the copy are the
+ * same for all of them. A tool whose image can move also gets a button for
+ * its video.
  */
 export function ScreenshotEditor({
   canvas,
@@ -195,22 +183,11 @@ export function ScreenshotEditor({
   };
 
   return (
-    <div
+    <Editor
       {...drop}
-      className={cn(
-        card,
-        "grid overflow-hidden lg:grid-cols-[320px_minmax(0,1fr)] lg:grid-rows-[auto_1fr]",
-        dragging && "ring-2 ring-primary",
-      )}
-    >
-      <div className="flex flex-col gap-2 border-b border-[var(--rule)] p-5 sm:p-6 lg:col-start-1 lg:row-start-1 lg:border-r">
-        {input}
-      </div>
-
-      <div
-        className="flex items-center justify-center p-5 sm:p-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-[560px]"
-        style={dotsStyle}
-      >
+      className={cn(dragging && "ring-2 ring-primary")}
+      input={input}
+      stage={
         <canvas
           ref={canvas}
           width={width}
@@ -224,51 +201,49 @@ export function ScreenshotEditor({
             busy && "opacity-60",
           )}
         />
+      }
+    >
+      {options}
+      <div className="flex flex-col gap-3">
+        <span id="background-label" className={controlLabel}>
+          Background
+        </span>
+        <div
+          role="radiogroup"
+          aria-labelledby="background-label"
+          className="flex flex-wrap gap-2.5"
+        >
+          {backgrounds.map((b) => (
+            <Swatch
+              key={b.id}
+              background={b}
+              selected={b.id === background.id}
+              onSelect={() => onBackground(b)}
+            />
+          ))}
+        </div>
       </div>
-
-      <div className="flex flex-col gap-6 border-t border-[var(--rule)] p-5 sm:p-6 lg:col-start-1 lg:row-start-2 lg:border-r lg:border-t-0">
-        {options}
-        <div className="flex flex-col gap-3">
-          <span id="background-label" className={controlLabel}>
-            Background
-          </span>
-          <div
-            role="radiogroup"
-            aria-labelledby="background-label"
-            className="flex flex-wrap gap-2.5"
+      <div className="mt-auto flex flex-col gap-2">
+        <Button type="button" variant="cta" size="lg" onClick={download}>
+          Download PNG
+        </Button>
+        <Button type="button" variant="ctaOutline" size="lg" onClick={copy}>
+          {copied ? "Copied" : "Copy image"}
+        </Button>
+        {onVideo && (
+          <Button
+            type="button"
+            variant="ctaOutline"
+            size="lg"
+            disabled={making !== undefined}
+            onClick={video}
           >
-            {backgrounds.map((b) => (
-              <Swatch
-                key={b.id}
-                background={b}
-                selected={b.id === background.id}
-                onSelect={() => onBackground(b)}
-              />
-            ))}
-          </div>
-        </div>
-        <div className="mt-auto flex flex-col gap-2">
-          <Button type="button" variant="cta" size="lg" onClick={download}>
-            Download PNG
+            {making === undefined
+              ? "Download video"
+              : `Making video ${Math.round(making * 100)}%`}
           </Button>
-          <Button type="button" variant="ctaOutline" size="lg" onClick={copy}>
-            {copied ? "Copied" : "Copy image"}
-          </Button>
-          {onVideo && (
-            <Button
-              type="button"
-              variant="ctaOutline"
-              size="lg"
-              disabled={making !== undefined}
-              onClick={video}
-            >
-              {making === undefined
-                ? "Download video"
-                : `Making video ${Math.round(making * 100)}%`}
-            </Button>
-          )}
-        </div>
+        )}
       </div>
-    </div>
+    </Editor>
   );
 }

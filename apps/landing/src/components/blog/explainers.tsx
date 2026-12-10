@@ -199,6 +199,9 @@ const logos: Record<string, string> = {
   Polytomic: "/media/reviews/logos/polytomic.png",
   Default: "/media/reviews/logos/default.png",
   Databricks: "/media/reviews/logos/databricks.png",
+  "Fivetran Activations": "/media/reviews/logos/fivetran.png",
+  "D&B Connect": "/media/reviews/logos/dnb.png",
+  "Traction Complete": "/media/reviews/logos/tractioncomplete.png",
   // An open-source project gets the mark of where it lives.
   "stickerdaniel/linkedin-mcp-server": "/media/reviews/logos/github.png",
   "apollo-io-mcp-server": "/media/reviews/logos/github.png",

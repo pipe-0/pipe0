@@ -16,7 +16,7 @@ const EXTRA = [
   "/sitemap.xml",
   "/blog/rss.xml",
   "/ai-instructions.md",
-  "/opengraph-image",
+  "/media/website/social-card-2026-12.jpg",
 ];
 
 const decode = (s) =>

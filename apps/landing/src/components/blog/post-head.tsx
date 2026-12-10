@@ -8,12 +8,12 @@ import {
 } from "@/components/seo/json-ld";
 import { authorUrl, getAuthor } from "@/lib/authors";
 import type { BlogPost as Post } from "@/lib/blog";
-import { seo } from "@/lib/seo";
+import { seo, SITE_CARD } from "@/lib/seo";
 import { getBaseUrl } from "@/lib/utils";
 
-/** Cover when the post has one, otherwise its rendered title card. */
+/** Cover when the post has one, otherwise the site's card. */
 export function postShareImage(page: Post): string {
-  return page.data.cover ?? `/og/blog/${page.slug}`;
+  return page.data.cover ?? SITE_CARD;
 }
 
 /**

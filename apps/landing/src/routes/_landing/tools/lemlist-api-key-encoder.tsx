@@ -6,7 +6,7 @@ import { ProductAd } from "@/components/blog/blog-cta";
 import { faqJsonLd, jsonLd } from "@/components/seo/json-ld";
 import { seo } from "@/lib/seo";
 import { LemlistEncoder } from "@/components/lemlist-encoder";
-import { toolImage, toolPages } from "@/lib/tools/pages";
+import { toolPages } from "@/lib/tools/pages";
 
 const tool = toolPages.find((t) => t.slug === "lemlist-api-key-encoder")!;
 const { title, description } = tool;
@@ -33,7 +33,6 @@ export const Route = createFileRoute("/_landing/tools/lemlist-api-key-encoder")(
         title,
         description,
         path: "/tools/lemlist-api-key-encoder",
-        image: toolImage("lemlist-api-key-encoder"),
         keywords: [
           "free lemlist api key encoder",
           "lemlist api key encoder",

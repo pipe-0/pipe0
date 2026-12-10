@@ -35,7 +35,6 @@ export const Route = createFileRoute("/resources/legal/$")({
           title: page.title,
           description: page.description,
           path: page.url,
-          image: "/resources/opengraph-image-5fam9d",
         })
       : {},
   component: LegalPage,

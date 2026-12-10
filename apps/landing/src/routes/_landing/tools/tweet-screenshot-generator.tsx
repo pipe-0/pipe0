@@ -10,7 +10,7 @@ import {
   webApplicationJsonLd,
 } from "@/components/seo/json-ld";
 import { seo } from "@/lib/seo";
-import { toolImage, toolPages, toolPath } from "@/lib/tools/pages";
+import { toolPages, toolPath } from "@/lib/tools/pages";
 
 const tool = toolPages.find((t) => t.slug === "tweet-screenshot-generator")!;
 
@@ -51,7 +51,6 @@ export const Route = createFileRoute("/_landing/tools/tweet-screenshot-generator
       documentTitle: "Free tweet screenshot generator for X posts | pipe0",
       description: tool.description,
       path: toolPath(tool.slug),
-      image: toolImage(tool.slug),
       keywords: [
         "free tweet screenshot generator",
         "tweet screenshot generator",

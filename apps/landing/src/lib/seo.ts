@@ -1,15 +1,26 @@
 import { getBaseUrl } from "./base-url";
 
 const SITE_NAME = "pipe0";
-const SITE_CARD = "/opengraph-image";
+/**
+ * The one share image, drawn by assets/illustrations/card.tsx. A page sets
+ * its own only when it has a picture of its own: a post's cover, an author's
+ * portrait.
+ */
+export const SITE_CARD = "/media/website/social-card-2026-12.jpg";
 
-export const DEFAULT_TITLE = `${SITE_NAME} | Turn any GTM play into a production system with AI`;
+/**
+ * The site's title where a page has none of its own, as the home page: in a
+ * tab, in search and in a share. The name comes first, since a tab is cut
+ * after a few words, and what follows does not say the name again.
+ */
+export const DEFAULT_TITLE = `${SITE_NAME} | Agentic GTM to scale human ideas`;
 
 export const absoluteUrl = (path: string) =>
   path.startsWith("http") ? path : `${getBaseUrl()}${path === "/" ? "" : path}`;
 
+/** What the site says about itself, under that title. The home page uses it as it is. */
 export const SITE_DESCRIPTION =
-  "With pipe0, technical and non-technical users build revenue systems at any scale. Morning briefings, always-on plays, signal engines, CRM enrichment, lead routing, and the infrastructure underneath. Replace tools like Clay, n8n, Hightouch, and Polytomic.";
+  "Tables, MCP servers, and data APIs, forged into one product. It makes sense the moment you try it.";
 
 export const pageTitle = (title: string) => `${title} | ${SITE_NAME}`;
 

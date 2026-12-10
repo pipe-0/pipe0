@@ -19,5 +19,3 @@ const catalogDocPaths = new Set(__CATALOG_DOC_PATHS__);
 export const isCatalogEntry = (slugs: string[]) =>
   catalogDocPaths.has(`/docs/${slugs.join("/")}`);
 
-/** The social card of a docs URL. */
-export const docsImage = (url: string) => `/og${url}/image.png`;

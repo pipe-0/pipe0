@@ -1,0 +1,360 @@
+---
+title: "Salesforce Data Enrichment: Native, Clay, Sync or Agents"
+date: 2026-12-09
+category: Sales data
+cover: /media/blog/covers/salesforce-data-enrichment-2026-12.jpg
+tags:
+    - Salesforce
+    - CRM enrichment
+    - AI agents
+excerpt: "How to automate data enrichment in Salesforce: what Salesforce
+  offers itself, why writing back is the hard part, and the tools that find
+  and sync the rest."
+description: "Automate Salesforce data enrichment: what Salesforce offers,
+  how to write back without duplicates, and how Clay, sync tools and agents
+  compare."
+faq:
+    - q: "Does Salesforce have built-in data enrichment?"
+      a: "Not since Data.com. Salesforce removed all contact data from
+        Data.com on February 1, 2021. Today it enriches records through
+        Agentforce agents that use partner data from ZoomInfo, Demandbase,
+        Apollo, and others, billed in Flex Credits."
+    - q: "Can an AI agent update Salesforce records?"
+      a: "Yes. Salesforce's hosted MCP servers, generally available since
+        April 2026 on Enterprise Edition and above, let agents such as Claude
+        and ChatGPT read, create and update records with the permissions of
+        the user who signs in."
+    - q: "How do you avoid duplicates when enriching Salesforce?"
+      a: "Match before you write. Look each person up by email in both leads
+        and contacts, or upsert on an External ID field marked unique.
+        Salesforce doesn't treat email as unique, so two records can share
+        one, and an upsert that matches two records changes nothing."
+sourcesChecked: 2026-12-09
+sources:
+    - title: "Salesforce: Data.com Clean implementation guide"
+      url: https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/data_dot_com_clean_impl_guide.pdf
+      group: Salesforce
+    - title: "Salesforce: Hunter, the outbound sales agent"
+      url: https://www.salesforce.com/blog/hunter-sales-agent/
+      group: Salesforce
+    - title: "Salesforce: Agentforce pricing"
+      url: https://www.salesforce.com/agentforce/pricing/
+      group: Salesforce
+    - title: "Salesforce: hosted MCP servers"
+      url: https://github.com/forcedotcom/mcp-hosted
+      group: Salesforce
+    - title: "Salesforce: upsert a record using an external ID"
+      url: https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/dome_upsert.htm
+      group: Salesforce
+    - title: "Salesforce: manage duplicate records"
+      url: https://resources.docs.salesforce.com/224/latest/en-us/sfdc/pdf/salesforce_data_quality_duplicate_prevention.pdf
+      group: Salesforce
+    - title: "Apollo: flagship data partner for Hunter"
+      url: https://www.apollo.io/newsroom/announcements/apollo-named-flagship-data-partner-for-hunter-salesforces-new-outbound-sales-agent
+      group: Apollo
+    - title: "Clay: Salesforce integration overview"
+      url: https://university.clay.com/docs/salesforce-integration-overview
+      group: Clay
+    - title: "Clay: how to sync Salesforce data"
+      url: https://www.clay.com/guides/how-to-sync-salesforce-data
+      group: Clay
+    - title: Clay pricing
+      url: https://www.clay.com/pricing
+      group: Clay
+    - title: "Hightouch: Salesforce destination"
+      url: https://docs.hightouch.com/destinations/salesforce
+      group: Hightouch
+    - title: "Polytomic: supported enrichment providers"
+      url: https://docs.polytomic.com/docs/enrich-supported-providers
+      group: Polytomic
+    - title: Freckle pricing
+      url: https://freckle.io/pricing
+      group: Freckle
+    - title: "Zapier: Salesforce is a premium app"
+      url: https://help.zapier.com/hc/en-us/articles/8496020790925
+      group: Zapier
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (2026-12-09)
+
+Never describe how Florian ran CRM enrichment at Cursor (NDA). Sister post:
+(0082)/hubspot-data-enrichment, same three kinds and the same Roundtrip figure.
+
+Salesforce native:
+- Data.com: "Salesforce removed all contact data from the Data.com service on
+  February 1, 2021" (Clean implementation guide PDF). The 2019/2020 retirement
+  schedule is only in third-party posts, so not used.
+- Spring '26 release (2026-01-09): "Agentforce enriches existing Salesforce data
+  with signals from the web and external data sources."
+- Prospecting Agent uses CRM history, calls, emails and third-party data, shows
+  ZoomInfo and Demandbase signals; no price; doesn't say it returns emails or
+  phones.
+- Hunter (salesforce.com blog, 2026-12-07): outbound agent in pilot, broad
+  availability planned Q1 2027; partners ZoomInfo, Demandbase, Apollo with "no
+  pre-existing commercial contracts". Apollo release (2026-09-15): Hunter users
+  get verified work email and mobile enrichment "without a separate Apollo
+  subscription". Some sources still say GA November 2026; the Dec 7 post wins.
+- Pricing: Flex Credits $500 per 100k; Agentforce add-on for Sales $150 per
+  user per month; Hunter and Prospecting Agent prices not published.
+- Data 360 (Data Cloud renamed 2025-10-14) copy-field enrichments copy Data 360
+  insights onto records, no third-party contact data.
+- Informatica acquisition closed 2025-11-18: data quality, MDM, integration; no
+  contact data. Not mentioned in the post.
+- Hosted MCP servers: GA 2026-04-29, Enterprise Edition and above (dates from
+  Salesforce blog snippets; GitHub forcedotcom/mcp-hosted says GA).
+  sobject-reads, sobject-mutations (create, update), sobject-all (CRUD, query,
+  search). OAuth through External Client Apps, same permissions as the user.
+  Third-party agent actions will cost 2 or 20 Flex Credits, unmetered for now.
+
+Salesforce mechanics (duplicate-prevention PDF, Spring '20, still current):
+- Leads and contacts are separate objects; the standard contact duplicate rule
+  also flags leads that duplicate contacts (orgs since Summer '17).
+- Standard matching rules never match on email alone (first name AND last name
+  AND email at most). Email isn't unique.
+- Duplicate rules: Allow (alert) or Block. Through the API, an alert-rule save
+  fails unless the call allows it (DuplicateRuleHeader allowSave).
+- Upsert by External ID: more than one match returns 300 and changes nothing.
+- API limit Enterprise: 100,000 per 24 h plus 1,000 per license. Not used.
+
+Clay: Salesforce actions on Growth and up: import from list, report or SOQL;
+lookup; create, update, create-or-update (needs an External ID); convert lead;
+count. No Salesforce trigger documented. Imports re-sync every 24 hours by
+default; SOQL imports capped at 50,000; list views and reports at 2,000. Growth
+$446/mo annual ($495 monthly), 250k CRM records.
+Hightouch: Insert, Update, Upsert, Archive; upsert matches an External ID, not
+the Salesforce ID; Bulk API by default. Free plan 2 active syncs.
+Polytomic: from $500/mo; Enrich providers Apollo.io, Harmonic, MailerCheck,
+PredictLeads, Scamalytics, ZoomInfo.
+Census: Fivetran signed to acquire 2025-05-01; now Fivetran Activations.
+Freckle: two-way HubSpot, Salesforce and Attio sync from Build, $99/mo.
+Apollo: two-way Salesforce sync, manual or scheduled enrichment of contacts and
+accounts. ZoomInfo: AppExchange app, scheduled and instant enrichment of
+accounts, contacts, leads; quote only. Cognism: instant and scheduled enrich of
+existing Salesforce records. D&B Connect: matches accounts to D-U-N-S, cleanse,
+enrich, consolidate; no price. Traction Complete: AI waterfall enrichment inside
+Salesforce for firmographics; validates emails and phones, doesn't find them.
+Default: updates matching records or creates them, Growth $12,000/yr. Zapier:
+Salesforce is premium, Professional $19.99/mo annual. n8n: Salesforce trigger
+on created and updated records. FullEnrich: no native Salesforce app (left out).
+Lusha: docs say CRM enrichment is legacy-plan only (left out).
+
+pipe0 (closed packages/base catalog, read 2026-12-09):
+- person:match:salesforce@1 matches by email across live contact, converted
+  lead's contact, live lead, person account.
+- contact:assert / lead:assert match by email (case-insensitive) with a query
+  that sees new records at once; no match creates; one match writes only the
+  fields named in update_existing (default nothing); several matches fail with
+  the record IDs and write nothing; blanks skipped, never cleared.
+  record:assert matches on an External ID. bypass_duplicate_alerts option.
+  Also record:update, record:merge, record:delete, activity:log,
+  opportunity:create; searches over leads, contacts, accounts, opportunities,
+  users, SOQL.
+- Parallel rows sharing an email can each create a contact unless a duplicate
+  rule blocks it (catalog guide), so "never a duplicate" is not claimed here.
+- Triggers: schedules; events:webhook@1. Sequencers lemlist, Instantly.
+  Warehouses Databricks, Postgres.
+- Coverage: work email 84% of 120 LinkedIn profiles, mobile 97% of 200 (posts
+  0079/0080).
+*/}
+
+Data enrichment keeps your Salesforce records complete. It is the best way to
+ensure that every lead has its job title, seniority, company size, work email,
+and phone number filled in.
+
+In fact, data enrichment can be used to automatically populate, sync, and
+update any field on any object in Salesforce.
+
+Done well, it runs on its own, for every new record and every old one that
+changes.
+
+If you want to automate enrichment in Salesforce, this post is for you.
+
+We start with what Salesforce offers itself, and why writing data back is
+harder in Salesforce than in most CRMs. Then we compare the three ways teams
+fill the rest: tools that run enrichment steps, tools that sync data into
+Salesforce, and AI agents that set up both. We cover prices and what each needs
+to keep running.
+
+## Salesforce's own enrichment [#native]
+
+Salesforce used to sell contact data itself, through Data.com. It removed all
+contact data from Data.com in February 2021, and Sales Cloud has had no
+built-in enrichment since.
+
+Today Salesforce enriches records through its Agentforce agents, with data from
+partners. The prospecting agent shows signals from ZoomInfo and Demandbase.
+Hunter, Salesforce's new outbound agent, adds work emails and mobiles from
+Apollo without a separate Apollo contract.
+
+Agents from outside Salesforce can work with it too. Salesforce's hosted MCP
+servers let Claude or ChatGPT read records and update them, with the
+permissions of the user who signs in.
+
+## Writing back is the hard part [#write-back]
+
+Finding the data is half the job. The other half is writing it to the right
+record, and Salesforce makes that harder than most CRMs.
+
+Salesforce keeps people in two objects: leads, for people you haven't
+qualified yet, and contacts, for people at accounts you work with.
+
+The same person can sit in both, as a lead and as a contact. Emails aren't
+unique either: two contacts can share one, and Salesforce's standard matching
+rules never match on email alone.
+
+So a tool that writes back has to decide which record it is updating, on
+standard and custom objects alike. Tools that power data enrichment must be
+flexible, not just in their data model but also in their sources.
+
+You may want to fill fields like job title, work email, and mobile from
+third-party providers. Other fields, like product usage, may have to be
+enriched from your data warehouse or an external database.
+
+To power this, most teams pair Salesforce with outside tools. There are three
+kinds.
+
+<Contrast>
+<Side title="Orchestration" art="workflow" href="#orchestration" tools={["Clay", "Zapier", "n8n"]}>
+You build the steps: when a lead appears, ask a provider, write the answer
+back.
+</Side>
+<Side title="Sync" art="destination" href="#sync" tools={["Hightouch", "Polytomic"]}>
+Data you already have, in a warehouse or another tool, is copied into
+Salesforce on a schedule.
+</Side>
+<Side title="Both, set up by an agent" art="engine" href="#both" tools={["pipe0"]}>
+One tool finds the data and keeps Salesforce in sync. You describe the job, and
+an agent sets it up.
+</Side>
+</Contrast>
+
+## Orchestration tools [#orchestration]
+
+<Figure art="workflow" />
+
+Orchestration tools run enrichment as a series of steps. A step reads records
+from Salesforce, the next asks a data provider, the last writes the answer
+back. Clay does this in a table; Zapier and n8n do it in a flow that starts
+when a record is created.
+
+They reach any provider you want, and you decide the logic. In return, you
+build and maintain each flow. Clay's Salesforce integration imports records
+from a list, a report, or a SOQL query, and creates, updates, or upserts them.
+
+Clay and tools like it mostly have no Salesforce trigger: a new lead doesn't
+start a run. Instead, imports re-sync every 24 hours by default. Clay's CRM
+sync starts on the $446-a-month Growth plan. In Zapier, Salesforce is a premium
+app, from $19.99 a month. Zapier's price doesn't include enrichment data.
+
+## Sync tools [#sync]
+
+<Figure art="destination" />
+
+Sync tools move data you already have. Hightouch, Polytomic, and Census (now
+part of Fivetran) copy rows from a warehouse such as Snowflake or Databricks
+into Salesforce, and update or create records on a schedule.
+
+They are the right choice when your best data already sits in a warehouse:
+product usage, billing, support tickets.
+
+Some sync tools can also add properties during the sync. Polytomic connects to
+enrichment providers such as Apollo and ZoomInfo, and fills in their data on
+each record as it moves. You bring your own account with the provider.
+
+## Enrichment and sync in one place [#both]
+
+<Figure
+  name="Roundtrip"
+  title="One tool finds and moves the data"
+  id="roundtrip-figure"
+  seconds={6}
+  shows="A CRM table with three filled records. A fourth arrives with only a
+    name. A record leaves for the data providers and comes back, and the
+    record's email and mobile fill in. Then it goes on to a sequence."
+>
+
+The tool that finds the data also writes it back and passes it on. There is no
+second tool to keep in sync.
+
+</Figure>
+
+Most teams end up with both kinds: an orchestration tool to find third-party
+data and a sync tool to move first-party data.
+
+That's two tools to pay for and learn, and two places where a change can
+break.
+
+The newer approach puts both in one tool and lets an AI agent set it up. You
+describe the job in a sentence: "every morning, find a work email and mobile
+for new Salesforce leads, fill in their title and seniority, and add the ones
+in our target market to the lemlist campaign." The agent builds the steps, the
+schedule, and the write-back.
+
+## Four tools to look at [#tools]
+
+<Tool name="pipe0" href="https://pipe0.com" art="uses">
+pipe0 combines enrichment with scheduling and sync. Tell your agent what to
+keep filled in Salesforce, and it sets up the search, the waterfalls, the
+schedule, and the write-back. The write-back finds the person by email across
+contacts, leads, and converted leads, or by an External ID. On an existing
+record it changes only the fields you name, and when two records match it
+stops and names them instead of writing.
+
+Its waterfalls found a work email for 84% of the LinkedIn profiles in [our
+email test](/blog/find-email-from-linkedin), and a mobile for 97% in [our phone
+test](/blog/linkedin-phone-number-finder). The same run can enroll leads in
+lemlist or Instantly, read from Databricks or Postgres, or start from a
+webhook. It works in a sheet (visually), over the API, and from your agent
+through the MCP server.
+</Tool>
+
+<Tool name="Clay" href="https://www.clay.com" art="templates">
+Clay is a table-based interface for enrichment, with the largest library of
+data providers and templates. Its Salesforce integration imports records from
+lists, reports, and SOQL queries, and creates, updates, and upserts them. It can
+also convert leads.
+
+A table re-syncs on a schedule, and CRM sync is capped at 250,000 records on
+the Growth plan, from $446 a month. More in our [Clay review](/reviews/clay).
+</Tool>
+
+<Tool name="Hightouch" href="https://hightouch.com" art="warehouse">
+Hightouch is a reverse ETL tool: it syncs data from your warehouse into
+Salesforce and other tools. It inserts, updates, or upserts records, matching
+an upsert on an External ID field.
+
+It moves data you already have, rather than finding new data. A free tier
+allows two active syncs; paid prices aren't published.
+</Tool>
+
+<Tool name="Freckle" href="https://www.freckle.io" art="terminal">
+Freckle is a command-line tool for building GTM workflows from a coding agent
+such as Claude Code. It reaches more than 40 data providers, runs email
+waterfalls, and syncs both ways with Salesforce, HubSpot, and Attio.
+
+Plans with CRM sync start at $99 a month.
+</Tool>
+
+### Notable Salesforce enrichment tools beyond these four [#beyond]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| Polytomic | Two-way sync between warehouses and apps, with enrichment on the way. From $500 a month. |
+| Fivetran Activations | Census's reverse ETL, now part of Fivetran. |
+| [Apollo](/reviews/apollo) | A sales platform with two-way Salesforce sync and scheduled enrichment. |
+| [ZoomInfo](/reviews/zoominfo) | A contact database with a Salesforce app for instant and scheduled enrichment. |
+| Cognism | A contact database that enriches existing Salesforce records on demand or on a schedule. |
+| D&B Connect | Matches Salesforce accounts to Dun & Bradstreet's company records. |
+| Traction Complete | Company enrichment and matching inside Salesforce. |
+| Default | Enriches new records and updates or creates them, from $12,000 a year. |
+| Zapier | Flows between apps; Salesforce is a premium app, from $19.99 a month. |
+| n8n | Open-source flows with a Salesforce trigger, self-hosted or in the cloud. |
+
+</ToolTable>

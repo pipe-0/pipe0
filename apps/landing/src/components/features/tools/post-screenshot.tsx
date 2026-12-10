@@ -1,17 +1,10 @@
-import { useEffect, useRef, useState, type ClipboardEvent } from "react";
-import { type } from "@/components/grid";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  ScreenshotEditor,
-  controlLabel,
-  track,
-} from "@/components/features/tools/screenshot-editor";
+import { useEffect, useRef, useState } from "react";
+import { LinkInput, track } from "@/components/features/tools/editor";
+import { ScreenshotEditor } from "@/components/features/tools/screenshot-editor";
 import { backgrounds } from "@/lib/screenshot/backgrounds";
 import { platforms } from "@/lib/social-post/platforms";
 import { loadPostImages, renderPost, type Images } from "@/lib/social-post/render";
 import type { Platform, SocialPost } from "@/lib/social-post/types";
-import { cn } from "@/lib/utils";
 
 const errors = {
   invalid: (name: string) => `That is not a link to a post on ${name}.`,
@@ -94,12 +87,11 @@ export function PostScreenshot({
     }
   }
 
-  function onPaste(event: ClipboardEvent<HTMLInputElement>) {
-    const text = event.clipboardData.getData("text");
-    if (!platform.parseUrl(text)) return;
-    event.preventDefault();
+  function onPaste(text: string) {
+    if (!platform.parseUrl(text)) return false;
     setInput(text.trim());
     void load(text);
+    return true;
   }
 
   return (
@@ -118,40 +110,19 @@ export function PostScreenshot({
       }
       onError={setError}
       input={
-        <form
-          className="contents"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void load(input);
-          }}
-        >
-          <label htmlFor="post-link" className={controlLabel}>
-            Link to a post on {platform.name}
-          </label>
-          <Input
-            id="post-link"
-            placeholder={platform.placeholder}
-            value={input}
-            onChange={(event) => setInput(event.target.value)}
-            onPaste={onPaste}
-            inputMode="url"
-            autoComplete="off"
-            spellCheck={false}
-            aria-describedby="post-link-help"
-            className="h-10 bg-background text-[16px] md:text-[16px]"
-          />
-          <p id="post-link-help" className={cn(type.small, "pb-1 text-muted-foreground")}>
-            {platform.help}
-          </p>
-          <Button type="submit" variant="cta" size="lg" disabled={loading}>
-            {loading ? "Loading" : "Make image"}
-          </Button>
-          {error && (
-            <p role="alert" className={cn(type.small, "text-destructive")}>
-              {error}
-            </p>
-          )}
-        </form>
+        <LinkInput
+          id="post-link"
+          label={`Link to a post on ${platform.name}`}
+          placeholder={platform.placeholder}
+          help={platform.help}
+          value={input}
+          onChange={setInput}
+          onPaste={onPaste}
+          onSubmit={() => void load(input)}
+          loading={loading}
+          action="Make image"
+          error={error}
+        />
       }
     />
   );

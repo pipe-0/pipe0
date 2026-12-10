@@ -10,7 +10,6 @@ export function docsHead(page: DocsPageData | undefined) {
       title: page.snippet.title,
       description: page.snippet.description,
       path: page.url,
-      image: page.image,
     }),
     scripts: page.jsonLd.map(jsonLd),
   };

@@ -1,3 +1,4 @@
+import { decodeEntities as decode } from "@/lib/html-entities";
 import { linkedInPostId } from "./platforms";
 import type { FetchResult } from "./x.server";
 import type { PostMedia, SocialPost, TextRun } from "./types";
@@ -17,20 +18,6 @@ import type { PostMedia, SocialPost, TextRun } from "./types";
 
 const TIMEOUT_MS = 6000;
 const USER_AGENT = "pipe0-tools/1.0 (+https://pipe0.com/tools)";
-
-const decode = (text: string) =>
-  text.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (match, code: string) => {
-    const named: Record<string, string> = {
-      amp: "&",
-      lt: "<",
-      gt: ">",
-      quot: '"',
-      apos: "'",
-    };
-    if (code[0] !== "#") return named[code.toLowerCase()] ?? match;
-    const n = code[1] === "x" ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
-    return Number.isFinite(n) ? String.fromCodePoint(n) : match;
-  });
 
 /** LinkedIn ids are snowflakes: the first 41 bits are the time in ms. */
 const postedAt = (id: string) =>

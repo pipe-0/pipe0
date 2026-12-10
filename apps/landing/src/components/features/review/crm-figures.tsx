@@ -11,7 +11,8 @@ import { Word } from "./kit";
 import type { Drawn } from "./passage";
 
 /**
- * The figures of the post on enriching a CRM (/blog/hubspot-data-enrichment),
+ * The figures of the posts on enriching a CRM (/blog/hubspot-data-enrichment,
+ * /blog/salesforce-data-enrichment),
  * drawn on blueprint paper like the reviews' figures. They play once.
  */
 
