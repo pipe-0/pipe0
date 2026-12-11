@@ -3,6 +3,7 @@ import { sortedPosts } from "@/lib/blog";
 import { publishedReviews } from "@/lib/reviews";
 import { formatScore, overallScore } from "@/components/reviews/review-utils";
 import { AUTHORS } from "@/lib/authors";
+import { alternativesPages } from "@/lib/alternatives/pages";
 import { comparePages } from "@/lib/compare/pages";
 import { toolPages, toolPath } from "@/lib/tools/pages";
 import { source } from "@/lib/source.server";
@@ -46,6 +47,11 @@ export async function llmsTxt() {
   for (const page of comparePages) {
     lines.push(
       `- [pipe0 vs ${page.competitor}](https://pipe0.com/compare/${page.slug}): ${page.llmsLine}`,
+    );
+  }
+  for (const page of alternativesPages) {
+    lines.push(
+      `- [${page.tool} alternatives](https://pipe0.com${page.href}): ${page.summary}`,
     );
   }
   for (const tool of toolPages) {

@@ -130,6 +130,7 @@ const faqs: Faq[] = [
   {
     q: "Is pipe0 a Treg alternative?",
     a: "For GTM data, yes. Both give an agent enrichment and search through one account. Treg forwards 4,200+ tools unchanged. pipe0 offers fewer providers, benchmarked and unified, plus sheets, schedules, signals, webhooks, and more.",
+    link: { href: "/alternatives/treg", label: "All Treg alternatives" },
   },
   {
     q: "Does Treg have waterfall enrichment?",

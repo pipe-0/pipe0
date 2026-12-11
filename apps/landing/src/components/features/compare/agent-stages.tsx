@@ -93,14 +93,46 @@ export function Limitation({
  *  that stands beside pipe0 in it. */
 export type Shown = { progress: MotionValue<number>; them: Tool };
 
-/** One side of a passage, opened with the tool's mark in place of its
- *  name. */
-export function Said({ by, children }: { by: Tool; children: ReactNode }) {
+/**
+ * One side of a passage, opened with the tool's mark in place of its
+ * name.
+ *
+ * On a page with more than two tools a mark alone does not say whose it
+ * is. `named` writes the name beside the mark, on a line above the text,
+ * and tools that give the same answer share one side: `by` takes several.
+ */
+export function Said({
+  by,
+  named,
+  children,
+}: {
+  by: Tool | Tool[];
+  named?: boolean;
+  children: ReactNode;
+}) {
+  const tools = Array.isArray(by) ? by : [by];
+  if (named || tools.length > 1)
+    return (
+      <div>
+        <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {tools.map((tool) => (
+            <span key={tool} className="flex items-center gap-2.5">
+              <Mark tool={tool} className="size-6" />
+              <span className={cn(type.small, "font-medium text-foreground")}>
+                {tool}
+              </span>
+            </span>
+          ))}
+        </p>
+        <p className="mt-2">{children}</p>
+      </div>
+    );
+  const [tool] = tools;
   return (
     <div className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3.5">
-      <Mark tool={by} className="mt-px size-6" />
+      <Mark tool={tool} className="mt-px size-6" />
       <p>
-        <Named tool={by} colon />
+        <Named tool={tool} colon />
         {children}
       </p>
     </div>

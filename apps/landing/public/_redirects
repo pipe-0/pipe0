@@ -57,6 +57,10 @@
 # The markdown twins were served from these paths before.
 /llms.mdx/docs /docs.mdx 308
 
+# This page framed /api-docs.html, which was removed in 2026-02 and left it
+# blank. The reference generated from the OpenAPI spec is its successor.
+/resources/api-reference /docs/api 308
+
 # The catalogs lived under /resources until the docs moved (2026-02). Search
 # engines still send people there. Entries whose id was renamed or removed get a
 # line each; every other old entry keeps its id, so the wildcards below map it.

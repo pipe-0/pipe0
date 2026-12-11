@@ -1,5 +1,6 @@
 import * as React from "react"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
+import { useHydrated } from "@tanstack/react-router"
 import { ChevronRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -50,10 +51,18 @@ function AccordionContent({
   children,
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+  // The animations answer a click. In server-rendered HTML an open item would
+  // play its opening on page load, before Radix can hold it back, and push the
+  // rest of the page down.
+  const hydrated = useHydrated()
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm"
+      className={cn(
+        "overflow-hidden text-sm",
+        hydrated &&
+          "data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+      )}
       {...props}
     >
       <div className={cn("pt-0 pb-4", className)}>{children}</div>

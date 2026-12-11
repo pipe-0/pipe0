@@ -32,8 +32,8 @@ import { Route as DataChar123Char125DotjsonRouteImport } from './routes/data/{$}
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsSplatRouteImport } from './routes/docs/$'
 import { Route as DocsChar123Char125DotmdxRouteImport } from './routes/docs/{$}[.]mdx'
-import { Route as ResourcesApiReferenceRouteImport } from './routes/resources/api-reference'
 import { Route as ResourcesLegalRouteImport } from './routes/resources/legal'
+import { Route as ArticleAlternativesIndexRouteImport } from './routes/_article/alternatives/index'
 import { Route as ArticleAuthorsIndexRouteImport } from './routes/_article/authors/index'
 import { Route as ArticleAuthorsSlugRouteImport } from './routes/_article/authors/$slug'
 import { Route as ArticleBlogIndexRouteImport } from './routes/_article/blog/index'
@@ -42,6 +42,8 @@ import { Route as ArticleBlogRssDotxmlRouteImport } from './routes/_article/blog
 import { Route as ArticleBlogChar123slugChar125DotmdRouteImport } from './routes/_article/blog/{$slug}[.]md'
 import { Route as ArticleReviewsIndexRouteImport } from './routes/_article/reviews/index'
 import { Route as ArticleReviewsChar123slugChar125DotmdRouteImport } from './routes/_article/reviews/{$slug}[.]md'
+import { Route as LandingAlternativesMonidRouteImport } from './routes/_landing/alternatives/monid'
+import { Route as LandingAlternativesTregRouteImport } from './routes/_landing/alternatives/treg'
 import { Route as LandingComparePipe0VsApolloRouteImport } from './routes/_landing/compare/pipe0-vs-apollo'
 import { Route as LandingComparePipe0VsClayRouteImport } from './routes/_landing/compare/pipe0-vs-clay'
 import { Route as LandingComparePipe0VsDeeplineRouteImport } from './routes/_landing/compare/pipe0-vs-deepline'
@@ -187,16 +189,17 @@ const DocsChar123Char125DotmdxRoute =
     path: '/{$}.mdx',
     getParentRoute: () => DocsRoute,
   } as any)
-const ResourcesApiReferenceRoute = ResourcesApiReferenceRouteImport.update({
-  id: '/resources/api-reference',
-  path: '/resources/api-reference',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ResourcesLegalRoute = ResourcesLegalRouteImport.update({
   id: '/resources/legal',
   path: '/resources/legal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArticleAlternativesIndexRoute =
+  ArticleAlternativesIndexRouteImport.update({
+    id: '/alternatives/',
+    path: '/alternatives/',
+    getParentRoute: () => ArticleRoute,
+  } as any)
 const ArticleAuthorsIndexRoute = ArticleAuthorsIndexRouteImport.update({
   id: '/authors/',
   path: '/authors/',
@@ -239,6 +242,17 @@ const ArticleReviewsChar123slugChar125DotmdRoute =
     path: '/reviews/{$slug}.md',
     getParentRoute: () => ArticleRoute,
   } as any)
+const LandingAlternativesMonidRoute =
+  LandingAlternativesMonidRouteImport.update({
+    id: '/alternatives/monid',
+    path: '/alternatives/monid',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingAlternativesTregRoute = LandingAlternativesTregRouteImport.update({
+  id: '/alternatives/treg',
+  path: '/alternatives/treg',
+  getParentRoute: () => LandingRoute,
+} as any)
 const LandingComparePipe0VsApolloRoute =
   LandingComparePipe0VsApolloRouteImport.update({
     id: '/compare/pipe0-vs-apollo',
@@ -427,7 +441,6 @@ export interface FileRoutesByFullPath {
   '/data/{$}.json': typeof DataChar123Char125DotjsonRoute
   '/docs/$': typeof DocsSplatRoute
   '/docs/{$}.mdx': typeof DocsChar123Char125DotmdxRoute
-  '/resources/api-reference': typeof ResourcesApiReferenceRoute
   '/resources/legal': typeof ResourcesLegalRouteWithChildren
   '/docs/': typeof DocsIndexRoute
   '/authors/$slug': typeof ArticleAuthorsSlugRoute
@@ -435,6 +448,8 @@ export interface FileRoutesByFullPath {
   '/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
+  '/alternatives/monid': typeof LandingAlternativesMonidRoute
+  '/alternatives/treg': typeof LandingAlternativesTregRoute
   '/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
   '/compare/pipe0-vs-clay': typeof LandingComparePipe0VsClayRoute
   '/compare/pipe0-vs-deepline': typeof LandingComparePipe0VsDeeplineRoute
@@ -460,6 +475,7 @@ export interface FileRoutesByFullPath {
   '/resources/legal/dpa': typeof ResourcesLegalDpaRoute
   '/resources/legal/privacy-policy': typeof ResourcesLegalPrivacyPolicyRoute
   '/resources/legal/terms-of-service': typeof ResourcesLegalTermsOfServiceRoute
+  '/alternatives/': typeof ArticleAlternativesIndexRoute
   '/authors/': typeof ArticleAuthorsIndexRoute
   '/blog/': typeof ArticleBlogIndexRoute
   '/reviews/': typeof ArticleReviewsIndexRoute
@@ -488,7 +504,6 @@ export interface FileRoutesByTo {
   '/data/{$}.json': typeof DataChar123Char125DotjsonRoute
   '/docs/$': typeof DocsSplatRoute
   '/docs/{$}.mdx': typeof DocsChar123Char125DotmdxRoute
-  '/resources/api-reference': typeof ResourcesApiReferenceRoute
   '/resources/legal': typeof ResourcesLegalRouteWithChildren
   '/docs': typeof DocsIndexRoute
   '/authors/$slug': typeof ArticleAuthorsSlugRoute
@@ -496,6 +511,8 @@ export interface FileRoutesByTo {
   '/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
+  '/alternatives/monid': typeof LandingAlternativesMonidRoute
+  '/alternatives/treg': typeof LandingAlternativesTregRoute
   '/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
   '/compare/pipe0-vs-clay': typeof LandingComparePipe0VsClayRoute
   '/compare/pipe0-vs-deepline': typeof LandingComparePipe0VsDeeplineRoute
@@ -521,6 +538,7 @@ export interface FileRoutesByTo {
   '/resources/legal/dpa': typeof ResourcesLegalDpaRoute
   '/resources/legal/privacy-policy': typeof ResourcesLegalPrivacyPolicyRoute
   '/resources/legal/terms-of-service': typeof ResourcesLegalTermsOfServiceRoute
+  '/alternatives': typeof ArticleAlternativesIndexRoute
   '/authors': typeof ArticleAuthorsIndexRoute
   '/blog': typeof ArticleBlogIndexRoute
   '/reviews': typeof ArticleReviewsIndexRoute
@@ -552,7 +570,6 @@ export interface FileRoutesById {
   '/data/{$}.json': typeof DataChar123Char125DotjsonRoute
   '/docs/$': typeof DocsSplatRoute
   '/docs/{$}.mdx': typeof DocsChar123Char125DotmdxRoute
-  '/resources/api-reference': typeof ResourcesApiReferenceRoute
   '/resources/legal': typeof ResourcesLegalRouteWithChildren
   '/_landing/': typeof LandingIndexRoute
   '/docs/': typeof DocsIndexRoute
@@ -561,6 +578,8 @@ export interface FileRoutesById {
   '/_article/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/_article/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/_article/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
+  '/_landing/alternatives/monid': typeof LandingAlternativesMonidRoute
+  '/_landing/alternatives/treg': typeof LandingAlternativesTregRoute
   '/_landing/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
   '/_landing/compare/pipe0-vs-clay': typeof LandingComparePipe0VsClayRoute
   '/_landing/compare/pipe0-vs-deepline': typeof LandingComparePipe0VsDeeplineRoute
@@ -586,6 +605,7 @@ export interface FileRoutesById {
   '/resources/legal/dpa': typeof ResourcesLegalDpaRoute
   '/resources/legal/privacy-policy': typeof ResourcesLegalPrivacyPolicyRoute
   '/resources/legal/terms-of-service': typeof ResourcesLegalTermsOfServiceRoute
+  '/_article/alternatives/': typeof ArticleAlternativesIndexRoute
   '/_article/authors/': typeof ArticleAuthorsIndexRoute
   '/_article/blog/': typeof ArticleBlogIndexRoute
   '/_article/reviews/': typeof ArticleReviewsIndexRoute
@@ -617,7 +637,6 @@ export interface FileRouteTypes {
     | '/data/{$}.json'
     | '/docs/$'
     | '/docs/{$}.mdx'
-    | '/resources/api-reference'
     | '/resources/legal'
     | '/docs/'
     | '/authors/$slug'
@@ -625,6 +644,8 @@ export interface FileRouteTypes {
     | '/blog/rss.xml'
     | '/blog/{$slug}.md'
     | '/reviews/{$slug}.md'
+    | '/alternatives/monid'
+    | '/alternatives/treg'
     | '/compare/pipe0-vs-apollo'
     | '/compare/pipe0-vs-clay'
     | '/compare/pipe0-vs-deepline'
@@ -650,6 +671,7 @@ export interface FileRouteTypes {
     | '/resources/legal/dpa'
     | '/resources/legal/privacy-policy'
     | '/resources/legal/terms-of-service'
+    | '/alternatives/'
     | '/authors/'
     | '/blog/'
     | '/reviews/'
@@ -678,7 +700,6 @@ export interface FileRouteTypes {
     | '/data/{$}.json'
     | '/docs/$'
     | '/docs/{$}.mdx'
-    | '/resources/api-reference'
     | '/resources/legal'
     | '/docs'
     | '/authors/$slug'
@@ -686,6 +707,8 @@ export interface FileRouteTypes {
     | '/blog/rss.xml'
     | '/blog/{$slug}.md'
     | '/reviews/{$slug}.md'
+    | '/alternatives/monid'
+    | '/alternatives/treg'
     | '/compare/pipe0-vs-apollo'
     | '/compare/pipe0-vs-clay'
     | '/compare/pipe0-vs-deepline'
@@ -711,6 +734,7 @@ export interface FileRouteTypes {
     | '/resources/legal/dpa'
     | '/resources/legal/privacy-policy'
     | '/resources/legal/terms-of-service'
+    | '/alternatives'
     | '/authors'
     | '/blog'
     | '/reviews'
@@ -741,7 +765,6 @@ export interface FileRouteTypes {
     | '/data/{$}.json'
     | '/docs/$'
     | '/docs/{$}.mdx'
-    | '/resources/api-reference'
     | '/resources/legal'
     | '/_landing/'
     | '/docs/'
@@ -750,6 +773,8 @@ export interface FileRouteTypes {
     | '/_article/blog/rss.xml'
     | '/_article/blog/{$slug}.md'
     | '/_article/reviews/{$slug}.md'
+    | '/_landing/alternatives/monid'
+    | '/_landing/alternatives/treg'
     | '/_landing/compare/pipe0-vs-apollo'
     | '/_landing/compare/pipe0-vs-clay'
     | '/_landing/compare/pipe0-vs-deepline'
@@ -775,6 +800,7 @@ export interface FileRouteTypes {
     | '/resources/legal/dpa'
     | '/resources/legal/privacy-policy'
     | '/resources/legal/terms-of-service'
+    | '/_article/alternatives/'
     | '/_article/authors/'
     | '/_article/blog/'
     | '/_article/reviews/'
@@ -798,7 +824,6 @@ export interface RootRouteChildren {
   ApiLinkPreviewRoute: typeof ApiLinkPreviewRoute
   ApiSearchRoute: typeof ApiSearchRoute
   DataChar123Char125DotjsonRoute: typeof DataChar123Char125DotjsonRoute
-  ResourcesApiReferenceRoute: typeof ResourcesApiReferenceRoute
   ResourcesLegalRoute: typeof ResourcesLegalRouteWithChildren
   ApiPostsPlatformIdRoute: typeof ApiPostsPlatformIdRoute
 }
@@ -966,19 +991,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsChar123Char125DotmdxRouteImport
       parentRoute: typeof DocsRoute
     }
-    '/resources/api-reference': {
-      id: '/resources/api-reference'
-      path: '/resources/api-reference'
-      fullPath: '/resources/api-reference'
-      preLoaderRoute: typeof ResourcesApiReferenceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/resources/legal': {
       id: '/resources/legal'
       path: '/resources/legal'
       fullPath: '/resources/legal'
       preLoaderRoute: typeof ResourcesLegalRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_article/alternatives/': {
+      id: '/_article/alternatives/'
+      path: '/alternatives'
+      fullPath: '/alternatives/'
+      preLoaderRoute: typeof ArticleAlternativesIndexRouteImport
+      parentRoute: typeof ArticleRoute
     }
     '/_article/authors/': {
       id: '/_article/authors/'
@@ -1035,6 +1060,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/reviews/{$slug}.md'
       preLoaderRoute: typeof ArticleReviewsChar123slugChar125DotmdRouteImport
       parentRoute: typeof ArticleRoute
+    }
+    '/_landing/alternatives/monid': {
+      id: '/_landing/alternatives/monid'
+      path: '/alternatives/monid'
+      fullPath: '/alternatives/monid'
+      preLoaderRoute: typeof LandingAlternativesMonidRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/alternatives/treg': {
+      id: '/_landing/alternatives/treg'
+      path: '/alternatives/treg'
+      fullPath: '/alternatives/treg'
+      preLoaderRoute: typeof LandingAlternativesTregRouteImport
+      parentRoute: typeof LandingRoute
     }
     '/_landing/compare/pipe0-vs-apollo': {
       id: '/_landing/compare/pipe0-vs-apollo'
@@ -1248,6 +1287,7 @@ interface ArticleRouteChildren {
   ArticleBlogRssDotxmlRoute: typeof ArticleBlogRssDotxmlRoute
   ArticleBlogChar123slugChar125DotmdRoute: typeof ArticleBlogChar123slugChar125DotmdRoute
   ArticleReviewsChar123slugChar125DotmdRoute: typeof ArticleReviewsChar123slugChar125DotmdRoute
+  ArticleAlternativesIndexRoute: typeof ArticleAlternativesIndexRoute
   ArticleAuthorsIndexRoute: typeof ArticleAuthorsIndexRoute
   ArticleBlogIndexRoute: typeof ArticleBlogIndexRoute
   ArticleReviewsIndexRoute: typeof ArticleReviewsIndexRoute
@@ -1262,6 +1302,7 @@ const ArticleRouteChildren: ArticleRouteChildren = {
     ArticleBlogChar123slugChar125DotmdRoute,
   ArticleReviewsChar123slugChar125DotmdRoute:
     ArticleReviewsChar123slugChar125DotmdRoute,
+  ArticleAlternativesIndexRoute: ArticleAlternativesIndexRoute,
   ArticleAuthorsIndexRoute: ArticleAuthorsIndexRoute,
   ArticleBlogIndexRoute: ArticleBlogIndexRoute,
   ArticleReviewsIndexRoute: ArticleReviewsIndexRoute,
@@ -1279,6 +1320,8 @@ interface LandingRouteChildren {
   LandingPrivacyRequestRoute: typeof LandingPrivacyRequestRoute
   LandingSupportRoute: typeof LandingSupportRoute
   LandingIndexRoute: typeof LandingIndexRoute
+  LandingAlternativesMonidRoute: typeof LandingAlternativesMonidRoute
+  LandingAlternativesTregRoute: typeof LandingAlternativesTregRoute
   LandingComparePipe0VsApolloRoute: typeof LandingComparePipe0VsApolloRoute
   LandingComparePipe0VsClayRoute: typeof LandingComparePipe0VsClayRoute
   LandingComparePipe0VsDeeplineRoute: typeof LandingComparePipe0VsDeeplineRoute
@@ -1306,6 +1349,8 @@ const LandingRouteChildren: LandingRouteChildren = {
   LandingPrivacyRequestRoute: LandingPrivacyRequestRoute,
   LandingSupportRoute: LandingSupportRoute,
   LandingIndexRoute: LandingIndexRoute,
+  LandingAlternativesMonidRoute: LandingAlternativesMonidRoute,
+  LandingAlternativesTregRoute: LandingAlternativesTregRoute,
   LandingComparePipe0VsApolloRoute: LandingComparePipe0VsApolloRoute,
   LandingComparePipe0VsClayRoute: LandingComparePipe0VsClayRoute,
   LandingComparePipe0VsDeeplineRoute: LandingComparePipe0VsDeeplineRoute,
@@ -1393,7 +1438,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiLinkPreviewRoute: ApiLinkPreviewRoute,
   ApiSearchRoute: ApiSearchRoute,
   DataChar123Char125DotjsonRoute: DataChar123Char125DotjsonRoute,
-  ResourcesApiReferenceRoute: ResourcesApiReferenceRoute,
   ResourcesLegalRoute: ResourcesLegalRouteWithChildren,
   ApiPostsPlatformIdRoute: ApiPostsPlatformIdRoute,
 }

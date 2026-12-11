@@ -113,6 +113,7 @@ const faqs: Faq[] = [
   {
     q: "Is pipe0 a Monid alternative?",
     a: "For GTM data, yes. Both give an agent enrichment and search through one account. Monid opens 4,400+ tools and calls one of them per run. pipe0 offers fewer providers, benchmarked and chained into waterfalls, plus sheets, schedules, signals and webhooks.",
+    link: { href: "/alternatives/monid", label: "All Monid alternatives" },
   },
   {
     q: "Does Monid have waterfall enrichment?",

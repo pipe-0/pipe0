@@ -955,8 +955,10 @@ const LAND: [number, number][][] = [
   [[28, 2]],
   [[28, 2]],
 ];
-const MAP = { x: 2, y: 3, dot: 0.25, north: 82.5 };
-const land = LAND.map((runs, row) =>
+/* The map is also drawn small, a place to a marker, on the alternatives
+   pages (features/alternatives/figures.tsx). */
+export const MAP = { x: 2, y: 3, dot: 0.25, north: 82.5 };
+export const land = LAND.map((runs, row) =>
   runs
     .map(
       ([first, count]) =>
@@ -965,7 +967,7 @@ const land = LAND.map((runs, row) =>
     .join(""),
 ).join("");
 /** Where a place is on the map, in cells. */
-const place = (lat: number, lon: number): [number, number] => [
+export const place = (lat: number, lon: number): [number, number] => [
   MAP.x + (lon + 180) / 15,
   MAP.y + (MAP.north - lat) / 15,
 ];

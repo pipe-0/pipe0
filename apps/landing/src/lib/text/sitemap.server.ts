@@ -6,6 +6,7 @@ import {
 import { sortedPosts } from "@/lib/blog";
 import { publishedReviews } from "@/lib/reviews";
 import { AUTHORS, authorUrl } from "@/lib/authors";
+import { alternativesPages } from "@/lib/alternatives/pages";
 import { comparePages } from "@/lib/compare/pages";
 import { toolPages, toolPath } from "@/lib/tools/pages";
 import { catalogPages } from "@/lib/catalog.server";
@@ -171,10 +172,15 @@ async function entries(): Promise<Entry[]> {
       priority: 0.7,
     })),
     {
-      url: url("/resources/api-reference"),
+      url: url("/alternatives"),
       changeFrequency: "monthly",
-      priority: 0.5,
+      priority: 0.6,
     },
+    ...alternativesPages.map((page) => ({
+      url: url(page.href),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...toolPages.map((tool) => ({
       url: url(toolPath(tool.slug)),
       changeFrequency: "monthly" as const,

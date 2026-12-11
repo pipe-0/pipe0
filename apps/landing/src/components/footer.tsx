@@ -1,6 +1,7 @@
 import { Image } from "@/components/image";
 import { LogoRaw } from "@/components/logo";
 import { getRouteApi } from "@tanstack/react-router";
+import { alternatives } from "@/lib/alternatives/pages";
 import { comparePages } from "@/lib/compare/pages";
 import { toolPages, toolPath } from "@/lib/tools/pages";
 import { appInfo } from "@/lib/const";
@@ -24,6 +25,9 @@ type FooterGroup = {
 
 // Reviews, A to Z. The footer lists the first ten and links to the index.
 const REVIEW_LINK_LIMIT = 10;
+
+// Alternatives pages, in the index's order: the first few, then the index.
+const ALTERNATIVES_LINK_LIMIT = 4;
 
 const siteFrame = getRouteApi("__root__");
 
@@ -114,8 +118,6 @@ const footerColumns = (
           label: "Best waterfall enrichment tools",
           href: "/blog/best-waterfall-enrichment-tools",
         },
-        { label: "Clay alternatives", href: "/blog/clay-alternatives" },
-        { label: "ZoomInfo alternatives", href: "/blog/zoominfo-alternatives" },
         { label: "Does Clay have an API?", href: "/blog/clay-api" },
         {
           label: "Best MCP servers for GTM",
@@ -125,6 +127,17 @@ const footerColumns = (
           label: "Enrichment for Claude Code",
           href: "/blog/data-enrichment-claude-code",
         },
+      ],
+    },
+    {
+      heading: "Alternatives",
+      links: [
+        ...alternatives.slice(0, ALTERNATIVES_LINK_LIMIT).map((page) => ({
+          label: `${page.tool} alternatives`,
+          href: page.href,
+          logo: page.logo,
+        })),
+        { label: "All alternatives", href: "/alternatives" },
       ],
     },
     {
