@@ -40,6 +40,14 @@ export const toolPages = [
       "Free Open Graph preview, always free and with no sign-up. Paste a link and see its picture, title and description as X, LinkedIn, WhatsApp, Slack and four more apps show them.",
   },
   {
+    slug: "clay-alternatives-calculator",
+    name: "Clay alternatives calculator",
+    icon: "/media/reviews/logos/clay.png",
+    title: "Free Clay alternatives calculator",
+    description:
+      "Free Clay alternatives calculator, always free and with no sign-up. Compare Clay with pipe0, Floqer, Freckle, Bitscale and Deepline two at a time: monthly bill, saving, data model, API and row limits.",
+  },
+  {
     slug: "lemlist-api-key-encoder",
     name: "Lemlist API key encoder",
     icon: "/media/reviews/logos/lemlist.png",

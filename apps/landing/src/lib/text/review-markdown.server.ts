@@ -15,6 +15,7 @@ import { countryCoverageMarkdown } from "@/components/reviews/country-coverage";
 import { techBenchmarkMarkdown } from "@/components/reviews/tech-benchmark";
 import { authorDisplayName, authorUrl, getAuthor } from "@/lib/authors";
 import { reviews } from "@/lib/collections.server";
+import { withoutInline } from "@/lib/inline";
 import { getBaseUrl } from "@/lib/utils";
 
 /** Escapes a value for a markdown table cell. */
@@ -29,10 +30,11 @@ export const attribute = (attributes: string, name: string) =>
 /**
  * A review's body is written as `<Section>`, `<Passage>` and `<Note>`
  * components. As markdown they are headings again, and a passage's figure
- * is the sentence that describes it.
+ * is the sentence that describes it. The small pictures written into the
+ * text (`:square-icon:`) are left out: the word next to each says the same.
  */
 export function passagesAsMarkdown(text: string) {
-  return text
+  return withoutInline(text)
     .replace(
       /<Section\b[^>]*?\btitle="([^"]*)"[^>]*>([\s\S]*?)<\/Section>/g,
       (_, title: string, inner: string) =>

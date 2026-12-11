@@ -53,6 +53,7 @@ import { Route as LandingComparePipe0VsZoominfoRouteImport } from './routes/_lan
 import { Route as LandingIntegrationsGoogleWorkspaceRouteImport } from './routes/_landing/integrations/google-workspace'
 import { Route as LandingIntegrationsSlackRouteImport } from './routes/_landing/integrations/slack'
 import { Route as LandingReviewsSlugRouteImport } from './routes/_landing/reviews/$slug'
+import { Route as LandingToolsClayAlternativesCalculatorRouteImport } from './routes/_landing/tools/clay-alternatives-calculator'
 import { Route as LandingToolsGoogleSearchConsoleScreenshotGeneratorRouteImport } from './routes/_landing/tools/google-search-console-screenshot-generator'
 import { Route as LandingToolsLemlistApiKeyEncoderRouteImport } from './routes/_landing/tools/lemlist-api-key-encoder'
 import { Route as LandingToolsLinkedinPostScreenshotGeneratorRouteImport } from './routes/_landing/tools/linkedin-post-screenshot-generator'
@@ -303,6 +304,12 @@ const LandingReviewsSlugRoute = LandingReviewsSlugRouteImport.update({
   path: '/reviews/$slug',
   getParentRoute: () => LandingRoute,
 } as any)
+const LandingToolsClayAlternativesCalculatorRoute =
+  LandingToolsClayAlternativesCalculatorRouteImport.update({
+    id: '/tools/clay-alternatives-calculator',
+    path: '/tools/clay-alternatives-calculator',
+    getParentRoute: () => LandingRoute,
+  } as any)
 const LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute =
   LandingToolsGoogleSearchConsoleScreenshotGeneratorRouteImport.update({
     id: '/tools/google-search-console-screenshot-generator',
@@ -439,6 +446,7 @@ export interface FileRoutesByFullPath {
   '/integrations/google-workspace': typeof LandingIntegrationsGoogleWorkspaceRoute
   '/integrations/slack': typeof LandingIntegrationsSlackRoute
   '/reviews/$slug': typeof LandingReviewsSlugRoute
+  '/tools/clay-alternatives-calculator': typeof LandingToolsClayAlternativesCalculatorRoute
   '/tools/google-search-console-screenshot-generator': typeof LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute
   '/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
   '/tools/linkedin-post-screenshot-generator': typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
@@ -499,6 +507,7 @@ export interface FileRoutesByTo {
   '/integrations/google-workspace': typeof LandingIntegrationsGoogleWorkspaceRoute
   '/integrations/slack': typeof LandingIntegrationsSlackRoute
   '/reviews/$slug': typeof LandingReviewsSlugRoute
+  '/tools/clay-alternatives-calculator': typeof LandingToolsClayAlternativesCalculatorRoute
   '/tools/google-search-console-screenshot-generator': typeof LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute
   '/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
   '/tools/linkedin-post-screenshot-generator': typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
@@ -563,6 +572,7 @@ export interface FileRoutesById {
   '/_landing/integrations/google-workspace': typeof LandingIntegrationsGoogleWorkspaceRoute
   '/_landing/integrations/slack': typeof LandingIntegrationsSlackRoute
   '/_landing/reviews/$slug': typeof LandingReviewsSlugRoute
+  '/_landing/tools/clay-alternatives-calculator': typeof LandingToolsClayAlternativesCalculatorRoute
   '/_landing/tools/google-search-console-screenshot-generator': typeof LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute
   '/_landing/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
   '/_landing/tools/linkedin-post-screenshot-generator': typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
@@ -626,6 +636,7 @@ export interface FileRouteTypes {
     | '/integrations/google-workspace'
     | '/integrations/slack'
     | '/reviews/$slug'
+    | '/tools/clay-alternatives-calculator'
     | '/tools/google-search-console-screenshot-generator'
     | '/tools/lemlist-api-key-encoder'
     | '/tools/linkedin-post-screenshot-generator'
@@ -686,6 +697,7 @@ export interface FileRouteTypes {
     | '/integrations/google-workspace'
     | '/integrations/slack'
     | '/reviews/$slug'
+    | '/tools/clay-alternatives-calculator'
     | '/tools/google-search-console-screenshot-generator'
     | '/tools/lemlist-api-key-encoder'
     | '/tools/linkedin-post-screenshot-generator'
@@ -749,6 +761,7 @@ export interface FileRouteTypes {
     | '/_landing/integrations/google-workspace'
     | '/_landing/integrations/slack'
     | '/_landing/reviews/$slug'
+    | '/_landing/tools/clay-alternatives-calculator'
     | '/_landing/tools/google-search-console-screenshot-generator'
     | '/_landing/tools/lemlist-api-key-encoder'
     | '/_landing/tools/linkedin-post-screenshot-generator'
@@ -1100,6 +1113,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LandingReviewsSlugRouteImport
       parentRoute: typeof LandingRoute
     }
+    '/_landing/tools/clay-alternatives-calculator': {
+      id: '/_landing/tools/clay-alternatives-calculator'
+      path: '/tools/clay-alternatives-calculator'
+      fullPath: '/tools/clay-alternatives-calculator'
+      preLoaderRoute: typeof LandingToolsClayAlternativesCalculatorRouteImport
+      parentRoute: typeof LandingRoute
+    }
     '/_landing/tools/google-search-console-screenshot-generator': {
       id: '/_landing/tools/google-search-console-screenshot-generator'
       path: '/tools/google-search-console-screenshot-generator'
@@ -1270,6 +1290,7 @@ interface LandingRouteChildren {
   LandingIntegrationsGoogleWorkspaceRoute: typeof LandingIntegrationsGoogleWorkspaceRoute
   LandingIntegrationsSlackRoute: typeof LandingIntegrationsSlackRoute
   LandingReviewsSlugRoute: typeof LandingReviewsSlugRoute
+  LandingToolsClayAlternativesCalculatorRoute: typeof LandingToolsClayAlternativesCalculatorRoute
   LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute: typeof LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute
   LandingToolsLemlistApiKeyEncoderRoute: typeof LandingToolsLemlistApiKeyEncoderRoute
   LandingToolsLinkedinPostScreenshotGeneratorRoute: typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
@@ -1297,6 +1318,8 @@ const LandingRouteChildren: LandingRouteChildren = {
     LandingIntegrationsGoogleWorkspaceRoute,
   LandingIntegrationsSlackRoute: LandingIntegrationsSlackRoute,
   LandingReviewsSlugRoute: LandingReviewsSlugRoute,
+  LandingToolsClayAlternativesCalculatorRoute:
+    LandingToolsClayAlternativesCalculatorRoute,
   LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute:
     LandingToolsGoogleSearchConsoleScreenshotGeneratorRoute,
   LandingToolsLemlistApiKeyEncoderRoute: LandingToolsLemlistApiKeyEncoderRoute,

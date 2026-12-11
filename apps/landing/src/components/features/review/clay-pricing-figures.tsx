@@ -1,6 +1,6 @@
 import { motion, useTransform, type MotionValue } from "motion/react";
 import { providers } from "@/components/blog/kind-art";
-import { estimate } from "@/components/blog/clay-cost-calculator";
+import { estimate } from "@/lib/pricing/clay";
 import {
   ease,
   GREY,

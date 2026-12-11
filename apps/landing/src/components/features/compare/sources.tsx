@@ -9,13 +9,16 @@ import { Band } from "@/components/grid";
 export function Sources({
   items,
   checked,
+  plain,
 }: {
   items: { label: string; href: string }[];
   /** When the pages were read, as it should be printed: "November 2026". */
   checked: string;
+  /** For a page outside the line grid, such as a free tool. */
+  plain?: boolean;
 }) {
   return (
-    <Band>
+    <Band plain={plain}>
       <p className="px-6 py-6 text-[14px] leading-relaxed text-muted-foreground sm:px-10 lg:px-12">
         <span className="font-medium text-foreground">Sources</span>
         <span aria-hidden> · </span>

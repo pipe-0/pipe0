@@ -35,6 +35,7 @@ import {
   Switch,
 } from "@/components/features/review/art";
 import { Band, Cell, Cells, pad, SectionHead, type } from "@/components/grid";
+import { inlined } from "@/components/inline";
 import { cn } from "@/lib/utils";
 
 /**
@@ -53,7 +54,7 @@ export function Section({
 }) {
   return (
     <Band>
-      <SectionHead align="start" boxed title={title} />
+      <SectionHead align="start" boxed title={inlined(title)} />
       <div className="[&>section+figure[data-chart=side]]:border-t-0 [&>section:first-of-type]:border-t [&>section:first-of-type]:border-[var(--rule)]">
         {gathered(children)}
       </div>
@@ -258,7 +259,7 @@ export function Passage({
   return (
     <section className="lg:grid lg:grid-cols-2">
       <div className="px-6 pb-10 pt-12 sm:px-10 lg:px-12 lg:py-16">
-        <h3 className={type.heading}>{title}</h3>
+        <h3 className={type.heading}>{inlined(title)}</h3>
         <div className={cn("mt-6 max-w-[52ch] space-y-5", type.body)}>
           {children}
         </div>
@@ -347,7 +348,9 @@ export function Note({
     return (
       <>
         <Standing title={title} art={art} />
-        <h3 className={cn("text-balance", type.subheading)}>{title}</h3>
+        <h3 className={cn("text-balance", type.subheading)}>
+          {inlined(title)}
+        </h3>
         <div className={cn("mt-4 space-y-4", type.body)}>{children}</div>
       </>
     );
@@ -356,7 +359,9 @@ export function Note({
     <div className="border-t border-[var(--rule)] lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,10fr)]">
       <div className="px-6 pt-10 sm:px-10 lg:px-12 lg:py-12">
         <Standing title={title} art={art} />
-        <h3 className={cn("text-balance", type.heading)}>{title}</h3>
+        <h3 className={cn("text-balance", type.heading)}>
+          {inlined(title)}
+        </h3>
       </div>
       <div
         className={cn(

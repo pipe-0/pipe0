@@ -7,11 +7,15 @@ import { Band, Cell, Cells, SectionHead, buttonSkin } from "@/components/grid";
 import { CloseBand, PageHero } from "@/components/landing-shell";
 import { jsonLd, faqJsonLd } from "@/components/seo/json-ld";
 import { appInfo } from "@/lib/const";
+import {
+  PAY_AS_YOU_GO,
+  perCredit,
+  plans as ladder,
+} from "@/lib/pricing/pipe0";
 import { cn } from "@/lib/utils";
 
-/* Plan ladder — keep in sync with the app's billing page and
-   pipe0-server-ts/packages/common/src/stripe-product-catalog.ts
-   (`highVolumeCapacity`; pay as you go is `PAY_AS_YOU_GO.centsPerCredit`). Larger plans live in the app. */
+/* Plan ladder: the prices, credits and high-volume slots are in
+   lib/pricing/pipe0.ts. Larger plans live in the app. */
 type Plan = {
   name: string;
   price: string;
@@ -22,13 +26,23 @@ type Plan = {
   featured?: boolean;
 };
 
+/* What each of the first three plans has beyond its credits and slots: the
+   rows a sheet holds, then anything else. */
+const planPoints = [
+  ["40k rows per sheet"],
+  ["100k rows per sheet"],
+  ["200k rows per sheet", "Actions at $3 per 100k"],
+];
+
+const dollars = (amount: number) => "$" + amount.toFixed(3);
+
 const plans: Plan[] = [
   {
     name: "Pay as you go",
     price: "$0",
     cadence: "to start",
     credits: "Buy credits when you need them",
-    perCredit: "$0.035 per credit",
+    perCredit: dollars(PAY_AS_YOU_GO) + " per credit",
     points: [
       "Credits never expire",
       "No subscription",
@@ -36,34 +50,23 @@ const plans: Plan[] = [
     ],
     featured: true,
   },
-  {
-    name: "1,600 credits a month",
-    price: "$49",
-    cadence: "per month",
-    credits: "Refills every month",
-    perCredit: "$0.031 per credit",
-    points: ["40k rows per sheet", "1 high-volume billing slot"],
-  },
-  {
-    name: "5,000 credits a month",
-    price: "$149",
-    cadence: "per month",
-    credits: "Refills every month",
-    perCredit: "$0.030 per credit",
-    points: ["100k rows per sheet", "6 high-volume billing slots"],
-  },
-  {
-    name: "12,000 credits a month",
-    price: "$349",
-    cadence: "per month",
-    credits: "Refills every month",
-    perCredit: "$0.029 per credit",
-    points: [
-      "200k rows per sheet",
-      "12 high-volume billing slots",
-      "Actions at $3 per 100k",
-    ],
-  },
+  ...ladder.slice(0, planPoints.length).map((plan, i) => {
+    const [rows, ...rest] = planPoints[i];
+    return {
+      name: plan.credits.toLocaleString("en-US") + " credits a month",
+      price: "$" + plan.price,
+      cadence: "per month",
+      credits: "Refills every month",
+      perCredit: dollars(perCredit(plan)) + " per credit",
+      points: [
+        rows,
+        plan.slots +
+          " high-volume billing " +
+          (plan.slots === 1 ? "slot" : "slots"),
+        ...rest,
+      ],
+    };
+  }),
 ];
 
 /* What every plan, including pay as you go, comes with. */

@@ -1,3 +1,4 @@
+import { rehypeInline } from "./src/lib/inline-rehype";
 import { pipe0CodeTheme } from "./src/lib/shiki-theme";
 import { remarkSteps } from "fumadocs-core/mdx-plugins/remark-steps";
 import { pageSchema } from "fumadocs-core/source/schema";
@@ -21,6 +22,10 @@ const contentOptions = {
   remarkNpmOptions: { persist: { id: "package-manager" } },
   remarkPlugins: [remarkSteps],
 };
+
+/** For posts and reviews: their text can hold small pictures, written
+ *  `:square-icon:` (src/lib/inline.ts). */
+const articleOptions = { ...contentOptions, rehypePlugins: [rehypeInline] };
 
 export const docs = defineDocs({
   dir: "src/content/docs",
@@ -163,7 +168,7 @@ export const blog = defineCollections({
   postprocess: {
     includeProcessedMarkdown: true,
   },
-  mdxOptions: applyMdxPreset(contentOptions),
+  mdxOptions: applyMdxPreset(articleOptions),
 });
 
 const criterion = z.object({
@@ -279,7 +284,7 @@ export const reviews = defineCollections({
   postprocess: {
     includeProcessedMarkdown: true,
   },
-  mdxOptions: applyMdxPreset(contentOptions),
+  mdxOptions: applyMdxPreset(articleOptions),
 });
 
 export default defineConfig({

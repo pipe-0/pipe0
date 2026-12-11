@@ -78,6 +78,8 @@ export function webApplicationJsonLd(opts: {
   path: string;
   /** A schema.org application category, such as MultimediaApplication. */
   category: string;
+  /** What the tool does, a short line each, for a reader that is a machine. */
+  features?: string[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -86,6 +88,7 @@ export function webApplicationJsonLd(opts: {
     description: opts.description,
     url: `${getBaseUrl()}${opts.path}`,
     applicationCategory: opts.category,
+    ...(opts.features && { featureList: opts.features }),
     operatingSystem: "Web",
     browserRequirements: "Requires JavaScript",
     isAccessibleForFree: true,

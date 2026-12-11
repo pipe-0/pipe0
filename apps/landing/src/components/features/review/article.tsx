@@ -29,6 +29,7 @@ import {
   Tradeoff,
 } from "@/components/features/review/figures";
 import { findings } from "@/components/features/review/findings";
+import { Inline } from "@/components/inline";
 import {
   Anchor,
   Key,
@@ -176,6 +177,8 @@ export const articleParts = {
   },
   strong: Key,
   a: Anchor,
+  // A picture in the line, written `:square-icon:` in the text.
+  Inline,
   ...findings,
   ListBenchmark,
   TechBenchmark,

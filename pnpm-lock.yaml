@@ -10,11 +10,17 @@ catalogs:
       specifier: 1.0.47
       version: 1.0.47
     '@pipe0/client':
-      specifier: 1.0.46
-      version: 1.0.46
+      specifier: 1.0.47
+      version: 1.0.47
     '@pipe0/react':
       specifier: 1.0.47
       version: 1.0.47
+    eslint:
+      specifier: ^9.30.1
+      version: 9.32.0
+    typescript:
+      specifier: ^5.8.0
+      version: 5.9.3
     typescript-eslint:
       specifier: ^8.36.0
       version: 8.55.0
@@ -73,7 +79,7 @@ importers:
         version: 1.0.47(zod@4.1.12)
       '@pipe0/client':
         specifier: 'catalog:'
-        version: 1.0.46
+        version: 1.0.47
       '@pipe0/doc-links':
         specifier: workspace:*
         version: link:../../packages/docs-links
@@ -2609,6 +2615,10 @@ packages:
 
   '@pipe0/client@1.0.46':
     resolution: {integrity: sha512-3J9eKBh2UJ5e/kt3TYdcb8x9dXvlI8XxvyOm7o2//b/nSAa74MZ9kTrRPoHeBKaVh7rZ30gTi4b/qfMjO++18g==}
+    engines: {node: '>=22.0.0'}
+
+  '@pipe0/client@1.0.47':
+    resolution: {integrity: sha512-hYUOHQvL3w9ErdOHJ8gW0e+v1fxrnXP2p/4V9VcGKVB5V6e+EobPVV4xo1WFxR67OVhDzXT0aZB316sFcTtdTA==}
     engines: {node: '>=22.0.0'}
 
   '@pipe0/react@0.0.12':
@@ -12314,6 +12324,10 @@ snapshots:
       openapi-fetch: 0.15.0
 
   '@pipe0/client@1.0.46':
+    dependencies:
+      openapi-fetch: 0.15.0
+
+  '@pipe0/client@1.0.47':
     dependencies:
       openapi-fetch: 0.15.0
 

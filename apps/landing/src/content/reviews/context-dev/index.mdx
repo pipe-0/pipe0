@@ -1,0 +1,717 @@
+---
+title: "Context.dev review (2026): brand data, web pages, news and people search, tested"
+description: "Context.dev is an API for web scraping and B2B data. Its API
+  offers a collection of utilities, including endpoints to retrieve company
+  logos and pages as Markdown, take screenshots and find company news.
+  Brand data and page reading are its strengths. For search and B2B data
+  enrichment it tested near the bottom."
+tool:
+  name: Context.dev
+  url: https://www.context.dev
+  logo: /media/reviews/logos/context-dev.png
+  category: Agent data tools
+verdict: "Strong brand profiles and page reading at a low price, behind one
+  API key. News is thin for small companies. It is not a contact finder: no
+  emails, no phones."
+relationship: supplier
+disclosure: "pipe0 uses Context.dev for website screenshots. The scores come
+  from our own tests, not from that relationship."
+sourcesChecked: 2026-12-10
+sources:
+  - title: Context.dev pricing
+    url: https://www.context.dev/pricing
+  - title: Context.dev credits
+    url: https://docs.context.dev/account/credits
+  - title: Context.dev brand overview
+    url: https://docs.context.dev/brand/overview
+  - title: Context.dev news overview
+    url: https://docs.context.dev/news/overview
+  - title: Context.dev people search
+    url: https://docs.context.dev/people/search
+  - title: Context.dev company search
+    url: https://docs.context.dev/companies/search
+  - title: Context.dev people enrich
+    url: https://docs.context.dev/people/enrich
+  - title: Context.dev Markdown scraping
+    url: https://docs.context.dev/scrape/markdown
+  - title: Context.dev screenshots
+    url: https://docs.context.dev/scrape/screenshot
+  - title: Context.dev terms of service
+    url: https://www.context.dev/terms
+  - title: "Context.dev: Brand.dev is now Context.dev (March 2026)"
+    url: https://www.context.dev/blog/brand-dev-is-now-context-dev
+scores:
+  easeOfUse:
+    score: 4.5
+    why: "One key, one JSON style, clear error codes. Calls that fail are
+      free, and every answer reports its cost."
+  dataQuality:
+    score: 3.5
+    why: "22 of 22 brand profiles correct. Searches by job title returned the
+      asked title in 110 of 110 results. It ranked the real CEO first once in
+      14. Reverse lookup found 4 of 100."
+  pricingValue:
+    score: 4.5
+    why: "$20 a month buys 10,000 credits. A page costs one credit, a brand
+      profile ten."
+  agentAccess:
+    score: 4
+    why: "An API and a hosted MCP server. We tested the API, not the MCP
+      server."
+bestFor:
+  - "You need company logos, colors and descriptions from a domain"
+  - "Your agent needs pages as Markdown or as a screenshot, including sites
+    that block bots"
+  - "You want one key and one bill for brand data, scraping and news"
+skipIf:
+  - "You need work emails or phone numbers"
+  - "You need the right person for a role on the first try"
+  - "You need news about small or young companies"
+  - "You need to know how many people or companies match a search"
+  - "You need a table or a list builder, not an API"
+pricing:
+  asOf: 2026-12-10
+  source: https://www.context.dev/pricing
+  startingAt: 20
+  startingAtNote: "10,000 credits a month, 10 requests at a time"
+  freePlan: true
+authors:
+  - name: Florian
+    title: Founder
+date: 2026-12-10
+faq:
+  - q: "What is Context.dev?"
+    a: "Context.dev is an API that turns websites into data. You send a
+      company domain or a web address. It returns a brand profile with logos
+      and colors, the page as Markdown, a screenshot, or news about the
+      company."
+  - q: "Is Context.dev the same as Brand.dev?"
+    a: "Yes. The company started as Brand.dev, an API for logos and brand
+      data. It took the name Context.dev in March 2026."
+  - q: "How much does Context.dev cost?"
+    a: "The free plan has 1,000 credits a month. Paid plans start at $20 a
+      month for 10,000 credits. A page or screenshot costs 1 credit, a brand
+      profile 10, a page of people search 10."
+  - q: "How good is Context.dev's brand data?"
+    a: "Good. In our test of 22 companies every profile named the right
+      company and had a logo, colors and a description. 17 of 22 had a
+      square icon. Email and phone fields were rare and sometimes wrong."
+  - q: "Can Context.dev scrape sites that block bots?"
+    a: "Most of them. It returned 20 of 22 test pages as Markdown with a
+      screenshot, among them Amazon, LinkedIn, Zillow and the New York Times.
+      G2 and Indeed blocked it."
+  - q: "Can Context.dev find email addresses or phone numbers?"
+    a: "No. Its person lookup returns a profile without contact data. In our
+      test 19 matched profiles came back without an email address, and the
+      answer has no phone field. Given a work email, it found the person's
+      LinkedIn profile for 4 of 100."
+  - q: "Can Context.dev find a company's CEO?"
+    a: "Not reliably in its standard mode. For 14 companies the first result
+      was the real CEO once. Amplemarket ranked the real CEO first for 11 of
+      the same 14."
+  - q: "How accurate is Context.dev's people search?"
+    a: "By job title it is accurate. We ran 12 searches for a title in a
+      place. Searched by filters, all 110 first results held the title we
+      asked for. In searches by city, 14 of 60 results came back without a
+      city."
+  - q: "Does Context.dev show how many people match a search?"
+    a: "No. A search returns ten results at a time and no total, and it
+      stops at 1,000 people. Amplemarket reports the total with the first
+      page."
+  - q: "Does Context.dev have a company search?"
+    a: "Yes. You describe the companies in a sentence, such as robotics
+      companies in Germany. In our test the standard mode returned companies
+      in the industry we asked for in 5 of 8 searches. In the other 3 it
+      returned none: asked for law firms in Austria, it returned Red Bull
+      and other large companies that are not law firms. In the slower mode
+      all 80 results were in the right industry. It costs five times as
+      much."
+---
+
+{/*
+FACT BASE (pipe0 tests on 2026-12-10, session f9d60ca6; Context.dev free
+plan key, 686 credits used):
+
+BRAND, POST /v1/brand/retrieve by domain, 24 domains:
+- 22 real companies (large, mid-size, German mid-market, four small
+  businesses), example.com, one made-up domain.
+- 22 of 22 named the right company. Logo 22, square icon 17, SVG 16,
+  colours 22, socials 21, page links 21, industry 22, address 20, headcount
+  range 15, exact headcount 7, email 4, phone 2.
+- 21 answers from cache in 210 to 353 ms (median 222). One uncached small
+  business took 15.3 s and was complete. Made-up domain: HTTP 400
+  WEBSITE_NOT_FOUND, not billed. example.com: 19.0 s, billed, empty profile.
+- stripe.com email was jane.diaz@stripe.com, the sample persona on Stripe's
+  own site.
+- logo.dev GET /v2/brands on the same domains: 23 of 23 found, fewer fields
+  (name, description, one square logo, brandmark, colours, socials,
+  banners), image links expire after a day.
+
+PAGES, POST /v1/web/scrape, Markdown plus viewport screenshot, fresh render
+forced, 22 URLs (11 plain marketing and docs pages and one PDF, 10 sites
+known for bot protection):
+- 20 of 22 returned both. 4.4 to 36.0 s, median 10.6 s. Read: Crunchbase,
+  Glassdoor, LinkedIn company page, Zillow, Amazon, Booking, New York
+  Times, Ticketmaster, Spiegel. Blocked: G2 (57 s) and Indeed (71 s), not
+  billed.
+- All 20 screenshots showed the real page. 3 with a flaw that hides part of
+  the page: celonis.com blank below the header, TechCrunch under an
+  ad-blocker notice, Booking with the date picker open. 4 with a small
+  blemish: a chat prompt on Stripe and on sipgate, an assistant bar over a
+  chart on Crunchbase, one listing tile still loading on Zillow. 13 clean.
+- Parallel Extract (full content) on the same 22: 19 with content, none for
+  Spiegel and the New York Times, 364 characters for Amazon; it read G2 and
+  Indeed. 0.2 to 0.5 s because the pages were in its index.
+
+NEWS, POST /v1/news/search by company domain, 19 real companies, 10 results,
+both sort orders:
+- 18 of 19 returned articles, 14 a full page. Median 376 ms.
+- Articles about the company itself (match level primary): 38 of 162 with
+  "newest" (the default), 156 of 162 with "relevance".
+- 90-day window, 20 results, primary only: Shopify 20, lemlist 6, Clay 4,
+  Linear 0, sipgate 0, Tinybird 0.
+- Syndicated copies share a story id (one Siemens story five times).
+- Exa news search on 10 of the companies, last 90 days: fresh articles for
+  all ten.
+
+PEOPLE SEARCH, POST /v1/people/search, explicit titles plus company domain,
+compared with Amplemarket people search on the same titles and domains:
+- "CEO" at 14 companies. Context.dev: real CEO first for 1 (Vercel), on page
+  one for 6, no result for 3. Amplemarket: real CEO first for 11, none for
+  1, wrong for 2 (HubSpot former CEO; Personio people at other companies).
+- For Stripe, Shopify, HubSpot and Celonis, page one was profiles that give
+  "Chief Executive Officer" at the company as their title and show no work
+  history, and assistants to executives. The real CEO was not on the page.
+- Ultra mode (50 credits), run on three companies the standard search got
+  wrong (Shopify and HubSpot: such profiles; Personio: no result): Shopify
+  and Personio right, HubSpot wrong (a co-founder who left the role in
+  2021).
+- "Head of Sales / VP Sales" at 10 companies: both returned a matching
+  person at the right company for 9 of 10.
+
+SEARCH BENCHMARK (closed repo, assets/provider-benchmark, `pnpm bench
+search`, intent set 2026-12-10, companies re-scored with set 2026-12-11,
+Pro plan key). Fixed rules judge each result
+on the provider's own record: job title, location, company description.
+Nothing is graded by hand and nothing is checked against the world.
+- People, run 20261210T193146Z-1ec7: 12 searches (job title x place; 6 by
+  city, 6 by country; 4 broad, 4 mid, 4 narrow), first 10 results each.
+  Held the asked title: explicit filters 110 of 110, fast prompt 109 of 110,
+  ultra 65 of 116 (14 more name the role in the headline only, 20 hold a
+  neighbouring role, 17 are unrelated), Amplemarket 105 of 110.
+  Title and place together: explicit 96 fit, 0 wrong, 14 without a city;
+  fast 92, 1, 17; ultra 63, 51, 2; Amplemarket 105, 5, 0.
+- City missing: 14 of the 60 first results of the six city searches
+  (explicit). Patent attorneys in Munich, 100 fetched: 44 with the city, 56
+  with the country only.
+- Fast prompt and explicit filters returned the same ten in the same order
+  for 7 of the 11 searches that had results.
+- Totals: Context.dev returns none (10 a page, next_cursor, 1,000 a search
+  at most). Amplemarket prints a total, capped at 10,000 for people.
+  Paged to the end or to 100: actuaries in Luxembourg 86, all fit
+  (Amplemarket 93, all fit); revenue operations in New Zealand, explicit 43
+  of which 40 fit (Amplemarket 39, 38 fit); the same by fast prompt 100, of
+  which 20 fit; patent attorneys in Munich 100+ (Amplemarket 530); botanists
+  in Botswana 0 on both, ultra returned 6 and none holds the title.
+- Time for page one, median, first run 20261210T192546Z-25ad: explicit
+  0.4 s, fast 0.9 s, ultra 3.5 s. Amplemarket 7.0 s for a page of 100.
+- Companies, run 20261210T193350Z-f540: 8 searches (industry x country, two
+  with a headcount range), first 10 each. Fit: fast 50 of 80, ultra 80 of
+  80, Amplemarket 76 of 80. Fast: 0 of 10 for marketing agencies in the
+  United Kingdom (EY, PwC, NHS, UK Civil Service, Shell, HSBC, Unilever,
+  Vodafone, G4S), 0 of 10 for law firms in Austria (Red Bull, STRABAG,
+  ANDRITZ, OMV), 0 of 10 for cybersecurity companies in Israel (Teva, Wix,
+  Tel Aviv University), 10 of 10 on the other five. The first scoring said
+  53: its rules counted a government portal ("Law and enforcement") as a
+  law firm, and the Israel Defense Forces and Elbit Systems ("security") as
+  cybersecurity companies. Rules tightened on 2026-12-11; no other engine's
+  count moved.
+- Slower people search, examples in the text: marketing managers in New
+  York 2 match, 7 more senior (CMO, head of marketing, two VPs, three
+  directors), 1 co-founder; data scientists in Toronto 2 match, 4 by
+  headline only (an associate, an investor, a tutor, a board advisor), 3
+  neighbouring, 1 unrelated.
+- The same three in fast mode with the industry name from Context.dev's own
+  list: "Law Practice companies in Austria" 10 results labelled Law
+  Practice, 7 of them law firms; "Computer & Network Security companies in
+  Israel" 10 security companies; "Marketing and Advertising companies in
+  the United Kingdom" the same ten large employers again.
+- Ultra, first call, run 20261210T192859Z-2652: median 12.4 s (8.1 to
+  13.9); fast 1.9 s. Five minutes later ultra answered the same searches in
+  0.2 s and billed them again.
+- Narrow markets: space companies in Luxembourg, fast, 76 returned, 62 fit
+  (Amplemarket total 35, all 35 fit); fintech in Lithuania, stopped at 100,
+  all 100 fit (Amplemarket total 157).
+- Surfe ran too and is not on this page: its title filter widens "Product
+  Manager" to VPs and directors, and its exact-title mode is not in the
+  benchmark yet.
+- About 2,700 credits for two full runs and the probes.
+
+CONTACT DATA, POST /v1/people/enrich (beta), Pro plan key:
+- By LinkedIn URL, 20 profiles from the benchmark's profile seed: 19
+  candidates (score 100), 0 with an email, no phone field in any response.
+  By name plus company domain, 3 people: 1 candidate, no email. 20 credits
+  per candidate, not_found free.
+- Email to LinkedIn URL (signups, work addresses), provider benchmark run
+  20261210T175725Z-2d80, n 100, same slice as run 20261204T203126Z-f2f9:
+  Context.dev 4 found (scores 94 to 100), all 4 the same profile other
+  providers returned. 17 refused as DISPOSABLE_EMAIL_DETECTED (HTTP 422,
+  free); no other provider found a person for any of the 17. 78 not_found,
+  1 rejected as invalid input. Hits took 2.5 to 6.7 s, misses 0.4 s on
+  average.
+- Stored answers of the other providers on the same 100 addresses: Fiber
+  34, Surfe 28, Mixrank 23, Aviato 21, Wiza 20, Amplemarket 20, Prospeo 19,
+  LeadMagic 13, Crustdata 12, Blitz 11, Hunter 10. Any of them: 37.
+
+COMPANY, read by a fetch on 2026-12-10: founder Yahia Bakour (rename post;
+its author data gives the job title "Founder and CEO" and the portrait,
+https://www.context.dev/blog/yahia.jpg, saved at 320 px as
+public/media/reviews/people/context-dev-yahia-bakour.webp);
+"Context.dev was formerly known as Brand.dev" and Context Dev Inc., a
+Delaware corporation (terms, section 1); rename post dated March 21, 2026;
+"backed by Y Combinator" (home page). The blog index also lists a $9M seed
+round led by General Catalyst (October 19, 2026): seen in the index only,
+re-read the post before this goes on the page. It is not on the page now.
+
+PRICES from context.dev/pricing and docs.context.dev/account/credits, read
+2026-12-10: Free 1,000 credits; Developer $20 for 10,000; Pro $90 for
+100,000; Growth $300 for 500,000; Scale $500 for 1,000,000. Scrape 1 credit,
+news 1 per 10 results, brand 10, people search 10 a page (ultra 50), people
+enrich 20, company search 2 a page (ultra 10).
+
+BEFORE PUBLISHING: test the MCP server or keep the score note; the disclosure line is true only once
+pipe0's screenshot pipe is live; scores are a first proposal.
+*/}
+
+<Section title="How Context.dev works.">
+
+<Passage
+  title="What is Context.dev?"
+  figure="Index"
+  shows="Scattered dots stand for pages on the web. They are filed into a block of structured records. A question then picks out the few that match."
+>
+
+Context.dev mostly turns websites into data. You send a company
+domain or a web address. You get back a brand profile, the page as Markdown,
+a screenshot, or news about the company.
+
+**One API key covers every product.** Each call costs credits. A call that
+fails costs nothing.
+
+It is built for software and AI agents.
+
+</Passage>
+
+<Passage
+  title="Who is behind Context.dev?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Portrait: Context.dev", people: [{ name: "Yahia Bakour", role: "Founder, CEO", photo: "/media/reviews/people/context-dev-yahia-bakour.webp", linkedin: "https://www.linkedin.com/in/yahia-bakour" }] }}
+  dated="Looked up on December 10, 2026."
+  shows="A portrait of Yahia Bakour, the founder and CEO."
+>
+
+Yahia Bakour founded the company. It started as Brand.dev, an API for
+company logos and brand data.
+
+In March 2026 the name changed to Context.dev. By then the product had
+added web pages and searched news and people.
+
+It is backed by Y Combinator and registered in Delaware.
+
+</Passage>
+
+<Note title="Context.dev for developers and agents">
+
+Every product answers in the same JSON style. Errors carry a code you can
+act on, such as a blocked website or a page that is too large.
+
+Each answer reports what it cost. That makes it a safe tool to hand an AI
+agent with a budget.
+
+It also has a hosted MCP server. We tested the API.
+
+</Note>
+
+</Section>
+
+<Section title="Brand data.">
+
+<Note title="What we tested">
+
+We looked up 22 companies by domain: large ones, mid-size ones, and four
+small businesses such as a Berlin coffee roaster.
+
+We checked each profile by hand against the company's own site. We sent
+the same domains to logo.dev for comparison.
+
+We did not test lookups by company name, by email or by stock ticker.
+
+</Note>
+
+<Passage
+  title="How complete are Context.dev's brand profiles?"
+  figure="Share"
+  dated="Tested in December 2026."
+  data={{ parts: [{ label: "Companies with a logo", hit: 22, of: 22 }, { label: "With a square icon", hit: 17, of: 22 }] }}
+  shows="Two grids of cells. All 22 companies had a logo. 17 of 22 also had a square icon."
+>
+
+What is a brand profile? A brand profile returns basic information about a
+company's informational & visual identity. This includes the logo, brand
+colors, the company name, etc.
+
+**Each of the 22 company domains we tested returned the brand profile of
+the right company.** All had a logo, brand colors, a description and a
+slogan.
+
+17 of 22 had a :square-icon: square icon, the kind you put next to a
+company name. For the rest you get the :wide-logo: wide logo with the name
+in it.
+
+Context.dev advertises that it returns contact data along with brand
+profiles. In our tests, contact fields were weak. An email came with 4 of
+22 profiles.
+
+</Passage>
+
+<Passage
+  title="How fast is a brand lookup?"
+  figure="Bars"
+  dated="Tested in December 2026."
+  data={{ unit: " s", rows: [{ label: "A company it already knows", value: 0.2, tone: "tool" }, { label: "A company it reads for the first time", value: 15.3, tone: "tool" }] }}
+  shows="Two bars. A known company takes 0.2 seconds. A new one took 15.3 seconds."
+>
+
+21 of our 22 lookups came back in about **0.2 seconds**. Context.dev had
+read those companies before and kept the result.
+
+The one company it did not know took 15 seconds. It read the site first,
+and the profile was complete.
+
+A domain that does not exist (a missed lookup) costs nothing.
+
+</Passage>
+
+</Section>
+
+<Section title="Web pages and screenshots.">
+
+<Passage
+  title="Can Context.dev read pages that block bots?"
+  figure="Share"
+  dated="Tested in December 2026."
+  data={{ parts: [{ label: "Context.dev: pages read", hit: 20, of: 22 }, { label: "Parallel: pages read", hit: 19, of: 22 }] }}
+  shows="Two grids of cells. Context.dev read 20 of 22 pages. Parallel read 19 of 22."
+>
+
+We sent 22 pages. Half were plain company and documentation pages. Half
+were sites known for turning bots away.
+
+**Context.dev returned 20 of 22** as Markdown with a screenshot. Among them
+were Amazon, LinkedIn, Zillow, Booking and the New York Times. G2 and
+Indeed blocked it, and those two calls were free.
+
+[Parallel](/reviews/parallel) read 19 of the same pages. It read G2 and
+Indeed and missed three that Context.dev got. Between them the two read
+all 22.
+
+</Passage>
+
+<Passage
+  title="How long does it take to take a screenshot of a page?"
+  figure="Bars"
+  dated="Tested in December 2026."
+  data={{ unit: " s", rows: [{ label: "Fastest page", value: 4.4, tone: "tool" }, { label: "Typical page", value: 10.6, tone: "tool" }, { label: "Slowest page", value: 36, tone: "tool" }] }}
+  shows="Three bars. The fastest page took 4.4 seconds, a typical page 10.6 seconds, the slowest 36 seconds."
+>
+
+We asked for a fresh copy every time. A typical page took **10.6 seconds**.
+A page Context.dev has kept from an earlier call comes back faster.
+
+Every screenshot showed the real page, never a block notice. **3 of the 20
+had a flaw that hid part of the page**: one was blank below its header, one
+sat under an ad-blocker notice, and one had a date picker open over the
+results. 4 more had a small blemish, such as a chat prompt in a corner. The
+other 13 were clean.
+
+</Passage>
+
+</Section>
+
+<Section title="News.">
+
+<Passage
+  title="Does Context.dev find news about a company?"
+  figure="Share"
+  dated="Tested in December 2026."
+  data={{ parts: [{ label: "Newest first: about the company", hit: 38, of: 162 }, { label: "Most relevant first: about the company", hit: 156, of: 162 }] }}
+  shows="Two grids of cells. Sorted newest first, 38 of 162 articles were about the company. Sorted by relevance, 156 of 162 were."
+>
+
+We asked for news about 19 companies by domain. 18 had articles, and an
+answer took under half a second.
+
+**Sort by relevance.** The standard order is newest first, and it returned
+mostly articles that only mention the company. Sorted by relevance, 156 of
+162 articles were about the company itself.
+
+The same story often appears several times, once per outlet. Each copy
+carries a story number, so you can keep one.
+
+</Passage>
+
+<Passage
+  title="How well does it cover small companies?"
+  figure="Bars"
+  dated="Tested in December 2026."
+  data={{ unit: " articles", rows: [{ label: "Shopify", value: 20, tone: "tool" }, { label: "lemlist", value: 6, tone: "tool" }, { label: "Clay", value: 4, tone: "tool" }] }}
+  shows="Three bars. Shopify had 20 articles from the last 90 days, lemlist 6, Clay 4."
+>
+
+Coverage follows company size. We asked for articles from the last 90 days
+that are about the company itself.
+
+Shopify had 20. lemlist had 6 and Clay 4. Linear, sipgate and Tinybird had
+none, though each was in the news in that time.
+
+[Exa](/reviews/exa) found recent articles for all ten small and mid-size
+companies we tried. It costs about eight times as much per search.
+
+</Passage>
+
+</Section>
+
+<Section title="People data.">
+
+<Passage
+  title="Can Context.dev find the person in a role?"
+  figure="Share"
+  dated="Tested in December 2026."
+  data={{ parts: [{ label: "Context.dev: real CEO ranked first", hit: 1, of: 14 }, { label: "Amplemarket: real CEO ranked first", hit: 11, of: 14 }] }}
+  shows="Two grids of cells. Context.dev ranked the real CEO first for 1 of 14 companies. Amplemarket did for 11 of 14."
+>
+
+We used Context.dev's people search to find the person in a given role at
+a company: the CEO at 14 companies and the head of sales at ten.
+
+**For the CEO, the first result was right at 1 of 14 companies.** At large
+companies the first page was mostly empty profiles that call themselves
+the company's CEO. The real one was not among them.
+[Amplemarket](/reviews/amplemarket) put the real CEO first at 11 of 14.
+
+The head of sales went better. We asked for the head of sales or VP of
+sales at ten companies. At nine it returned someone who holds that title
+there.
+
+Context.dev also has a slower search mode that costs five times as much.
+It found the real CEO at two of three companies where the standard search
+had failed.
+
+Context.dev's data accuracy is average: above average for brand data,
+below average for finding one person at a company.
+
+</Passage>
+
+<Note title="How we tested search">
+
+We wrote 12 people searches and 8 company searches. Each asks for a job
+title or an industry in a place. Some are broad, such as software engineers
+in Berlin. Some are narrow, such as actuaries in Luxembourg.
+
+We read the first ten results of each. A fixed set of rules judged every
+result on what the search returned: the job title, the location, the
+company description.
+
+We ran the same searches on [Amplemarket](/reviews/amplemarket) for comparison.
+
+</Note>
+
+<Passage
+  title="How accurate is Context.dev's people search?"
+  figure="Bars"
+  dated="Tested in December 2026."
+  data={{ unit: "%", rows: [{ label: "Context.dev, by filters", value: 100, tone: "tool" }, { label: "Context.dev, by a sentence", value: 99, tone: "tool" }, { label: "Context.dev, slower mode", value: 56, tone: "tool" }, { label: "Amplemarket, by filters", value: 95 }] }}
+  shows="Four bars for the share of results that held the job title we asked for. Context.dev by filters 100 percent, by a sentence 99 percent, in its slower mode 56 percent. Amplemarket 95 percent."
+>
+
+By job title, yes. **Searched by filters, all 110 results held the title we
+asked for.** Asked in a plain sentence, 109 of 110 did. Amplemarket reached
+105 of 110.
+
+The slower mode is looser. 65 of its 116 results held the title we asked
+for.
+
+We asked it for marketing managers in New York. Two of the ten results
+were marketing managers. Seven held a more senior marketing job, such as
+chief marketing officer or VP of marketing. One was a co-founder.
+
+We asked it for data scientists in Toronto. Two of the ten held that
+title. Four others work as something else, such as an investor and a board
+advisor, and only mention data science in their profile headline.
+
+The location is less reliable than the title. Six of our searches named a
+city, such as account executives in London. Searched by filters, 14 of
+their 60 results came back with a country and no city.
+
+</Passage>
+
+<Passage
+  title="Does Context.dev say how many people match?"
+  figure="Bars"
+  dated="Tested in December 2026."
+  data={{ unit: " people", rows: [{ label: "Actuaries, Context.dev", value: 86, tone: "tool" }, { label: "Actuaries, Amplemarket", value: 93 }, { label: "Revenue operations, Context.dev", value: 43, tone: "tool" }, { label: "Revenue operations, Amplemarket", value: 39 }] }}
+  shows="Four bars. For actuaries in Luxembourg, Context.dev returned 86 people and Amplemarket 93. For revenue operations in New Zealand, Context.dev returned 43 and Amplemarket 39."
+>
+
+No. **A search returns ten people at a time and no total.** To learn how
+many there are, you page until the results run out. Each page costs 10
+credits, and a search stops at 1,000 people.
+
+</Passage>
+
+<Passage
+  title="Can Context.dev find the person behind an email (Reverse Waterfall)?"
+  figure="Bars"
+  dated="Tested in December 2026."
+  data={{ unit: " of 100", rows: [{ label: "Fiber", value: 34 }, { label: "Surfe", value: 28 }, { label: "Amplemarket", value: 20 }, { label: "Context.dev", value: 4, tone: "tool" }] }}
+  shows="Four bars. Out of 100 work emails, Fiber found the person's profile for 34, Surfe for 28, Amplemarket for 20, Context.dev for 4."
+>
+
+Rarely. We sent 100 work emails of real pipe0 signups and asked for the
+person's LinkedIn profile.
+
+**Context.dev found 4.** All four were the same profile other providers
+returned. On the same addresses [Fiber](/reviews/fiber) found 34 and
+[Surfe](/reviews/surfe) 28.
+
+It refused 17 addresses as throwaway mail, and it was right. No other
+provider found a person behind any of them.
+
+A match costs 20 credits. A miss is free.
+
+</Passage>
+
+<Note title="Emails and phone numbers">
+
+Context.dev is not a contact finder. Its person lookup returns a profile:
+name, role, employer, work history and education.
+
+</Note>
+
+</Section>
+
+<Section title="Company search.">
+
+<Passage
+  title="Can Context.dev find companies by industry?"
+  figure="Bars"
+  dated="Tested in December 2026."
+  data={{ unit: " of 80", rows: [{ label: "Context.dev, standard mode", value: 50, tone: "tool" }, { label: "Context.dev, slower mode", value: 80, tone: "tool" }, { label: "Amplemarket", value: 76 }] }}
+  shows="Three bars: how many of 80 companies were in the industry and country we asked for. Context.dev's standard mode 50, its slower mode 80, Amplemarket 76."
+>
+
+You describe the companies in a sentence, such as robotics companies in
+Germany. We ran eight searches, each for an industry in a country, and
+read the first ten companies of each.
+
+**In the standard mode, 50 of the 80 companies were in the industry we
+asked for.** Five searches returned ten of ten. Three returned none.
+
+We asked for law firms in Austria. None of the ten results was a law
+firm. It returned large Austrian companies instead: Red Bull, the
+construction group STRABAG, the oil company OMV.
+
+We asked for marketing agencies in the United Kingdom. None of the ten
+was a marketing agency. It returned EY, the NHS, Shell, HSBC and Vodafone,
+among others.
+
+An industry name from Context.dev's own list of 148 can help. "Law
+Practice companies in Austria" returned seven law firms in ten. "Marketing
+and Advertising companies in the United Kingdom" returned the same ten
+companies again, none of them a marketing agency.
+
+In the slower mode, all 80 companies were in the industry and country we
+asked for. It costs 10 credits a page instead of 2, and the first answer
+took about 12 seconds.
+
+</Passage>
+
+<Passage
+  title="How many companies does it find in a small market?"
+  figure="Bars"
+  dated="Tested in December 2026."
+  data={{ unit: " companies", rows: [{ label: "Context.dev, space companies", value: 62, tone: "tool" }, { label: "Amplemarket", value: 35 }] }}
+  shows="Two bars for space companies in Luxembourg. Context.dev returned 62 space companies. Amplemarket lists 35."
+>
+
+More than Amplemarket in our one narrow test. We asked for space companies
+in Luxembourg and paged to the end.
+
+**Context.dev returned 76 companies, and 62 of them were space
+companies.** The other 14 were unrelated small businesses, such as an
+interior designer. [Amplemarket](/reviews/amplemarket) lists 35, and all 35
+are space companies.
+
+For fintech companies in Lithuania we stopped at 100 results. All 100 were
+fintech companies.
+
+Company search reports no total either. You page to count.
+
+</Passage>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free plan | 1,000 credits a month, 2 requests at a time |
+| Developer | $20 a month for 10,000 credits, 10 requests at a time |
+| Pro | $90 a month for 100,000 credits, 100 requests at a time |
+| A page as Markdown, or a screenshot | 1 credit |
+| News | 1 credit per 10 articles. A search with no result is free. |
+| A brand profile | 10 credits |
+| People search | 10 credits per page of up to 10 people. The slower mode costs 50. |
+| Company search | 2 credits per page of up to 10 companies. The slower mode costs 10. |
+
+<Passage
+  title="What does one call cost?"
+  figure="Bars"
+  dated="Prices read in December 2026."
+  data={{ unit: " USD", rows: [{ label: "Page or screenshot", value: 0.002, tone: "tool" }, { label: "Brand profile", value: 0.02, tone: "tool" }, { label: "People search page", value: 0.02, tone: "tool" }, { label: "People search, slower mode", value: 0.1, tone: "tool" }] }}
+  shows="Four bars on the Developer plan. A page or screenshot costs $0.002, a brand profile $0.02, a page of people search $0.02, the slower people search $0.10."
+>
+
+On the $20 plan one credit costs **$0.002**. A page or a screenshot is one
+credit. A brand profile is ten, so $0.02.
+
+On the $90 plan a credit costs less than half of that.
+
+Calls that fail are free. A blocked page, an unknown domain and a search
+with no result cost nothing in our test.
+
+</Passage>
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [Parallel](/reviews/parallel) | You read many pages and speed matters. It answered from its index in under a second. |
+| [Exa](/reviews/exa) | You need news about small or young companies. |
+| [Amplemarket](/reviews/amplemarket) | You need the right person for a role, such as a company's CEO, or the number of people who match a search. |
+| [Fiber](/reviews/fiber) | You start from an email address and need the person behind it. |
+| logo.dev | You need only logos. It returns fewer fields, and its image links expire after a day. |
+
+<Note title="Context.dev and pipe0">
+
+pipe0 uses Context.dev to take website screenshots in a sheet. You give it
+a column of web addresses and get a column of images.
+
+For people in a role, pipe0 asks other providers first.
+
+</Note>
+
+</Section>

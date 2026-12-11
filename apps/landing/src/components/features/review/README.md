@@ -123,6 +123,50 @@ person's name. Where each came from is noted in the review's fact base.
 A figure only one review needs is drawn for it and added to `figures` in
 the layout file (Treg's are in `treg-figures.tsx`).
 
+## Pictures in the line
+
+A small picture can stand in the text, before the word it shows. Write its
+name between colons:
+
+```mdx
+17 of 22 had a :square-icon: square icon, the kind you put next to a
+company name. For the rest you get the :wide-logo: wide logo with the name
+in it.
+```
+
+| Name | It shows |
+| --- | --- |
+| `square-icon` | A company's square icon: a tile with one letter. |
+| `wide-logo` | A company's wide logo: the same tile, wide, with the whole name. |
+
+Where it works:
+
+- In the text of a passage or a note, in a list, in a table cell, in bold
+  and in a link.
+- In the `title` of a section, a passage or a note. The picture takes the
+  size of the text it stands in.
+- In the text of a blog post.
+- Not in the frontmatter (the summary, the questions, the fit lists), and
+  not in a markdown heading (`## …`). The build stops on the second.
+
+How to use one:
+
+- Use it where a reader may not be able to picture the word, or where two
+  things differ in a way that is easier to see than to say. A picture that
+  only decorates is left out.
+- Two in a passage at most.
+- Put it before its word: "a :square-icon: square icon". The two stay on
+  one line.
+- The picture never stands for a word. The sentence reads the same without
+  it: the .md version leaves it out, and a screen reader skips it.
+- A name that is not in the list stops the page with an error that says
+  which.
+
+The list is `inlinePictures` in `src/lib/inline.ts`. A new picture is a
+webp file, 96 pixels high, in `public/media/inline/` and one line in that
+list. How the pictures are made, and what one has to be to read at 20
+pixels, is in `assets/illustrations/inline_fal.md`.
+
 ## The writing
 
 - Short sentences in plain words. One idea a sentence. Where a comma joins
@@ -151,5 +195,12 @@ the layout file (Treg's are in `treg-figures.tsx`).
 - The company gets one short passage: who started it, when, one turn in its
   history, where it stands. Beside it, the founders (`People`).
 - Our test numbers come from the benchmark runs. Copy them exactly.
+- A sentence about a test says what we asked for, then what came back, in
+  the words of the search: "We asked for law firms in Austria. None of the
+  ten results was a law firm. It returned large Austrian companies instead:
+  Red Bull, the construction group STRABAG, the oil company OMV." Never a
+  result without its question, and never a word from the benchmark's own
+  tables (fit, match, miss, neighbouring). The blog skill has the bad and
+  good pairs (`.claude/skills/writing-blog-posts`, section 0c).
 - The accuracy verdict is one plain sentence: "X's data accuracy is above
   average", "average" or "below average".

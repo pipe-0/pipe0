@@ -40,6 +40,7 @@ import {
 } from "lucide-react";
 import { YoutubeEmbed } from "@/components/features/mdx/youtube-embed";
 import { ClayCostCalculator } from "@/components/blog/clay-cost-calculator";
+import { Inline } from "@/components/inline";
 
 const mdxComponents = {
   AppLink: AppLink,
@@ -48,6 +49,8 @@ const mdxComponents = {
   DocsIllustration,
   YoutubeEmbed,
   ClayCostCalculator,
+  // A picture in the line, written `:square-icon:` in a post's text.
+  Inline,
   // Icons MDX uses in <Card icon={...}>. MDX renders in the browser, so this
   // list stays explicit: all of lucide would land on every docs page.
   ArrowRightLeft,

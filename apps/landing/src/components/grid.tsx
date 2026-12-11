@@ -184,6 +184,13 @@ export const barSkin = {
   /* Kept as its own key for the charts that mark their weakest row; it is
      the same hatching, and the bar's length says the rest. */
   worst: compared,
+  /* The same comparison without the hatching: one quiet grey. Florian does
+     not like the hatching (2026-12-10); the free calculator is the first to
+     use this, and `lose` is to follow if he says so. */
+  flat: {
+    background: "var(--rule-strong)",
+    border: "1px solid var(--rule-strong)",
+  },
 } as const;
 
 /**

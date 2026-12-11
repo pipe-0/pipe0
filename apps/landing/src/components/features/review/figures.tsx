@@ -18,6 +18,7 @@ import {
   word,
 } from "@/components/features/compare/blueprint";
 import { cn } from "@/lib/utils";
+import { Linkedin } from "lucide-react";
 import { Block, Word } from "./kit";
 import type { Drawn } from "./passage";
 
@@ -958,8 +959,15 @@ export function Bars({ progress, data }: Fed) {
 /* The founders, beside the passage that tells the company's story: a round
    photograph of each on the sheet, with a name and what they do. The
    photographs are printed in grey, so pictures from different places sit
-   together and on the paper. */
-type Person = { name: string; role?: string; photo?: string };
+   together and on the paper. A person with a LinkedIn address gets a
+   small link to it after the name. */
+type Person = {
+  name: string;
+  role?: string;
+  photo?: string;
+  /** The full address of the person's LinkedIn profile. */
+  linkedin?: string;
+};
 
 const FACES = { y: 8.2, mount: 0.28 };
 /** Where the portraits stand and how big they are, by how many there are. */
@@ -1004,7 +1012,7 @@ function Ring({
   );
 }
 
-/** The photograph in its ring, and the name under it. */
+/** The photograph in its ring. */
 function Portrait({
   progress,
   person,
@@ -1015,45 +1023,73 @@ function Portrait({
   const shown = useAppear(progress, from + 0.14, from + 0.34);
   const inner = r - FACES.mount;
   return (
-    <>
-      <motion.div
-        className="absolute flex items-center justify-center overflow-hidden rounded-full bg-[var(--well)] shadow-[0_22px_32px_-18px_rgba(28,35,80,0.45),0_3px_8px_-3px_rgba(28,35,80,0.2)]"
-        style={{
-          left: `${((x - inner) / W) * 100}%`,
-          top: `${((FACES.y - inner) / H) * 100}%`,
-          width: `${((inner * 2) / W) * 100}%`,
-          aspectRatio: "1",
-          opacity: shown,
-        }}
-      >
-        {person.photo ? (
-          <img
-            src={person.photo}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="size-full object-cover grayscale"
-          />
-        ) : (
-          <span className="text-[15px] font-medium text-[var(--mark-text)]">
-            {initials(person.name)}
-          </span>
-        )}
-      </motion.div>
-      <motion.div
-        className="absolute flex -translate-x-1/2 flex-col items-center gap-1.5"
-        style={{
-          left: `${(x / W) * 100}%`,
-          top: `${((FACES.y + r + 0.9) / H) * 100}%`,
-          opacity: shown,
-        }}
-      >
+    <motion.div
+      className="absolute flex items-center justify-center overflow-hidden rounded-full bg-[var(--well)] shadow-[0_22px_32px_-18px_rgba(28,35,80,0.45),0_3px_8px_-3px_rgba(28,35,80,0.2)]"
+      style={{
+        left: `${((x - inner) / W) * 100}%`,
+        top: `${((FACES.y - inner) / H) * 100}%`,
+        width: `${((inner * 2) / W) * 100}%`,
+        aspectRatio: "1",
+        opacity: shown,
+      }}
+    >
+      {person.photo ? (
+        <img
+          src={person.photo}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="size-full object-cover grayscale"
+        />
+      ) : (
+        <span className="text-[15px] font-medium text-[var(--mark-text)]">
+          {initials(person.name)}
+        </span>
+      )}
+    </motion.div>
+  );
+}
+
+/** The name under a portrait, what the person does, and the link to their
+ *  LinkedIn profile. The link hangs off the end of the name, so the name
+ *  stays centred under the photograph. */
+function Nameplate({
+  progress,
+  person,
+  x,
+  r,
+  from,
+}: Drawn & { person: Person; x: number; r: number; from: number }) {
+  const shown = useAppear(progress, from + 0.14, from + 0.34);
+  return (
+    <motion.div
+      className="absolute flex -translate-x-1/2 flex-col items-center gap-1.5"
+      style={{
+        left: `${(x / W) * 100}%`,
+        top: `${((FACES.y + r + 0.9) / H) * 100}%`,
+        opacity: shown,
+      }}
+    >
+      <span className="relative flex items-center">
         <span className={cn(word, "font-medium text-foreground")}>
           {person.name}
         </span>
-        {person.role && <span className={word}>{person.role}</span>}
-      </motion.div>
-    </>
+        {person.linkedin && (
+          <a
+            href={person.linkedin}
+            target="_blank"
+            rel="noopener"
+            aria-label={`${person.name} on LinkedIn`}
+            // The ring of empty space around the mark makes it a target a
+            // thumb can hit, without moving the name.
+            className="pointer-events-auto absolute left-full ml-1 text-[var(--mark-text)] transition-colors before:absolute before:-inset-2 hover:text-[#0A66C2]"
+          >
+            <Linkedin className="size-3.5" aria-hidden />
+          </a>
+        )}
+      </span>
+      {person.role && <span className={word}>{person.role}</span>}
+    </motion.div>
   );
 }
 
@@ -1063,43 +1099,63 @@ export function People({ progress, data }: Fed) {
   const place = PLACES[people.length] ?? PLACES[1];
   const from = (index: number) => 0.06 + (index / people.length) * 0.5;
   return (
-    <Plate
-      over={
-        <>
-          {people.map((person, index) => (
-            <Portrait
-              key={person.name}
-              progress={progress}
-              person={person}
-              x={place.xs[index]}
-              r={place.r}
-              from={from(index)}
-            />
-          ))}
-          {given?.credit && (
-            <span
-              className={cn("absolute", word)}
-              style={{
-                right: `${(1 / W) * 100}%`,
-                top: `${(18.2 / H) * 100}%`,
-              }}
-            >
-              {given.credit}
-            </span>
-          )}
-        </>
-      }
-    >
-      {people.map((person, index) => (
-        <Ring
-          key={person.name}
-          progress={progress}
-          x={place.xs[index]}
-          r={place.r}
-          from={from(index)}
-        />
-      ))}
-    </Plate>
+    <>
+      <Plate
+        over={
+          <>
+            {people.map((person, index) => (
+              <Portrait
+                key={person.name}
+                progress={progress}
+                person={person}
+                x={place.xs[index]}
+                r={place.r}
+                from={from(index)}
+              />
+            ))}
+            {given?.credit && (
+              <span
+                className={cn("absolute", word)}
+                style={{
+                  right: `${(1 / W) * 100}%`,
+                  top: `${(18.2 / H) * 100}%`,
+                }}
+              >
+                {given.credit}
+              </span>
+            )}
+          </>
+        }
+      >
+        {people.map((person, index) => (
+          <Ring
+            key={person.name}
+            progress={progress}
+            x={place.xs[index]}
+            r={place.r}
+            from={from(index)}
+          />
+        ))}
+      </Plate>
+      {/* The names stand on their own layer. The plate's layer is hidden
+          from screen readers and takes no clicks, and a link has to be
+          reachable. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0"
+        style={{ aspectRatio: `${W} / ${H}` }}
+      >
+        {people.map((person, index) => (
+          <Nameplate
+            key={person.name}
+            progress={progress}
+            person={person}
+            x={place.xs[index]}
+            r={place.r}
+            from={from(index)}
+          />
+        ))}
+      </div>
+    </>
   );
 }
 

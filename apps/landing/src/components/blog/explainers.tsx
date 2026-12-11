@@ -1,3 +1,5 @@
+import { ToolBar, ToolRow } from "@/components/charts/tool-bars";
+import { Mark, toolOf } from "@/components/tool-mark";
 import { motion, type MotionValue } from "motion/react";
 import {
   Children,
@@ -85,139 +87,6 @@ const box = cn(radius.card, "border border-[var(--rule)] bg-white");
 
 /* ---- Tools by name ------------------------------------------------------ */
 
-/* The small mark of each tool a post names, in /public. A tool without one
-   gets the first letter of its name. */
-const logos: Record<string, string> = {
-  pipe0: "/logo-small-dark.svg",
-  "pipe0 API and MCP server": "/logo-small-dark.svg",
-  "pipe0 sheets": "/logo-small-dark.svg",
-  Clay: "/media/reviews/logos/clay.png",
-  Floqer: "/media/reviews/logos/floqer.png",
-  Bitscale: "/media/reviews/logos/bitscale.png",
-  Oxygen: "/media/reviews/logos/oxygen.png",
-  Databar: "/media/reviews/logos/databar.png",
-  Loopster: "/media/reviews/logos/loopster.png",
-  Treg: "/media/reviews/logos/treg.png",
-  Monid: "/media/reviews/logos/monid.png",
-  Deepline: "/media/website/logos/replaced-deepline.png",
-  Apollo: "/media/reviews/logos/apollo.png",
-  "Ocean.io": "/media/reviews/logos/ocean.png",
-  ZoomInfo: "/media/reviews/logos/zoominfo.png",
-  Freckle: "/media/reviews/logos/freckle.png",
-  Cargo: "/media/reviews/logos/cargo.png",
-  Landbase: "/media/website/logos/replaced-landbase.png",
-  Orthogonal: "/media/reviews/logos/orthogonal.png",
-  n8n: "/media/website/logos/replaced-n8n.png",
-  Zapier: "/media/website/logos/replaced-zapier.png",
-  "AI Ark": "/media/reviews/logos/ai-ark.png",
-  Amplemarket: "/media/reviews/logos/amplemarket.png",
-  Attio: "/media/reviews/logos/attio.png",
-  Allegrow: "/media/reviews/logos/allegrow.png",
-  BounceBan: "/media/reviews/logos/bounceban.png",
-  BetterContact: "/media/website/logos/replaced-bettercontact.png",
-  Bouncer: "/media/reviews/logos/bouncer.png",
-  BuiltWith: "/media/reviews/logos/builtwith.png",
-  Clearbit: "/media/reviews/logos/clearbit.png",
-  Clearout: "/media/reviews/logos/clearout.png",
-  Cognism: "/media/reviews/logos/cognism.png",
-  Crustdata: "/media/reviews/logos/crustdata.png",
-  DataForSEO: "/media/reviews/logos/dataforseo.png",
-  DeBounce: "/media/reviews/logos/debounce.png",
-  Emailable: "/media/reviews/logos/emailable.png",
-  Exa: "/media/reviews/logos/exa.png",
-  Fiber: "/media/reviews/logos/fiber.png",
-  Findymail: "/media/reviews/logos/findymail.png",
-  Forager: "/media/reviews/logos/forager.png",
-  FullEnrich: "/media/reviews/logos/fullenrich.png",
-  Hightouch: "/media/website/logos/replaced-hightouch.png",
-  HubSpot: "/media/reviews/logos/hubspot.png",
-  Hunter: "/media/reviews/logos/hunter.png",
-  Icypeas: "/media/reviews/logos/icypeas.png",
-  Instantly: "/media/reviews/logos/instantly.png",
-  Kickbox: "/media/reviews/logos/kickbox.png",
-  LeadIQ: "/media/reviews/logos/leadiq.png",
-  LeadMagic: "/media/reviews/logos/leadmagic.png",
-  lemlist: "/media/reviews/logos/lemlist.png",
-  Lusha: "/media/website/logos/replaced-lusha.png",
-  MillionVerifier: "/media/reviews/logos/millionverifier.png",
-  MixRank: "/media/reviews/logos/mixrank.png",
-  NeverBounce: "/media/reviews/logos/neverbounce.png",
-  Parallel: "/media/reviews/logos/parallel.png",
-  Pipedrive: "/media/reviews/logos/pipedrive.png",
-  Salesforce: "/media/reviews/logos/salesforce.svg",
-  Scrubby: "/media/reviews/logos/scrubby.png",
-  Surfe: "/media/reviews/logos/surfe.png",
-  Tomba: "/media/reviews/logos/tomba.png",
-  Aviato: "/media/reviews/logos/aviato.png",
-  Blitz: "/media/reviews/logos/blitz.png",
-  Prospeo: "/media/reviews/logos/prospeo.png",
-  // Tech-stack data.
-  Sumble: "/media/reviews/logos/sumble.png",
-  "HG Insights": "/media/reviews/logos/hginsights.png",
-  Similarweb: "/media/reviews/logos/similarweb.png",
-  Wappalyzer: "/media/reviews/logos/wappalyzer.png",
-  TheirStack: "/media/reviews/logos/theirstack.png",
-  // Ad library APIs. SearchApi writes its name both ways.
-  Meta: "/media/reviews/logos/meta.png",
-  Adyntel: "/media/reviews/logos/adyntel.png",
-  Apify: "/media/reviews/logos/apify.png",
-  SearchAPI: "/media/reviews/logos/searchapi.png",
-  SearchApi: "/media/reviews/logos/searchapi.png",
-  SerpApi: "/media/reviews/logos/serpapi.png",
-  ScrapeCreators: "/media/reviews/logos/scrapecreators.png",
-  // Post screenshot tools.
-  TwitterShots: "/media/reviews/logos/twittershots.png",
-  "10015 Tools": "/media/reviews/logos/10015.png",
-  TweetPik: "/media/reviews/logos/tweetpik.png",
-  Pikaso: "/media/reviews/logos/pikaso.png",
-  "Poet.so": "/media/reviews/logos/poet.png",
-  PostSpark: "/media/reviews/logos/postspark.png",
-  X: "/media/website/logos/x.svg",
-  "X on Android": "/media/website/logos/x.svg",
-  LinkedIn: "/media/website/logos/linkedin.svg",
-  "depost.ai": "/media/reviews/logos/depost.png",
-  "navid.me": "/media/reviews/logos/navid.png",
-  Fyden: "/media/reviews/logos/fyden.png",
-  Reepl: "/media/reviews/logos/reepl.png",
-  BrandBird: "/media/reviews/logos/brandbird.png",
-  LinkClip: "/media/reviews/logos/linkclip.png",
-  LinkedShot: "/media/reviews/logos/linkedshot.png",
-  Twenty: "/media/reviews/logos/twenty.png",
-  UpLead: "/media/reviews/logos/uplead.png",
-  "Waterfall.io": "/media/reviews/logos/waterfall-io.png",
-  Wiza: "/media/reviews/logos/wiza.png",
-  "People Data Labs": "/media/reviews/logos/peopledatalabs.png",
-  ZeroBounce: "/media/reviews/logos/zerobounce.png",
-  // Contact finders, LinkedIn data and CRM syncs (posts of 2026-12-09).
-  Kaspr: "/media/reviews/logos/kaspr.png",
-  ContactOut: "/media/reviews/logos/contactout.png",
-  RocketReach: "/media/reviews/logos/rocketreach.png",
-  HarvestAPI: "/media/reviews/logos/harvestapi.png",
-  "Bright Data": "/media/reviews/logos/brightdata.png",
-  Coresignal: "/media/reviews/logos/coresignal.png",
-  Proxycurl: "/media/reviews/logos/proxycurl.png",
-  Polytomic: "/media/reviews/logos/polytomic.png",
-  Default: "/media/reviews/logos/default.png",
-  Databricks: "/media/reviews/logos/databricks.png",
-  "Fivetran Activations": "/media/reviews/logos/fivetran.png",
-  "D&B Connect": "/media/reviews/logos/dnb.png",
-  "Traction Complete": "/media/reviews/logos/tractioncomplete.png",
-  // An open-source project gets the mark of where it lives.
-  "stickerdaniel/linkedin-mcp-server": "/media/reviews/logos/github.png",
-  "apollo-io-mcp-server": "/media/reviews/logos/github.png",
-  // The agents a post names, as on /mcp. Cursor has been Grok Build since
-  // November 2026 and kept its mark.
-  Grok: "/media/website/logos/agent-cursor.svg",
-  Claude: "/media/website/logos/agent-claude.svg",
-  Codex: "/media/website/logos/agent-openai.svg",
-};
-
-/** The tool a piece of text opens with: "pipe0 sheets" is pipe0's. */
-const toolOf = (text: string) =>
-  Object.keys(logos).find(
-    (tool) => text === tool || text.startsWith(`${tool} `),
-  );
-
 /** Where a tool's card is: its heading's id, made from its name. */
 const anchor = (tool: string) =>
   tool
@@ -229,31 +98,6 @@ const anchor = (tool: string) =>
  *  under the pointer. */
 const linked =
   "[&_a]:underline [&_a]:decoration-[var(--rule-strong)] [&_a]:underline-offset-4 [&_a]:transition-colors hover:[&_a]:text-foreground";
-
-/** A tool's mark. The post's prose sizes every image; this keeps its own. */
-function Mark({ tool, size = 16 }: { tool: string; size?: number }) {
-  const logo = logos[toolOf(tool) ?? tool];
-  const square = { width: size, height: size };
-  return logo ? (
-    <img
-      src={logo}
-      alt=""
-      width={size}
-      height={size}
-      loading="lazy"
-      className="!m-0 shrink-0 !rounded-[4px] object-contain"
-      style={square}
-    />
-  ) : (
-    <span
-      aria-hidden
-      className="grid shrink-0 place-items-center rounded-[4px] bg-[var(--well)] text-[10px] font-medium text-muted-foreground"
-      style={square}
-    >
-      {tool[0]}
-    </span>
-  );
-}
 
 /** A row of tools, each with its mark. On a card that is a link itself they
  *  are names; anywhere else each is a link to the tool's section. */
@@ -1029,51 +873,20 @@ export function Chart({
           </p>
         ) : null}
         <div className={cn("mt-7", several ? "space-y-5" : "space-y-6")}>
-          {bars.map((bar) => {
-            const us = bar.tool === "pipe0";
-            return (
-              <div
-                key={bar.tool}
-                className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-x-6 text-[16px] sm:grid-cols-[10rem_minmax(0,1fr)]"
-              >
-                <span className="flex items-center gap-2">
-                  <Mark tool={bar.tool} size={18} />
-                  <span
-                    className={cn("truncate text-foreground", us && "font-medium")}
-                  >
-                    {bar.tool}
-                  </span>
-                </span>
-                <span className="flex min-w-0 flex-col gap-1">
-                  {bar.values.map((v, i) => (
-                    <span
-                      key={series[i]}
-                      className="flex min-w-0 items-center gap-2.5"
-                    >
-                      <span
-                        className={cn(several ? "h-3.5" : "h-6", "shrink-0", radius.bar)}
-                        style={{
-                          /* The longest bar leaves room for its number. */
-                          width: `max(calc((100% - 6rem) * ${v.value / max}), 3px)`,
-                          ...(us ? barSkin.win : barSkin.lose),
-                          opacity: shade(i),
-                        }}
-                      />
-                      <span
-                        className={cn(
-                          "whitespace-nowrap tabular-nums",
-                          several && type.small,
-                          us ? "font-medium text-foreground" : "text-muted-foreground",
-                        )}
-                      >
-                        {v.said}
-                      </span>
-                    </span>
-                  ))}
-                </span>
-              </div>
-            );
-          })}
+          {bars.map((bar) => (
+            <ToolRow key={bar.tool} tool={bar.tool}>
+              {bar.values.map((v, i) => (
+                <ToolBar
+                  key={series[i]}
+                  share={v.value / max}
+                  said={v.said}
+                  ours={bar.tool === "pipe0"}
+                  slim={several}
+                  shade={shade(i)}
+                />
+              ))}
+            </ToolRow>
+          ))}
         </div>
       </div>
     </figure>
