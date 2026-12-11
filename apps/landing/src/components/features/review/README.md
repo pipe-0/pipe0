@@ -100,6 +100,7 @@ Principles, no `data`:
 | `Agreement` | Five providers answer for one person: four return the same address and a bracket joins them, the fifth differs. The address is an invented example. |
 | `Upkeep` | Two lanes of records. A scraper's lane cracks when the page changes and stays empty until another scraper routes around it; a managed provider's lane keeps flowing. |
 | `Roundtrip` | A new CRM contact goes to the providers and comes back with email and mobile filled, then goes on to a sequence. |
+| `Keyword` | A news search for "Clay" returns eight articles with the word in them. Looking up the company strikes out two about something else, keeping articles about it strikes out two that name it in passing, and three copies of one story stack into one. Two are left. |
 
 Measurements, with `data`:
 

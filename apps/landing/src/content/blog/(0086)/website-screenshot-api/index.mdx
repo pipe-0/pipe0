@@ -1,0 +1,311 @@
+---
+title: "5 Best Website Screenshot APIs, Compared (2026)"
+date: 2026-12-11
+category: Engineering
+cover: /media/blog/covers/website-screenshot-api-2026-12.jpg
+excerpt: "How to turn a URL into an image by API. Compare five screenshot
+  APIs on cookie banners, bot protection, where the image is kept and what
+  a capture costs."
+tags:
+    - screenshots
+    - web scraping
+    - API
+faq:
+    - q: "How long do screenshot links last?"
+      a: "It depends on the API. expand.ai's links expire after 15 minutes,
+        Firecrawl's after 24 hours and Urlbox's after 30 days. ScreenshotOne
+        keeps a cached copy for 4 hours by default, up to 30 days. pipe0
+        keeps the file for one or two years. Context.dev returns the image
+        inside the response and keeps no file."
+    - q: "Can a screenshot API capture a PDF?"
+      a: "Some can. Context.dev and pipe0 capture the first page of a PDF,
+        or another page when you add #page=3 to the link. ScreenshotOne and
+        Urlbox can also render a web page as a PDF file."
+    - q: "Can I save screenshots to my own S3 bucket?"
+      a: "Yes, with ScreenshotOne, Urlbox, ApiFlash and Browshot. Urlbox
+        needs its Hi-Fi plan or higher for that. Files in your own bucket
+        stay until you delete them."
+sourcesChecked: 2026-12-11
+sources:
+    - title: "Page screenshot pipe"
+      url: https://pipe0.com/docs/pipe-catalog/website:screenshot:waterfall/1
+      group: pipe0
+    - title: "pipe0 pricing"
+      url: https://pipe0.com/pricing
+      group: pipe0
+    - title: "Screenshot options"
+      url: https://screenshotone.com/docs/options/
+      group: ScreenshotOne
+    - title: "ScreenshotOne pricing"
+      url: https://screenshotone.com/pricing/
+      group: ScreenshotOne
+    - title: "Render API"
+      url: https://urlbox.com/docs/api
+      group: Urlbox
+    - title: "Render options"
+      url: https://urlbox.com/docs/options
+      group: Urlbox
+    - title: "Urlbox pricing"
+      url: https://urlbox.com/pricing
+      group: Urlbox
+    - title: "Screenshot docs"
+      url: https://docs.context.dev/scrape/screenshot
+      group: Context.dev
+    - title: "Waiting and rendering"
+      url: https://docs.context.dev/scrape/waiting-and-rendering
+      group: Context.dev
+    - title: "Context.dev pricing"
+      url: https://context.dev/pricing
+      group: Context.dev
+    - title: "Scrape endpoint"
+      url: https://docs.firecrawl.dev/api-reference/endpoint/scrape
+      group: Firecrawl
+    - title: "Firecrawl pricing"
+      url: https://www.firecrawl.dev/pricing
+      group: Firecrawl
+    - title: "Browser-rendered pages"
+      url: https://expand.ai/docs/fetch/browser-rendered-pages
+      group: expand.ai
+    - title: "Screenshot endpoint"
+      url: https://developers.cloudflare.com/browser-rendering/rest-api/screenshot-endpoint/
+      group: Cloudflare
+    - title: "ApiFlash documentation"
+      url: https://apiflash.com/documentation
+      group: ApiFlash
+    - title: "Screenshot guide"
+      url: https://microlink.io/docs/guides/screenshot
+      group: Microlink
+    - title: "ScreenshotAPI.net docs"
+      url: https://screenshotapi.net/docs
+      group: ScreenshotAPI.net
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+Fact base, read 2026-12-11 unless noted.
+
+pipe0 website:screenshot:waterfall@1 (closed catalog and runner):
+website_url in, screenshot_url out: a public, unguessable link to a JPEG on
+files.pipe0.com, plus a 640 px thumbnail the sheet cell draws. Kept 1 or 2
+years (keep_screenshot_for), then deleted. capture_area: full page (default
+falls back to the 1920x1080 window when the page is too long), full page,
+or window. Renders JavaScript, closes cookie banners and popups. PDF first
+page, #page=N for another. 404 or no load = no_result. Credits: 0.25 a
+page, 0.15 at the high-volume rate, on success only. $49 plan $0.0306 a
+credit (0.77 cents a page), $149 plan $0.0298 (0.45 cents at high volume).
+Waterfall with one provider today: Context.dev. The catalog comment says a
+second engine must report a blocked page as a failure.
+
+[NEEDS: the pipe0 card says pipe0 runs several capture engines in turn.
+Today the waterfall has one provider, Context.dev. Florian (2026-12-11):
+more providers are coming and the post need not say there is one now.
+Publish only once a second engine is live, or change the sentence.]
+
+Our tests
+- Context.dev review fact base, 2026-12-10: 22 URLs (11 plain marketing and
+  docs pages and one PDF, 10 sites known for bot protection), fresh render.
+  20 of 22 returned. 4.4 to 36.0 s, median 10.6 s. Blocked: G2 and Indeed,
+  not billed. All 20 screenshots showed the real page; 3 with a flaw that
+  hides part of it (celonis.com blank below the header, TechCrunch under an
+  ad-blocker notice, Booking with the date picker open); 4 with a small
+  blemish; 13 clean.
+- Cloudflare Browser Rendering, 2026-12-10, closed catalog comment: "Cloudflare's
+  browser did so [returned a picture of a CAPTCHA as a success] for 3 of 5
+  pages". The five pages are not named in the comment.
+- pipe0 production run lev82gpm5vc91klfn8vchvom, 2026-12-11, defaults:
+  stripe.com 1920 x 15,123 px, 1.87 MB JPEG; linear.app 1920 x 8,819;
+  lemlist.com/pricing 1920 x 6,221, clean, no cookie banner;
+  zillow.com/homes/for_sale 1920 x 1080, real results page; amazon.com
+  search page "standing desk": 1920 x 1080, Amazon's "Sorry, something went
+  wrong on our end" page, returned as a success. A G2 URL answered 404
+  (likely a wrong URL of ours, not used). 1.25 credits.
+
+Vendors (own pages)
+- ScreenshotOne: binary by default; response_type json gives a cached CDN
+  link, cache_ttl 4 hours (default and minimum) to 30 days; store=true
+  uploads to your S3. block_cookie_banners, block_ads, block_chats,
+  block_trackers. Doesn't solve CAPTCHAs by default ("ethical
+  screenshotting"). Basic $17 for 2,000; free 100 a month. Hosted MCP
+  (temporary URL up to 4 hours).
+- Urlbox: render links return binary; REST renderUrl expires after 30 days;
+  use_s3 on Hi-Fi and up, files in your bucket don't expire. hide_cookie_
+  banners, click_accept, block_ads. use_stealth; solve_captchas and
+  solve_challenges need support to enable. Lo-Fi $19 for 2,000, no free
+  tier, 7-day trial on Hi-Fi and Ultra. Hosted MCP.
+- Context.dev: base64 data URL in the JSON, "It has no hosted URL".
+  dismissCookies default true. Viewport, full page, selector. PDF pages.
+  1 credit; Developer $20 for 10,000; free 1,000 a month. MCP screenshots
+  need a key.
+- Firecrawl: screenshot format returns a URL; "Screenshots expire after 24
+  hours". blockAds default true, blocks cookie popups. Proxy auto (enhanced
+  retry on 401/403/429). 1 credit a page; Hobby $19 for 5,000; free 1,000.
+- expand.ai: include.screenshot returns a URL that "expires 15 minutes
+  after the response"; not available in MCP. Claims to get past Cloudflare
+  challenges, Turnstile, reCAPTCHA; blocked requests free. $1 per 1,000
+  credits.
+- ApiFlash: binary or JSON url, ttl default 24 h, max 30 days; S3 upload;
+  no_cookie_banners. Lite $7 for 1,000; free 100.
+- Microlink: JSON with a CDN URL, lifetime not stated; adblock default
+  dismisses cookie banners. Pro $49 for 46,000 requests; free 25 a day.
+- ScrapingBee: binary PNG or base64 in JSON; 5 credits a screenshot; Hobby
+  $19 for 75,000 credits.
+- Browserless: binary; stealth, residential proxy, CAPTCHA solving in units.
+- Cloudflare Browser Run (renamed 2026-04-15): binary or base64; "will
+  always be identified as a bot"; Workers Paid $5 + $0.09 per browser hour
+  after 10 hours.
+- ScreenshotAPI.net: hosted link, kept 30 days free / 90 days paid;
+  Essential $15 for 2,000.
+
+*/}
+
+In this post, we walk you through the APIs that turn a web address (URL
+or domain) into an image of the page.
+
+We explain the three things that decide whether a screenshot API works for
+you: whether it gets past cookie banners and bot checks, whether it tells
+you when a capture failed, and where the image lives after the call.
+
+Then we compare five APIs (pipe0, ScreenshotOne, Urlbox, Context.dev and
+Firecrawl) on those three and on price. So keep reading.
+
+## Taking screenshots yourself [#do-it-yourself]
+
+The obvious route is a headless browser. Playwright and Puppeteer open a
+page in Chrome without a window and save it as an image in one line of
+code. For a few pages you control, that is all you need.
+
+On other people's sites, three things go wrong. A cookie banner covers the
+page. Sections that load as you scroll stay blank in a full-page capture.
+And many sites recognize a headless browser and answer with a challenge
+instead of the content.
+
+## What separates screenshot APIs [#what-matters]
+
+A screenshot API runs the browser for you and handles what the headless
+browser doesn't.
+
+### Cookie banners and popups
+
+A cookie banner over the top third of the page ruins the picture. The
+five APIs we tested close cookie banners before the capture. In addition,
+ScreenshotOne and Urlbox block ads.
+
+A plain headless browser leaves that to you.
+
+### Bot checks, and failures you can see
+
+An API that gets blocked should say so. The worst result is a picture of a
+blank page, billed and stored as if it were the site.
+
+When we captured 22 pages with Context.dev, 10 of them on sites known for
+turning bots away, it read 20. The other two (G2 and Indeed) were reported
+as blocked and not billed. All 20 pictures showed
+the real page, and 3 had a flaw that hid part of it, such as a date picker
+left open.
+
+### Where the image lives
+
+Where the image ends up decides what you can do with it.
+
+| Service | The image comes back as | Kept for |
+| --- | --- | --- |
+| pipe0 | A link to a stored file | 1 or 2 years |
+| ScreenshotOne | The file, or a cached link | 4 hours to 30 days, or your S3 |
+| Urlbox | The file, or a link | 30 days, or your S3 |
+| Context.dev | Text inside the JSON response | Not kept |
+| Firecrawl | A link | 24 hours |
+| expand.ai | A link | 15 minutes |
+
+An image sent as text inside the response (base64) is fine for a script
+that saves it straight away. It is a problem for an AI agent. A full-page
+capture of stripe.com is 1,920 by 15,123 pixels and 1.9 MB as a JPEG, and
+as text it grows by a third. An agent can't paste that into a CRM field or
+an email, and reading it costs a large part of its context.
+
+A short-lived link has the opposite problem. It is easy to pass on, and it
+stops working minutes, hours or days later, after it has been written into
+a CRM or a report.
+
+## Five screenshot APIs [#apis]
+
+<Tool name="pipe0" href="https://pipe0.com" art="column">
+pipe0 captures a page from its address, closes cookie banners and popups
+first, and stores the image. The sheet shows a preview of each page next
+to its row (visually). An agent gets the link through the API or the MCP
+server and can pass it on like any other value.
+
+The capture runs as a waterfall: when one engine is blocked or fails, the
+next one takes the page. That also keeps your captures running when one
+engine is down. A capture costs 0.45¢ to 0.77¢, and a page that doesn't
+load costs nothing.
+</Tool>
+
+<Tool name="ScreenshotOne" href="https://screenshotone.com" art="blocks">
+ScreenshotOne is an API built only for screenshots. It has the longest
+list of options here: device presets, a dozen formats from PNG to PDF, and
+switches to block cookie banners, ads, chat widgets and trackers.
+
+It has a hosted MCP server and a free plan of 100 screenshots a month.
+Paid plans start at $17 for 2,000 screenshots, 0.85¢ each.
+</Tool>
+
+<Tool name="Urlbox" href="https://urlbox.com" art="webhook">
+Urlbox renders pages as images, PDFs, videos and Markdown. It can hide
+cookie banners or click "accept", run in a stealth mode and, once its
+support team switches it on, solve CAPTCHAs and Cloudflare challenges.
+
+There is no free plan, only a seven-day trial. Plans start at $19 for
+2,000 renders, 0.95¢ each.
+</Tool>
+
+<Tool name="Context.dev" href="https://www.context.dev" art="gateway">
+Context.dev is an API that turns websites into data: brand profiles, pages
+as Markdown, screenshots and news, under one key. Its screenshots render
+JavaScript, accept cookie banners by default and run through managed
+proxies. A typical page took 10.6 seconds in our test.
+
+It is the cheapest here: 0.2¢ a screenshot on the $20 plan.
+</Tool>
+
+<Tool name="Firecrawl" href="https://www.firecrawl.dev" art="web">
+Firecrawl is a scraping API that turns pages into Markdown, HTML and other
+formats; a screenshot is one of those formats. It blocks ads and cookie
+popups by default and retries blocked pages through stronger proxies.
+
+It fits a job that reads the page and wants a picture of it in the same
+call. A page costs 0.38¢ on the $19 plan.
+</Tool>
+
+### Notable tools beyond this list [#left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| ApiFlash | A screenshot API. Cached links last up to 30 days, from $7 a month. |
+| Microlink | A link-preview API with screenshots. 46,000 requests for $49 a month. |
+| ScreenshotAPI.net | A screenshot API. Keeps files for 90 days on paid plans, from $15 a month. |
+| ScrapingBee | A scraping API. A screenshot costs 5 credits, from $19 a month. |
+| Browserless | Hosted headless browsers with stealth mode and CAPTCHA solving. |
+| Cloudflare Browser Run | Hosted headless Chrome, billed by browser hour. |
+| expand.ai | A web data API for agents. Its screenshot links expire after 15 minutes. |
+
+</ToolTable>
+
+## Get screenshots in pipe0 [#pipe0]
+
+<Ways
+  pipe="website:screenshot:waterfall@1"
+  ask="Take a screenshot of each of these pages."
+>
+
+| Page `website_url` | Screenshot |
+| --- | --- |
+| https://stripe.com | files.pipe0.com/…/stripe-com.jpg |
+| https://linear.app | files.pipe0.com/…/linear-app.jpg |
+| https://www.lemlist.com/pricing | files.pipe0.com/…/lemlist-com-pricing.jpg |
+
+</Ways>

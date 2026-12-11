@@ -68,6 +68,7 @@ import {
 import { History } from "./tech-history-figures";
 import { Agreement, Upkeep } from "./contact-finder-figures";
 import { Roundtrip } from "./crm-figures";
+import { Keyword } from "./news-figures";
 import { FuzzyMatch, Resolved } from "./reverse-lookup-figures";
 import { Extraction, PassedOn, SharedCache } from "./resell-figures";
 import { CountryCoverage } from "@/components/reviews/country-coverage-charts";
@@ -134,6 +135,8 @@ export const figures = {
   Upkeep,
   // Drawn for the post on enriching HubSpot.
   Roundtrip,
+  // Drawn for the post on company news APIs.
+  Keyword,
   // Drawn for the post on reselling pipe0 data.
   Extraction,
   PassedOn,

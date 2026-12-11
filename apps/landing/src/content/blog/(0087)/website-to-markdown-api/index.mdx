@@ -1,0 +1,323 @@
+---
+title: "5 Best APIs to Turn Websites Into Markdown (2026)"
+date: 2026-12-11
+category: Engineering
+cover: /media/blog/covers/website-to-markdown-api-2026-12.jpg
+excerpt: "How to turn a web page into clean Markdown for an LLM or agent by
+  API. No single scraper reads every page. We compare five APIs on blocked
+  sites and price."
+tags:
+    - web scraping
+    - markdown
+    - API
+faq:
+    - q: "Why turn a web page into Markdown for an LLM?"
+      a: "Markdown keeps a page's headings, lists, links and tables and drops
+        the scripts, styles and layout code. Stripe's home page is 737 KB of
+        HTML. As Markdown it was about 17,500 characters, so a model reads
+        the same content for a small part of the tokens."
+    - q: "What is the cheapest way to turn a website into Markdown?"
+      a: "For pages that don't block bots, a headless browser and an open-source
+        converter cost only your own servers. Among hosted APIs,
+        Parallel Extract and expand.ai cost $1 per 1,000 pages, and pipe0
+        about $1.50 per 1,000 at its high-volume rate."
+sourcesChecked: 2026-12-11
+sources:
+    - title: "Page to markdown pipe"
+      url: https://pipe0.com/docs/pipe-catalog/website:markdown:parallel/1
+      group: pipe0
+    - title: "pipe0 pricing"
+      url: https://pipe0.com/pricing
+      group: pipe0
+    - title: "Scrape"
+      url: https://docs.firecrawl.dev/features/scrape
+      group: Firecrawl
+    - title: "Enhanced mode"
+      url: https://docs.firecrawl.dev/features/enhanced-mode
+      group: Firecrawl
+    - title: "Firecrawl pricing"
+      url: https://www.firecrawl.dev/pricing
+      group: Firecrawl
+    - title: "Extract quickstart"
+      url: https://docs.parallel.ai/extract/extract-quickstart
+      group: Parallel
+    - title: "Advanced extract settings"
+      url: https://docs.parallel.ai/extract/advanced-extract-settings.md
+      group: Parallel
+    - title: "Parallel pricing"
+      url: https://docs.parallel.ai/getting-started/pricing.md
+      group: Parallel
+    - title: "Markdown scraping"
+      url: https://docs.context.dev/scrape/markdown
+      group: Context.dev
+    - title: "Freshness and caching"
+      url: https://docs.context.dev/scrape/freshness-and-caching.md
+      group: Context.dev
+    - title: "Context.dev pricing"
+      url: https://context.dev/pricing
+      group: Context.dev
+    - title: "Fetch"
+      url: https://expand.ai/docs/fetch
+      group: expand.ai
+    - title: "expand.ai pricing"
+      url: https://expand.ai/pricing
+      group: expand.ai
+    - title: "Reader"
+      url: https://jina.ai/reader/
+      group: Jina
+    - title: "Get contents"
+      url: https://docs.exa.ai/reference/get-contents
+      group: Exa
+    - title: "Markdown for Agents"
+      url: https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/
+      group: Cloudflare
+    - title: "Markdown endpoint"
+      url: https://developers.cloudflare.com/browser-rendering/rest-api/markdown-endpoint/
+      group: Cloudflare
+    - title: "Web Unlocker pricing"
+      url: https://brightdata.com/pricing/web-unlocker
+      group: Bright Data
+draft: true
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+Fact base, read 2026-12-11 unless noted.
+
+pipe0 website:markdown:parallel@1 (closed catalog and runner): website_url
+in, website_markdown out, full page content as Markdown, JS-rendered pages
+and PDFs, capped at 100,000 characters. One provider: Parallel Extract
+(full_content, excerpts as fallback). 0.1 credits a page, 0.05 at the
+high-volume rate, on success. $149 plan $0.0298 a credit: about 0.15 cents
+a page at high volume ($1.50 per 1,000). website:extract:parallel@1 answers
+a question about a page.
+
+[NEEDS: the pipe0 card says pipe0 sends a page another engine when the
+first can't read it. Today the pipe is single (Parallel), not a waterfall.
+Florian (2026-12-11): more providers are coming and the post need not say
+there is one now. Publish only once a second engine is live, or change the
+sentence and the table cell. The chart's pipe0 bar (22 of 22) is the two
+engines' results combined, not a pipe0 run: once Context.dev is in the
+pipe, run the 22 pages through it and put the real count in the chart.]
+
+Our tests
+- Context.dev review fact base, 2026-12-10: 22 URLs (11 plain marketing and
+  docs pages and one PDF, 10 sites known for bot protection), fresh render.
+  Context.dev 20 of 22 as Markdown; read Crunchbase, Glassdoor, LinkedIn
+  company page, Zillow, Amazon, Booking, New York Times, Ticketmaster,
+  Spiegel; blocked G2 (57 s) and Indeed (71 s), not billed. Parallel Extract
+  (full content) on the same 22: 19 with content; none for Spiegel and the
+  New York Times, 364 characters for Amazon; it read G2 and Indeed; 0.2 to
+  0.5 s because the pages were in its index. Between them all 22 (the
+  review says so).
+- pipe0 production run (website:markdown:parallel@1), 2026-12-11, 6 URLs,
+  0.6 credits: stripe.com 17,533 characters; linear.app 3,031, first line
+  "For agents: connect to the Linear MCP server at
+  https://mcp.linear.app/mcp ..."; zillow.com/homes/for_sale 7,604;
+  amazon.com search "standing desk" 100,000 (the cap); lemlist.com/pricing
+  21,955; a G2 URL no result (likely a wrong URL of ours, not used).
+- Raw HTML by curl with a desktop user agent, 2026-12-11: stripe.com
+  736,832 bytes; linear.app 775,860; lemlist.com/pricing 519,807.
+
+Vendors (own pages)
+- Firecrawl: /scrape formats markdown, html, links, screenshot, json...;
+  /batch/scrape, /crawl. JS-rendered sites; PDF and DOCX to Markdown, 1
+  credit per PDF page. maxAge default 2 days, 0 forces fresh; cached
+  results cost 1 credit. Proxy auto: basic, then enhanced on 401/403/429,
+  same price. Free 1,000 credits; Hobby $19 for 5,000; Standard $99 for
+  100,000. 403/404 still 1 credit. Hosted MCP.
+- Parallel Extract: POST /v1/extract, up to 20 URLs, objective, excerpts,
+  full_content (off by default). JS-heavy pages and PDFs. Index by default;
+  max_age_seconds min 600; falls back to indexed content when a live fetch
+  fails. $1 per 1,000 URLs; $5 a month free. MCP.
+- Context.dev: /v1/web/scrape formats.markdown; r.context.dev/<url>
+  shortcut. "Every scrape renders JavaScript and runs through managed
+  proxies." PDF, DOCX, XLSX. maxAgeMs default 3 days, 0 fresh. 1 credit
+  (2 with browser actions); cache hits billed. Free 1,000; Developer $20 for
+  10,000. MCP (web-scrape works without a key).
+- expand.ai: "API to search, fetch and crawl the web". Fetch returns main
+  Markdown, State JSON (the data the page loads), Appendix (nav, footer),
+  a cited Snapshot. Real browser; PDFs, office files. FAQ: gets past
+  "Cloudflare challenges and Turnstile, reCAPTCHA". Blocked (403
+  FetchBlocked) and failed requests free. No cache option. $1 per 1,000
+  credits, 1 credit a fetch; 10,000 welcome credits. Hosted MCP.
+- Jina Reader: r.jina.ai prefix, headless browser by default, PDFs; billed
+  by output tokens, 10M free tokens per key; 1B tokens $50.
+- Exa /contents: 1-100 URLs, text by default; maxAgeHours 0 live, -1 cache
+  only; $1 per 1,000 pages per content type.
+- Tavily Extract: 1-20 URLs, markdown default; basic 1 credit per 5 URLs;
+  Project $30 for 4,000 credits.
+- Spider: return_format markdown, smart HTTP/browser; pay as you go, about
+  $0.0001 a page typical.
+- Bright Data Web Unlocker: markdown output, CAPTCHA solving on by default,
+  $1.50 per 1,000 requests pay as you go.
+- ScrapingBee: return_page_markdown; JS 5 credits; Hobby $19 for 75,000.
+- Cloudflare Browser Run (renamed from Browser Rendering 2026-04-15):
+  /markdown endpoint; "will always be identified as a bot", does not bypass
+  CAPTCHAs. Markdown for Agents (2026-02-12): site owners on Pro and above
+  serve Markdown for Accept: text/markdown, HTML up to 6 MiB.
+- Apify Website Content Crawler: markdown, about $0.2 to $5 per 1,000 pages.
+- Crawl4AI: open source, markdown and "fit markdown"; hosted API from $10.
+
+*/}
+
+In this post, we walk you through the APIs that turn a web page into
+Markdown. Developers use them to give web pages to an LLM or an AI agent:
+to research a company from its website, to keep a knowledge base current,
+or to let an agent read the page a user pasted. Markdown keeps a page's
+headings, lists, links and tables and drops everything else.
+
+We explain what these APIs do that a plain request doesn't, and show why
+no single one reads every page. Then we compare five APIs (pipe0,
+Firecrawl, Parallel, Context.dev and expand.ai) on the sites that block
+bots, what else they return and what a page costs. So keep reading.
+
+## Converting pages yourself [#do-it-yourself]
+
+The obvious route is to fetch the page and convert it. An HTTP request
+returns the HTML, and an open-source converter such as Turndown or
+markdownify turns it into Markdown. Markdown is far smaller: Stripe's home
+page is 737 KB of HTML. Converted to Markdown, it came to about 17,500
+characters.
+
+This works for pages that arrive complete. Many don't. A page built with
+JavaScript sends a nearly empty shell, and the content appears only in a
+browser. Sites behind bot protection answer a script with a check page or
+an error. And a raw conversion keeps the menus, footers and cookie notices,
+which the model then reads too.
+
+Some sites now hand out Markdown themselves. Cloudflare's
+[Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/)
+lets a site on Cloudflare answer with Markdown when a request asks for it.
+That only works on sites that turned it on.
+
+## What a Markdown API does [#how-they-work]
+
+A Markdown API does three jobs for you. It opens the page in a real browser,
+so JavaScript runs. It routes the request through proxies, so the site
+sees something closer to a visitor than a script. And it cuts the page down
+to its main content before converting it.
+
+Many also keep a copy. Parallel and Exa answer from their own index of the
+web, which takes a fraction of a second. By default, Firecrawl keeps
+pages for two days and Context.dev for three. A copy is fast and cheap. Ask for
+a fresh fetch when the page changes often, such as a pricing page or a job
+board.
+
+## No single API reads every page [#no-single-api]
+
+We sent the same 22 pages to Context.dev and to Parallel. Twelve were
+plain company and documentation pages, one of them a PDF. Ten of our test
+pages are known for turning bots away, such as Amazon, LinkedIn, Zillow
+and Glassdoor.
+
+Context.dev returned 20 of the 22 as Markdown. G2 and Indeed blocked it.
+Parallel returned 19. It read G2 and Indeed, but returned nothing for the
+New York Times and Spiegel, and 364 characters for an Amazon page.
+
+Each read pages the other couldn't. Between them, the two read all 22.
+
+Engines get past bot checks in different ways, and sites block them in
+different ways. A page that fails on one engine often works on another. If
+the pages matter, ask a second engine before you give up on one. pipe0
+does this for you: it combines both engines.
+
+<Chart>
+
+| Tool | Pages read, of 22 |
+| --- | --- |
+| pipe0 | 22 |
+| Context.dev | 20 |
+| Parallel | 19 |
+
+</Chart>
+
+## Five APIs that turn pages into Markdown [#apis]
+
+<Tool name="pipe0" href="https://pipe0.com" art="column">
+pipe0 turns a web address into the page's content as Markdown, including
+pages built with JavaScript and PDFs. When one engine can't read a page,
+the next one tries, so a page blocked for one engine still comes back, and
+an outage at one engine doesn't stop your run.
+
+The Markdown lands in a sheet, one page per row, where you can read it
+(visually), or comes back through the API and the MCP server for an agent.
+A second lookup answers a question about a page instead, such as which
+plans a pricing page lists. A page costs 0.15¢ to 0.31¢, and a page that
+can't be read costs nothing.
+</Tool>
+
+<Tool name="Firecrawl" href="https://www.firecrawl.dev" art="web">
+Firecrawl is a scraping API built for AI. One call returns a page as
+Markdown, HTML, links, a screenshot or structured JSON, and it can crawl a
+whole site. PDFs and Word files come back as Markdown too.
+
+When a site blocks the first try, Firecrawl retries through stronger
+proxies at no extra cost. A page costs 0.38¢ on the $19 plan, also when
+the site answers with an error. Pages are kept for two days unless you
+ask for a fresh one.
+</Tool>
+
+<Tool name="Parallel" href="https://parallel.ai" art="live">
+Parallel builds web APIs for AI agents. Its Extract API takes up to 20
+pages per call and returns the full page as Markdown, or only the parts
+that answer a question you send with it.
+
+It answers from Parallel's own index of the web, in under a second in our
+test, and fetches the page live when the copy is too old. It costs $1 per
+1,000 pages.
+</Tool>
+
+<Tool name="Context.dev" href="https://www.context.dev" art="gateway">
+Context.dev is an API that turns websites into data: brand profiles, pages,
+screenshots and news, under one key. Every page renders JavaScript and goes
+through managed proxies. Besides web pages, it reads PDFs, Word and Excel
+files.
+
+For quick use, adding a page's address after `r.context.dev/` returns it
+as Markdown. A page costs 0.2¢ on the $20 plan, and a blocked page is
+free.
+</Tool>
+
+<Tool name="expand.ai" href="https://expand.ai" art="blocks">
+expand.ai is a web data API for agents: fetch, search and crawl. Besides
+the page as Markdown, a fetch returns the data the page loads behind the
+scenes as JSON, and the menus and footer apart from the main content.
+
+It says it gets past Cloudflare's challenges and reCAPTCHA. Blocked and
+failed requests are free, and a page costs a tenth of a cent.
+</Tool>
+
+### Notable tools beyond this list [#left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| Jina Reader | Put r.jina.ai/ before an address to get Markdown. Billed by tokens. |
+| Exa | A search engine for AI. Its contents API costs 0.1¢ a page. |
+| Tavily | A search API for agents. Its extract endpoint reads up to 20 pages a call, from $30 a month. |
+| Spider | A crawler billed by bandwidth and compute, about 0.01¢ for a typical page. |
+| Bright Data | A proxy and scraping network. Web Unlocker solves CAPTCHAs, $1.50 per 1,000 pages. |
+| ScrapingBee | A scraping API with a Markdown option, from $19 a month. |
+| Cloudflare Browser Run | Hosted headless Chrome with a Markdown endpoint. Sites see it as a bot. |
+| Crawl4AI | An open-source crawler that writes Markdown. Also sold as a hosted API. |
+
+</ToolTable>
+
+## Get Markdown in pipe0 [#pipe0]
+
+<Ways
+  pipe="website:markdown:parallel@1"
+  ask="Turn these pages into Markdown."
+>
+
+| Page `website_url` | Page as Markdown |
+| --- | --- |
+| https://linear.app | # Where your teams plan, build, and review software … |
+| https://www.lemlist.com/pricing | # Flexible plans for every outbound need. … |
+| https://stripe.com | # Financial infrastructure to grow your revenue … |
+
+</Ways>

@@ -1,0 +1,352 @@
+---
+title: "5 Best Company News APIs to Track Any Company (2026)"
+date: 2026-12-11
+category: Sales data
+cover: /media/blog/covers/company-news-api-2026-12.jpg
+excerpt: "How to get a company's latest news by API. Most news APIs search by
+  keyword and miss small companies. Here are five that look up news by
+  company, with prices."
+tags:
+    - company news
+    - sales signals
+    - API
+faq:
+    - q: "Is there a free API for company news?"
+      a: "GDELT is free for commercial use, but it searches by keyword, not by
+        company. Context.dev gives 1,000 credits a month for free, enough for
+        about 10,000 articles. Exa gives $10 of credit a month. NewsAPI.org's
+        free plan is for development only and delays articles by a day."
+    - q: "Is the Bing News Search API still available?"
+      a: "No. Microsoft retired the Bing Search APIs, News Search included, on
+        August 11, 2025. It points developers to Grounding with Bing Search
+        inside Azure AI Agents instead."
+    - q: "Can I get press releases only?"
+      a: "Yes, with an API that labels article types. Context.dev and Perigon
+        tell press releases apart from news reports and let you filter for
+        either. In pipe0 you pick news reports, press releases or both."
+sourcesChecked: 2026-12-11
+sources:
+    - title: "Company news pipe"
+      url: https://pipe0.com/docs/pipe-catalog/company:news:waterfall/1
+      group: pipe0
+    - title: "pipe0 pricing"
+      url: https://pipe0.com/pricing
+      group: pipe0
+    - title: "News overview"
+      url: https://docs.context.dev/news/overview
+      group: Context.dev
+    - title: "News filters and sorting"
+      url: https://docs.context.dev/news/filter-and-sort.md
+      group: Context.dev
+    - title: "Context.dev pricing"
+      url: https://context.dev/pricing
+      group: Context.dev
+    - title: "Search reference"
+      url: https://docs.exa.ai/reference/search
+      group: Exa
+    - title: "Exa pricing"
+      url: https://exa.ai/pricing
+      group: Exa
+    - title: "Entities in the news API"
+      url: https://perigon.io/docs/api/entities
+      group: Perigon
+    - title: "Perigon pricing"
+      url: https://perigon.io/pricing
+      group: Perigon
+    - title: "News events"
+      url: https://predictleads.com/news_events
+      group: PredictLeads
+    - title: "PredictLeads pricing"
+      url: https://predictleads.com/pricing
+      group: PredictLeads
+    - title: "Company enrichment"
+      url: https://docs.crustdata.com/api-reference/company-apis/get-full-company-enrichment.md
+      group: Crustdata
+    - title: "Company research agent"
+      url: https://www.newscatcherapi.com/docs/agent/company-research.md
+      group: NewsCatcher
+    - title: "Get account"
+      url: https://docs.amplemarket.com/api-reference/accounts/get-account.md
+      group: Amplemarket
+    - title: "Harmonic data fields"
+      url: https://support.harmonic.ai/en/articles/6480774-harmonic-data-fields
+      group: Harmonic
+    - title: "Google News API"
+      url: https://serpapi.com/google-news-api
+      group: SerpApi
+    - title: "Everything endpoint"
+      url: https://newsapi.org/docs/endpoints/everything
+      group: NewsAPI.org
+    - title: "NewsAPI.org pricing"
+      url: https://newsapi.org/pricing
+      group: NewsAPI.org
+    - title: "Bing Search API retirement"
+      url: https://learn.microsoft.com/en-us/lifecycle/announcements/bing-search-api-retirement
+      group: Microsoft
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+Fact base, read 2026-12-11 unless noted.
+
+pipe0 company:news:waterfall@1 (closed catalog): company_domain in,
+company_name optional (sharpens Exa's query). Context.dev first, Exa second
+(order and reason in the catalog: Context.dev "thin for small companies").
+Filters: published_within l7d/l30d/l90d (default)/l365d/any, article_limit
+1-10 (default 5), article_types news_report / press_release, include_mentions
+default false. 0.5 credits per company with at least one article, misses
+free. $49 plan = $0.0306 a credit, $149 = $0.0298: about 1.5 cents a company.
+Known limits in the catalog guide: a listed company also gets stock-market
+stories; a common name can pull an article about another company.
+
+Our tests
+- Context.dev review fact base (2026-12-10, 19 companies, /v1/news/search by
+  domain): 18 of 19 returned articles, median 376 ms. Match level primary:
+  38 of 162 with sort "newest" (default), 156 of 162 with "relevance".
+  90-day window, primary only: Shopify 20, lemlist 6, Clay 4, Linear 0,
+  sipgate 0, Tinybird 0. One Siemens story five times (story id). Exa news
+  search on 10 of the companies, last 90 days: fresh articles for all ten.
+- pipe0 production run j12agkhwzhzhg4ithg8flabu, 2026-12-11, defaults (90
+  days, 5 articles, both types, no mentions), 10 domains: shopify.com,
+  stripe.com, notion.so, lemlist.com, linear.app, sipgate.de, tinybird.co,
+  clay.com, attio.com, personio.com. 10 of 10 completed, 5 credits.
+  lemlist: 5 articles, all on its $90M secondary deal (BusinessWire EN and
+  FR, Maddyness, EU-Startups, Tech Funding News), Dec 10. Linear: 5, its
+  product launch of Dec 9-10 (SD Times, TLDR, DiffVibe, OpenTools, a HN
+  mirror). sipgate: 5 (mobiflip, connect-professional, three posts on
+  sipgate.de's own blog). Tinybird: 1, its own changelog. Shopify: ARK
+  selling Shopify stock (investing.com, Yahoo Finance), a whistleblower
+  ruling (Bloomberg Law), a market-movers card (247wallst), a Yahoo Sports
+  entry list for the Rolex 24. Personio: a GTA VI holiday-request analysis
+  from Personio data (Yahoo, Handelsblatt), deutsche-startups tickers.
+  The run does not say which provider answered each row.
+
+Vendors (own pages)
+- Context.dev: POST /v1/news/search, type entity with name, domain, ticker
+  or isin; or natural_language. Output id, story_id, url, title,
+  description, language, authors, image_url, published_at, type (editorial,
+  press_release, regulatory_filing, advisory), source, match level and
+  confidence. 1 credit per 10 results; empty answer free. Free 1,000 credits;
+  Developer $20 for 10,000. MCP lists no news tool. Beta since 2026-08-16.
+- Exa: query only, category "news", start/endPublishedDate, include/
+  excludeDomains. $4 per 1k lite, $7 per 1k auto (up to 10 results). $10
+  free credit a month. MCP yes.
+- Perigon (goperigon.com redirects to perigon.io): /v1/articles/all with
+  companyDomain, companyId, companySymbol, companyIsin, companyName. Output
+  includes summary, sentiment, labels (Press Release, Opinion...), reprint
+  group, clusterId. 1 credit per request. Individual $25 for 2k credits,
+  personal use only; Launch $225 for 10k, "limited commercial use"; Growth
+  $875. MCP yes.
+- PredictLeads: news events by company domain, 46 categories, classified
+  events (summary, category, found_at, confidence, one source article).
+  From $0.04 a credit, 1 credit per page of up to 1,000 items, $20 free.
+  MCP yes. Docs site did not load; endpoint path from a search snippet,
+  not used in the post.
+- Crustdata: /company/enrich fields ["news"], sources Crunchbase and
+  Google News, 2 credits per matched company. Its pricing page still says
+  news is "on the way".
+- NewsCatcher: /search is keyword only. Agent company research: domain in,
+  async, up to 20 minutes per company, 500 credits per company (from $25
+  for 25k credits, about 50 cents a company).
+- Amplemarket: no endpoint returns a company's articles (OpenAPI spec). A
+  news filter on company search; research signals with news sources on
+  accounts in your workspace ("Requires Research Intelligence"). Startup
+  $600/mo annual.
+- Harmonic: data dictionary and highlights have no news field; API changelog
+  has no news entry. Pricing by quote.
+- NewsAPI.org: keyword q; Developer plan for development only, 24-hour
+  delay; Business $449/mo.
+- SerpApi Google News: q or kgmid, from $25/mo for 1,000 searches.
+- GDELT: free, keyword query, 3-month window.
+- Bing News Search: retired 2025-08-11.
+
+*/}
+
+In this post, we walk you through how to get a company's latest news
+through an API.
+
+Most news APIs search by keyword, which works poorly when you start from a
+company. We explain why, and show what happened when we asked for the news
+of ten companies, from Shopify to small startups. Then we compare five
+APIs that look up news by company: pipe0, Context.dev, Exa, Perigon and
+PredictLeads.
+
+We cover what you send, what comes back and what it costs, so you can
+pick the one that fits your job. So keep reading.
+
+## Why keyword news search falls short [#keyword-search]
+
+The obvious route is a news search API. [NewsAPI.org](https://newsapi.org),
+[GDELT](https://www.gdeltproject.org) and SerpApi's Google News API all
+take a search term and return the articles that contain it. Microsoft's
+Bing News Search API used to be the default choice. It was retired in
+August 2025.
+
+A news search knows words, not companies. "Linear", "Notion" and "Clay" are
+words. A search for them returns articles about other things that have
+nothing to do with the companies.
+
+In contrast, a company's domain doesn't appear in the articles about it,
+so you can't search by domain either.
+
+Even if you succeed with the keyword approach, it returns every article
+that names the company. Most of the returned articles only mention
+the company in passing. This is not the same as news "about" a company.
+
+We asked Context.dev for the newest articles on 19 companies. Of the 162
+articles, 38 were about the company itself. The rest named it in a market
+overview, a stock list or a story about someone else.
+
+<Figure
+  name="Keyword"
+  title="From keyword results to company news"
+  id="keyword-figure"
+  seconds={7}
+  shows="A news search for Clay returns eight articles, each with the word in
+    it. Looking up the company strikes out two about something else.
+    Keeping the articles about the company strikes out two that name it in
+    passing. Three copies of one story stack into one. Two articles are
+    left."
+>
+
+So an API for company news needs three things a keyword search doesn't
+have: a lookup by company, a way to keep only the articles about it, and a
+way to drop the copies of one story that run on several sites.
+
+</Figure>
+
+Context.dev returned one Siemens story five times, once per outlet, each
+copy marked with the same story number.
+
+## Small companies need a second source [#small-companies]
+
+Coverage follows company size. APIs that match articles to companies work
+from their own index of news sites, and small companies rarely make it into
+those sites.
+
+We asked Context.dev for articles from the last 90 days that are about the
+company itself. Shopify had 20. lemlist had 6 and Clay had 4.
+
+Smaller companies like Linear, sipgate and Tinybird had none, though each
+had been in the news in that time. We then asked [Exa](/reviews/exa), a
+search engine that crawls the whole web, about ten of the same companies,
+the smaller ones among them. It found recent articles for all ten.
+
+The two kinds of source are good at different things. An index matched to
+companies is fast and precise for companies it knows. A web index like Exa
+finds the blog post, the trade site and the local paper writing about small
+companies.
+
+Asking the company index first, and the web search when the index has
+nothing, covers both. This is a
+[waterfall](/blog/what-is-waterfall-enrichment). You get the precision of
+the index for the companies it knows, and the reach of the web for the
+ones it doesn't.
+
+We looked up ten companies that way, with pipe0's company news lookup,
+from Shopify and Stripe to lemlist, Linear, sipgate and Tinybird. All ten
+came back with articles from the last 90 days, including the three the
+company index alone had nothing for. For lemlist, all five articles were
+about the $90 million secondary deal it had announced the day before. For
+Linear, all five covered the product launch of that same week. For
+sipgate, a German phone company, two trade sites reported on its phone
+system for AI agents, and three results were posts from its own blog.
+
+## Five APIs that look up news by company [#apis]
+
+These five take a company and return its news. They differ in what you
+send, what comes back and how they bill.
+
+<Tool name="pipe0" href="https://pipe0.com" art="chain">
+pipe0 looks up a company's news from its domain. It asks Context.dev first.
+When Context.dev has no article about the company, Exa searches the web.
+It is the only API here that combines a company index with a web search,
+so it also finds news for the small companies a news index misses.
+You choose the time window, up to ten articles, and news reports, press
+releases or both. Articles that only mention the company are left out
+unless you ask for them.
+
+The articles land in a sheet, where you see them next to the company
+(visually), or come back through the API and the MCP server. A sheet can
+run the lookup every week to keep watch over a list of accounts. It costs
+about 1.5¢ per company with news, and a company with no news costs
+nothing.
+</Tool>
+
+<Tool name="Context.dev" href="https://www.context.dev" art="list">
+Context.dev is an API that turns websites into data: brand profiles, pages,
+screenshots and news. Its news search takes a domain, a name, a stock
+ticker or an ISIN and returns articles matched to that company, each with a
+type (news report, press release, regulatory filing) and a confidence
+score.
+
+It answered in under half a second in our test. Sort by relevance to get
+articles about the company itself; the default order, newest first, mostly
+returned mentions. Ten articles cost 0.2¢ on the $20 plan, and an empty
+answer is free.
+</Tool>
+
+<Tool name="Exa" href="https://exa.ai" art="web">
+Exa is a search engine built for AI, with its own index of the web. It has
+a news category and filters for publish date and for the sites to include
+or leave out.
+
+Exa has no lookup by company. You write the query, and you check that each
+result is about the company you meant. In exchange, it finds articles about
+small companies that news indexes miss. A search costs from 0.4¢.
+</Tool>
+
+<Tool name="Perigon" href="https://perigon.io" art="database">
+Perigon is a news API with articles tagged by company. You can filter by a
+company's domain, name, ticker or ISIN, and each article comes with a
+summary, a sentiment score and labels such as press release or opinion.
+Wire copies of one story are grouped.
+
+Its cheapest plan, at $25 a month, is for personal use only. Business use
+starts at $225 a month for 10,000 requests.
+</Tool>
+
+<Tool name="PredictLeads" href="https://predictleads.com" art="sources">
+PredictLeads turns news into events. Give it a domain and it returns what
+happened at the company, sorted into 46 categories such as funding, hires,
+new offices and partnerships, each with a summary and the article it came
+from.
+
+It fits a team that wants signals rather than articles to read. You pay
+per page of results, from 4¢, and less at volume.
+</Tool>
+
+### Notable tools beyond this list [#left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| Crustdata | A company data API. Its company enrichment can include news from Crunchbase and Google News. |
+| NewsCatcher | A news API. Its research agent takes up to 20 minutes per company. |
+| Amplemarket | A sales platform from $600 a month. Its company search filters by recent news. |
+| Harmonic | A company database for investors, sold by quote. Its data fields have no news. |
+| SerpApi | A search results API. Its Google News API takes a keyword, from $25 a month. |
+| NewsAPI.org | A keyword news search. Business use starts at $449 a month. |
+| GDELT | A free global news database, searched by keyword. |
+
+</ToolTable>
+
+## Get company news in pipe0 [#pipe0]
+
+<Ways
+  pipe="company:news:waterfall@1"
+  config='{"published_within": "l30d", "article_limit": 5}'
+  ask="Find the latest news for these companies."
+>
+
+| Company domain `company_domain` | Latest article |
+| --- | --- |
+| lemlist.com | lemlist completes $90M secondary transaction led by Noteus Partners |
+| linear.app | Linear unveils AI-agent platform linking customer feedback to code review |
+| stripe.com | Stripe expands stablecoin payouts to local bank accounts in 51 currencies |
+
+</Ways>
