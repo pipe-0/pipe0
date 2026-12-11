@@ -101,6 +101,11 @@ Principles, no `data`:
 | `Upkeep` | Two lanes of records. A scraper's lane cracks when the page changes and stays empty until another scraper routes around it; a managed provider's lane keeps flowing. |
 | `Roundtrip` | A new CRM contact goes to the providers and comes back with email and mobile filled, then goes on to a sequence. |
 | `Keyword` | A news search for "Clay" returns eight articles with the word in them. Looking up the company strikes out two about something else, keeping articles about it strikes out two that name it in passing, and three copies of one story stack into one. Two are left. |
+| `Hub` | A CRM, data providers, a warehouse and a sequencer stand apart. An orchestrator appears between them and is wired to each; records then move through it into the CRM and on to the sequencer. |
+| `Sync` | Four users in the product and the same four in the CRM. When a user's use of the product grows, the change travels across and the CRM row grows to match; the biggest change also goes on to outreach. |
+| `GoldenList` | Six signups. Work addresses show their company at once; a lookup finds the company behind the two personal ones. Sorted by company, three users work at the same one. Companies are shapes. |
+| `PushPull` | A rep walks to the research twice and brings back someone to contact. Then two signals arrive from a feed by themselves and fill the rest of the day. |
+| `Answered` | Six leads arrive; each one's wait grows until a rep answers it. Four are answered inside the hour. Two reach the hour, are marked, and are answered right after. |
 
 Measurements, with `data`:
 

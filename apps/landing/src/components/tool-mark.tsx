@@ -142,6 +142,9 @@ export const logos: Record<string, string> = {
   Tavily: "/media/reviews/logos/tavily.png",
   Spider: "/media/reviews/logos/spider.png",
   Crawl4AI: "/media/reviews/logos/github.png",
+  // Sales engagement tools (post on making GTM teams faster).
+  Nooks: "/media/reviews/logos/nooks.png",
+  Outreach: "/media/reviews/logos/outreach.png",
   // An open-source project gets the mark of where it lives.
   "stickerdaniel/linkedin-mcp-server": "/media/reviews/logos/github.png",
   "apollo-io-mcp-server": "/media/reviews/logos/github.png",

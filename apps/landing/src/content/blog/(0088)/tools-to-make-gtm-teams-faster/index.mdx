@@ -1,0 +1,433 @@
+---
+title: "6 Tools That Make GTM Teams Faster"
+date: 2026-12-11
+category: Thinking
+cover: /media/blog/covers/tools-to-make-gtm-teams-faster-2026-12.jpg
+excerpt: "Everything a GTM team does ends in outreach. Six tools shorten the
+  path: an orchestrator, a sequencer, a sync, a golden list, signals and a
+  lead tracker."
+tags:
+    - GTM
+    - sales operations
+    - outbound
+faq:
+    - q: "What is a GTM orchestrator?"
+      a: "A tool that sits between a GTM team's other tools, such as the CRM,
+        the sequencer, the data warehouse and the data providers. It makes
+        them reachable from one place and moves data between them, so a list
+        can be found, enriched, written to the CRM and enrolled in a sequence
+        in one flow. pipe0 and Clay are orchestrators."
+    - q: "What is a golden list in sales?"
+      a: "A list of everyone who signed up for your product, enriched with
+        their company, role and seniority. Reps check it before they try to
+        break into an account, to see who there already uses the product.
+        Sign-ups with a personal email address need a reverse email lookup
+        to find the person's company."
+    - q: "What share of outreach should come from signals?"
+      a: "Typically 10 to 20% of a rep's outreach should come from signals
+        pushed to them, such as a director from a target account signing up
+        or a former champion changing jobs. The rest is still research the
+        rep does on accounts they chose."
+sourcesChecked: 2026-12-11
+sources:
+    - title: "The Short Life of Online Sales Leads"
+      url: https://hbr.org/2011/03/the-short-life-of-online-sales-leads
+      group: Harvard Business Review
+    - title: "Clay pricing"
+      url: https://www.clay.com/pricing
+      group: Clay
+    - title: "lemlist pricing"
+      url: https://www.lemlist.com/pricing
+      group: lemlist
+    - title: "Instantly pricing"
+      url: https://instantly.ai/pricing
+      group: Instantly
+    - title: "Amplemarket pricing"
+      url: https://www.amplemarket.com/pricing
+      group: Amplemarket
+    - title: "Outreach pricing"
+      url: https://www.outreach.ai/pricing
+      group: Outreach
+    - title: "Introducing AI Sequencing"
+      url: https://www.nooks.ai/blog-posts/introducing-ai-sequencing-the-evolution-of-intelligent-outbound
+      group: Nooks
+    - title: "Salesforce integration technical doc"
+      url: https://support.nooks.ai/articles/8095382567-sfdc-integration-technical-doc
+      group: Nooks
+    - title: "Hightouch pricing"
+      url: https://hightouch.com/pricing
+      group: Hightouch
+    - title: "Hightouch PostgreSQL source"
+      url: https://docs.hightouch.com/sources/postgresql
+      group: Hightouch
+    - title: "Floqer pricing"
+      url: https://www.floqer.com/pricing
+      group: Floqer
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (2026-12-11)
+
+From Florian's brain dump (his claims, stated as fact):
+- Almost everything GTM teams do to grow ends in some kind of outreach
+  (phone, email, event invites); lists and signals fuel it.
+- Orchestrator: makes point tools (CRM, sequencer, warehouse) usable without
+  learning each; data flows between them; experiments run faster. pipe0
+  first, fast, works with AI.
+- Sequencer: for reps and for growth teams' scaled outbound. lemlist,
+  Instantly, Amplemarket = scaled; Outreach = reps enrolling people. Dialer
+  plus sequencer: Nooks most prominent; its data model needs constant CRM
+  sync, good and bad.
+- Sync: product data to reps (trial state, sign-ups), database/warehouse to
+  CRM or straight into outbound experiments; must be flexible. Endorse pipe0
+  and Hightouch only. dbt/Dagster ("Dexter") are for developers, not reps.
+- Golden list / master list: every sign-up, enriched; can be a Google Sheet;
+  reverse email lookup for personal addresses; first asset a rep consults
+  to break into a company. pipe0, Floqer, Clay.
+- Push vs pull; push events: director+ from a target company signs up,
+  news, funding, promotions, champions of closed-won deals changing jobs.
+  10 to 20% of rep outreach should come from push.
+- Lead cycle tracking: as companies grow, time to first contact grows and
+  leads drop; run like a hungry startup; white glove. pipe0, Clay, Claude
+  Code or any agent connected to the CRM.
+
+pipe0 product facts (closed catalog, 2026-12-11): reads Postgres and
+Databricks (rows-find-*); writes HubSpot, Salesforce, Attio; enrolls lemlist,
+Instantly, Amplemarket, Nooks, EmailBison; Slack messages; sales signals from
+a profile (job changes, promotions, role changes); company funding and news
+waterfalls; round-robin assignment from a sheet; schedules. Plans from $49
+a month (lib/pricing/pipe0.ts).
+
+Vendors (read 2026-12-11, URLs in sources):
+- lemlist: Email plan $69/mo monthly ($55 yearly), 650M+ lead database;
+  Multichannel $109/user/mo with LinkedIn steps and dialer add-ons.
+- Instantly: Growth $47/mo, unlimited email accounts and warmup.
+- Amplemarket: Startup $600/mo, annual, 2 users; sequences, dialer, own
+  data.
+- Outreach: per-user, by quote; sequences in Core and up; Outreach Voice
+  dialer.
+- Nooks: by quote. AI Sequencing launched 2026-02-24 (call, email, SMS,
+  social steps). Reads lists from Salesforce reports/list views; logs calls
+  to Salesforce as Tasks; "An active CRM connection is required" for
+  sequencing data to flow; CSV dials don't log back to the CRM.
+- Hightouch: free plan 2 active syncs; paid usage based, no price; sources
+  include Postgres directly; Salesforce and HubSpot destinations.
+- Floqer: "AI agents for CRM data enrichment"; $49 to $999/mo by credits;
+  free plan 100 credits.
+- Clay: Launch $185/mo (lib/pricing/clay.ts, the Clay pricing post).
+- HBR (Oldroyd, McElheran, Elkington, March 2011): 1.25M leads at 42
+  companies, contact within an hour "nearly seven times as likely to
+  qualify the lead" as an hour later; audit of 2,241 companies, 23% never
+  responded.
+
+*/}
+
+In this post, we walk you through six tools that make a GTM team faster.
+
+Almost everything a GTM team does ends in outreach. A list, a signal,
+account research: these are all actions that result in calls, emails or an
+invite to an event.
+
+GTM teams are as fast as the path from a reason to reach out to the
+outreach itself.
+
+Most of that path is spent moving data between tools, researching by hand
+and waiting.
+
+We walk through six tools that win time back: an
+orchestrator, a sequencer with a dialer, a sync from your product, a golden
+list of sign-ups, signals pushed to reps and a lead tracker. For each one,
+we name the products worth a look. So keep reading.
+
+## More tools don't make a team faster [#more-tools]
+
+The usual answer to a slow team is another tool or another rep. Each one
+does its job well. Each one also has to be learned, paid for and fed with
+data. And each tool can break.
+
+That's where the time goes. A rep exports a list from one tool, cleans it
+in a spreadsheet and uploads it to the next. A growth lead waits a week for
+product data. A sign-up from a target account sits in a queue until
+someone notices it.
+
+How do you know if it's time to add or remove a tool?
+
+We believe that the six types of tools below move the needle on speed.
+
+## An orchestrator that connects your tools [#orchestrator]
+
+An orchestrator sits between most of your tools. It connects the CRMs,
+sequencers, data warehouses, enrichment tools and more.
+
+It makes every tool reachable from one place and lets data flow between them: a
+search becomes a list, the list gets email addresses and phone numbers, the
+contacts land in the CRM and the ones that fit go into a sequence. A rep or a
+growth lead can test an idea without learning five tools first. A play that
+works runs again every week.
+
+A good orchestrator is a skill you learn once, and it earns its place in your
+workflows for five years or more. If it is designed well, it is the only skill
+you need to learn to run a full GTM engine.
+
+<Figure
+  name="Hub"
+  title="One place between your tools"
+  id="hub-figure"
+  seconds={7}
+  shows="A CRM, data providers, a warehouse and a sequencer stand apart. An
+    orchestrator appears between them and is wired to each. Records then
+    move through it: from the data providers and the warehouse into the
+    CRM, and from the CRM on to the sequencer."
+>
+
+Every tool talks to the orchestrator, not to each other. A new tool means
+one new connection, not four.
+
+</Figure>
+
+<Tool name="pipe0" href="https://pipe0.com" art="uses">
+pipe0 is an orchestrator you work with through AI. You describe a play to
+your agent: "find heads of sales at fintechs in Berlin, get their work
+emails and add them to our lemlist campaign." The agent builds the search,
+the enrichments and the writes in a sheet you can see and change
+(visually).
+
+It writes to HubSpot, Salesforce and Attio, enrolls leads in lemlist,
+Instantly, Amplemarket and Nooks, and runs any play on a schedule. Its
+waterfalls ask several data providers in turn and bill only the one that
+answers. Plans start at $49 a month.
+</Tool>
+
+<Tool name="Clay" href="https://www.clay.com" art="templates">
+Clay is a table-based orchestrator. Each column is a step: a search, an
+enrichment, a prompt to an AI model or a write to another tool. It has the
+largest template library, the most integrations and a large community.
+
+Plans start at $185 a month; our post on [Clay pricing](/blog/clay-pricing)
+works out what a run costs.
+</Tool>
+
+## A sequencer and a dialer [#sequencer]
+
+Outreach runs in a sequencer. It is worth a tool that does only that. Today,
+many tools bundle a sequencer into products like AI SDRs or outreach agents.
+Typically, these are the tools teams try before they move to a more professional
+setup, which almost always includes a dedicated sequencer.
+
+A good sequencer:
+
+- runs several channels at once, such as LinkedIn and email in the same
+  sequence;
+- warms up your mailboxes, so the emails land in the inbox and not in spam;
+- ideally has a dialer built in, so a rep calls and emails from one place.
+
+Most sequencers also sell leads from their own database. That is rarely
+their strength. Finding the people, their email addresses and the reason to
+reach out is the orchestrator's job; the sequencer sends.
+
+Nooks is the most prominent sequencer with a dialer. It started as an AI
+dialer and added sequences in February 2026. Nooks reads its call lists
+from Salesforce or HubSpot and logs every call back. That keeps the CRM
+complete, and it also means the CRM has to be right before Nooks is
+useful.
+
+If you want to keep the dialer separate or have no need for it yet, Instantly
+and lemlist are nearly identical in features.
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [lemlist](https://www.lemlist.com) | A multichannel sequencer with its own lead database. From $69 a month. |
+| [Instantly](https://instantly.ai) | Cold email at scale, with unlimited mailboxes and warmup. From $47 a month. |
+| [Amplemarket](/reviews/amplemarket) | A sales platform with its own data, sequences and a dialer. From $600 a month. |
+| [Outreach](https://www.outreach.ai) | A sales engagement platform for reps, with sequences and a dialer. Priced by quote. |
+| [Nooks](https://www.nooks.ai) | An AI dialer with sequences, run from Salesforce or HubSpot. Priced by quote. |
+
+</ToolTable>
+
+## A sync from your product to your reps [#sync]
+
+The best data a company has is its own (first-party data): who signed up, how
+far a trial got, which team hit a usage limit. It sits in the product's database
+or a data warehouse, and reps rarely see it.
+
+A sync moves it to where reps work. It reads from the database or the
+warehouse and writes into the CRM, or straight into an outbound
+experiment.
+
+The sync has to be flexible. Every outbound experiment that draws from
+first-party data needs a different pipeline. The ability to quickly create a new
+pipeline from a database to your CRM or outreach is critical.
+
+<Figure
+  name="Sync"
+  title="Product data reaches the rep"
+  id="sync-figure"
+  seconds={7}
+  shows="Four users in the product and the same four in the CRM. When a
+    user's use of the product grows, the change travels across and the CRM
+    row grows to match. The biggest change also goes on to outreach, which
+    takes the user in."
+>
+
+When a user's activity in the product changes, the CRM changes with it.
+The changes that matter start outreach on their own.
+
+</Figure>
+
+Data teams model and schedule the source data with tools like dbt and
+Dagster. They are built for engineers, and a sales team rarely needs to
+touch them.
+
+<Tool name="pipe0" id="pipe0-sync" href="https://pipe0.com" art="database">
+pipe0 reads from Postgres and Databricks and writes to HubSpot, Salesforce
+and Attio, or straight into a sequence. Tell your agent what to sync, such
+as "every trial user at a company over 200 people, with their usage, into
+HubSpot every morning", and it sets up the query, the schedule and the
+write.
+
+Because the same tool is the orchestrator, synced users can be enriched
+and enrolled in the same run.
+</Tool>
+
+<Tool name="Hightouch" href="https://hightouch.com" art="warehouse">
+Hightouch is a reverse ETL tool. It syncs data from a warehouse, or a
+database such as Postgres, into Salesforce, HubSpot and ad and marketing
+tools, and creates or updates records on a schedule.
+
+It moves data you already have, rather than finding new data. A free plan
+allows two active syncs; paid plans are priced by usage.
+</Tool>
+
+## A golden list of every sign-up [#golden-list]
+
+For a product-led company, the most useful list is the people who already signed
+up. Some teams call it the master list or the golden list: every sign-up,
+enriched with their company, role and seniority. This list lives in one place
+and every rep can open it. This can be as simple as a Google Sheet.
+
+When a rep wants to break into an account, this is the first place to
+look. It shows who at the company already uses the product. A message that
+starts from a colleague's use of the product is a different conversation
+from a cold email.
+
+Many sign-ups come with a personal email address. Finding the
+company takes a [reverse email lookup](/blog/email-to-linkedin), which
+turns the address into a LinkedIn profile and, from there, a company and a
+role.
+
+<Figure
+  name="GoldenList"
+  title="Every sign-up, with their company"
+  id="golden-list-figure"
+  seconds={7}
+  shows="Six sign-ups. Work addresses show their company at once. A lookup
+    finds the company behind the two personal addresses. Sorted by
+    company, the list shows three users at the same one."
+>
+
+Three users at one company are a reason to call that company's head of
+sales today.
+
+</Figure>
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| pipe0 | Enriches each sign-up as it arrives, personal addresses included. From $49 a month. |
+| [Floqer](https://www.floqer.com) | AI agents for CRM data enrichment, with waterfalls. From $49 a month. |
+| [Clay](/reviews/clay) | A table-based orchestrator. From $185 a month. |
+
+</ToolTable>
+
+## Signals pushed to reps [#push]
+
+Everything so far helps a rep who goes looking. That is pull: a rep knows which
+companies and people to target, goes out, does the research and puts it into
+action. Pull is how most outreach starts, and it depends on the rep finding the
+time.
+
+Push works the other way. A system watches for events and hands the rep a
+reason to reach out, with the research done. You set it up once, and you
+can improve it every week. Some companies call this "signal-based sales."
+
+Good push events are:
+
+- a director or above from a target account signs up for the product;
+- a target account raises a round or is in the news;
+- a champion of a closed-won deal is promoted or moves to a new company.
+
+Typically, 10 to 20% of a rep's outreach should come from what is pushed
+to them. The rest is still pull.
+
+<Figure
+  name="PushPull"
+  title="Pulled and pushed outreach"
+  id="push-figure"
+  seconds={7}
+  shows="A rep walks to the research twice and brings back someone to
+    contact. Then two signals arrive from a feed by themselves and fill the
+    rest of the day's outreach."
+>
+
+A rep pulls most outreach from research. Signals push the rest, with the
+research done, while the rep stays put.
+
+</Figure>
+
+pipe0 watches for these events on a schedule: new sign-ups in your Postgres
+database, funding rounds, news, job changes and promotions. It posts each one to
+a rep in Slack, or adds the person to a sequence. Our post on [sales
+signals](/blog/sales-signals) explains the different types of signals and how to
+turn them into campaigns.
+
+## A tracker for every lead [#lead-tracking]
+
+Everyone talks about getting more leads. Fewer teams check what happens to
+the ones they have. As a company grows, the time from a sign-up or a
+contact-sales form to a rep's first reply gets longer, and some leads are never
+worked at all.
+
+In a 2011 study of 1.25 million leads published in _Harvard Business Review_,
+firms that tried to reach a lead within an hour were nearly seven times as
+likely to qualify it as firms that waited an hour or more. In an audit of 2,241
+companies by the same authors, 23% never answered a test lead at all.
+
+Big companies can keep working like hungry startups: every lead gets an
+answer fast, and a good one. A white-glove reply or onboarding that
+answers every question builds trust and word of mouth.
+
+A lead tracker makes that measurable. It follows every lead from the moment
+it arrives, shows how long each one waited and flags the ones nobody
+worked. A leak shows up the day it happens, not at the end of the quarter.
+
+<Figure
+  name="Answered"
+  title="Every lead gets an answer"
+  id="lead-figure"
+  seconds={7}
+  shows="Six leads arrive, and each one's wait grows until a rep answers
+    it. Four are answered inside the hour. Two reach the hour, are marked,
+    and are answered right after."
+>
+
+The tracker watches each lead's wait. A lead that reaches the hour without
+a reply is flagged and goes to a rep.
+
+</Figure>
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| pipe0 | Finds leads with no activity in Salesforce or Attio and alerts a rep in Slack. |
+| [Clay](/reviews/clay) | Can route inbound leads from a form or the CRM through a table. |
+| [Claude Code](https://claude.com/product/claude-code) | An agent you connect to your CRM to report on waiting leads. |
+
+</ToolTable>

@@ -69,6 +69,13 @@ import { History } from "./tech-history-figures";
 import { Agreement, Upkeep } from "./contact-finder-figures";
 import { Roundtrip } from "./crm-figures";
 import { Keyword } from "./news-figures";
+import {
+  Answered,
+  GoldenList,
+  Hub,
+  PushPull,
+  Sync,
+} from "./gtm-speed-figures";
 import { FuzzyMatch, Resolved } from "./reverse-lookup-figures";
 import { Extraction, PassedOn, SharedCache } from "./resell-figures";
 import { CountryCoverage } from "@/components/reviews/country-coverage-charts";
@@ -137,6 +144,12 @@ export const figures = {
   Roundtrip,
   // Drawn for the post on company news APIs.
   Keyword,
+  // Drawn for the post on what makes GTM teams faster.
+  Answered,
+  GoldenList,
+  Hub,
+  PushPull,
+  Sync,
   // Drawn for the post on reselling pipe0 data.
   Extraction,
   PassedOn,
