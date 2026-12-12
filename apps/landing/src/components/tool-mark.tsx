@@ -25,6 +25,7 @@ export const logos: Record<string, string> = {
   Cargo: "/media/reviews/logos/cargo.png",
   Landbase: "/media/website/logos/replaced-landbase.png",
   Orthogonal: "/media/reviews/logos/orthogonal.png",
+  o11: "/media/reviews/logos/o11.png",
   n8n: "/media/website/logos/replaced-n8n.png",
   Zapier: "/media/website/logos/replaced-zapier.png",
   "AI Ark": "/media/reviews/logos/ai-ark.png",

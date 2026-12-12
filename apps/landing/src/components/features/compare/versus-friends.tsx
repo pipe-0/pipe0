@@ -1,24 +1,42 @@
 import { useEffect, useRef } from "react";
 import { Image } from "@/components/image";
 import type { Competitor } from "@/lib/compare/pages";
+import { cn } from "@/lib/utils";
 
 /**
- * pipe0 and Clay holding hands, above the title of /compare/pipe0-vs-clay.
- * A fal.ai clip rendered on pure white and multiplied onto the page, so it
- * sits there with no box around it (the same trick as knife-loop.tsx).
+ * A short fal.ai clip above a page's title, rendered on pure white and
+ * multiplied onto the page, so it sits there with no box around it (the
+ * same trick as knife-loop.tsx).
  *
- * It plays once when it comes into view: buddy gives Clay a hip bump, they
- * laugh, and the clip rests on its last frame, which matches the poster.
- * The poster is all a reduced-motion visitor sees, and what everyone sees
- * until the clip has loaded; the width and height hold its place in the
- * layout from the first paint.
+ * It plays once when it comes into view and rests on its last frame, which
+ * matches the poster. The poster is all a reduced-motion visitor sees, and
+ * what everyone sees until the clip has loaded; the width and height hold
+ * its place in the layout from the first paint.
  *
- * Files: public/media/website/illustrations/pipe0-clay.mp4 (152 KB) and
- * pipe0-clay.webp (15 KB). Multiply only works on a white or very light
- * ground; on a coloured band use the cutout with real alpha instead
- * (pipe0-clay-cutout.webp, in the video pipeline's out/versus).
+ * A page whose clip is not made yet leaves `src` out and shows the still
+ * alone.
+ *
+ * Multiply only works on a white or very light ground; on a coloured band
+ * use a cutout with real alpha instead. How a clip is encoded so that its
+ * backdrop is pure white on every frame: film/versus/encode.sh in the
+ * video pipeline.
  */
-export function VersusFriends({ className }: { className?: string }) {
+export function HeroClip({
+  src,
+  poster,
+  width,
+  height,
+  className,
+}: {
+  src?: string;
+  /** The frame the clip begins and ends on, as a still. */
+  poster: string;
+  /** The files' size in pixels, twice the size they are shown at. */
+  width: number;
+  height: number;
+  /** How wide it is shown. */
+  className: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -41,18 +59,51 @@ export function VersusFriends({ className }: { className?: string }) {
     return () => io.disconnect();
   }, []);
 
+  if (!src)
+    return (
+      <Image
+        src={poster}
+        alt=""
+        width={width}
+        height={height}
+        priority
+        className={cn("h-auto max-w-full mix-blend-multiply", className)}
+      />
+    );
+
   return (
     <video
       ref={ref}
-      src="/media/website/illustrations/pipe0-clay.mp4"
-      poster="/media/website/illustrations/pipe0-clay.webp"
+      src={src}
+      poster={poster}
       muted
       playsInline
       preload="auto"
+      width={width}
+      height={height}
+      aria-hidden
+      className={cn("h-auto max-w-full mix-blend-multiply", className)}
+    />
+  );
+}
+
+/**
+ * pipe0 and Clay holding hands, above the title of /compare/pipe0-vs-clay:
+ * buddy gives Clay a hip bump, they laugh, and the clip rests where it
+ * began.
+ *
+ * Files: public/media/website/illustrations/pipe0-clay.mp4 (152 KB) and
+ * pipe0-clay.webp (15 KB); a cutout with real alpha is in the video
+ * pipeline's out/versus (pipe0-clay-cutout.webp).
+ */
+export function VersusFriends({ className }: { className?: string }) {
+  return (
+    <HeroClip
+      src="/media/website/illustrations/pipe0-clay.mp4"
+      poster="/media/website/illustrations/pipe0-clay.webp"
       width={780}
       height={400}
-      aria-hidden
-      className={`h-auto w-[340px] max-w-full mix-blend-multiply ${className ?? ""}`}
+      className={cn("w-[340px]", className)}
     />
   );
 }

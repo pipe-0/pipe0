@@ -1,61 +1,87 @@
-import type { ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import type { CSSProperties, ReactNode } from "react";
+import { colourOf } from "@/components/features/compare/ahead";
 import { Mark, type Tool } from "@/components/features/compare/blueprint";
-import { Cell, Cells, type } from "@/components/grid";
+import { pill, textLink, type } from "@/components/grid";
 import { cn } from "@/lib/utils";
 
 /**
- * The alternatives themselves, once each, before the page compares them:
- * its mark and name, what the tool is in two or three plain sentences, and
- * one link to where we say more about it. In the order the rows of
- * differences keep: the closest substitute first, pipe0 last.
+ * The alternatives themselves, once each, in the hero's own band under its
+ * words: the title already says what they are, so they have no heading and
+ * no walls. What belongs to one tool stands close together, and the space
+ * between the columns keeps the tools apart. pipe0 comes first.
  */
 export function Lineup({ children }: { children: ReactNode }) {
   return (
-    <Cells className="border-t border-[var(--rule)] sm:grid-cols-3">
+    <ul className="mx-auto grid max-w-[66rem] gap-x-16 gap-y-12 px-6 pb-14 pt-2 sm:grid-cols-3 sm:px-10 sm:pb-20 sm:pt-6 lg:px-12">
       {children}
-    </Cells>
+    </ul>
   );
 }
 
+/** A link in running text to a tool's own site: the page's tool, in the
+ *  hero's sentence. */
+export function Site({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener" className={textLink.quiet}>
+      {children}
+    </a>
+  );
+}
+
+/** A tool's name as a link: underlined only under the pointer. */
+export const named =
+  "underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current";
+
+/** One of the alternatives, introduced once: its mark, its name, what it
+ *  is to somebody who uses the page's tool, and a sentence or two. */
 export function Alternative({
   tool,
   site,
-  more,
+  tag,
   children,
 }: {
   tool: Tool;
-  /** The tool's own site. Its name links there. */
+  /** The tool's own site. pipe0 has none here: its name leads home. */
   site?: string;
-  /** A `RowLink` to our page on the tool: a review, a comparison. */
-  more: ReactNode;
-  /** What the tool is, and what sets it apart. */
+  /** What the tool is to a user of the page's tool, in a few words, on a
+   *  glossy pill in the tool's own colour. pipe0 has none: it is ours, and
+   *  the page does not grade it. */
+  tag?: string;
   children: ReactNode;
 }) {
   return (
-    <Cell className="flex flex-col">
-      <div className="flex-1 px-6 pb-9 pt-10 sm:px-10 lg:px-12 lg:pb-11 lg:pt-12">
-        <div className="flex items-center gap-3">
-          <Mark tool={tool} className="size-7 shrink-0" />
-          <h3 className={type.heading}>
-            {site ? (
-              <a
-                href={site}
-                target="_blank"
-                rel="noopener"
-                className="underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current"
-              >
-                {tool}
-              </a>
-            ) : (
-              tool
-            )}
-          </h3>
-        </div>
-        <p className={cn("mt-4 max-w-[38ch] text-pretty", type.body)}>
-          {children}
-        </p>
+    <li>
+      {/* On a phone the mark stands on the name's line; from tablet width
+          up it stands above it. */}
+      <div className="flex items-center gap-3 sm:block">
+        <Mark tool={tool} className="size-8 shrink-0 sm:size-10" />
+        <h2
+          className={cn(
+            "flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-5",
+            type.heading,
+          )}
+        >
+          {site ? (
+            <a href={site} className={named}>
+              {tool}
+            </a>
+          ) : (
+            <Link to="/" className={named}>
+              {tool}
+            </Link>
+          )}
+          {tag && tool !== "pipe0" && (
+            <span
+              className={cn(pill.tint, "tracking-normal")}
+              style={{ "--pill": colourOf(tool) } as CSSProperties}
+            >
+              {tag}
+            </span>
+          )}
+        </h2>
       </div>
-      {more}
-    </Cell>
+      <p className={cn("mt-2.5 text-pretty", type.body)}>{children}</p>
+    </li>
   );
 }

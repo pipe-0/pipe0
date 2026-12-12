@@ -956,7 +956,7 @@ const LAND: [number, number][][] = [
   [[28, 2]],
 ];
 /* The map is also drawn small, a place to a marker, on the alternatives
-   pages (features/alternatives/figures.tsx). */
+   pages (features/alternatives/story.tsx). */
 export const MAP = { x: 2, y: 3, dot: 0.25, north: 82.5 };
 export const land = LAND.map((runs, row) =>
   runs

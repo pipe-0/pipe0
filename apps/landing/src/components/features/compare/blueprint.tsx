@@ -371,6 +371,10 @@ export const STRIP = 12;
  * `place` moves it from desktop up: to the middle, or to the last 28 cells
  * when something else stands on the first ones.
  *
+ * `air` is paper added above and below the drawing, in cells, for a strip
+ * that stands alone under text. The drawing and the grid's stronger lines
+ * keep their places against each other.
+ *
  * `faded` paper has no ground and no edges: the drawing stands in white
  * space. Its `caption` says in words what the drawing shows.
  */
@@ -378,6 +382,7 @@ export function Strip({
   ref,
   cells,
   rows = STRIP,
+  air = 0,
   place = "start",
   faded,
   caption: shows,
@@ -387,6 +392,7 @@ export function Strip({
   ref?: Ref<HTMLElement>;
   cells: number;
   rows?: number;
+  air?: number;
   place?: "start" | "middle" | "end";
   faded?: boolean;
   caption: string;
@@ -395,6 +401,10 @@ export function Strip({
   children: ReactNode;
 }) {
   const over = place === "start" ? 0 : (cells - W) / (place === "end" ? 1 : 2);
+  const height = rows + 2 * air;
+  // The grid starts a whole number of stronger lines above the drawing, so
+  // those lines stay where the drawing expects them.
+  const lift = Math.ceil(air / MAJOR) * MAJOR;
   return (
     <figure
       ref={ref}
@@ -405,25 +415,31 @@ export function Strip({
       )}
       style={
         {
-          "--phone": `${W} / ${rows}`,
-          "--desk": `${cells} / ${rows}`,
+          "--phone": `${W} / ${height}`,
+          "--desk": `${cells} / ${height}`,
         } as CSSProperties
       }
     >
       <figcaption className={caption}>{shows}</figcaption>
       <svg
-        viewBox={`0 0 ${cells} ${rows}`}
+        viewBox={`0 ${-air} ${cells} ${height}`}
         preserveAspectRatio="xMinYMin slice"
         fill="none"
         aria-hidden
         className="absolute inset-0 size-full"
       >
-        <Grid
-          width={cells}
-          height={rows}
-          open
-          fade={faded ? { x: 0, y: 0, width: cells, height: rows } : undefined}
-        />
+        <g transform={lift ? `translate(0 ${-lift})` : undefined}>
+          <Grid
+            width={cells}
+            height={rows + 2 * lift}
+            open
+            fade={
+              faded
+                ? { x: 0, y: lift - air, width: cells, height }
+                : undefined
+            }
+          />
+        </g>
         {over ? (
           // In an SVG a pixel is a unit of the drawing: a cell.
           <g
@@ -461,6 +477,45 @@ export function Pin({
     >
       {children}
     </motion.div>
+  );
+}
+
+/**
+ * A tool's mark drawn on the paper itself, a cell across and centred on a
+ * cell position. For a strip: its drawing moves as a whole from desktop
+ * up, so nothing can be pinned over it.
+ */
+export function Stamp({
+  tool,
+  x,
+  y,
+  size = 1.1,
+  style,
+}: {
+  tool: Tool;
+  x: number;
+  y: number;
+  size?: number;
+  style?: { opacity: MotionValue<number> };
+}) {
+  const id = useId();
+  return (
+    <>
+      {/* The corners are rounded by a clip of the drawing's own, measured
+          in the mark's box: that reads the same in every browser. */}
+      <clipPath id={id} clipPathUnits="objectBoundingBox">
+        <rect width={1} height={1} rx={0.13} />
+      </clipPath>
+      <motion.image
+        href={marks[tool]}
+        x={x - size / 2}
+        y={y - size / 2}
+        width={size}
+        height={size}
+        clipPath={`url(#${id})`}
+        style={style}
+      />
+    </>
   );
 }
 

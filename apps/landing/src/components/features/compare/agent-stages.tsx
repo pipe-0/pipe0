@@ -142,7 +142,7 @@ export function Said({
 /* ---- The agent ------------------------------------------------------- */
 
 /* The coral of the illustrations: light, body, shade, and the ink on it. */
-const CORAL = { light: "#ffa091", body: "#f0593f", shade: "#cc432c" };
+export const CORAL = { light: "#ffa091", body: "#f0593f", shade: "#cc432c" };
 const FACE = "#5a1a0e";
 
 /**

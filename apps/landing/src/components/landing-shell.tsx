@@ -16,6 +16,7 @@ export function PageHero({
   wide,
   actions,
   plain,
+  children,
 }: {
   /** An illustration above the title. It brings its own white space, so
    *  the hero gives up half of its top padding to it. */
@@ -32,6 +33,9 @@ export function PageHero({
   actions?: ReactNode | false;
   /** No rails or rule, for a page outside the line grid (the free tools). */
   plain?: boolean;
+  /** What stands under the hero's words in the same band: the few things
+   *  the page is about, when its title already names them. */
+  children?: ReactNode;
 }) {
   return (
     <Band plain={plain}>
@@ -71,6 +75,7 @@ export function PageHero({
           </div>
         )}
       </div>
+      {children}
     </Band>
   );
 }

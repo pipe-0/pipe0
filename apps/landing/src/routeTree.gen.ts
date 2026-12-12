@@ -42,6 +42,7 @@ import { Route as ArticleBlogRssDotxmlRouteImport } from './routes/_article/blog
 import { Route as ArticleBlogChar123slugChar125DotmdRouteImport } from './routes/_article/blog/{$slug}[.]md'
 import { Route as ArticleReviewsIndexRouteImport } from './routes/_article/reviews/index'
 import { Route as ArticleReviewsChar123slugChar125DotmdRouteImport } from './routes/_article/reviews/{$slug}[.]md'
+import { Route as LandingAlternativesDeeplineRouteImport } from './routes/_landing/alternatives/deepline'
 import { Route as LandingAlternativesMonidRouteImport } from './routes/_landing/alternatives/monid'
 import { Route as LandingAlternativesTregRouteImport } from './routes/_landing/alternatives/treg'
 import { Route as LandingComparePipe0VsApolloRouteImport } from './routes/_landing/compare/pipe0-vs-apollo'
@@ -241,6 +242,12 @@ const ArticleReviewsChar123slugChar125DotmdRoute =
     id: '/reviews/{$slug}.md',
     path: '/reviews/{$slug}.md',
     getParentRoute: () => ArticleRoute,
+  } as any)
+const LandingAlternativesDeeplineRoute =
+  LandingAlternativesDeeplineRouteImport.update({
+    id: '/alternatives/deepline',
+    path: '/alternatives/deepline',
+    getParentRoute: () => LandingRoute,
   } as any)
 const LandingAlternativesMonidRoute =
   LandingAlternativesMonidRouteImport.update({
@@ -448,6 +455,7 @@ export interface FileRoutesByFullPath {
   '/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
+  '/alternatives/deepline': typeof LandingAlternativesDeeplineRoute
   '/alternatives/monid': typeof LandingAlternativesMonidRoute
   '/alternatives/treg': typeof LandingAlternativesTregRoute
   '/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
@@ -511,6 +519,7 @@ export interface FileRoutesByTo {
   '/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
+  '/alternatives/deepline': typeof LandingAlternativesDeeplineRoute
   '/alternatives/monid': typeof LandingAlternativesMonidRoute
   '/alternatives/treg': typeof LandingAlternativesTregRoute
   '/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
@@ -578,6 +587,7 @@ export interface FileRoutesById {
   '/_article/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/_article/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/_article/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
+  '/_landing/alternatives/deepline': typeof LandingAlternativesDeeplineRoute
   '/_landing/alternatives/monid': typeof LandingAlternativesMonidRoute
   '/_landing/alternatives/treg': typeof LandingAlternativesTregRoute
   '/_landing/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
@@ -644,6 +654,7 @@ export interface FileRouteTypes {
     | '/blog/rss.xml'
     | '/blog/{$slug}.md'
     | '/reviews/{$slug}.md'
+    | '/alternatives/deepline'
     | '/alternatives/monid'
     | '/alternatives/treg'
     | '/compare/pipe0-vs-apollo'
@@ -707,6 +718,7 @@ export interface FileRouteTypes {
     | '/blog/rss.xml'
     | '/blog/{$slug}.md'
     | '/reviews/{$slug}.md'
+    | '/alternatives/deepline'
     | '/alternatives/monid'
     | '/alternatives/treg'
     | '/compare/pipe0-vs-apollo'
@@ -773,6 +785,7 @@ export interface FileRouteTypes {
     | '/_article/blog/rss.xml'
     | '/_article/blog/{$slug}.md'
     | '/_article/reviews/{$slug}.md'
+    | '/_landing/alternatives/deepline'
     | '/_landing/alternatives/monid'
     | '/_landing/alternatives/treg'
     | '/_landing/compare/pipe0-vs-apollo'
@@ -1061,6 +1074,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticleReviewsChar123slugChar125DotmdRouteImport
       parentRoute: typeof ArticleRoute
     }
+    '/_landing/alternatives/deepline': {
+      id: '/_landing/alternatives/deepline'
+      path: '/alternatives/deepline'
+      fullPath: '/alternatives/deepline'
+      preLoaderRoute: typeof LandingAlternativesDeeplineRouteImport
+      parentRoute: typeof LandingRoute
+    }
     '/_landing/alternatives/monid': {
       id: '/_landing/alternatives/monid'
       path: '/alternatives/monid'
@@ -1320,6 +1340,7 @@ interface LandingRouteChildren {
   LandingPrivacyRequestRoute: typeof LandingPrivacyRequestRoute
   LandingSupportRoute: typeof LandingSupportRoute
   LandingIndexRoute: typeof LandingIndexRoute
+  LandingAlternativesDeeplineRoute: typeof LandingAlternativesDeeplineRoute
   LandingAlternativesMonidRoute: typeof LandingAlternativesMonidRoute
   LandingAlternativesTregRoute: typeof LandingAlternativesTregRoute
   LandingComparePipe0VsApolloRoute: typeof LandingComparePipe0VsApolloRoute
@@ -1349,6 +1370,7 @@ const LandingRouteChildren: LandingRouteChildren = {
   LandingPrivacyRequestRoute: LandingPrivacyRequestRoute,
   LandingSupportRoute: LandingSupportRoute,
   LandingIndexRoute: LandingIndexRoute,
+  LandingAlternativesDeeplineRoute: LandingAlternativesDeeplineRoute,
   LandingAlternativesMonidRoute: LandingAlternativesMonidRoute,
   LandingAlternativesTregRoute: LandingAlternativesTregRoute,
   LandingComparePipe0VsApolloRoute: LandingComparePipe0VsApolloRoute,

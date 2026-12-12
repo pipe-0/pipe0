@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { textLink } from "@/components/grid";
 
 /**
  * The terms we have written an explanation for, and where it is. A page
@@ -15,6 +16,8 @@ const dictionary = {
   dataEnrichment: "/blog/what-is-data-enrichment",
   clay: "/blog/what-is-clay",
   agentTurn: "/blog/what-is-an-agent-turn",
+  /** A section of a post: the address ends in the heading's id. */
+  universalEngine: "/blog/clay-alternatives#universal-engine",
 } as const;
 
 export type TermName = keyof typeof dictionary;
@@ -35,11 +38,10 @@ export function Term({
   /** The words as the sentence has them: "waterfalls", "a waterfall". */
   children: ReactNode;
 }) {
+  // An explanation can be one section of a post.
+  const [to, hash] = termUrl(is).split("#");
   return (
-    <Link
-      to={termUrl(is)}
-      className="text-foreground underline decoration-[var(--rule-strong)] underline-offset-4 transition-colors hover:decoration-current"
-    >
+    <Link to={to} hash={hash} className={textLink.quiet}>
       {children}
     </Link>
   );

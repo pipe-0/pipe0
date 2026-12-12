@@ -83,6 +83,32 @@ export function Band({
 }
 
 /**
+ * A link in text. `quiet` is ink on a faint underline, for a link inside a
+ * sentence. `primary` is indigo, for a link that stands on its own.
+ */
+export const textLink = {
+  quiet:
+    "text-foreground underline decoration-[var(--rule-strong)] underline-offset-4 transition-colors hover:decoration-current",
+  primary:
+    "font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary",
+} as const;
+
+/**
+ * A pill: a word or two on a tint, saying what a thing is. Indigo is for
+ * pipe0's own, ink for everything else, and a dashed outline for what a
+ * thing is not. `tint` is glossy and in a colour of the thing's own, for a
+ * pill beside a tool's mark: set the colour as `--pill` on the element
+ * (.pill-glossy in globals.css).
+ */
+export const pill = {
+  tint: "pill-glossy inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-[13px] font-medium leading-5",
+  ours: "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[13px] font-medium text-primary",
+  plain:
+    "inline-flex items-center gap-1.5 rounded-full bg-foreground/[0.06] px-3 py-1 text-[13px] font-medium text-foreground/80",
+  off: "inline-flex items-center gap-1.5 rounded-full border border-dashed border-[var(--rule-strong)] px-3 py-1 text-[13px] text-muted-foreground",
+} as const;
+
+/**
  * A registration cross on whole pixels. 11px box, 1px arms at pixel 5, so the
  * centre pixel sits exactly on a 1px rule when the box is offset by -6px from
  * the padding edge (the rail border and the rule above both sit 1px outside

@@ -127,6 +127,10 @@ const faqs: Faq[] = [
   {
     q: "Is pipe0 a Deepline alternative?",
     a: "Yes. Both give coding agents GTM enrichment and search. Deepline organizes work as Plays stored on its side. pipe0 composes small blocks per request, and adds sheets when the data should stay.",
+    link: {
+      href: "/alternatives/deepline",
+      label: "All Deepline alternatives",
+    },
   },
   {
     q: "Does Deepline have an MCP server?",

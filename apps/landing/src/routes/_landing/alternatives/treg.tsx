@@ -1,33 +1,42 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
-import {
-  Audited,
-  ListPrice,
-  Teams,
-  Tested,
-  Workflow,
-} from "@/components/features/alternatives/figures";
 import {
   Alternative,
   Lineup,
+  Site,
 } from "@/components/features/alternatives/lineup";
 import {
-  Limitation,
-  Said,
-} from "@/components/features/compare/agent-stages";
+  Notable,
+  type NotableTool,
+} from "@/components/features/alternatives/notable";
+import { ReadOn } from "@/components/features/alternatives/read-on";
+import { Chapter } from "@/components/features/alternatives/story";
+import {
+  Homes,
+  Kinds,
+  Outgrown,
+  Prices,
+  Reports,
+  Returned,
+} from "@/components/features/alternatives/treg-story";
+import { Said } from "@/components/features/compare/agent-stages";
 import {
   Ahead,
+  Bars,
+  Drum,
   Handset,
   OpenBox,
+  Packed,
   Tiles,
   type AheadFeature,
 } from "@/components/features/compare/ahead";
-import { Questions } from "@/components/features/compare/questions";
+import { HeroClip } from "@/components/features/compare/versus-friends";
 import { Sources } from "@/components/features/compare/sources";
-import { Band, RowLink, SectionHead } from "@/components/grid";
+import { Band, SectionHead, textLink } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
 import { CloseBand, PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
+import { Term } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
 
 /**
@@ -39,8 +48,22 @@ import { absoluteUrl, seo } from "@/lib/seo";
  * the list the index, the footer and the sitemap read:
  * src/lib/alternatives/pages.ts.
  *
- * Each difference is a passage with one figure, as on a comparison page.
- * Tools that give the same answer share a side of the passage.
+ * The page tells a story, in this order. Above the title a three-second
+ * clip plays once: Treg balancing a toy block for each alternative. The
+ * hero says what Treg is and shows the three alternatives under it, in the
+ * same band: the title already says what they are. pipe0 is first, and
+ * each of the others carries what it is to a Treg user. Then six chapters
+ * on how to think about them. Every chapter opens with a sentence about
+ * Treg, compares the tools in one stacked column with their marks above
+ * the text, and ends on a wide sheet of paper with one drawing
+ * (features/alternatives/story.tsx, the drawings in treg-story.tsx). It
+ * closes on two sister sections in one layout, what Treg is good at (green
+ * icons) and why to bet on an alternative (red icons), on five more tools
+ * in a sentence each, and on the questions with a short list of links
+ * beside them.
+ *
+ * The alternatives pages share this format. The story is this page's own:
+ * which chapters it has, what they say and what their drawings show.
  *
  * Where the facts are from. Treg, Monid and Deepline: their own pages, read
  * on 2026-12-11 (the sources at the end of the page). The test numbers:
@@ -79,6 +102,62 @@ const ahead: AheadFeature[] = [
   },
 ];
 
+/* ---- Why bet on an alternative ---------------------------------------- */
+
+/* The sister of the section above, in the same layout: what an alternative
+   is for, and under each what Treg does there. */
+const bets: AheadFeature[] = [
+  {
+    name: "Orchestration",
+    what: "Treg has none. Its solutions for webhooks and signals are poor workarounds.",
+    icon: <Packed />,
+  },
+  {
+    name: "Working with data",
+    what: "Treg's data model leaves it to the agent to work out.",
+    icon: <Drum />,
+  },
+  {
+    name: "Volume",
+    what: "Past the agent's context a list lives in files, and every turn gets expensive.",
+    icon: <Bars />,
+  },
+];
+
+/* ---- Other notable alternatives --------------------------------------- */
+
+/* The tools a Treg user also comes across, each in one factual sentence.
+   The list and its order are Florian's. `review` is the slug of our own
+   review, where we have one. */
+const notable: NotableTool[] = [
+  {
+    name: "Floqer",
+    site: "https://www.floqer.com",
+    what: "A workflow built around a sheet, with an API and an MCP server.",
+  },
+  {
+    name: "Freckle",
+    site: "https://freckle.io",
+    what: "Waterfalls and workflows that a coding agent runs from the terminal.",
+  },
+  {
+    name: "Clay",
+    site: "https://www.clay.com",
+    what: "Tables for enrichment in the browser, with the largest template library.",
+    review: "clay",
+  },
+  {
+    name: "Orthogonal",
+    site: "https://www.orthogonal.com",
+    what: "A gateway like Treg: one key for 111 APIs, paid per call.",
+  },
+  {
+    name: "o11",
+    site: "https://o11.ai",
+    what: "Also a gateway: one wallet for 5,600+ paid tools from about 550 providers.",
+  },
+];
+
 /* ---- Sources ---------------------------------------------------------- */
 
 /* The other tools' own pages that the page is taken from. */
@@ -97,6 +176,11 @@ const sources = [
     href: "https://deepline.com/docs/plays/plays-overview",
   },
   { label: "Deepline security", href: "https://deepline.com/security" },
+  { label: "Floqer concepts", href: "https://floqer.com/docs/concepts.txt" },
+  { label: "Freckle CLI", href: "https://freckle.io/blog/cli-announcment" },
+  { label: "Clay", href: "https://www.clay.com" },
+  { label: "Orthogonal catalog", href: "https://www.orthogonal.com/catalog" },
+  { label: "o11", href: "https://o11.ai" },
 ];
 
 /* ---- Questions ------------------------------------------------------- */
@@ -156,176 +240,222 @@ export const Route = createFileRoute("/_landing/alternatives/treg")({
 function TregAlternatives() {
   return (
     <>
+      {/* ===== What Treg is, and the three alternatives ===== */}
       <PageHero
+        art={
+          // Treg balancing a block for each alternative. It stumbles once,
+          // the blocks shake, and it comes to rest where it began (the
+          // poster). Made with fal: film/alternatives/treg in the video
+          // pipeline.
+          <HeroClip
+            src="/media/website/illustrations/alternatives-treg.mp4"
+            poster="/media/website/illustrations/alternatives-treg.webp"
+            width={720}
+            height={540}
+            className="w-[240px] sm:w-[300px]"
+          />
+        }
         wide
         title="Treg alternatives."
-        lede="Treg gives an AI agent one token and one prepaid balance for 4,300+ data tools. If you are weighing it against something else, this page is for you. It covers Monid, Deepline and pipe0, and the five things the four differ in."
-      />
-
-      {/* ===== The alternatives, once each ===== */}
-      <Band>
-        <SectionHead align="start" boxed title="Three alternatives to Treg." />
+        lede={
+          <>
+            <Site href="https://treg.to">Treg</Site> is a gateway for AI
+            agents. One token and one prepaid balance open 4,300+ data tools
+            from 150 providers.
+          </>
+        }
+        actions={false}
+      >
         <Lineup>
+          <Alternative tool="pipe0">
+            A <Term is="universalEngine">universal engine</Term> for GTM data.
+            Your agent sends a whole workflow in one request, and no workflow
+            is stored on a server.
+          </Alternative>
           <Alternative
             tool="Monid"
             site="https://monid.ai"
-            more={<RowLink to="/alternatives/monid">Monid alternatives</RowLink>}
+            tag="Drop-in replacement"
           >
-            The closest to Treg. One key and one prepaid balance reach 4,400+
-            tools from 112 providers. Each call names one provider.
+            Also a gateway, and the closest to Treg: one key and one prepaid
+            balance for 4,400+ tools.
           </Alternative>
           <Alternative
             tool="Deepline"
             site="https://deepline.com"
-            more={
-              <RowLink to="/reviews/$slug" params={{ slug: "deepline" }}>
-                Deepline review
-              </RowLink>
-            }
+            tag="A competitor with a twist"
           >
-            Built for GTM work. A workflow is saved as a Play and runs on
-            Deepline&apos;s servers, on a schedule if you want. It connects
-            137+ integrations.
-          </Alternative>
-          <Alternative
-            tool="pipe0"
-            more={<RowLink to="/compare/pipe0-vs-treg">pipe0 vs Treg</RowLink>}
-          >
-            Fewer providers, each one benchmarked. One request chains searches
-            and enrichments. A list can move into a sheet and run on a
-            schedule.
+            Also built for agents. Its workflows are stateful: they are saved
+            as Plays and run on Deepline&apos;s servers.
           </Alternative>
         </Lineup>
+      </PageHero>
+
+      {/* ===== The story ===== */}
+      <Band>
+        <SectionHead title="How to think about Treg alternatives." />
+
+        <Chapter
+          n={1}
+          title="Treg is a gateway that fetches data."
+          lede="It forwards your requests to third-party providers unchanged. It does not build the workflow."
+          seconds={7}
+          figure={Kinds}
+          shows="Three rows of the same three pieces: a circle, a triangle and a square. In Treg's and Monid's row they arrive one at a time and lie apart. In Deepline's row they are joined and kept in a folder. In pipe0's row they stand on one line and a run passes through them."
+        >
+          <Said named by={["Treg", "Monid"]}>
+            Both are simple gateways. One call fetches one answer, and the
+            agent works out the steps of a job itself.
+          </Said>
+          <Said named by="Deepline">
+            Deepline comes with a twist: workflows are saved as Plays and run
+            on its servers. That is slower to work on with AI, and faster once
+            a built workflow runs over a large list.
+          </Said>
+          <Said named by="pipe0">
+            pipe0 is a universal engine. It runs entire workflows and stores
+            none on a server, so the agent keeps the whole workflow in context.
+            That makes it much faster than Deepline, and about as fast as a
+            gateway.
+          </Said>
+        </Chapter>
+
+        <Chapter
+          n={2}
+          title="Treg's coverage is good. Its accuracy is poor."
+          lede="We asked Treg, Deepline and pipe0 for the work email of the same 120 people. A bar is what came back, the dashed line is all 120, and the red end is what we could not use. We have not tested Monid yet."
+          seconds={6}
+          figure={Returned}
+          shows="Three bars for the same 120 people, asked for a work email. Treg returned 103 addresses, of which 8 could not be used. Deepline returned 74, all of them usable. pipe0 returned 101, of which 1 could not be used. A dashed line marks where a bar would end had all 120 been found."
+        >
+          <Said named by="Treg">
+            103 addresses. 8 of them were private, not work addresses.
+          </Said>
+          <Said named by="Deepline">74 addresses, none of them private.</Said>
+          <Said named by="pipe0">101 addresses, 1 of them unusable.</Said>
+        </Chapter>
+
+        <Chapter
+          n={3}
+          title={`Treg's "no markup" means list price, not cost.`}
+          lede="You pay each provider's own self-serve rate from a prepaid balance. What Treg pays the provider is not public. Each column is what one usable mobile number cost in our tests."
+          seconds={6}
+          figure={Prices}
+          shows="Three columns on one line, for what one usable mobile number cost in our tests: 11 cents on Treg, 41 cents on Deepline and 14 cents on pipe0."
+        >
+          <Said named by={["Treg", "Monid"]}>
+            Both charge the provider&apos;s list price. On Treg a usable mobile
+            number cost 11 cents. We have not tested Monid.
+          </Said>
+          <Said named by="Deepline">
+            Deepline sets its own price for each provider and action. A mobile
+            number cost 41 cents.
+          </Said>
+          <Said named by="pipe0">
+            pipe0 sets a price per result, and you pay only for the provider
+            that answers. A mobile number cost 14 cents at its volume rate.
+          </Said>
+        </Chapter>
+
+        <Chapter
+          n={4}
+          title="Treg's model breaks at volume."
+          lede="Every answer lands in the agent's context. A list that outgrows it has to be kept in files and loaded a part at a time. Every turn gets expensive, and that eats into the cheap price of a small list."
+          seconds={7}
+          figure={Outgrown}
+          shows="A list kept in four files of four rows each. The agent's frame fits around one file, and only the rows inside the frame are dark. The agent moves its frame from file to file, and ends up dizzy."
+        >
+          <Said named by={["Treg", "Monid"]}>
+            Both hand every answer back to the agent. Agents eventually trip over large lists.
+          </Said>
+          <Said named by="Deepline">
+            Results land in a Postgres database that Deepline hosts for the
+            workspace.
+          </Said>
+          <Said named by="pipe0">
+            A list can move into a sheet, so it stays out of the agent&apos;s
+            context.
+          </Said>
+        </Chapter>
+
+        <Chapter
+          n={5}
+          title="Half of Treg's team works from China."
+          lede="Two of its four people are in Nanjing. The company is registered in Australia, and its funding is not public."
+          seconds={5}
+          figure={Homes}
+          shows="A world map with each tool's mark where its team works: Treg in Nanjing, Dhaka and New South Wales, Monid in San Francisco, Deepline in New York and pipe0 in Berlin."
+        >
+          <Said named by={["Monid", "Deepline"]}>
+            Both work from the United States: Monid from San Francisco,
+            Deepline from New York. Monid has raised about $9.8 million by
+            press reports, Deepline a $3.3 million pre-seed.
+          </Said>
+          <Said named by="pipe0">A German company, working from Berlin.</Said>
+        </Chapter>
+
+        <Chapter
+          n={6}
+          title="Treg holds no SOC 2 report."
+          lede="The report in its trust centre does not cover Treg, and it has no ISO 27001 certificate. Answers are stored and served to other customers unless an admin turns that off."
+          seconds={5}
+          figure={Reports}
+          shows="Four reports in a row, one for each tool. Only Deepline's carries an auditor's seal."
+        >
+          <Said named by="Deepline">SOC 2 Type 2, shared under NDA.</Said>
+          <Said named by={["Monid", "pipe0"]}>
+            No SOC 2 or ISO 27001 report. Monid signs a DPA on request. pipe0
+            acts as a GDPR processor and signs a DPA with standard contractual
+            clauses.
+          </Said>
+        </Chapter>
       </Band>
 
-      {/* ===== The differences ===== */}
+      {/* ===== Two sister sections: the credit in green, the case in red.
+          The titles stay ink: the icons carry the colour. ===== */}
       <Band>
-        <SectionHead
-          align="start"
-          boxed
-          title="Five differences between Treg and its alternatives."
-        />
-        {/* Set like an article, as on a comparison page: each difference is
-            a passage on the left half and one figure on the right half.
-            Tools that give the same answer share a side. */}
-        <div className="border-t border-[var(--rule)]">
-          <Limitation
-            n={1}
-            them="Treg"
-            title="A gateway fetches data. It does not build the workflow."
-            seconds={6}
-            figure={Workflow}
-            shows="Two rows of the same three pieces: a circle, a triangle and a square. In the first row, Treg's and Monid's, the pieces arrive one at a time and lie apart. In the second row, Deepline's and pipe0's, they stand on one line and a run passes through them."
-          >
-            <Said named by={["Treg", "Monid"]}>
-              One call fetches one answer. When a job needs several tools, the
-              agent works out the steps itself, every time.
-            </Said>
-            <Said named by="Deepline">
-              A workflow is saved as a Play and runs on Deepline&apos;s
-              servers. Results land in a database it hosts for you.
-            </Said>
-            <Said named by="pipe0">
-              One request chains searches, enrichments and checks. A list can
-              move into a sheet and run on a schedule.
-            </Said>
-          </Limitation>
-
-          <Limitation
-            n={2}
-            them="Treg"
-            title="Three of the four, tested on the same 120 people."
-            seconds={6}
-            figure={Tested}
-            shows="Three blocks of 120 cells, one cell per person, filled where a usable work email came back: 95 for Treg, 74 for Deepline and 100 for pipe0. Treg ran live in October 2026 and Deepline in December 2026; pipe0's side replays its providers' answers."
-          >
-            <p>
-              We asked each tool for the work email of the same 120 people,
-              from a LinkedIn URL. A usable address came back for 100 of them
-              on pipe0, 95 on Treg and 74 on Deepline. Treg returned 103
-              addresses, and 8 were private ones.
-            </p>
-            <Said named by="Monid">
-              Not in this test. A run calls the one provider the agent names,
-              so its result is that provider&apos;s.
-            </Said>
-          </Limitation>
-
-          <Limitation
-            n={3}
-            them="Treg"
-            title={'"No markup" means list price, not cost.'}
-            seconds={6}
-            figure={ListPrice}
-            shows="A bar for the price you pay a gateway: the provider's list price. A dashed line cuts off the part that stays with the gateway. The line wanders before it comes to rest, because how large that part is, is not public."
-          >
-            <Said named by={["Treg", "Monid"]}>
-              You pay each provider&apos;s own self-serve rate from a prepaid
-              balance. What the gateway pays the provider is not public.
-            </Said>
-            <Said named by="Deepline">
-              Deepline sets its own price for each provider and action.
-            </Said>
-            <Said named by="pipe0">
-              pipe0 sets a price per result. You pay only for the provider that
-              answers.
-            </Said>
-          </Limitation>
-
-          <Limitation
-            n={4}
-            them="Treg"
-            title="Where a team works can rule a vendor out."
-            seconds={5}
-            figure={Teams}
-            shows="A world map with each tool's mark where its team works: Treg in Nanjing, Dhaka and New South Wales, Monid in San Francisco, Deepline in New York and pipe0 in Berlin."
-          >
-            <Said named by="Treg">
-              Two of Treg&apos;s four people work from Nanjing, China. The
-              company is registered in Australia, and its funding is not
-              public.
-            </Said>
-            <Said named by={["Monid", "Deepline"]}>
-              Both work from the United States: Monid from San Francisco,
-              Deepline from New York. Monid has raised about $9.8 million by
-              press reports, Deepline a $3.3 million pre-seed.
-            </Said>
-            <Said named by="pipe0">A German company, working from Berlin.</Said>
-          </Limitation>
-
-          <Limitation
-            n={5}
-            them="Treg"
-            title="Only one of the four holds a SOC 2 report."
-            seconds={5}
-            figure={Audited}
-            shows="Four reports in a row, one for each tool. Only Deepline's carries an auditor's seal."
-          >
-            <Said named by="Deepline">SOC 2 Type 2, shared under NDA.</Said>
-            <Said named by="Treg">
-              The SOC 2 report in its trust centre does not cover Treg. Answers
-              are stored and served to other customers unless an admin turns
-              that off.
-            </Said>
-            <Said named by={["Monid", "pipe0"]}>
-              No SOC 2 or ISO 27001 report. Monid signs a DPA on request. pipe0
-              acts as a GDPR processor and signs a DPA with standard
-              contractual clauses.
-            </Said>
-          </Limitation>
-        </div>
+        <SectionHead title="Where Treg is hard to beat." />
+        <Ahead them="Treg" says="yes" features={ahead} />
       </Band>
 
-      {/* ===== Credit where it is due ===== */}
       <Band>
-        <SectionHead align="start" title="Where Treg is hard to beat." />
-        <Ahead them="Treg" features={ahead} />
+        <SectionHead title="Why bet on an alternative?" />
+        <Ahead them="Treg" says="no" features={bets} />
       </Band>
 
-      {/* ===== Questions ===== */}
+      {/* ===== The rest of the field ===== */}
       <Band>
-        <SectionHead title="Common questions." />
-        <Questions items={faqs} />
+        <SectionHead title="Other notable alternatives." />
+        <Notable tools={notable} />
+      </Band>
+
+      {/* ===== Questions, and where to read on ===== */}
+      <Band>
+        <ReadOn faqs={faqs}>
+          <Link
+            to="/reviews/$slug"
+            params={{ slug: "treg" }}
+            className={textLink.primary}
+          >
+            Treg review
+          </Link>
+          <Link
+            to="/reviews/$slug"
+            params={{ slug: "deepline" }}
+            className={textLink.primary}
+          >
+            Deepline review
+          </Link>
+          <Link to="/compare/pipe0-vs-treg" className={textLink.primary}>
+            pipe0 vs Treg
+          </Link>
+          <Link to="/alternatives/monid" className={textLink.primary}>
+            Monid alternatives
+          </Link>
+          <Link to="/alternatives/deepline" className={textLink.primary}>
+            Deepline alternatives
+          </Link>
+        </ReadOn>
       </Band>
 
       <CloseBand

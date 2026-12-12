@@ -1,4 +1,11 @@
-import { Brackets, Cell, Cells, dotsStyle, Tick } from "@/components/grid";
+import {
+  Brackets,
+  Cell,
+  Cells,
+  dotsStyle,
+  pill,
+  Tick,
+} from "@/components/grid";
 import { NearVideo } from "@/components/loop-video";
 import { Image } from "@/components/image";
 
@@ -123,11 +130,7 @@ export function LandingPaths() {
               <span
                 key={label}
                 className={
-                  on
-                    ? row.ours
-                      ? "inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[13px] font-medium text-primary"
-                      : "inline-flex items-center gap-1.5 rounded-full bg-foreground/[0.06] px-3 py-1 text-[13px] font-medium text-foreground/80"
-                    : "inline-flex items-center gap-1.5 rounded-full border border-dashed border-[var(--rule-strong)] px-3 py-1 text-[13px] text-muted-foreground"
+                  on ? (row.ours ? pill.ours : pill.plain) : pill.off
                 }
               >
                 {on ? "✓" : "–"} {label}

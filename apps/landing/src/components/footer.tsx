@@ -1,7 +1,6 @@
 import { Image } from "@/components/image";
 import { LogoRaw } from "@/components/logo";
 import { getRouteApi } from "@tanstack/react-router";
-import { alternatives } from "@/lib/alternatives/pages";
 import { comparePages } from "@/lib/compare/pages";
 import { toolPages, toolPath } from "@/lib/tools/pages";
 import { appInfo } from "@/lib/const";
@@ -25,9 +24,6 @@ type FooterGroup = {
 
 // Reviews, A to Z. The footer lists the first ten and links to the index.
 const REVIEW_LINK_LIMIT = 10;
-
-// Alternatives pages, in the index's order: the first few, then the index.
-const ALTERNATIVES_LINK_LIMIT = 4;
 
 const siteFrame = getRouteApi("__root__");
 
@@ -130,15 +126,10 @@ const footerColumns = (
       ],
     },
     {
-      heading: "Alternatives",
-      links: [
-        ...alternatives.slice(0, ALTERNATIVES_LINK_LIMIT).map((page) => ({
-          label: `${page.tool} alternatives`,
-          href: page.href,
-          logo: page.logo,
-        })),
-        { label: "All alternatives", href: "/alternatives" },
-      ],
+      // Sections that get one link to their index, not a list of their
+      // pages: plain text, no logos.
+      heading: "More",
+      links: [{ label: "Alternatives", href: "/alternatives" }],
     },
     {
       heading: "Legal",

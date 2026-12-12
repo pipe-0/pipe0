@@ -6,16 +6,23 @@
  * A page under /alternatives is a route file of its own,
  * src/routes/_landing/alternatives/<tool>.tsx, holding its copy, its
  * sections and their order, like a comparison page (lib/compare/pages.ts).
- * The pages share building blocks (components/features/alternatives), not a
- * template. Older ones are blog posts; they are listed here so the index
- * has them all in one place.
+ * The pages share one format and its building blocks
+ * (components/features/alternatives): the hero with the three alternatives
+ * in it, chapters with one drawing each, two sister sections, the other
+ * notable tools, and the questions with a list of links. Older ones are
+ * blog posts; they are listed here so the index has them all in one place.
  *
  * Writing rules, on top of the comparison pages' own:
- * - The page is organised by what differs, not by tool: one passage per
- *   difference with one figure beside it, and tools that give the same
- *   answer share a side of the passage.
- * - A passage's title is the point of view. A side is one short piece of
- *   text.
+ * - Every page tells its own story. None is another page with the tools
+ *   swapped: a reader, and a search engine, can tell. The chapters start
+ *   from what only the page's tool does, and the drawings that make its
+ *   own points are drawn for it (<tool>-story.tsx).
+ * - The page is organised by what differs, not by tool: one point at a
+ *   time with one drawing, and tools that give the same answer share a
+ *   side.
+ * - A point's title is the point of view, said about the tool the page is
+ *   named for. A side is one short piece of text.
+ * - pipe0 comes first among the alternatives and gets no label.
  * - The other tools' facts come from their own pages, read on the day, and
  *   numbers come from our own tests. pipe0 is described the same way as
  *   the rest, including where it has nothing to show.
@@ -34,8 +41,16 @@ export const alternatives = [
     href: "/alternatives/monid",
     logo: "/media/reviews/logos/monid.png",
     summary:
-      "Monid puts 4,400+ tools behind one key, one provider per call. Treg, Deepline and pipe0 compared on the same five differences.",
+      "Monid is a gateway to 4,400+ data tools for AI agents, not an orchestrator. Treg, Deepline and pipe0 compared on who runs the job, test results and price.",
     covers: ["Treg", "Deepline", "pipe0"],
+  },
+  {
+    tool: "Deepline",
+    href: "/alternatives/deepline",
+    logo: "/media/website/logos/replaced-deepline.png",
+    summary:
+      "Deepline is agent first and saves every workflow as a Play. Landbase, Treg and pipe0 compared on orchestration, how long a lookup waits and what a result costs.",
+    covers: ["Landbase", "Treg", "pipe0"],
   },
   {
     tool: "Clay",
@@ -70,14 +85,6 @@ export const alternatives = [
       "FullEnrich",
       "Clay",
     ],
-  },
-  {
-    tool: "Deepline",
-    href: "/blog/deepline-alternatives",
-    logo: "/media/website/logos/replaced-deepline.png",
-    summary:
-      "Deepline tested against pipe0 and Landbase on the same 20 records: coverage, speed and cost per result.",
-    covers: ["pipe0", "Landbase"],
   },
   {
     tool: "Apollo MCP",

@@ -20,13 +20,18 @@ export type AheadFeature = {
 
 export function Ahead({
   them,
+  says,
   features,
 }: {
   them: Competitor;
+  /** Paints the icons by what the features say about the tool, not in its
+   *  colours: green for what speaks for it, red for what speaks against
+   *  it. For a page that sets the two side by side. */
+  says?: "yes" | "no";
   features: AheadFeature[];
 }) {
   return (
-    <Palette.Provider value={palettes[them]}>
+    <Palette.Provider value={says ? verdicts[says] : palettes[them]}>
       <ul className="grid gap-x-12 gap-y-10 px-6 pb-14 sm:grid-cols-3 sm:px-10 lg:px-12 lg:pb-20">
         {features.map((feature) => (
           <li key={feature.name}>
@@ -66,6 +71,26 @@ const palettes: Record<Competitor, Record<Paint, Shade>> = {
     a: ["#7fd9c2", "#17866f", "#0b4a45"],
     b: ["#e2fbee", "#a8eccb", "#63c69b"],
     c: ink,
+  },
+};
+
+/** A tool's own colour: what its mark and the icons under its name are
+ *  painted in. */
+export const colourOf = (tool: Competitor) => palettes[tool].a[1];
+
+/* The green and the red of a review's tick and cross (review/art.tsx),
+   as glossy colours: the colour, a pale tint of it and a deep shade of it,
+   so the whole icon is green or red and says so at a glance. */
+const verdicts: Record<"yes" | "no", Record<Paint, Shade>> = {
+  yes: {
+    a: ["#8fe0b8", "#34b27d", "#157a54"],
+    b: ["#f4fcf8", "#cdeedd", "#93d3b3"],
+    c: ["#3f9a78", "#17694a", "#0b3f2c"],
+  },
+  no: {
+    a: ["#ffa091", "#ec6a53", "#c23f2a"],
+    b: ["#fff5f2", "#ffd9d0", "#f2a999"],
+    c: ["#c9543f", "#8f2a1a", "#571509"],
   },
 };
 
@@ -487,6 +512,28 @@ export function Watch() {
           <circle cx="24" cy="24" r="9" fill="#fff" opacity="0.85" />
           <circle cx="24" cy="24" r="5" fill={paint("b")} />
           <Gloss x={14} y={16.5} size={4} turn={-28} />
+        </>
+      )}
+    </Icon>
+  );
+}
+
+/** A clock: schedules, the time something takes. */
+export function Clock() {
+  return (
+    <Icon>
+      {(paint) => (
+        <>
+          <circle cx="24" cy="23" r="18" fill={paint("a")} />
+          <circle cx="24" cy="23" r="12.5" fill="#fff" opacity="0.85" />
+          <path
+            d="M24 15v8.5l6 3.5"
+            stroke={paint("a")}
+            strokeWidth="3.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <Gloss x={13.5} y={11} size={5} turn={-34} />
         </>
       )}
     </Icon>
