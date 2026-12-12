@@ -46,7 +46,7 @@ import { absoluteUrl, seo } from "@/lib/seo";
 
 const path = "/compare/pipe0-vs-clay";
 /** The whole <title>, written for search results; both brand names. */
-const title = "pipe0 vs Clay: Data Enrichment & Sales Automation Compared";
+const title = "pipe0 vs Clay (2026): The Same Tables, 6–12x Cheaper";
 const description =
   "Compare pipe0 and Clay (clay.com) for data enrichment and sales automation: spreadsheet UI, API access, row limits, credit billing, scheduling, and AI agents.";
 

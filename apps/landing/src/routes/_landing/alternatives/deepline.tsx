@@ -101,8 +101,10 @@ import { absoluteUrl, seo } from "@/lib/seo";
  */
 
 const path = "/alternatives/deepline";
-/** The whole <title>, written for search results. */
-const title = "Deepline Alternatives: Landbase, Treg and pipe0 Compared";
+/** The whole <title>, written for search results: the count and "Best"
+ *  first, the way people search and click; the year says it is current,
+ *  and the hook says what only this page has. Under 60 characters. */
+const title = "3 Best Deepline Alternatives in 2026 (Tested and Priced)";
 const description =
   "Three alternatives to Deepline (deepline.com) for agent data: Landbase, Treg and pipe0. How each runs a workflow, how long a lookup took, what we found.";
 

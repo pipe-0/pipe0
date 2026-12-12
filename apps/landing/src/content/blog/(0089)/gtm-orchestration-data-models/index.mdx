@@ -1,0 +1,184 @@
+---
+title: "The Four Data Models Behind GTM Orchestration"
+date: 2026-12-12
+category: Thinking
+draft: true
+cover: /media/blog/covers/gtm-orchestration-data-models-2026-12.jpg
+excerpt: "Every GTM orchestrator is built on one of four data models: table
+  first, agent first, workflow first or a universal engine. The model
+  decides what you can see, how an AI agent works with it and how far it
+  scales."
+description: "GTM orchestrators run on four data models: table first, agent
+  first, workflow first and the universal engine. How each works and where
+  it breaks."
+tags:
+    - GTM
+    - data enrichment
+    - AI agents
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+Written 2026-12-12 on Florian's request: "a concise blog post that carries
+over the terminology" of (0022)/clay-alternatives, so the alternatives pages
+can link each kind to one place (components/term.tsx). The four kinds, their
+names, his thesis on workflow first and the figures are taken from that post,
+which is not to be edited. Its line that workflow-first tools are "little more
+than repackaged versions" of Zapier and n8n is left out here (gain framing).
+
+Which tool is which kind, as on the alternatives pages (2026-12-12):
+- Table first: Clay, Bitscale ("A grid is how Bitscale represents a
+  workflow... Each column is a step"), Loopster, Freckle.
+- Agent first: Treg and Monid (gateways), Deepline. Florian on Deepline: it
+  "mixes the agent-first and workflow-first approach" (Plays).
+- Workflow first: Cargo, Floqer (steps on the Floq view, the table holds the
+  output).
+- Universal engine: pipe0.
+The 3 GB for 50,000 Clay rows and the "remote control" wording are from the
+Clay post. The posts on the stateful and stateless data models
+((0056), (0057)) go deeper on table first and agent first.
+*/}
+
+If you're choosing a GTM orchestrator, Clay, Bitscale, Floqer, Deepline and
+pipe0 look alike on their feature pages. They all find companies and people,
+enrich them and send the result somewhere.
+
+The difference sits underneath, in the data model: where the data lives,
+where the steps of a job live, and who builds them. The data model decides
+what your team can see, how an AI agent works with the tool and how far it
+scales.
+
+This post explains the four data models GTM orchestration runs on today.
+For each, we look at how it works, where it breaks for AI agents and which
+tools use it. It gives you a way to judge any orchestrator, including the
+ones this post doesn't name.
+
+<Contrast>
+<Side title="Table first" art="table" href="#table-first" tools={["pipe0", "Clay", "Bitscale", "Loopster", "Freckle"]}>
+A table you build one column at a time, the way Clay works. Easy to see and
+to shape. Slow for AI agents, and a table has a size ceiling.
+</Side>
+<Side title="Agent first" art="agent" href="#agent-first" tools={["pipe0", "Treg", "Monid", "Deepline"]}>
+Your AI agent calls the data providers directly. No visual interface. Fast
+at fetching data. The agent builds every workflow from scratch.
+</Side>
+<Side title="Workflow first" art="workflow" href="#workflow-first" tools={["Cargo", "Floqer"]}>
+You build a workflow once, and every record runs through it. This scales
+well. But the processed data is a flat list. Changing a single cell or row
+is hard.
+</Side>
+<Side title="Universal engine" art="engine" href="#universal-engine" tools={["pipe0"]}>
+One contract behind the table, API, and agent. This is table first and
+agent first at once.
+</Side>
+</Contrast>
+
+## Table first [#table-first]
+
+<Figure art="table" />
+
+A table-first tool is built around a table. Each row is a company or a
+person. Each enrichment is a column: one column finds a work email, the next
+scores the company. A column fills cell by cell, row by row, or all at once.
+
+Clay made this data model popular. The table lets you see the data and work
+incrementally, so a person can build and check a job one step at a time.
+Bitscale, Loopster and Freckle use roughly the same data model.
+
+<Figure name="TableTool" title="Where it breaks for agents" id="table-first-agents" tools={["Grok", "Claude", "Codex"]} shows="The agent goes from its context to a table on a server and back, one row a trip, and is worn out before it is through.">
+The table is stored on the tool's server, not in the agent's context. The
+agent reads a part of it, makes a change, and reads it again to check the
+result.
+
+Every round trip takes time. A large table doesn't fit into the agent's
+context. Somewhere in this loop, agents get confused. They break or slow
+down.
+</Figure>
+
+In addition, tables have size limits. Cells are complex objects, and storing
+them takes a lot of space. In Clay's case, 50,000 rows take roughly 3 GB of
+database storage.
+
+Instead of a stateless enrichment API, a table-first tool usually offers a
+remote control for its tables: add rows, run a column, wait, and read the
+result. [The stateful data model](/blog/stateful-enrichment-data-model)
+explains why.
+
+## Agent first [#agent-first]
+
+<Figure art="agent" />
+
+An agent-first tool has no table. It gives an AI agent one key for
+thousands of data APIs and passes each call through. The agent calls a
+provider, reads the answer, and decides on the next call. A single lookup
+is fast, because nothing sits between the agent and the provider.
+
+Treg and Monid work this way. Deepline mixes the agent-first and
+workflow-first approaches: the agent calls providers directly, and saves a
+job it wants to keep as a Play, a workflow stored on Deepline's servers.
+
+<Figure name="ProxyTool" seconds={8} title="Where it breaks for agents" id="agent-first-agents" tools={["Grok", "Claude", "Codex"]} shows="The agent sends single calls to providers. Each answer comes back in its own shape, and the agent works out how it fits the next one.">
+Agent-first tools answer with raw data in the provider's own shape. To
+combine two lookups, the agent reads the JSON, picks the field it needs, and
+passes it to the next call.
+
+The agent puts the workflow together itself, and repeats this on every run.
+On large lists, the answers no longer fit into the agent's context. Runs get
+slower and less predictable.
+</Figure>
+
+Since you're working in your agent window, there is no table to share with
+your team. Schedules, signals and webhooks need workarounds, because nothing
+runs while your agent isn't running.
+[The stateless data model](/blog/stateless-enrichment-data-model) goes
+deeper.
+
+## Workflow first [#workflow-first]
+
+<Figure art="workflow" />
+
+A workflow-first tool scales by removing the intelligence from the table.
+The workflow is the only state. Records run through its steps, and what
+comes out at the other end is rendered as a flat table or passed to a
+database.
+
+With the intelligence removed from the table, the complexity is gone. This
+data model is not new: Zapier, Make, and n8n have used it for years.
+Workflow-first GTM tools add managed data providers to it.
+
+Cargo and Floqer work this way. On Floqer, you build the chain of steps on a
+canvas of its own, called the Floq, and the table stores what comes out. An
+AI agent can write a whole workflow in one go.
+
+<Figure name="Pipeline" seconds={7} title="Where it breaks for agents" id="workflow-first-agents" tools={["Grok", "Claude", "Codex"]} shows="Records run through a workflow of three steps and land as rows in the data. One row then needs a single step again and takes a dashed detour through a workflow of its own.">
+A workflow runs records, not cells. Say a row has ten enrichments and two
+of them need to run again. The agent builds a second workflow for that
+change, or reruns the row from one step onward.
+
+Working cell by cell, as in a table, takes more steps.
+</Figure>
+
+## Universal engine [#universal-engine]
+
+<Figure art="engine" />
+
+A universal engine runs a table, an API, and an agent from one data model.
+Its data model is a contract: what each column is, which block fills it, and
+what comes out. pipe0 coined this approach and is built this way.
+
+<Figure name="Contract" title="Why it works for agents" id="universal-engine-agents" tools={["Grok", "Claude", "Codex"]} shows="A slim contract in the agent's context, its cells connected by lines to the columns of a large table outside. The table fills while the agent works with the contract alone.">
+Tables and workflows are defined as contracts that fit into the agent's
+context. To fetch or modify data, the agent creates or modifies contracts on
+the fly.
+
+It never needs to look at the data at all. Even complex operations require
+only one round trip.
+</Figure>
+
+This approach is agent first and table first while avoiding the limitations
+of both. A person works in a sheet, an agent through MCP, and a program
+through a stateless API that returns a record enriched in the same call. A
+sheet keeps a list when it should stay, with schedules, signals and a full
+history.

@@ -39,7 +39,7 @@ import { absoluteUrl, seo } from "@/lib/seo";
 
 const path = "/compare/pipe0-vs-landbase";
 /** The whole <title>, written for search results; both brand names. */
-const title = "pipe0 vs Landbase: GTM Data for AI Agents Compared";
+const title = "pipe0 vs Landbase (2026): 18 vs 13 Mobiles in Our Test";
 const description =
   "Compare pipe0 and Landbase for agent enrichment: an answer per call vs a dataset first, entry price ($49 vs $499 a month), and our 20-record test: 18 vs 13 mobile numbers found.";
 

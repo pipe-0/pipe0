@@ -16,8 +16,12 @@ const dictionary = {
   dataEnrichment: "/blog/what-is-data-enrichment",
   clay: "/blog/what-is-clay",
   agentTurn: "/blog/what-is-an-agent-turn",
-  /** A section of a post: the address ends in the heading's id. */
-  universalEngine: "/blog/clay-alternatives#universal-engine",
+  /** The four data models of GTM orchestration, each a section of the post
+   *  that explains them: the address ends in the heading's id. */
+  universalEngine: "/blog/gtm-orchestration-data-models#universal-engine",
+  tableFirst: "/blog/gtm-orchestration-data-models#table-first",
+  workflowFirst: "/blog/gtm-orchestration-data-models#workflow-first",
+  agentFirst: "/blog/gtm-orchestration-data-models#agent-first",
 } as const;
 
 export type TermName = keyof typeof dictionary;

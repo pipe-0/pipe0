@@ -20,6 +20,7 @@ import {
   type RefObject,
 } from "react";
 import { Image } from "@/components/image";
+import { logos } from "@/components/tool-mark";
 import { comparePages, type Competitor } from "@/lib/compare/pages";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +40,15 @@ import { cn } from "@/lib/utils";
 
 /* ---- The marks ------------------------------------------------------- */
 
-export type Tool = "pipe0" | Competitor;
+/* Tools an alternatives page sets beside the others that have no
+   comparison page of their own. Their marks are the blog's
+   (tool-mark.tsx). */
+const uncompared = ["Bitscale", "Floqer"] as const;
+
+/** A tool a figure can stand for. */
+export type Tool = "pipe0" | Competitor | (typeof uncompared)[number];
+/** Any tool but ours. */
+export type Rival = Exclude<Tool, "pipe0">;
 
 const marks = {
   // The app icon: the same mark as the header's, drawn heavier, so it
@@ -48,6 +57,7 @@ const marks = {
   ...Object.fromEntries(
     comparePages.map((page) => [page.competitor, page.logo]),
   ),
+  ...Object.fromEntries(uncompared.map((tool) => [tool, logos[tool]])),
 } as Record<Tool, string>;
 
 /**

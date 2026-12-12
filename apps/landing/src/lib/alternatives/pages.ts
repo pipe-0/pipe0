@@ -53,6 +53,22 @@ export const alternatives = [
     covers: ["Landbase", "Treg", "pipe0"],
   },
   {
+    tool: "Bitscale",
+    href: "/alternatives/bitscale",
+    logo: "/media/reviews/logos/bitscale.png",
+    summary:
+      "Bitscale is a visual orchestrator, like Clay: a person builds a grid in the browser. Clay, Floqer, Deepline and pipe0 compared on agents, providers and price.",
+    covers: ["Clay", "Floqer", "Deepline", "pipe0"],
+  },
+  {
+    tool: "Floqer",
+    href: "/alternatives/floqer",
+    logo: "/media/reviews/logos/floqer.png",
+    summary:
+      "Floqer is workflow first: the steps live apart from the data, and every lookup runs through a workflow. Clay, Deepline and pipe0 compared on data model and price.",
+    covers: ["Clay", "Deepline", "pipe0"],
+  },
+  {
     tool: "Clay",
     href: "/blog/clay-alternatives",
     logo: "/media/reviews/logos/clay.png",

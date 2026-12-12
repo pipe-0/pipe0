@@ -42,7 +42,9 @@ import { Route as ArticleBlogRssDotxmlRouteImport } from './routes/_article/blog
 import { Route as ArticleBlogChar123slugChar125DotmdRouteImport } from './routes/_article/blog/{$slug}[.]md'
 import { Route as ArticleReviewsIndexRouteImport } from './routes/_article/reviews/index'
 import { Route as ArticleReviewsChar123slugChar125DotmdRouteImport } from './routes/_article/reviews/{$slug}[.]md'
+import { Route as LandingAlternativesBitscaleRouteImport } from './routes/_landing/alternatives/bitscale'
 import { Route as LandingAlternativesDeeplineRouteImport } from './routes/_landing/alternatives/deepline'
+import { Route as LandingAlternativesFloqerRouteImport } from './routes/_landing/alternatives/floqer'
 import { Route as LandingAlternativesMonidRouteImport } from './routes/_landing/alternatives/monid'
 import { Route as LandingAlternativesTregRouteImport } from './routes/_landing/alternatives/treg'
 import { Route as LandingComparePipe0VsApolloRouteImport } from './routes/_landing/compare/pipe0-vs-apollo'
@@ -243,10 +245,22 @@ const ArticleReviewsChar123slugChar125DotmdRoute =
     path: '/reviews/{$slug}.md',
     getParentRoute: () => ArticleRoute,
   } as any)
+const LandingAlternativesBitscaleRoute =
+  LandingAlternativesBitscaleRouteImport.update({
+    id: '/alternatives/bitscale',
+    path: '/alternatives/bitscale',
+    getParentRoute: () => LandingRoute,
+  } as any)
 const LandingAlternativesDeeplineRoute =
   LandingAlternativesDeeplineRouteImport.update({
     id: '/alternatives/deepline',
     path: '/alternatives/deepline',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingAlternativesFloqerRoute =
+  LandingAlternativesFloqerRouteImport.update({
+    id: '/alternatives/floqer',
+    path: '/alternatives/floqer',
     getParentRoute: () => LandingRoute,
   } as any)
 const LandingAlternativesMonidRoute =
@@ -455,7 +469,9 @@ export interface FileRoutesByFullPath {
   '/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
+  '/alternatives/bitscale': typeof LandingAlternativesBitscaleRoute
   '/alternatives/deepline': typeof LandingAlternativesDeeplineRoute
+  '/alternatives/floqer': typeof LandingAlternativesFloqerRoute
   '/alternatives/monid': typeof LandingAlternativesMonidRoute
   '/alternatives/treg': typeof LandingAlternativesTregRoute
   '/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
@@ -519,7 +535,9 @@ export interface FileRoutesByTo {
   '/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
+  '/alternatives/bitscale': typeof LandingAlternativesBitscaleRoute
   '/alternatives/deepline': typeof LandingAlternativesDeeplineRoute
+  '/alternatives/floqer': typeof LandingAlternativesFloqerRoute
   '/alternatives/monid': typeof LandingAlternativesMonidRoute
   '/alternatives/treg': typeof LandingAlternativesTregRoute
   '/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
@@ -587,7 +605,9 @@ export interface FileRoutesById {
   '/_article/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/_article/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/_article/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
+  '/_landing/alternatives/bitscale': typeof LandingAlternativesBitscaleRoute
   '/_landing/alternatives/deepline': typeof LandingAlternativesDeeplineRoute
+  '/_landing/alternatives/floqer': typeof LandingAlternativesFloqerRoute
   '/_landing/alternatives/monid': typeof LandingAlternativesMonidRoute
   '/_landing/alternatives/treg': typeof LandingAlternativesTregRoute
   '/_landing/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
@@ -654,7 +674,9 @@ export interface FileRouteTypes {
     | '/blog/rss.xml'
     | '/blog/{$slug}.md'
     | '/reviews/{$slug}.md'
+    | '/alternatives/bitscale'
     | '/alternatives/deepline'
+    | '/alternatives/floqer'
     | '/alternatives/monid'
     | '/alternatives/treg'
     | '/compare/pipe0-vs-apollo'
@@ -718,7 +740,9 @@ export interface FileRouteTypes {
     | '/blog/rss.xml'
     | '/blog/{$slug}.md'
     | '/reviews/{$slug}.md'
+    | '/alternatives/bitscale'
     | '/alternatives/deepline'
+    | '/alternatives/floqer'
     | '/alternatives/monid'
     | '/alternatives/treg'
     | '/compare/pipe0-vs-apollo'
@@ -785,7 +809,9 @@ export interface FileRouteTypes {
     | '/_article/blog/rss.xml'
     | '/_article/blog/{$slug}.md'
     | '/_article/reviews/{$slug}.md'
+    | '/_landing/alternatives/bitscale'
     | '/_landing/alternatives/deepline'
+    | '/_landing/alternatives/floqer'
     | '/_landing/alternatives/monid'
     | '/_landing/alternatives/treg'
     | '/_landing/compare/pipe0-vs-apollo'
@@ -1074,11 +1100,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticleReviewsChar123slugChar125DotmdRouteImport
       parentRoute: typeof ArticleRoute
     }
+    '/_landing/alternatives/bitscale': {
+      id: '/_landing/alternatives/bitscale'
+      path: '/alternatives/bitscale'
+      fullPath: '/alternatives/bitscale'
+      preLoaderRoute: typeof LandingAlternativesBitscaleRouteImport
+      parentRoute: typeof LandingRoute
+    }
     '/_landing/alternatives/deepline': {
       id: '/_landing/alternatives/deepline'
       path: '/alternatives/deepline'
       fullPath: '/alternatives/deepline'
       preLoaderRoute: typeof LandingAlternativesDeeplineRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/alternatives/floqer': {
+      id: '/_landing/alternatives/floqer'
+      path: '/alternatives/floqer'
+      fullPath: '/alternatives/floqer'
+      preLoaderRoute: typeof LandingAlternativesFloqerRouteImport
       parentRoute: typeof LandingRoute
     }
     '/_landing/alternatives/monid': {
@@ -1340,7 +1380,9 @@ interface LandingRouteChildren {
   LandingPrivacyRequestRoute: typeof LandingPrivacyRequestRoute
   LandingSupportRoute: typeof LandingSupportRoute
   LandingIndexRoute: typeof LandingIndexRoute
+  LandingAlternativesBitscaleRoute: typeof LandingAlternativesBitscaleRoute
   LandingAlternativesDeeplineRoute: typeof LandingAlternativesDeeplineRoute
+  LandingAlternativesFloqerRoute: typeof LandingAlternativesFloqerRoute
   LandingAlternativesMonidRoute: typeof LandingAlternativesMonidRoute
   LandingAlternativesTregRoute: typeof LandingAlternativesTregRoute
   LandingComparePipe0VsApolloRoute: typeof LandingComparePipe0VsApolloRoute
@@ -1370,7 +1412,9 @@ const LandingRouteChildren: LandingRouteChildren = {
   LandingPrivacyRequestRoute: LandingPrivacyRequestRoute,
   LandingSupportRoute: LandingSupportRoute,
   LandingIndexRoute: LandingIndexRoute,
+  LandingAlternativesBitscaleRoute: LandingAlternativesBitscaleRoute,
   LandingAlternativesDeeplineRoute: LandingAlternativesDeeplineRoute,
+  LandingAlternativesFloqerRoute: LandingAlternativesFloqerRoute,
   LandingAlternativesMonidRoute: LandingAlternativesMonidRoute,
   LandingAlternativesTregRoute: LandingAlternativesTregRoute,
   LandingComparePipe0VsApolloRoute: LandingComparePipe0VsApolloRoute,

@@ -1,6 +1,6 @@
 import { createContext, useContext, useId, type ReactNode } from "react";
 import { type } from "@/components/grid";
-import type { Competitor } from "@/lib/compare/pages";
+import type { Rival } from "@/components/features/compare/blueprint";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,7 +23,7 @@ export function Ahead({
   says,
   features,
 }: {
-  them: Competitor;
+  them: Rival;
   /** Paints the icons by what the features say about the tool, not in its
    *  colours: green for what speaks for it, red for what speaks against
    *  it. For a page that sets the two side by side. */
@@ -55,7 +55,7 @@ export type Paint = "a" | "b" | "c";
 const ink: Shade = ["#666d82", "#2b3142", "#141824"];
 const grey: Shade = ["#f4f5f9", "#d3d7e2", "#a7adc0"];
 
-const palettes: Record<Competitor, Record<Paint, Shade>> = {
+const palettes: Record<Rival, Record<Paint, Shade>> = {
   Clay: {
     a: ["#93defa", "#38b7ec", "#1c8ac0"],
     b: ["#ffa8a2", "#f35d64", "#c63c48"],
@@ -72,11 +72,13 @@ const palettes: Record<Competitor, Record<Paint, Shade>> = {
     b: ["#e2fbee", "#a8eccb", "#63c69b"],
     c: ink,
   },
+  Bitscale: { a: ink, b: grey, c: ["#c9d0ff", "#7f8cf2", "#4a56c4"] },
+  Floqer: { a: ["#ffab85", "#ff5a1f", "#c23a07"], b: grey, c: ink },
 };
 
 /** A tool's own colour: what its mark and the icons under its name are
  *  painted in. */
-export const colourOf = (tool: Competitor) => palettes[tool].a[1];
+export const colourOf = (tool: Rival) => palettes[tool].a[1];
 
 /* The green and the red of a review's tick and cross (review/art.tsx),
    as glossy colours: the colour, a pale tint of it and a deep shade of it,

@@ -51,7 +51,7 @@ import { absoluteUrl, seo } from "@/lib/seo";
 
 const path = "/compare/pipe0-vs-monid";
 /** The whole <title>, written for search results; both brand names. */
-const title = "pipe0 vs Monid: GTM Data for AI Agents Compared";
+const title = "pipe0 vs Monid (2026): Waterfalls vs One Provider a Call";
 const description =
   "Compare pipe0 and Monid (monid.ai) for agent enrichment: one provider per call vs benchmark-ordered waterfalls, a catalog of 4,400+ tools vs providers that passed a benchmark, and what happens after the answer.";
 

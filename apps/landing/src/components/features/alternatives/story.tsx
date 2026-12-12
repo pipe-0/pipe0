@@ -1,6 +1,6 @@
 import { useId, useRef, type ReactNode } from "react";
 import { motion, useTransform, type MotionValue } from "motion/react";
-import { CORAL } from "@/components/features/compare/agent-stages";
+import { CORAL, Spark } from "@/components/features/compare/agent-stages";
 import {
   ease,
   easeOut,
@@ -209,6 +209,561 @@ export function Dial({
     </>
   );
 }
+
+/* ---- A sheet ---------------------------------------------------------- */
+
+/** A sheet: a header row, and under it the rows that have come in. */
+export function Table({
+  x,
+  y,
+  width,
+  rows,
+  row = 1,
+  colour = INDIGO,
+  filled,
+}: {
+  x: number;
+  y: number;
+  width: number;
+  /** How many rows it has, the header among them. */
+  rows: number;
+  /** How high a row is. */
+  row?: number;
+  colour?: string;
+  /** How many rows under the header have come in. */
+  filled: MotionValue<number>;
+}) {
+  const height = rows * row;
+  const body = useTransform(filled, (n) => Math.round(n) * row);
+  let lines = "";
+  for (let r = 1; r < rows; r++) lines += `M${x} ${y + r * row}H${x + width}`;
+  for (let col = 1; col < 3; col++)
+    lines += `M${x + (col * width) / 3} ${y}V${y + height}`;
+  return (
+    <>
+      <rect x={x} y={y} width={width} height={height} fill="#fff" />
+      <rect x={x} y={y} width={width} height={row} fill={colour} fillOpacity={0.28} />
+      <motion.rect
+        x={x}
+        y={y + row}
+        width={width}
+        height={body}
+        fill={colour}
+        fillOpacity={0.1}
+      />
+      <path d={lines} stroke={colour} strokeOpacity={0.45} strokeWidth={LINE} />
+      <rect
+        x={x}
+        y={y}
+        width={width}
+        height={height}
+        stroke={colour}
+        strokeWidth={LINE}
+      />
+    </>
+  );
+}
+
+/* ---- The agent's window -------------------------------------------- */
+
+export const WINDOW = { x: 9, width: 5.6, height: 3 };
+export const APP = { x: 18, width: 6, row: 0.6, rows: 5 };
+/** A pointer, its tip at the origin. */
+export const POINTER = "M0 0V1.5L0.42 1.12L0.72 1.78L0.98 1.66L0.68 1.02H1.2Z";
+
+/** The agent's window: a prompt, and the agent on its corner. */
+export function Shell({
+  progress,
+  tool,
+  y,
+  from,
+}: Drawn & { tool: Tool; y: number; from: number }) {
+  const colour = inkOf(tool);
+  const top = y - WINDOW.height / 2;
+  const here = useAppear(progress, from, from + 0.08);
+  const spin = useTransform(
+    progress,
+    (p) => 90 * ease(span(p, from, from + 0.2)),
+  );
+  const still = useTransform(progress, () => 0);
+  return (
+    <>
+      <Stamp tool={tool} x={WHOSE} y={y} />
+      <motion.g style={{ opacity: here }}>
+        <rect
+          x={WINDOW.x}
+          y={top}
+          width={WINDOW.width}
+          height={WINDOW.height}
+          fill="#fff"
+          stroke={colour}
+          strokeWidth={LINE}
+        />
+        <path
+          d={`M${WINDOW.x + 1.5} ${top + 1.05}l0.55 0.45l-0.55 0.45M${WINDOW.x + 2.6} ${top + 1.95}h1.2`}
+          stroke={colour}
+          strokeWidth={LINE}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <g transform={`translate(${WINDOW.x} ${top})`}>
+          <Spark r={0.95} spin={spin} dizzy={still} />
+        </g>
+      </motion.g>
+    </>
+  );
+}
+
+/** The sheet beside the agent's window: the agent's rows come in over a
+ *  line from its window, and then a pointer comes to rest on them. */
+export function Opened({ progress, y, from }: Drawn & { y: number; from: number }) {
+  const top = y - (APP.rows * APP.row) / 2;
+  const here = useAppear(progress, from, from + 0.08);
+  const joined = useTransform(
+    progress,
+    (p) =>
+      WINDOW.x +
+      WINDOW.width +
+      (APP.x - WINDOW.x - WINDOW.width) * ease(span(p, from, from + 0.1)),
+  );
+  const filled = useTransform(
+    progress,
+    (p) => 3 * ease(span(p, from + 0.1, from + 0.24)),
+  );
+  const arrived = (p: number) => easeOut(span(p, from + 0.26, from + 0.38));
+  const pointing = useAppear(progress, from + 0.26, from + 0.3);
+  const px = useTransform(progress, (p) => APP.x + 3.7 + 1.8 * (1 - arrived(p)));
+  const py = useTransform(progress, (p) => top + 1.55 + 1.1 * (1 - arrived(p)));
+  return (
+    <>
+      <motion.line
+        x1={WINDOW.x + WINDOW.width}
+        y1={y}
+        x2={joined}
+        y2={y}
+        stroke={INDIGO}
+        strokeWidth={LINE}
+        style={{ opacity: here }}
+      />
+      <motion.g style={{ opacity: here }}>
+        <Table
+          x={APP.x}
+          y={top}
+          width={APP.width}
+          rows={APP.rows}
+          row={APP.row}
+          filled={filled}
+        />
+      </motion.g>
+      <motion.path
+        d={POINTER}
+        fill="#fff"
+        stroke={INDIGO}
+        strokeWidth={LINE}
+        strokeLinejoin="round"
+        style={{ x: px, y: py, opacity: pointing }}
+      />
+    </>
+  );
+}
+
+/* ---- How much of a job a tool runs ---------------------------------- */
+
+/* The same job of three steps, three times. A gateway fetches one step
+   when the agent asks for it. On Deepline a clock starts a Play, the Play
+   runs the steps in a row, and every run leaves a small table of its own.
+   On pipe0 both runs end in one sheet, and the second adds only the row
+   the sheet does not have yet. */
+const STARTER = 8.2;
+const STAGES = [11.2, 14.4, 17.6];
+const STEP = 1.15;
+/** Where a run's rows land. */
+const LANDS = 20.6;
+const OWN = { width: 2.2, gap: 0.4, row: 0.5, rows: 4 };
+const SYNCED = { width: 4.8, row: 0.56, rows: 5 };
+/** From one run's start to the next, and how long a run is under way. */
+const EACH = 0.15;
+const UNDER_WAY = 0.1;
+const begins = (from: number, run: number) => from + 0.05 + run * EACH;
+const lands = (from: number, run: number) => begins(from, run) + UNDER_WAY;
+
+/** A gateway: the agent asks, and one step comes back. */
+function Asked({ progress, y }: Drawn & { y: number }) {
+  const here = useAppear(progress, 0.03, 0.08);
+  const spin = useTransform(progress, (p) => 120 * ease(span(p, 0.03, 0.22)));
+  const still = useTransform(progress, () => 0);
+  const from = STARTER + 1.2;
+  const x2 = useTransform(
+    progress,
+    (p) => from + (STAGES[0] - from) * ease(span(p, 0.08, 0.15)),
+  );
+  const fetched = useAppear(progress, 0.14, 0.19);
+  return (
+    <>
+      <motion.line
+        x1={from}
+        y1={y}
+        x2={x2}
+        y2={y}
+        stroke={INK}
+        strokeWidth={LINE}
+        style={{ opacity: here }}
+      />
+      <motion.g style={{ x: STAGES[0], y, opacity: fetched }}>
+        <Piece kind="circle" scale={STEP} />
+      </motion.g>
+      <motion.g style={{ x: STARTER, y, opacity: here }}>
+        <Spark r={1} spin={spin} dizzy={still} />
+      </motion.g>
+    </>
+  );
+}
+
+/** A step of a scheduled job. It fills in as the first run passes it. */
+function Step({
+  progress,
+  tool,
+  y,
+  from,
+  index,
+}: Drawn & { tool: Tool; y: number; from: number; index: number }) {
+  const start = STARTER + 0.85;
+  const passed =
+    begins(from, 0) +
+    (UNDER_WAY * (STAGES[index] - start)) / (LANDS - start);
+  const lit = useTransform(
+    progress,
+    (p) => 0.16 * ease(span(p, passed - 0.02, passed + 0.03)),
+  );
+  return (
+    <g transform={`translate(${STAGES[index]} ${y})`}>
+      <Piece kind={KINDS[index]} colour={inkOf(tool)} scale={STEP} lit={lit} />
+    </g>
+  );
+}
+
+/** A clock starts the job twice, and each run passes the three steps. */
+function Scheduled({
+  progress,
+  tool,
+  y,
+  from,
+}: Drawn & { tool: Tool; y: number; from: number }) {
+  const colour = inkOf(tool);
+  const start = STARTER + 0.85;
+  const here = useAppear(progress, from, from + 0.05);
+  const under = (p: number, run: number) =>
+    span(p, begins(from, run), lands(from, run));
+  const x2 = useTransform(
+    progress,
+    (p) => start + (LANDS - start) * ease(under(p, 0)),
+  );
+  // The second run travels the line the first one drew.
+  const way = (p: number) => (under(p, 1) > 0 ? under(p, 1) : under(p, 0));
+  const at = useTransform(
+    progress,
+    (p) => start + (LANDS - start) * ease(way(p)),
+  );
+  const moving = useTransform(progress, (p) =>
+    way(p) > 0 && way(p) < 1 ? 1 : 0,
+  );
+  // The long hand goes round once for every run.
+  const hand = useTransform(
+    progress,
+    (p) => 360 * (ease(under(p, 0)) + ease(under(p, 1))),
+  );
+  return (
+    <>
+      <Stamp tool={tool} x={WHOSE} y={y} />
+      <motion.g style={{ opacity: here }}>
+        <motion.line
+          x1={start}
+          y1={y}
+          x2={x2}
+          y2={y}
+          stroke={colour}
+          strokeWidth={LINE}
+        />
+        {KINDS.map((kind, index) => (
+          <Step
+            key={kind}
+            progress={progress}
+            tool={tool}
+            y={y}
+            from={from}
+            index={index}
+          />
+        ))}
+        <motion.circle
+          cx={at}
+          cy={y}
+          r={0.28}
+          fill={colour}
+          style={{ opacity: moving }}
+        />
+        <g transform={`translate(${STARTER} ${y})`}>
+          <Dial colour={colour} hand={hand} />
+        </g>
+      </motion.g>
+    </>
+  );
+}
+
+/** What one run of a Play leaves: a table of its own. */
+function Own({
+  progress,
+  y,
+  from,
+  run,
+}: Drawn & { y: number; from: number; run: number }) {
+  const left = useAppear(progress, lands(from, run), lands(from, run) + 0.04);
+  const full = useTransform(progress, () => OWN.rows - 1);
+  return (
+    <motion.g style={{ opacity: left }}>
+      <Table
+        x={LANDS + run * (OWN.width + OWN.gap)}
+        y={y - (OWN.rows * OWN.row) / 2}
+        width={OWN.width}
+        rows={OWN.rows}
+        row={OWN.row}
+        colour={INK}
+        filled={full}
+      />
+    </motion.g>
+  );
+}
+
+/** One sheet for every run: three rows from the first, one more from the
+ *  second. */
+function Synced({
+  progress,
+  tool,
+  y,
+  from,
+  again,
+}: Drawn & {
+  tool: Tool;
+  y: number;
+  from: number;
+  /** The second run goes over the rows the sheet has, instead of adding
+   *  the one it lacks. */
+  again?: boolean;
+}) {
+  const here = useAppear(progress, from, from + 0.05);
+  const filled = useTransform(
+    progress,
+    (p) =>
+      3 * ease(span(p, lands(from, 0), lands(from, 0) + 0.04)) +
+      (again ? 0 : span(p, lands(from, 1), lands(from, 1) + 0.02)),
+  );
+  // The rows it goes over light up as the second run lands, and settle.
+  const over = useTransform(progress, (p) => {
+    const t = span(p, lands(from, 1), lands(from, 1) + 0.08);
+    return t === 0 || t === 1 ? 0 : 0.3 * Math.sin(Math.PI * t);
+  });
+  const top = y - (SYNCED.rows * SYNCED.row) / 2;
+  return (
+    <motion.g style={{ opacity: here }}>
+      <Table
+        x={LANDS}
+        y={top}
+        width={SYNCED.width}
+        rows={SYNCED.rows}
+        row={SYNCED.row}
+        colour={inkOf(tool)}
+        filled={filled}
+      />
+      {again && (
+        <motion.rect
+          x={LANDS}
+          y={top + SYNCED.row}
+          width={SYNCED.width}
+          height={3 * SYNCED.row}
+          fill={inkOf(tool)}
+          style={{ fillOpacity: over }}
+        />
+      )}
+    </motion.g>
+  );
+}
+
+/** How much of a job a tool runs, a row for each kind of tool in the
+ *  middle of the paper's bands, top to bottom. `asked`: a gateway, which
+ *  fetches one step when the agent asks (all its tools in one row).
+ *  `own`: a scheduled job whose every run leaves a table of its own.
+ *  `synced`: a scheduled job whose runs end in one sheet, the second adding
+ *  only the row the sheet does not have yet. `again`: one sheet too, but
+ *  the second run goes over the rows it has and adds none. `from` is when
+ *  a scheduled row starts playing. */
+export type Ran =
+  | { runs: "asked"; by: Tool[] }
+  | { runs: "own" | "synced" | "again"; by: Tool; from: number };
+
+export const levels = (rows: Ran[]): Art =>
+  function Levels({ progress }) {
+    return (
+      <>
+        {rows.map((row, index) => {
+          const y = BANDS[index];
+          if (row.runs === "asked")
+            return (
+              <g key={index}>
+                {row.by.map((tool, nth) => (
+                  <Stamp key={tool} tool={tool} x={WHOSE + nth * BESIDE} y={y} />
+                ))}
+                <Asked progress={progress} y={y} />
+              </g>
+            );
+          const { by: tool, from } = row;
+          return (
+            <g key={index}>
+              <Scheduled progress={progress} tool={tool} y={y} from={from} />
+              {row.runs === "own" ? (
+                [0, 1].map((run) => (
+                  <Own key={run} progress={progress} y={y} from={from} run={run} />
+                ))
+              ) : (
+                <Synced
+                  progress={progress}
+                  tool={tool}
+                  y={y}
+                  from={from}
+                  again={row.runs === "again"}
+                />
+              )}
+            </g>
+          );
+        })}
+      </>
+    );
+  };
+
+/* ---- The calls a job takes ------------------------------------------ */
+
+/* The agent on the left, the sheet its job ends in on the right. A dot
+   goes out and back for every call the agent makes, a tick under the line
+   counts it, and every call brings the job a step closer: the sheet fills
+   in by the share of the calls made. All rows go at one speed, so the row
+   with the fewest calls is done first. */
+export type Calls = { tool: Tool; calls: number };
+const AGENT = 8.2;
+const OUT = { from: 9.5, to: 19.6 };
+const TARGET = { x: 20, width: 4.8, row: 0.56, rows: 5 };
+const TICK = 0.9;
+const TRIPS = { from: 0.06, to: 0.92 };
+
+function Trip({
+  progress,
+  tool,
+  calls,
+  y,
+  each,
+}: Drawn & Calls & { y: number; each: number }) {
+  const colour = inkOf(tool);
+  const made = (p: number) => Math.max(0, (p - TRIPS.from) / each);
+  const done = (p: number) => Math.min(calls, made(p));
+  const spin = useTransform(progress, (p) => 90 * done(p));
+  const still = useTransform(progress, () => 0);
+  // Out on the first half of a call, back on the second.
+  const at = useTransform(progress, (p) => {
+    const n = made(p);
+    if (n >= calls) return OUT.from;
+    const t = n - Math.floor(n);
+    const there = t < 0.5 ? t * 2 : 2 - t * 2;
+    return OUT.from + (OUT.to - OUT.from) * ease(there);
+  });
+  const moving = useTransform(progress, (p) =>
+    made(p) > 0 && made(p) < calls ? 1 : 0,
+  );
+  const filled = useTransform(
+    progress,
+    (p) => (3 * Math.floor(done(p))) / calls,
+  );
+  return (
+    <>
+      <Stamp tool={tool} x={WHOSE} y={y} />
+      <line
+        x1={OUT.from}
+        y1={y}
+        x2={OUT.to}
+        y2={y}
+        stroke={colour}
+        strokeOpacity={0.45}
+        strokeWidth={LINE}
+      />
+      {Array.from({ length: calls }, (_, nth) => (
+        <Ticked
+          key={nth}
+          progress={progress}
+          colour={colour}
+          x={OUT.from + 0.4 + nth * TICK}
+          y={y}
+          at={TRIPS.from + (nth + 1) * each}
+        />
+      ))}
+      <Table
+        x={TARGET.x}
+        y={y - (TARGET.rows * TARGET.row) / 2}
+        width={TARGET.width}
+        rows={TARGET.rows}
+        row={TARGET.row}
+        colour={colour}
+        filled={filled}
+      />
+      <motion.circle
+        cx={at}
+        cy={y}
+        r={0.28}
+        fill={colour}
+        style={{ opacity: moving }}
+      />
+      <g transform={`translate(${AGENT} ${y})`}>
+        <Spark r={1} spin={spin} dizzy={still} />
+      </g>
+    </>
+  );
+}
+
+/** One call made: a short stroke under the line. */
+function Ticked({
+  progress,
+  colour,
+  x,
+  y,
+  at,
+}: Drawn & { colour: string; x: number; y: number; at: number }) {
+  const opacity = useAppear(progress, at - 0.01, at + 0.02);
+  return (
+    <motion.path
+      d={`M${x} ${y + 0.55}v0.6`}
+      stroke={colour}
+      strokeWidth={LINE * 1.4}
+      strokeLinecap="round"
+      style={{ opacity }}
+    />
+  );
+}
+
+/** How many calls an agent makes to get one job done, a row for each tool
+ *  in the paper's bands, top to bottom. */
+export const trips = (rows: Calls[]): Art =>
+  function Trips({ progress }) {
+    const most = Math.max(...rows.map(({ calls }) => calls));
+    const each = (TRIPS.to - TRIPS.from) / most;
+    return (
+      <>
+        {rows.map((row, index) => (
+          <Trip
+            key={row.tool}
+            progress={progress}
+            {...row}
+            y={BANDS[index]}
+            each={each}
+          />
+        ))}
+      </>
+    );
+  };
 
 /* ---- What a gateway fetches --------------------------------------- */
 
@@ -477,9 +1032,11 @@ export const returned = (rows: Answered[], asked = 120): Art =>
 
 /* ---- What a result costs --------------------------------------------- */
 
-/* What one result cost in our tests, in cents: a column for each tool we
-   tested, standing on one line. The shorter, the cheaper. */
-export type Cost = { tool: Tool; cents: number };
+/* What each tool costs for the same thing, a column for each, standing on
+   one line. The shorter, the cheaper. Only the proportions are drawn, so
+   one unit for every column is all it needs: cents for one result from our
+   tests, dollars for a month's list. */
+export type Cost = { tool: Tool; cost: number };
 const PRICE = { floor: 8.5, top: 1.25, width: 3, gap: 2 };
 
 function Column({
@@ -525,16 +1082,16 @@ export const prices = (costs: Cost[]): Art =>
     // The columns stand in the middle of the drawing's 28 cells.
     const first = (28 - (n * pitch - PRICE.gap)) / 2;
     const last = first + (n - 1) * pitch + PRICE.width;
-    const dearest = Math.max(...costs.map(({ cents }) => cents));
+    const dearest = Math.max(...costs.map(({ cost }) => cost));
     return (
       <>
-        {costs.map(({ tool, cents }, index) => (
+        {costs.map(({ tool, cost }, index) => (
           <Column
             key={tool}
             progress={progress}
             tool={tool}
             x={first + index * pitch}
-            tall={((PRICE.floor - PRICE.top) * cents) / dearest}
+            tall={((PRICE.floor - PRICE.top) * cost) / dearest}
             from={0.1 + (index * 0.44) / (n - 1)}
           />
         ))}

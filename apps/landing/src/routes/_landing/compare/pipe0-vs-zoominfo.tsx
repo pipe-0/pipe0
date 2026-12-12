@@ -41,7 +41,7 @@ import { absoluteUrl, seo } from "@/lib/seo";
 
 const path = "/compare/pipe0-vs-zoominfo";
 /** The whole <title>, written for search results; both brand names. */
-const title = "pipe0 vs ZoomInfo: Data Enrichment Compared";
+const title = "pipe0 vs ZoomInfo (2026): Pay as You Go vs Annual Contracts";
 const description =
   "Compare pipe0 and ZoomInfo for B2B data: one enterprise database on annual licenses vs many providers paid as you go. Data sources, waterfalls, compliance, API and MCP access.";
 

@@ -40,7 +40,7 @@ import { absoluteUrl, seo } from "@/lib/seo";
 
 const path = "/compare/pipe0-vs-deepline";
 /** The whole <title>, written for search results; both brand names. */
-const title = "pipe0 vs Deepline: Agent Enrichment Compared";
+const title = "pipe0 vs Deepline (2026): 101 vs 74 Emails in Our Test";
 const description =
   "Compare pipe0 and Deepline for GTM enrichment with AI agents: blocks composed per request vs Plays stored on Deepline's side. In our tests pipe0 found 101 vs 74 work emails and 18 vs 12 mobile numbers, and answered faster.";
 

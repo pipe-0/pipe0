@@ -47,7 +47,7 @@ import { absoluteUrl, seo } from "@/lib/seo";
 
 const path = "/compare/pipe0-vs-apollo";
 /** The whole <title>, written for search results; both brand names. */
-const title = "pipe0 vs Apollo.io: Data Enrichment & GTM Automation Compared";
+const title = "pipe0 vs Apollo (2026): Many Providers vs One Database";
 const description =
   "Compare pipe0 and Apollo.io: many benchmarked data providers behind one sheet, API and MCP server vs a contact database with a built-in sequencer. Data sources, waterfalls, API and MCP access.";
 

@@ -43,9 +43,9 @@ export const Returned = returned([
 
 /* What one usable mobile number cost in our tests, in cents. */
 export const Prices = prices([
-  { tool: "Treg", cents: 11 },
-  { tool: "Deepline", cents: 41 },
-  { tool: "pipe0", cents: 14 },
+  { tool: "Treg", cost: 11 },
+  { tool: "Deepline", cost: 41 },
+  { tool: "pipe0", cost: 14 },
 ]);
 
 /* ---- 4. A list larger than the agent -------------------------------- */

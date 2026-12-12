@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { CSSProperties, ReactNode } from "react";
+import { Children, type CSSProperties, type ReactNode } from "react";
 import { colourOf } from "@/components/features/compare/ahead";
 import { Mark, type Tool } from "@/components/features/compare/blueprint";
 import { pill, textLink, type } from "@/components/grid";
@@ -9,11 +9,21 @@ import { cn } from "@/lib/utils";
  * The alternatives themselves, once each, in the hero's own band under its
  * words: the title already says what they are, so they have no heading and
  * no walls. What belongs to one tool stands close together, and the space
- * between the columns keeps the tools apart. pipe0 comes first.
+ * between the columns keeps the tools apart. pipe0 comes first. Three
+ * alternatives stand in a row; four stand two by two up to a desktop's
+ * width, then in a row on the wider band.
  */
 export function Lineup({ children }: { children: ReactNode }) {
+  const four = Children.count(children) === 4;
   return (
-    <ul className="mx-auto grid max-w-[66rem] gap-x-16 gap-y-12 px-6 pb-14 pt-2 sm:grid-cols-3 sm:px-10 sm:pb-20 sm:pt-6 lg:px-12">
+    <ul
+      className={cn(
+        "mx-auto grid gap-y-12 px-6 pb-14 pt-2 sm:px-10 sm:pb-20 sm:pt-6 lg:px-12",
+        four
+          ? "max-w-[80rem] gap-x-12 sm:grid-cols-2 lg:grid-cols-4"
+          : "max-w-[66rem] gap-x-16 sm:grid-cols-3",
+      )}
+    >
       {children}
     </ul>
   );

@@ -40,7 +40,7 @@ import { absoluteUrl, seo } from "@/lib/seo";
 
 const path = "/compare/pipe0-vs-fullenrich";
 /** The whole <title>, written for search results; both brand names. */
-const title = "pipe0 vs FullEnrich: Waterfall Enrichment Compared";
+const title = "pipe0 vs FullEnrich (2026): Waterfalls and Prices Compared";
 const description =
   "Compare pipe0 and FullEnrich for waterfall enrichment: a waterfall you can reorder vs a fixed one, contact data vs a full enrichment engine, and what an email or a mobile number costs.";
 

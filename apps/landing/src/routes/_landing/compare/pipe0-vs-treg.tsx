@@ -44,7 +44,7 @@ import { absoluteUrl, seo } from "@/lib/seo";
 
 const path = "/compare/pipe0-vs-treg";
 /** The whole <title>, written for search results; both brand names. */
-const title = "pipe0 vs Treg: GTM Data for AI Agents Compared";
+const title = "pipe0 vs Treg (2026): Tested Waterfalls vs Cheapest First";
 const description =
   "Compare pipe0 and Treg (treg.to) for agent enrichment: benchmark-ordered waterfalls vs cheapest-first routing, a unified data model vs raw provider responses, and the results of our test.";
 
