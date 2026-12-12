@@ -1030,6 +1030,373 @@ export const returned = (rows: Answered[], asked = 120): Art =>
     );
   };
 
+/* ---- Where an answer comes from ------------------------------------- */
+
+/* The same five people, looked up one after another. A database answers
+   from its own data: a person it does not have is lost, and their row
+   turns red. A waterfall asks its sources in turn, and a person the
+   first one does not have goes on to the next, which has them. A
+   `gated` waterfall starts with its own database and passes on only the
+   people that database knows: the fourth person, whom it does not know at
+   all, is lost at the first source like a database's miss. */
+export type Asks = { tool: Tool; sources: 1 | 3; gated?: boolean };
+const LIST = { x: 6.6, width: 2.8, row: 0.5, people: 5 };
+const STORES = [14.2, 18.8, 23.4];
+/** Which source has each of the five people: the first has three of
+ *  them, the second the second person, the third the fourth. */
+const HAS = [0, 1, 0, 2, 0];
+/** Cells a person travels in one unit of the drawing's run. */
+const PACE = 52;
+const sets = (person: number) => 0.08 + person * 0.1;
+
+/** A database: a cylinder, drawn around its own middle. */
+function Store({ x, y, colour }: { x: number; y: number; colour: string }) {
+  const rx = 0.9;
+  const ry = 0.3;
+  const h = 1.7;
+  const top = y - h / 2;
+  return (
+    <>
+      <path
+        d={`M${x - rx} ${top}V${top + h}A${rx} ${ry} 0 0 0 ${x + rx} ${top + h}V${top}`}
+        fill="#fff"
+        stroke={colour}
+        strokeWidth={LINE}
+      />
+      <ellipse cx={x} cy={top} rx={rx} ry={ry} fill="#fff" stroke={colour} strokeWidth={LINE} />
+      <path
+        d={`M${x - rx} ${top + h / 2}A${rx} ${ry} 0 0 0 ${x + rx} ${top + h / 2}`}
+        stroke={colour}
+        strokeOpacity={0.45}
+        strokeWidth={LINE}
+      />
+    </>
+  );
+}
+
+function Person({
+  progress,
+  person,
+  y,
+  sources,
+  gated,
+  colour,
+}: Drawn & {
+  person: number;
+  y: number;
+  sources: number;
+  gated?: boolean;
+  colour: string;
+}) {
+  const start = LIST.x + LIST.width;
+  const has = HAS[person];
+  const lostAtFirst = gated && person === 3;
+  const found = has < sources && !lostAtFirst;
+  // A person nobody asked has goes past the last source asked and fades.
+  const end = found
+    ? STORES[has]
+    : lostAtFirst
+      ? STORES[0] + 2
+      : STORES[sources - 1] + 2.6;
+  const t0 = sets(person);
+  const t1 = t0 + (end - start) / PACE;
+  const top = y - (LIST.people * LIST.row) / 2;
+  const own = top + (person + 0.5) * LIST.row;
+  const x = useTransform(progress, (p) => start + (end - start) * span(p, t0, t1));
+  // Off its own row and onto the line in the first cell and a half.
+  const cy = useTransform(x, (at) => own + (y - own) * Math.min(1, (at - start) / 1.5));
+  const shown = useTransform(progress, (p) =>
+    p < t0 || p > t1 ? 0 : found ? 1 : 1 - span(p, t1 - 0.06, t1),
+  );
+  const filled = useAppear(progress, t1, t1 + 0.04);
+  // A person no source had turns red in the list once their dot is gone,
+  // like an answer that could not be used.
+  return (
+    <>
+      <motion.rect
+        x={LIST.x}
+        y={own - LIST.row / 2}
+        width={LIST.width}
+        height={LIST.row}
+        fill={found ? colour : CORAL.light}
+        fillOpacity={found ? 0.16 : 0.7}
+        style={{ opacity: filled }}
+      />
+      <motion.circle cx={x} cy={cy} r={0.2} fill={colour} style={{ opacity: shown }} />
+    </>
+  );
+}
+
+function Asking({ progress, tool, sources, gated, y }: Drawn & Asks & { y: number }) {
+  const colour = inkOf(tool);
+  const height = LIST.people * LIST.row;
+  const top = y - height / 2;
+  let lines = "";
+  for (let r = 1; r < LIST.people; r++)
+    lines += `M${LIST.x} ${top + r * LIST.row}H${LIST.x + LIST.width}`;
+  const reach = sources === 1 ? STORES[0] + 2.6 : STORES[sources - 1];
+  return (
+    <>
+      <Stamp tool={tool} x={WHOSE} y={y} />
+      <path
+        d={`M${LIST.x + LIST.width + 1.5} ${y}H${reach}`}
+        stroke={colour}
+        strokeOpacity={0.35}
+        strokeWidth={LINE}
+        strokeDasharray={sources === 1 ? undefined : "0.3 0.24"}
+      />
+      <rect x={LIST.x} y={top} width={LIST.width} height={height} fill="#fff" />
+      {Array.from({ length: LIST.people }, (_, person) => (
+        <Person
+          key={person}
+          progress={progress}
+          person={person}
+          y={y}
+          sources={sources}
+          gated={gated}
+          colour={colour}
+        />
+      ))}
+      <path d={lines} stroke={colour} strokeOpacity={0.45} strokeWidth={LINE} />
+      <rect
+        x={LIST.x}
+        y={top}
+        width={LIST.width}
+        height={height}
+        stroke={colour}
+        strokeWidth={LINE}
+      />
+      {STORES.slice(0, sources).map((x) => (
+        <Store key={x} x={x} y={y} colour={colour} />
+      ))}
+    </>
+  );
+}
+
+/** Where a lookup's answer comes from, a row for each tool: one database
+ *  (`sources: 1`), or a waterfall of three. Two rows stand at a third and
+ *  two thirds of the paper, three in its bands. */
+export const asks = (rows: Asks[]): Art =>
+  function Asks({ progress }) {
+    const ys = rows.length === 3 ? BANDS : [3.2, 8.8];
+    return (
+      <>
+        {rows.map((row, index) => (
+          <Asking key={row.tool} progress={progress} {...row} y={ys[index]} />
+        ))}
+      </>
+    );
+  };
+
+/* ---- What a sequence sends ------------------------------------------- */
+
+/* A sequence, as the steps it takes with one person, joined in order: an
+   email is a square, a LinkedIn step a circle, a call a triangle. Tools
+   that send the same sequence draw the same row. */
+export type Channel = "email" | "linkedin" | "call";
+const SHAPE: Record<Channel, Kind> = {
+  email: "square",
+  linkedin: "circle",
+  call: "triangle",
+};
+export type Sends = { tool: Tool; steps: Channel[] };
+const SENDS = { x: 8.4, pitch: 2.9 };
+
+function Sequence({ progress, tool, steps, y, from }: Drawn & Sends & { y: number; from: number }) {
+  const colour = inkOf(tool);
+  const last = SENDS.x + (steps.length - 1) * SENDS.pitch;
+  const joined = useTransform(
+    progress,
+    (p) => SENDS.x + (last - SENDS.x) * ease(span(p, from, from + 0.3)),
+  );
+  return (
+    <>
+      <Stamp tool={tool} x={WHOSE} y={y} />
+      <motion.line x1={SENDS.x} y1={y} x2={joined} y2={y} stroke={colour} strokeWidth={LINE} />
+      {steps.map((step, nth) => (
+        <Sent
+          key={nth}
+          progress={progress}
+          kind={SHAPE[step]}
+          x={SENDS.x + nth * SENDS.pitch}
+          y={y}
+          colour={colour}
+          at={from + (0.3 * nth) / Math.max(1, steps.length - 1)}
+        />
+      ))}
+    </>
+  );
+}
+
+function Sent({
+  progress,
+  kind,
+  x,
+  y,
+  colour,
+  at,
+}: Drawn & { kind: Kind; x: number; y: number; colour: string; at: number }) {
+  const opacity = useAppear(progress, at, at + 0.05);
+  const lit = useTransform(progress, (p) => 0.18 * span(p, at + 0.04, at + 0.1));
+  return (
+    <motion.g style={{ x, y, opacity }}>
+      <Piece kind={kind} colour={colour} lit={lit} scale={1} />
+    </motion.g>
+  );
+}
+
+/** The sequences tools send, a row for each, top to bottom; each row
+ *  starts a little after the one above. */
+export const sequences = (rows: Sends[]): Art =>
+  function Sequences({ progress }) {
+    const n = rows.length;
+    return (
+      <>
+        {rows.map((row, index) => (
+          <Sequence
+            key={row.tool}
+            progress={progress}
+            {...row}
+            y={(12 * (index + 0.5)) / n}
+            from={0.06 + index * (0.5 / n)}
+          />
+        ))}
+      </>
+    );
+  };
+
+/* ---- How fresh a list is when it is sent to -------------------------- */
+
+/* Three months of a campaign, left to right, and ten people written to
+   along it. `once`: the list is built at the start, and the people written
+   to late have changed jobs by then: their dots turn red. `fresh`: a small
+   list is pulled from the search every two weeks, and each batch is
+   written to while it is new. A row without a tool is the usual way, not
+   any one tool's: it has no mark and is drawn in ink. */
+export type Fresh = { tool?: Tool; lists: "once" | "fresh" };
+const TIME = { from: 7.4, to: 26.4 };
+const PEOPLE = 10;
+const WRITTEN = (nth: number) => 9.4 + nth * 1.8;
+/** The people on a list built once who have changed jobs by the time they
+ *  are written to: among the later half. */
+const MOVED = [5, 7, 9];
+const CURSOR = { from: 0.08, to: 0.9 };
+const reached = (x: number) =>
+  CURSOR.from + ((x - TIME.from) / (TIME.to - TIME.from)) * (CURSOR.to - CURSOR.from);
+
+/** A list, drawn as a few rows of a sheet: `rows` tall. */
+function List({ x, y, rows, colour }: { x: number; y: number; rows: number; colour: string }) {
+  const row = 0.4;
+  const width = 1.3;
+  const top = y - rows * row - 0.5;
+  let lines = "";
+  for (let r = 1; r < rows; r++) lines += `M${x - width / 2} ${top + r * row}h${width}`;
+  return (
+    <>
+      <rect x={x - width / 2} y={top} width={width} height={rows * row} fill="#fff" />
+      <path d={lines} stroke={colour} strokeOpacity={0.45} strokeWidth={LINE} />
+      <rect
+        x={x - width / 2}
+        y={top}
+        width={width}
+        height={rows * row}
+        stroke={colour}
+        strokeWidth={LINE}
+      />
+    </>
+  );
+}
+
+function Pulled({ progress, x, y, rows, colour }: Drawn & { x: number; y: number; rows: number; colour: string }) {
+  const at = reached(x) - 0.03;
+  const opacity = useAppear(progress, at, at + 0.04);
+  return (
+    <motion.g style={{ opacity }}>
+      <List x={x} y={y} rows={rows} colour={colour} />
+    </motion.g>
+  );
+}
+
+function Written({
+  progress,
+  x,
+  y,
+  colour,
+  moved,
+}: Drawn & { x: number; y: number; colour: string; moved: boolean }) {
+  const at = reached(x);
+  const opacity = useAppear(progress, at, at + 0.03);
+  return (
+    <motion.circle
+      cx={x}
+      cy={y}
+      r={0.34}
+      fill={moved ? CORAL.light : "#fff"}
+      stroke={moved ? CORAL.shade : colour}
+      strokeWidth={LINE}
+      style={{ opacity }}
+    />
+  );
+}
+
+function Campaign({ progress, tool, lists, y }: Drawn & Fresh & { y: number }) {
+  const colour = tool ? inkOf(tool) : INK;
+  const x2 = useTransform(
+    progress,
+    (p) => TIME.from + (TIME.to - TIME.from) * span(p, CURSOR.from, CURSOR.to),
+  );
+  const batches = [0, 2, 4, 6, 8];
+  return (
+    <>
+      {tool && <Stamp tool={tool} x={WHOSE} y={y} />}
+      <path
+        d={`M${TIME.from} ${y}H${TIME.to}`}
+        stroke={GREY}
+        strokeWidth={LINE}
+        strokeDasharray="0.3 0.24"
+      />
+      <motion.line x1={TIME.from} y1={y} x2={x2} y2={y} stroke={colour} strokeWidth={LINE} />
+      {lists === "once" ? (
+        <Pulled progress={progress} x={TIME.from + 0.9} y={y} rows={5} colour={colour} />
+      ) : (
+        batches.map((nth) => (
+          <Pulled
+            key={nth}
+            progress={progress}
+            x={WRITTEN(nth)}
+            y={y}
+            rows={2}
+            colour={colour}
+          />
+        ))
+      )}
+      {Array.from({ length: PEOPLE }, (_, nth) => (
+        <Written
+          key={nth}
+          progress={progress}
+          x={WRITTEN(nth)}
+          y={y}
+          colour={colour}
+          moved={lists === "once" && MOVED.includes(nth)}
+        />
+      ))}
+    </>
+  );
+}
+
+/** A campaign of three months for each tool, two rows: a list built once,
+ *  and lists pulled fresh along the way. */
+export const freshness = (rows: Fresh[]): Art =>
+  function Freshness({ progress }) {
+    return (
+      <>
+        {rows.map((row, index) => (
+          <Campaign key={index} progress={progress} {...row} y={[4, 9.4][index]} />
+        ))}
+      </>
+    );
+  };
+
 /* ---- What a result costs --------------------------------------------- */
 
 /* What each tool costs for the same thing, a column for each, standing on
@@ -1174,20 +1541,27 @@ export const homes = (list: Home[]): Art =>
 
 /* A report for each tool, and an auditor's seal on the ones that have been
    reported on. */
-const REPORT = { xs: [3, 9, 15, 21], y: 1.5, width: 4, height: 5 };
+const REPORT = { pitch: 6, y: 1.5, width: 4, height: 5 };
+/** Where the nth of `n` reports stands: four fill the paper from the
+ *  third cell, fewer stand in its middle. */
+const reportAt = (nth: number, n: number) =>
+  (28 - (n * REPORT.pitch - (REPORT.pitch - REPORT.width))) / 2 + nth * REPORT.pitch;
 
 function Report({
   progress,
   tool,
   index,
+  of,
   sealed,
 }: Drawn & {
   tool: Tool;
   index: number;
+  /** How many reports stand on the paper. */
+  of: number;
   /** When the seal comes down, or undefined for a report without one. */
   sealed?: number;
 }) {
-  const x = REPORT.xs[index];
+  const x = reportAt(index, of);
   const colour = inkOf(tool);
   const page = useAppear(progress, 0.06 + index * 0.08, 0.16 + index * 0.08);
   const at = sealed ?? 0;
@@ -1245,8 +1619,8 @@ function Report({
   );
 }
 
-/** Four tools, in the order given, and the ones among them that hold an
- *  audit report. */
+/** Up to four tools, in the order given, and the ones among them that
+ *  hold an audit report. */
 export const reports = (tools: Tool[], audited: Tool[]): Art =>
   function Reports({ progress }) {
     return (
@@ -1259,6 +1633,7 @@ export const reports = (tools: Tool[], audited: Tool[]): Art =>
               progress={progress}
               tool={tool}
               index={index}
+              of={tools.length}
               sealed={nth < 0 ? undefined : 0.56 + nth * 0.14}
             />
           );

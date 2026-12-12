@@ -74,6 +74,25 @@ const palettes: Record<Rival, Record<Paint, Shade>> = {
   },
   Bitscale: { a: ink, b: grey, c: ["#c9d0ff", "#7f8cf2", "#4a56c4"] },
   Floqer: { a: ["#ffab85", "#ff5a1f", "#c23a07"], b: grey, c: ink },
+  RocketReach: {
+    a: ["#8fa3dc", "#304890", "#1b2a5c"],
+    b: ["#ffe08a", "#f0a800", "#b87d00"],
+    c: grey,
+  },
+  Cognism: { a: ["#b3b3ff", "#4848f0", "#2a2ab0"], b: grey, c: ink },
+  Lusha: { a: ["#b99cff", "#5a14f0", "#3a06a8"], b: grey, c: ink },
+  Surfe: { a: ["#8fb0d4", "#1f4a78", "#102a48"], b: grey, c: ink },
+  Crustdata: { a: ink, b: grey, c: ["#b3a6f5", "#4830d8", "#2a1a96"] },
+  Wiza: { a: ["#a48fe0", "#3a1a9c", "#180060"], b: grey, c: ink },
+  Instantly: { a: ["#9cc9ff", "#0078f0", "#0052a8"], b: grey, c: ink },
+  lemlist: { a: ["#a3b8ff", "#3060f0", "#1a3ab0"], b: grey, c: ink },
+  Amplemarket: { a: ink, b: grey, c: ["#c9d0ff", "#7f8cf2", "#4a56c4"] },
+  Nooks: { a: ["#ffb3ff", "#e040e0", "#902090"], b: grey, c: ink },
+  HeyReach: {
+    a: ["#c9b3ff", "#8a5cf6", "#5a2fc0"],
+    b: ["#ffd0e8", "#f472b6", "#c0407f"],
+    c: grey,
+  },
 };
 
 /** A tool's own colour: what its mark and the icons under its name are

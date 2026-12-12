@@ -9,19 +9,21 @@ import { cn } from "@/lib/utils";
  * The alternatives themselves, once each, in the hero's own band under its
  * words: the title already says what they are, so they have no heading and
  * no walls. What belongs to one tool stands close together, and the space
- * between the columns keeps the tools apart. pipe0 comes first. Three
- * alternatives stand in a row; four stand two by two up to a desktop's
- * width, then in a row on the wider band.
+ * between the columns keeps the tools apart. pipe0 comes first. Two or
+ * three alternatives stand in a row; four stand two by two up to a
+ * desktop's width, then in a row on the wider band.
  */
 export function Lineup({ children }: { children: ReactNode }) {
-  const four = Children.count(children) === 4;
+  const count = Children.count(children);
   return (
     <ul
       className={cn(
         "mx-auto grid gap-y-12 px-6 pb-14 pt-2 sm:px-10 sm:pb-20 sm:pt-6 lg:px-12",
-        four
+        count === 4
           ? "max-w-[80rem] gap-x-12 sm:grid-cols-2 lg:grid-cols-4"
-          : "max-w-[66rem] gap-x-16 sm:grid-cols-3",
+          : count === 2
+            ? "max-w-[46rem] gap-x-16 sm:grid-cols-2"
+            : "max-w-[66rem] gap-x-16 sm:grid-cols-3",
       )}
     >
       {children}

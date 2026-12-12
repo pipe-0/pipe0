@@ -69,6 +69,46 @@ export const alternatives = [
     covers: ["Clay", "Deepline", "pipe0"],
   },
   {
+    tool: "RocketReach",
+    href: "/alternatives/rocketreach",
+    logo: "/media/reviews/logos/rocketreach.png",
+    summary:
+      "RocketReach answers every lookup from its own contact database. Surfe and pipe0 compared on what a waterfall finds, workflows and what a month costs.",
+    covers: ["Surfe", "pipe0"],
+  },
+  {
+    tool: "Cognism",
+    href: "/alternatives/cognism",
+    logo: "/media/reviews/logos/cognism.png",
+    summary:
+      "Cognism is one contact database on purpose, with strong compliance. Surfe, Crustdata and pipe0 compared on our mobile number test, workflows and price.",
+    covers: ["Surfe", "Crustdata", "pipe0"],
+  },
+  {
+    tool: "Lusha",
+    href: "/alternatives/lusha",
+    logo: "/media/website/logos/replaced-lusha.png",
+    summary:
+      "Lusha's waterfall fills in only the people it already has. Surfe, Crustdata and pipe0 compared on our mobile number test, workflows and price.",
+    covers: ["Surfe", "Crustdata", "pipe0"],
+  },
+  {
+    tool: "Instantly",
+    href: "/alternatives/instantly",
+    logo: "/media/reviews/logos/instantly.png",
+    summary:
+      "Instantly and lemlist are close to feature parity. lemlist, Amplemarket, Nooks and HeyReach compared on channels, fresh lists, price and compliance.",
+    covers: ["lemlist", "Amplemarket", "Nooks", "HeyReach"],
+  },
+  {
+    tool: "lemlist",
+    href: "/alternatives/lemlist",
+    logo: "/media/reviews/logos/lemlist.png",
+    summary:
+      "lemlist puts email, LinkedIn, WhatsApp and calls in one sequence. Instantly, Amplemarket, Nooks and HeyReach compared on channels, fresh lists and price.",
+    covers: ["Instantly", "Amplemarket", "Nooks", "HeyReach"],
+  },
+  {
     tool: "Clay",
     href: "/blog/clay-alternatives",
     logo: "/media/reviews/logos/clay.png",

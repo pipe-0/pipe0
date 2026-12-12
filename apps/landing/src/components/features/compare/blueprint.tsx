@@ -43,7 +43,21 @@ import { cn } from "@/lib/utils";
 /* Tools an alternatives page sets beside the others that have no
    comparison page of their own. Their marks are the blog's
    (tool-mark.tsx). */
-const uncompared = ["Bitscale", "Floqer"] as const;
+const uncompared = [
+  "Bitscale",
+  "Floqer",
+  "RocketReach",
+  "Cognism",
+  "Lusha",
+  "Surfe",
+  "Crustdata",
+  "Wiza",
+  "Instantly",
+  "lemlist",
+  "Amplemarket",
+  "Nooks",
+  "HeyReach",
+] as const;
 
 /** A tool a figure can stand for. */
 export type Tool = "pipe0" | Competitor | (typeof uncompared)[number];

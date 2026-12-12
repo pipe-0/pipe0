@@ -145,6 +145,9 @@ export const logos: Record<string, string> = {
   Crawl4AI: "/media/reviews/logos/github.png",
   // Sales engagement tools (post on making GTM teams faster).
   Nooks: "/media/reviews/logos/nooks.png",
+  HeyReach: "/media/reviews/logos/heyreach.png",
+  EmailBison: "/media/reviews/logos/emailbison.png",
+  Smartlead: "/media/reviews/logos/smartlead.png",
   Outreach: "/media/reviews/logos/outreach.png",
   // An open-source project gets the mark of where it lives.
   "stickerdaniel/linkedin-mcp-server": "/media/reviews/logos/github.png",
