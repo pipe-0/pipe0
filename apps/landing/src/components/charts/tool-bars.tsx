@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { barSkin, radius, type } from "@/components/grid";
-import { Mark } from "@/components/tool-mark";
+import { Mark, toolOf } from "@/components/tool-mark";
 import { cn } from "@/lib/utils";
 
 /**
@@ -19,8 +19,8 @@ export function ToolLabel({ tool }: { tool: string }) {
       <Mark tool={tool} size={18} />
       <span
         className={cn(
-          "truncate text-foreground",
-          tool === "pipe0" && "font-medium",
+          "min-w-0 leading-tight text-foreground",
+          toolOf(tool) === "pipe0" && "font-medium",
         )}
       >
         {tool}

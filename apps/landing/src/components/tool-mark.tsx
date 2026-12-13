@@ -149,6 +149,7 @@ export const logos: Record<string, string> = {
   EmailBison: "/media/reviews/logos/emailbison.png",
   Smartlead: "/media/reviews/logos/smartlead.png",
   Outreach: "/media/reviews/logos/outreach.png",
+  Salesloft: "/media/reviews/logos/salesloft.png",
   // An open-source project gets the mark of where it lives.
   "stickerdaniel/linkedin-mcp-server": "/media/reviews/logos/github.png",
   "apollo-io-mcp-server": "/media/reviews/logos/github.png",

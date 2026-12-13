@@ -117,6 +117,14 @@ export const alternatives = [
     covers: ["Instantly", "Amplemarket", "Nooks", "HeyReach"],
   },
   {
+    tool: "Amplemarket",
+    href: "/alternatives/amplemarket",
+    logo: "/media/reviews/logos/amplemarket.png",
+    summary:
+      "Amplemarket is a sales platform built around a sequencer and a dialer. lemlist, Instantly, Nooks and pipe0 compared on data, fresh lists, CRM sync and price.",
+    covers: ["lemlist", "Instantly", "Nooks", "pipe0"],
+  },
+  {
     tool: "AI Ark",
     href: "/alternatives/ai-ark",
     logo: "/media/reviews/logos/ai-ark.png",

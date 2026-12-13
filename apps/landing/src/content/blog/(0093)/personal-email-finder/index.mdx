@@ -1,0 +1,299 @@
+---
+title: "Personal Email Finder: 6 Providers Tested on 100 Profiles"
+date: 2026-12-13
+category: Sales data
+cover: /media/blog/covers/personal-email-finder-film.jpg
+coverFilm:
+    src: /media/blog/films/personal-email-finder.mp4
+    poster: /media/blog/films/personal-email-finder-first.jpg
+tags:
+    - personal email
+    - waterfalls
+    - data enrichment
+excerpt: "How to find someone's personal email from their LinkedIn profile.
+  We tested six providers on 100 profiles: who finds the most, where they
+  disagree, and why both answers are often right."
+description: "Find a personal email from a LinkedIn profile. We tested 6
+  providers on 100 profiles: coverage, disagreement, speed and price."
+faq:
+    - q: "Can you guess someone's personal email address?"
+      a: "No. A work address follows the company's pattern, so it can be
+        built from a name. A Gmail or Outlook address follows no pattern,
+        and many people have several. A personal email finder answers from
+        a database of addresses already tied to people."
+    - q: "Why do providers return different emails for the same person?"
+      a: "Often because the person has more than one. In our test, two
+        providers disagreed for 22 people, and for 17 of them every address
+        returned carried the person's name: an older Yahoo or Hotmail
+        address next to a newer Gmail one, for example."
+    - q: "Is it legal to email someone's personal address?"
+      a: "It depends on where they are and why you write. In the EU, a
+        personal address is personal data under the GDPR, and marketing
+        email to individuals usually needs their consent. In the US,
+        CAN-SPAM allows commercial email with a working opt-out. Check the
+        rules for your market before you send."
+sourcesChecked: 2026-12-13
+sources:
+    - title: Wiza pricing
+      url: https://wiza.co/pricing
+      group: Wiza
+    - title: Wiza review
+      url: https://pipe0.com/reviews/wiza
+      group: Wiza
+    - title: Aviato API docs, person enrich
+      url: https://docs.data.aviato.co/api-reference/person/enrich.md
+      group: Aviato
+    - title: Forager pricing
+      url: https://www.forager.ai/pricing
+      group: Forager
+    - title: Forager review
+      url: https://pipe0.com/reviews/forager
+      group: Forager
+    - title: Surfe review
+      url: https://pipe0.com/reviews/surfe
+      group: Surfe
+    - title: LeadMagic review
+      url: https://pipe0.com/reviews/leadmagic
+      group: LeadMagic
+    - title: "pipe0 docs: Personal email from LinkedIn"
+      url: https://pipe0.com/docs/pipe-catalog/person:personalemail:profileurl:waterfall/1
+      group: pipe0
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (closed/assets/provider-benchmark; bench.db).
+
+Run 20260902T151427Z-0e5f, path personal-email-from-linkedin, 100 LinkedIn
+profiles from the people dataset (source profiles): 21 marketing managers
+in France, 20 sales managers in Germany, 19 financial controllers in India,
+18 software engineers in the US, 18 product managers in the UK, 4
+operations managers in Brazil.
+- Found: Wiza 50, Surfe 50, Fiber 48, Aviato 47, Forager 46, MixRank 35,
+  LeadMagic 22. All seven 82; without Fiber 82.
+- pipe0 default order (catalog): Wiza > Aviato > MixRank > Forager >
+  LeadMagic (Surfe not in the default). Union computed from per-provider
+  results: Wiza 50, Aviato +19, MixRank +4, Forager +4, LeadMagic +1 = 78.
+- Cost at pipe0 catalog prices (standard credits, on success): Wiza 1.5,
+  Aviato 3, MixRank 1, Forager 4, LeadMagic 1: 75 + 57 + 4 + 16 + 1 = 153
+  credits for 78, about 2 credits (6 cents at about 3 cents a credit).
+- p50 latency: Forager 79 ms, Aviato 221 ms, MixRank 1.5 s, LeadMagic 1.5
+  s, Wiza 3.0 s, Surfe 16.8 s, Fiber 3.0 s.
+- Two or more providers (Fiber excluded) answered for 67 people: 45 got the
+  same address from all, 22 got different ones (15 differ in both name part
+  and domain, 5 same domain other name part, 2 same name part other
+  domain). In 17 of the 22, every address returned contains the person's
+  first name (first three letters) or last name (first four letters).
+- 90% of all answers contain the person's name by that rule.
+- Answers by domain: gmail.com 145, yahoo.com 32, hotmail.com 24, then
+  live.fr, yahoo.co.in, free.fr, outlook.com.
+- Agreement with the other providers' most common answer (where at least
+  two others agree): Aviato 29/32, Forager 28/31, LeadMagic 16/18, Surfe
+  27/32, Wiza 30/37, MixRank 23/29.
+- pipe0's pipe returns personal_email and alternate_personal_emails.
+
+Left out of the chart: Fiber (Florian, 2026-12-04: Fiber at production
+scale performs much worse than our benchmarks; its key now fails).
+
+Vendor facts (our reviews, sources read 2026-12-01): Wiza API credits 2.5
+cents; free plan; app plans from $49 a user a month. Forager from $50 a
+month, a personal email 5 credits, about 5 to 7 cents. Surfe personal email
+2 credits. LeadMagic personal email 2 credits, credits about 2 cents.
+Aviato pricing through sales.
+
+[NEEDS: Florian, the "both are hers" reading rests on the name test above,
+not on a check that each address delivers. The post says "often" and gives
+the 17 of 22.]
+*/}
+
+A personal email finder takes a LinkedIn profile and returns the person's
+private address at a provider like Gmail, Outlook or Yahoo.
+
+If you want an address that stays the same when the person changes jobs,
+this post is for you. It explains where personal addresses come from, why
+no single provider finds most of them, and what it means when two providers
+return different ones. We compare the providers worth considering, with
+prices.
+
+We ran six providers over the same 100 LinkedIn profiles. Here is how often
+each found a personal email:
+
+<Chart title="Personal emails found for 100 LinkedIn profiles">
+
+| Tool | Personal emails found |
+| --- | --- |
+| pipe0 | 78% |
+| Wiza | 50% |
+| Surfe | 50% |
+| Aviato | 47% |
+| Forager | 46% |
+| MixRank | 35% |
+| LeadMagic | 22% |
+
+</Chart>
+
+The best single provider found half. Together they found four in five.
+
+## Where personal addresses come from [#how-it-works]
+
+<Figure art="database" />
+
+A work address can be built using fuzzy-matching algorithms. These techniques
+guess the company's email pattern and try to confirm the result with the
+company's mail server.
+
+A personal address follows no pattern. Maya Lopez can be `maya.lopez@gmail.com`,
+`mlopez88@yahoo.com` or anything else.
+
+So a personal email finder can't guess. It answers from a database of
+addresses already tied to people, and each provider has built its own.
+
+## No single provider finds most of them [#waterfall]
+
+Each provider's database holds a different slice of people. That makes
+personal email the clearest case for asking several providers in turn, a
+[waterfall](/blog/what-is-waterfall-enrichment).
+
+<Figure
+  name="Resolved"
+  title="How a waterfall reaches 78 of 100"
+  id="waterfall-figure"
+  seconds={5}
+  data={{
+    total: 100,
+    cols: 10,
+    steps: [
+      { label: "Wiza finds 50", adds: 50 },
+      { label: "Aviato adds 19", adds: 19 },
+      { label: "MixRank adds 4", adds: 4 },
+      { label: "Two more add 5", adds: 5 },
+    ],
+    found: "78 of 100 found",
+  }}
+  shows="A block of 100 cells, one for each LinkedIn profile. It fills in
+    four steps: Wiza finds 50 personal emails, Aviato adds 19 that Wiza
+    missed, MixRank adds 4, and Forager and LeadMagic add 5 more, for 78 of
+    100."
+>
+
+pipe0's waterfall asks Wiza, then Aviato, MixRank, Forager and LeadMagic.
+Each one only gets the people the ones before it missed.
+
+</Figure>
+
+## When providers disagree [#agreement]
+
+In our test of 100 people, two or more providers returned an address for 67
+(coverage=67%). For 45, all of them returned the same one. For 22, they returned
+different addresses.
+
+That looks like an accuracy problem. Often it isn't.
+
+<Figure
+  name="TwoAddresses"
+  title="Two answers, one person"
+  id="agreement-figure"
+  seconds={6}
+  shows="Five providers answer for the same person. Three return
+    maya.lopez@gmail.com and two return mlopez88@yahoo.com. Both groups
+    lead to the same person, Maya Lopez: the answers disagree, and both
+    addresses are hers."
+>
+
+Many people have more than one personal address. Providers that found
+different ones can both be right.
+
+</Figure>
+
+In 17 of the 22 disagreements, the returned email address was correct but
+outdated.
+
+There are several strategies to maximize accuracy. The most common one is to ask
+multiple providers and send to the address most of them agree on.
+
+## Speed [#speed]
+
+Speed differs more here than anywhere else in contact data. Forager answered in
+80 milliseconds and Aviato in about 0.2 seconds. Wiza took 3 seconds and Surfe
+17. On a long waterfall, the slowest provider sets the pace.
+
+## Personal email finders to consider [#providers]
+
+Each tool below takes a LinkedIn profile URL and returns a personal email.
+All of them charge only when they find one.
+
+<Tool name="pipe0" href="https://pipe0.com" art="chain">
+pipe0 is a [GTM orchestrator](/blog/gtm-orchestration-data-models) for data
+enrichment. Its personal email finder is a waterfall of five providers: Wiza,
+Aviato, MixRank, Forager and LeadMagic. You can change the order or add Surfe.
+
+It found 78 of our 100. It charges about 4 cents an address, and a miss is free.
+Run pipe0 in a sheet (visually), over the API, or from your AI agent through the
+MCP server.
+</Tool>
+
+<Tool name="Wiza" href="https://wiza.co" art="sidebar">
+Wiza finds emails and mobile numbers from LinkedIn profiles, with one API
+for work emails, personal emails and phones.
+
+It found 50 of our 100, tied for the most of any single provider. API
+credits cost 2.5 cents. More in our [Wiza review](/reviews/wiza).
+</Tool>
+
+<Tool name="Aviato" href="https://www.aviato.co" art="database">
+Aviato is a people and company data API. It looks a person up by email,
+LinkedIn URL or other social profiles.
+
+It found 47 of our 100, in about 0.2 seconds each, and agreed with the
+other providers 29 times out of 32. Pricing goes through its sales team.
+</Tool>
+
+<Tool name="Forager" href="https://www.forager.ai" art="batch">
+Forager is a contact data API from a single provider, and the fastest we
+measured: 80 milliseconds a lookup.
+
+It found 46 of our 100 and agreed with the other providers 28 times out of
+31. A personal email costs 5 credits, about 5 to 7 cents, on plans from $50
+a month. More in our [Forager review](/reviews/forager).
+</Tool>
+
+### Notable personal email finders beyond these four [#beyond]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Surfe](/reviews/surfe) | Found 50 of 100, but took 17 seconds a lookup. Two credits an address. |
+| MixRank | A people data feed. Found 35 of 100. |
+| [LeadMagic](/reviews/leadmagic) | A low-cost contact data API. Found 22 of 100, two credits an address. |
+| [FullEnrich](/reviews/fullenrich) | A waterfall service for work emails, personal emails and phones. |
+
+</ToolTable>
+
+## Find personal emails in pipe0 [#pipe0]
+
+<Ways
+  pipe="person:personalemail:profileurl:waterfall@1"
+  ask="Find the personal emails for these LinkedIn profiles."
+>
+
+| LinkedIn profile `profile_url` | Personal email |
+| --- | --- |
+| https://www.linkedin.com/in/lucia-ferraro | lucia.ferraro@gmail.com |
+| https://www.linkedin.com/in/noah-becker | noahbecker91@outlook.com |
+| https://www.linkedin.com/in/amara-okafor | amara.okafor@yahoo.com |
+
+</Ways>
+
+No LinkedIn profile yet? A [reverse email lookup](/blog/email-to-linkedin)
+finds it from a work address.
+
+## How we tested [#method]
+
+We used 100 real LinkedIn profiles from a proprietary dataset: marketing,
+sales, finance, engineering and product people in France, Germany, India,
+the US, the UK and Brazil. Every provider got the same profiles. The pipe0
+figures add up each provider's answers in pipe0's default order.

@@ -77,6 +77,10 @@ import {
   Sync,
 } from "./gtm-speed-figures";
 import { FuzzyMatch, Resolved } from "./reverse-lookup-figures";
+import {
+  Candidates,
+  TwoAddresses,
+} from "./lookup-path-figures";
 import { Extraction, PassedOn, SharedCache } from "./resell-figures";
 import { CountryCoverage } from "@/components/reviews/country-coverage-charts";
 import { ListBenchmark } from "@/components/reviews/list-benchmark-charts";
@@ -138,6 +142,10 @@ export const figures = {
   Resolved,
   // Drawn for the posts on contact data from a LinkedIn profile.
   Agreement,
+  // Drawn for the posts on looking up contact data from a name, a work
+  // email, any email and a LinkedIn profile.
+  Candidates,
+  TwoAddresses,
   // Drawn for the post on LinkedIn data for agents.
   Upkeep,
   // Drawn for the post on enriching HubSpot.

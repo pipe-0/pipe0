@@ -880,7 +880,7 @@ export function Chart({
                   key={series[i]}
                   share={v.value / max}
                   said={v.said}
-                  ours={bar.tool === "pipe0"}
+                  ours={toolOf(bar.tool) === "pipe0"}
                   slim={several}
                   shade={shade(i)}
                 />

@@ -1,0 +1,361 @@
+---
+title: "Email Finder by Name: 4 Tools Tested on 100 Real Addresses"
+date: 2026-12-13
+category: Sales data
+cover: /media/blog/covers/email-finder-by-name-film.jpg
+coverFilm:
+    src: /media/blog/films/email-finder-by-name.mp4
+    poster: /media/blog/films/email-finder-by-name-first.jpg
+tags:
+    - email finder
+    - waterfalls
+    - data enrichment
+excerpt: "How to find someone's work email from their name and company. We
+  checked four email finders against 100 addresses we already knew: how
+  often each found one, and how often it was right."
+description: "Find a work email from a name and company. We tested 4 email
+  finders on 100 known addresses: found, right, and what it costs."
+faq:
+    - q: "Can I find someone's work email for free?"
+      a: "Yes, for a few people. Hunter's free plan finds up to 50 addresses
+        a month. You can also guess the address yourself, for example
+        first.last at the company's domain, and check it with an email
+        verifier. Guessing breaks down on catch-all domains, where the mail
+        server accepts every address."
+    - q: "What is a catch-all domain?"
+      a: "A company domain whose mail server accepts mail for any address,
+        real or not. A verifier can't tell whether a guessed address exists
+        there, so an address on a catch-all domain is a guess, however
+        confident the tool looks."
+    - q: "Which is better, an email from a name or from a LinkedIn profile?"
+      a: "A LinkedIn profile, when you have one. It identifies exactly one
+        person, while a name can belong to several people at the same
+        company. In pipe0, a waterfall finds a work email for about 80% of
+        LinkedIn profiles and about 60% of names with a company domain."
+sourcesChecked: 2026-12-13
+sources:
+    - title: Hunter pricing
+      url: https://hunter.io/pricing
+      group: Hunter
+    - title: Hunter review
+      url: https://pipe0.com/reviews/hunter
+      group: Hunter
+    - title: LeadMagic pricing
+      url: https://leadmagic.io/pricing
+      group: LeadMagic
+    - title: LeadMagic review
+      url: https://pipe0.com/reviews/leadmagic
+      group: LeadMagic
+    - title: Wiza pricing
+      url: https://wiza.co/pricing
+      group: Wiza
+    - title: Wiza review
+      url: https://pipe0.com/reviews/wiza
+      group: Wiza
+    - title: "pipe0 docs: Work email from name"
+      url: https://pipe0.com/docs/pipe-catalog/person:workemail:waterfall/1
+      group: pipe0
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (closed/assets/provider-benchmark, path work-email-from-name,
+dataset_people in bench.db). Every one of the 100 rows has a known work
+address (email_type work), so "right" = the returned address equals the
+known one, case-insensitive.
+
+Runs on the same 100 rows (checked: identical source_row_id sets):
+- 20260731T122257Z-f809: Amplemarket 27 found / 26 right, Hunter 77 / 69,
+  Prospeo 27 / 25, LeadMagic 50 / 48, MixRank 0 (workEmailByName returned
+  nothing on any row).
+- 20260907T143742Z-3e4b: Hunter 77 / 69 (same answers), Wiza 73 / 62.
+- Any provider found 84; any provider right 76.
+- p50 latency: Hunter 1.5 s, LeadMagic 4.8 s, Wiza 27 s (async API),
+  Prospeo 0.15 s, Amplemarket 0.6 s.
+- Known addresses: 94 of 100 first.last@, 2 first-last, 2 first_last, 2
+  other.
+- Wrong answers: Hunter 8 (7 a different pattern on the right domain: 3
+  flast@, 2 first@, 1 firstlast@, 1 lastf@; 1 where the known address had a
+  middle initial), Wiza 11 (6 on another domain, 5 a different pattern),
+  LeadMagic 2 (first@, flast@), Prospeo 2, Amplemarket 1.
+- Two or more providers answered for 72 people: 63 got the same address
+  from all of them, 9 got different ones.
+- pipe0 default order (catalog): LeadMagic > Wiza > Prospeo > Amplemarket >
+  Hunter. Union computed from per-provider results, not a live run:
+  LeadMagic 50, Wiza +26, Hunter +8 = 84 found, 73 right. Prospeo and
+  Amplemarket add nothing in that order (all their finds were earlier
+  providers' too). Without Amplemarket: identical.
+- Cost at pipe0 catalog prices (standard credits, billed on success):
+  LeadMagic 0.5, Wiza 2, Hunter 1.3: 50 x 0.5 + 26 x 2 + 8 x 1.3 = 87.4
+  credits for 84 addresses, about 1 credit (3 cents at about 3 cents a
+  credit, evidence.md) an address.
+
+Input figure at the top (Florian, 2026-12-13: say LinkedIn is the better
+start, use a name only if you must): the same production figure as the
+find-email-from-linkedin post, pipe0 production, 30 days to 2026-12-08, work
+email waterfalls, distinct inputs: 83% from a LinkedIn URL, 63% from name
+and domain, shown rounded as 80 and 60 there and here. The 84% in this
+post's chart is higher because every test row has a known work address.
+
+Left out of the chart, by standing rules: Amplemarket (partner, numbers
+never published), Prospeo (never listed as an option; it is in pipe0's
+waterfall, which the pipe0 row includes), MixRank (0).
+
+Vendor facts, from our reviews (sources read 2026-12-01) and the pricing
+pages: Hunter free plan 50 credits a month, Starter $34 a month billed
+annually ($49 monthly) for 2,000 credits, 1 credit per email found, misses
+free. LeadMagic from $83 a month billed annually ($99 monthly) for 5,000
+credits, 1 credit per work email (about 2 cents). Wiza API credits 2.5
+cents, an email 2 credits, charged when found; free plan 20 emails.
+
+[NEEDS: Florian, the "right" count uses one known address per person. A
+finder that returned flast@ where we know first.last@ may still reach the
+person if the company routes both. The post says so in one sentence.]
+[NEEDS: the dataset is a proprietary set of real people with known work
+addresses; the post calls it that and doesn't say where it comes from.]
+*/}
+
+An email finder takes a person's name and the company they work at, and
+returns their work email address.
+
+You can find a work email from different inputs. If a name and a company
+domain are all you have, expect to find an email for about 60% of people. If
+you have a LinkedIn profile URL, you can expect a better result: a profile
+identifies one person, while a name can belong to several people at the same
+company.
+
+<Figure
+  name="Bars"
+  title="Work emails found, by input"
+  id="input-figure"
+  data={{
+    unit: "%",
+    rows: [
+      { label: "LinkedIn profile URL", value: 80, tone: "tool" },
+      { label: "Name and company domain", value: 60 },
+    ],
+  }}
+  shows="Two bars on one scale, the share of people a waterfall finds a work
+    email for: about 80% when it starts from a LinkedIn profile URL, about 60%
+    when it starts from a name and a company domain."
+>
+
+Only start from a name if it is all you have.
+
+</Figure>
+
+Our post on [finding an email from LinkedIn](/blog/find-email-from-linkedin)
+compares the finders for that route.
+
+If you only have names and companies, this post is for you. It explains how
+a finder builds an address from a name, why a found address can still be the
+wrong one, and what that means for the order of a
+[waterfall](/blog/what-is-waterfall-enrichment). We look at four email
+finders with their prices.
+
+We ran them over the same 100 people, whose work addresses we already knew.
+Every one of them could be found, so these rates run higher than on a
+typical list. Here is how often each returned an address, and how often the
+address was the right one:
+
+<Chart title="Work emails from a name and company">
+
+| Tool | Found | Right |
+| --- | --- | --- |
+| pipe0 | 84% | 73% |
+| Hunter | 77% | 69% |
+| Wiza | 73% | 62% |
+| LeadMagic | 50% | 48% |
+
+</Chart>
+
+Found and right are not the same number. Every finder returned addresses
+that weren't the person's.
+
+## How an email finder builds an address [#how-it-works]
+
+Most work email finders combine a contact database with pattern matching.
+
+First, the finder looks the person up in its database of addresses it has
+collected before. If the person is in it, the finder returns that address.
+
+If the person isn't in the database, the finder derives the address from
+the name and the company's email pattern. Most companies build every
+address from one pattern. In our test, 94 of the 100 addresses were
+`first.last@`. The finder then asks the company's mail server whether that
+address exists. The server answers without an email being sent.
+
+This is a simplified picture. Each provider has its own matching scheme,
+and the real ones are far more complex.
+
+<Figure
+  name="Candidates"
+  title="Guess, then check"
+  id="catch-all"
+  seconds={6}
+  shows="On the left, an ordinary domain: three guesses for Maya Lopez at
+    northwind.com (maya.lopez@, mlopez@, maya@). The mail server accepts the
+    first and turns the other two away, so one address exists. On the
+    right, a catch-all domain: the server accepts all three guesses, so
+    none of them is confirmed."
+>
+
+On an ordinary domain, the mail server confirms one address and turns the
+others away. On a catch-all domain, it accepts every address, real or not.
+The check proves nothing there.
+
+</Figure>
+
+Catch-all domains are where finders part ways. One returns its best guess,
+another returns nothing. The best guess is usually `first.last@`, which is
+right most of the time and wrong often enough to matter.
+
+## Guessing it yourself [#guessing]
+
+You can try a rough version by hand. An email permutator writes out the
+likely addresses for a name: `maya.lopez@`, `mlopez@`, `maya@` and a dozen
+more. An [email verifier](/blog/best-email-verification-tools) then checks
+each one against the mail server.
+
+That works for a handful of people at companies with ordinary domains. It
+costs a verification for every guess, and it stops at catch-all domains,
+where every guess comes back as accepted.
+
+An email finder does much more than this. It uses its database to learn
+and store the patterns of each company, including the exceptions. A
+company may give its second Peter Schmidt a different address than the
+first. A finder knows such cases from the addresses it has seen. A
+permutator and a verifier don't.
+
+## Found is not the same as right [#accuracy]
+
+In our test, not all found email addresses were correct. There is a gap
+between coverage and accuracy.
+
+Most wrong answers were on the right domain in another pattern: `mlopez@`
+where the person uses `maya.lopez@`. Some of those may still reach the
+person, if the company sends several patterns to one inbox.
+
+When two finders return different addresses for the same person, at least
+one of them guessed. Check those addresses before you send.
+
+## Why the order of a waterfall matters [#waterfall]
+
+A waterfall asks one finder after another and stops at the first answer.
+So the finder that goes first
+[sets the accuracy](/blog/cheapest-first-waterfall) for most of your list.
+
+<Figure
+  name="Resolved"
+  title="How a waterfall reaches 84 of 100"
+  id="waterfall-figure"
+  seconds={5}
+  data={{
+    total: 100,
+    cols: 10,
+    steps: [
+      { label: "LeadMagic finds 50", adds: 50 },
+      { label: "Wiza adds 26", adds: 26 },
+      { label: "Hunter adds 8", adds: 8 },
+    ],
+    found: "84 of 100 found",
+  }}
+  shows="A block of 100 cells, one for each person. It fills in three
+    steps: LeadMagic finds 50 work emails, Wiza adds 26 that LeadMagic
+    missed, and Hunter adds 8 more, for 84 of 100."
+>
+
+pipe0's waterfall asks LeadMagic first. It finds the fewest addresses, but
+48 of its 50 were right, and it is the cheapest. The finders after it only
+get the people it missed.
+
+</Figure>
+
+The waterfall found 84 addresses, and 73 were right: four more right
+addresses than Hunter alone. It also takes on each finder's mistakes, which
+is why it returns a check on every address it finds. In pipe0, an address
+costs about 3 cents, and a miss is free.
+
+## Four email finders to consider [#providers]
+
+Each tool below takes a name and a company domain and returns a work email.
+All four charge only when they find one.
+
+<Tool name="pipe0" href="https://pipe0.com" art="skip">
+pipe0 is a [GTM orchestrator](/blog/gtm-orchestration-data-models) for data
+enrichment. Its email finder is a waterfall: it asks LeadMagic, Wiza, Prospeo,
+Amplemarket and Hunter in turn, and you can change the order.
+
+In our test, it found 84 addresses for 100 people, 73 of them right. Each
+address comes back with its validation status, so you can drop catch-all
+guesses before you send. It costs about 3 cents an address, and a miss is
+free.
+</Tool>
+
+<Tool name="Hunter" href="https://hunter.io" art="both">
+Hunter is an email finder and verifier, with a web app, an API and an MCP
+server on every plan.
+
+It found the most addresses of any single finder in our test, 77 of 100, and
+answered in about a second and a half. The free plan covers 50 addresses a
+month. Starter costs $34 a month billed annually for 2,000, under 2 cents an
+address. More in our [Hunter review](/reviews/hunter).
+</Tool>
+
+<Tool name="LeadMagic" href="https://leadmagic.io" art="checks">
+LeadMagic is a low-cost contact data API: work emails, mobile numbers and
+email verification.
+
+It found the fewest addresses of the four, 50 of 100, and 48 of them were
+right, the best share in our test. A work email costs 1 credit, about 2
+cents, on plans from $99 a month. More in our
+[LeadMagic review](/reviews/leadmagic).
+</Tool>
+
+<Tool name="Wiza" href="https://wiza.co" art="sidebar">
+Wiza finds emails and mobile numbers from LinkedIn profiles, or from a name
+and a company domain.
+
+It found 73 of 100, and 62 were right. Its API answers slowly, about half a
+minute for a name in our test. API credits cost 2.5 cents, and an email
+takes 2 of them. More in our [Wiza review](/reviews/wiza).
+</Tool>
+
+### Notable email finders beyond these four [#beyond]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| [Surfe](/reviews/surfe) | A Chrome extension and API with a waterfall of more than 20 sources. |
+| [FullEnrich](/reviews/fullenrich) | A waterfall service. Upload names and companies, pay for results. |
+| [Tomba](/reviews/tomba) | An email finder built on an index of public web pages. |
+| Findymail | An email finder that returns only addresses it has verified. |
+
+</ToolTable>
+
+## Find work emails by name in pipe0 [#pipe0]
+
+<Ways
+  pipe="person:workemail:waterfall@1"
+  ask="Find the work emails for these people."
+>
+
+| Name `name` | Company domain `company_domain` | Work email |
+| --- | --- | --- |
+| Lucia Ferraro | northwind.com | lucia.ferraro@northwind.com |
+| Noah Becker | brightpath.io | noah.becker@brightpath.io |
+| Amara Okafor | kettle.co | amara@kettle.co |
+
+</Ways>
+
+## How we tested [#method]
+
+We used 100 real people from a proprietary dataset, each with a name, a
+company domain and the work address they use. Every finder got the same
+names and domains. An address counts as right when it is exactly the one we
+had. The pipe0 figures add up each finder's answers in pipe0's default
+order.

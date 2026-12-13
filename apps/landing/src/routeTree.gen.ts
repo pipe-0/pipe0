@@ -44,6 +44,7 @@ import { Route as ArticleBlogChar123slugChar125DotmdRouteImport } from './routes
 import { Route as ArticleReviewsIndexRouteImport } from './routes/_article/reviews/index'
 import { Route as ArticleReviewsChar123slugChar125DotmdRouteImport } from './routes/_article/reviews/{$slug}[.]md'
 import { Route as LandingAlternativesAiArkRouteImport } from './routes/_landing/alternatives/ai-ark'
+import { Route as LandingAlternativesAmplemarketRouteImport } from './routes/_landing/alternatives/amplemarket'
 import { Route as LandingAlternativesBitscaleRouteImport } from './routes/_landing/alternatives/bitscale'
 import { Route as LandingAlternativesBouncerRouteImport } from './routes/_landing/alternatives/bouncer'
 import { Route as LandingAlternativesBuiltwithRouteImport } from './routes/_landing/alternatives/builtwith'
@@ -266,6 +267,12 @@ const LandingAlternativesAiArkRoute =
   LandingAlternativesAiArkRouteImport.update({
     id: '/alternatives/ai-ark',
     path: '/alternatives/ai-ark',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingAlternativesAmplemarketRoute =
+  LandingAlternativesAmplemarketRouteImport.update({
+    id: '/alternatives/amplemarket',
+    path: '/alternatives/amplemarket',
     getParentRoute: () => LandingRoute,
   } as any)
 const LandingAlternativesBitscaleRoute =
@@ -554,6 +561,7 @@ export interface FileRoutesByFullPath {
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
   '/alternatives/ai-ark': typeof LandingAlternativesAiArkRoute
+  '/alternatives/amplemarket': typeof LandingAlternativesAmplemarketRoute
   '/alternatives/bitscale': typeof LandingAlternativesBitscaleRoute
   '/alternatives/bouncer': typeof LandingAlternativesBouncerRoute
   '/alternatives/builtwith': typeof LandingAlternativesBuiltwithRoute
@@ -632,6 +640,7 @@ export interface FileRoutesByTo {
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
   '/alternatives/ai-ark': typeof LandingAlternativesAiArkRoute
+  '/alternatives/amplemarket': typeof LandingAlternativesAmplemarketRoute
   '/alternatives/bitscale': typeof LandingAlternativesBitscaleRoute
   '/alternatives/bouncer': typeof LandingAlternativesBouncerRoute
   '/alternatives/builtwith': typeof LandingAlternativesBuiltwithRoute
@@ -714,6 +723,7 @@ export interface FileRoutesById {
   '/_article/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/_article/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
   '/_landing/alternatives/ai-ark': typeof LandingAlternativesAiArkRoute
+  '/_landing/alternatives/amplemarket': typeof LandingAlternativesAmplemarketRoute
   '/_landing/alternatives/bitscale': typeof LandingAlternativesBitscaleRoute
   '/_landing/alternatives/bouncer': typeof LandingAlternativesBouncerRoute
   '/_landing/alternatives/builtwith': typeof LandingAlternativesBuiltwithRoute
@@ -795,6 +805,7 @@ export interface FileRouteTypes {
     | '/blog/{$slug}.md'
     | '/reviews/{$slug}.md'
     | '/alternatives/ai-ark'
+    | '/alternatives/amplemarket'
     | '/alternatives/bitscale'
     | '/alternatives/bouncer'
     | '/alternatives/builtwith'
@@ -873,6 +884,7 @@ export interface FileRouteTypes {
     | '/blog/{$slug}.md'
     | '/reviews/{$slug}.md'
     | '/alternatives/ai-ark'
+    | '/alternatives/amplemarket'
     | '/alternatives/bitscale'
     | '/alternatives/bouncer'
     | '/alternatives/builtwith'
@@ -954,6 +966,7 @@ export interface FileRouteTypes {
     | '/_article/blog/{$slug}.md'
     | '/_article/reviews/{$slug}.md'
     | '/_landing/alternatives/ai-ark'
+    | '/_landing/alternatives/amplemarket'
     | '/_landing/alternatives/bitscale'
     | '/_landing/alternatives/bouncer'
     | '/_landing/alternatives/builtwith'
@@ -1268,6 +1281,13 @@ declare module '@tanstack/react-router' {
       path: '/alternatives/ai-ark'
       fullPath: '/alternatives/ai-ark'
       preLoaderRoute: typeof LandingAlternativesAiArkRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/alternatives/amplemarket': {
+      id: '/_landing/alternatives/amplemarket'
+      path: '/alternatives/amplemarket'
+      fullPath: '/alternatives/amplemarket'
+      preLoaderRoute: typeof LandingAlternativesAmplemarketRouteImport
       parentRoute: typeof LandingRoute
     }
     '/_landing/alternatives/bitscale': {
@@ -1621,6 +1641,7 @@ interface LandingRouteChildren {
   LandingSupportRoute: typeof LandingSupportRoute
   LandingIndexRoute: typeof LandingIndexRoute
   LandingAlternativesAiArkRoute: typeof LandingAlternativesAiArkRoute
+  LandingAlternativesAmplemarketRoute: typeof LandingAlternativesAmplemarketRoute
   LandingAlternativesBitscaleRoute: typeof LandingAlternativesBitscaleRoute
   LandingAlternativesBouncerRoute: typeof LandingAlternativesBouncerRoute
   LandingAlternativesBuiltwithRoute: typeof LandingAlternativesBuiltwithRoute
@@ -1664,6 +1685,7 @@ const LandingRouteChildren: LandingRouteChildren = {
   LandingSupportRoute: LandingSupportRoute,
   LandingIndexRoute: LandingIndexRoute,
   LandingAlternativesAiArkRoute: LandingAlternativesAiArkRoute,
+  LandingAlternativesAmplemarketRoute: LandingAlternativesAmplemarketRoute,
   LandingAlternativesBitscaleRoute: LandingAlternativesBitscaleRoute,
   LandingAlternativesBouncerRoute: LandingAlternativesBouncerRoute,
   LandingAlternativesBuiltwithRoute: LandingAlternativesBuiltwithRoute,

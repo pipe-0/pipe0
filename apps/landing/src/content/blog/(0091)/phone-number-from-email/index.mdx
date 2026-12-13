@@ -1,0 +1,269 @@
+---
+title: "Phone Number From Email: Two Routes Tested on 100 Addresses"
+date: 2026-12-13
+category: Sales data
+cover: /media/blog/covers/phone-number-from-email-film.jpg
+coverFilm:
+    src: /media/blog/films/phone-number-from-email.mp4
+    poster: /media/blog/films/phone-number-from-email-first.jpg
+tags:
+    - phone numbers
+    - reverse email lookup
+    - waterfalls
+excerpt: "How to find a mobile number when all you have is a work email,
+  and why a LinkedIn profile finds far more."
+description: "Find a mobile number from a work email. We tested two routes on
+  100 addresses: straight from the email, and through LinkedIn first."
+faq:
+    - q: "Can you find someone's phone number from their email address?"
+      a: "Sometimes. A provider has to tie the address to a person first, and
+        then have a number on file for that person. In our test, about one
+        work address in five led to a mobile number when we found the
+        person's LinkedIn profile first, and about one in ten when we asked
+        phone providers with the email alone. Starting from a LinkedIn
+        profile, a phone waterfall found a number for 97 people in 100."
+    - q: "How much does a phone number from an email cost?"
+      a: "Most providers charge only when they find a number. In pipe0, the
+        direct lookup costs about 12 cents a number. The lookup via
+        LinkedIn costs about 23 cents, and you also get the person's
+        profile with their name and job title."
+    - q: "Is it legal to call a mobile number found this way?"
+      a: "It depends on where you call and how. In the US, the TCPA
+        requires prior consent for calls to a mobile made with an autodialer
+        or a prerecorded voice, B2B calls included; a call dialed by hand
+        falls outside that rule, and Do Not Call rules still apply. In the
+        EU, the GDPR and national rules apply. Check the rules for your
+        market before you call."
+sourcesChecked: 2026-12-13
+sources:
+    - title: Wiza pricing
+      url: https://wiza.co/pricing
+      group: Wiza
+    - title: Wiza review
+      url: https://pipe0.com/reviews/wiza
+      group: Wiza
+    - title: LeadMagic review
+      url: https://pipe0.com/reviews/leadmagic
+      group: LeadMagic
+    - title: Crustdata review
+      url: https://pipe0.com/reviews/crustdata
+      group: Crustdata
+    - title: "pipe0 docs: Mobile number from email"
+      url: https://pipe0.com/docs/pipe-catalog/person:mobile:workemail:waterfall/1
+      group: pipe0
+    - title: "pipe0 docs: Full LinkedIn profile from email"
+      url: https://pipe0.com/docs/pipe-catalog/person:identity:email:waterfall/2
+      group: pipe0
+    - title: "pipe0 docs: Mobile number from LinkedIn profile"
+      url: https://pipe0.com/docs/pipe-catalog/person:mobile:profileurl:waterfall/1
+      group: pipe0
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (closed/assets/provider-benchmark; bench.db).
+
+The 100 addresses: dataset_people, source signups, email_type work, the
+same 100 rows as the email-to-linkedin post's work set (run f2f9 and run
+b00b have identical source_row_id sets). Called "a proprietary dataset".
+
+Straight from the email, run 20260804T110959Z-b00b (path phone-from-email,
+capability emailToPhone): Amplemarket 18, Wiza 8, Prospeo 8, LeadMagic 6,
+Crustdata 4, Aviato 0. All six together 19; without Amplemarket 11 (Wiza,
+Prospeo, LeadMagic, Crustdata, Aviato). pipe0's own email-to-mobile pipe
+(person:mobile:workemail:waterfall@1, default Wiza > LeadMagic > Crustdata)
+over the same answers: 9.
+
+Through LinkedIn:
+- Step 1, run 20261204T203126Z-f2f9 (live, no cache, 2026-12-04): pipe0's
+  reverse lookup order MixRank 23, Aviato +5, Surfe +4 = 32 profiles.
+- Step 2, live production run b9e9lt50bxu2bnc09b3nhh31 on 2026-12-13,
+  person:mobile:profileurl:waterfall@1 with its default providers, on those
+  32 profile URLs: 21 mobile numbers, 11 no result, 99 credits.
+- So 21 of 100 through LinkedIn vs 11 straight (9 for pipe0's email pipe).
+- Input figure at the top: 97% from LinkedIn = the linkedin-phone-number-finder
+  post's benchmark (run 20261017T205207Z-a09a, 193 of 200 prospect profiles,
+  rows passed a resolvability filter, so the rate runs high). A different set
+  of people from the 100 work emails; the post says so. On these sign-ups,
+  21 of the 32 found profiles (66%) led to a number.
+- Every one of the 11 people with a direct number is among the 21. For 10
+  of them the direct number equals the one through LinkedIn. For the 11th
+  (row 73) LeadMagic and Prospeo returned one number, Wiza another; the
+  route through LinkedIn returned Wiza's.
+- Every person with a direct number also had a LinkedIn profile we could
+  find (11 of 11 within the 32): the basis for "a phone provider looks the
+  person up first".
+
+Cost at pipe0 catalog prices (standard credits, billed on success; about 3
+cents a credit, evidence.md):
+- Step 1: 23 x 1.2 + 5 x 3.5 + 4 x 5 = 65.1 credits. Step 2: 99 credits.
+  164 credits for 21 numbers = 7.8 credits, about 23 cents a number.
+- Straight: Wiza 8 x 4 = 32, plus one more number from LeadMagic (3) or
+  Crustdata (5): 35 to 37 credits for 9, about 4 credits, about 12 cents.
+
+2026-12-13, Florian: the chart shows both pipe0 lookups as two rows, "pipe0
+via LinkedIn" (21, identity waterfall then mobile from profile) and "pipe0
+direct" (9, person:mobile:workemail:waterfall@1), and the text says what
+the LinkedIn step adds.
+
+Amplemarket left out (partner, numbers never published). Prospeo left out of
+the chart (never listed as an option); counted in the 11 as one of the five
+providers asked.
+
+Vendor facts: Surfe mobile 10 credits per person, landlines free, API plan
+from $49 a month with 50 mobiles (linkedin-phone-number-finder post, read
+2026-12-09). Wiza API credits 2.5 cents, a phone 5 credits, charged when
+found (Wiza review). LeadMagic mobile 5 credits (LeadMagic review).
+Crustdata 2 credits per phone, misses free (phone post).
+
+[NEEDS: Florian, the 32 to 21 step is one live production run of 32
+profiles. The share (66%) is lower than the 97% on prospect profiles in the
+LinkedIn phone post, likely because these are sign-ups from many countries.
+The post doesn't compare the two numbers.]
+*/}
+
+A phone number lookup by email takes a work email address and returns the
+person's mobile number.
+
+You can find a mobile number from different inputs. If an email address is
+your only input, expect to find a number for about 20% of people at best. If
+you have a LinkedIn profile URL, you can expect a much better result.
+
+<Figure
+  name="Bars"
+  title="Mobile numbers found, by input"
+  id="input-figure"
+  data={{
+    unit: "%",
+    rows: [
+      { label: "LinkedIn profile URL", value: 97, tone: "tool" },
+      { label: "Work email", value: 21 },
+    ],
+  }}
+  shows="Two bars on one scale, the share of people a mobile number was found
+    for: 97% from a LinkedIn profile URL, 21% from a work email."
+>
+
+Only start from an email if it is all you have.
+
+</Figure>
+
+Our [LinkedIn phone number finder](/blog/linkedin-phone-number-finder) post
+compares the providers for that route.
+
+If you only have email addresses, from a sign-up form or a list, this post
+is for you. It explains why an email is a weak starting point, the two ways
+to get from an email to a phone number, and what each costs.
+
+We ran 100 real work addresses from a proprietary dataset through phone
+providers and through both of pipe0's lookups. Here is how often each found a
+mobile number:
+
+<Chart title="Mobile numbers found for 100 work emails">
+
+| Tool | Mobile numbers found |
+| --- | --- |
+| pipe0 via LinkedIn | 21% |
+| pipe0 direct | 9% |
+| Wiza | 8% |
+| LeadMagic | 6% |
+| Crustdata | 4% |
+
+</Chart>
+
+The two pipe0 rows are two ways to run the same lookup. The direct lookup
+sends the email straight to phone providers. The lookup via LinkedIn adds a
+step: it first finds the person's LinkedIn profile with a
+[reverse email lookup](/blog/email-to-linkedin), then sends the profile to
+phone providers. The extra step more than doubled the find rate.
+
+## Why an email is a weak key [#why]
+
+A LinkedIn profile URL identifies exactly one person. A provider can read
+the profile every time, so it always gets the person's name, job, company
+and more to identify them by. It is probably the best unique identifier of
+any white-collar professional.
+
+An email address needs two lookups. First, a provider has to work out who
+the address belongs to. Then it has to find that person's phone number.
+Each step loses people, so an email has two drop-offs where a profile has
+one.
+
+In our test, the reverse lookup found a LinkedIn profile for 32 of the 100
+addresses. The phone lookup then found a number for 21 of those 32 people.
+The direct lookup does both steps inside the phone providers, and fewer
+people make it through.
+
+## What each lookup costs [#cost]
+
+Most phone providers charge only when they find a number. In pipe0, the
+direct lookup costs about 12 cents a number. The lookup via LinkedIn costs
+about 23 cents, because you pay for the profile too. With it, you get the
+person's name, job title and company, so you know whether they are worth
+the call before you dial.
+
+## Phone finders to consider [#providers]
+
+Each tool below takes a work email and returns a mobile number. All of them
+charge only when they find one.
+
+<Tool name="pipe0" href="https://pipe0.com" art="chain">
+pipe0 is a [GTM orchestrator](/blog/gtm-orchestration-data-models) for data
+enrichment. It offers both lookups. The direct one asks Wiza, LeadMagic and
+Crustdata in turn. The one via LinkedIn asks MixRank, Aviato and Surfe for
+the profile, then a phone waterfall for the number, in one request.
+
+In our test, the lookup via LinkedIn found a number for 21 of 100 work
+addresses. It runs in a sheet (visually), over the API, or from your AI
+agent through the MCP server.
+</Tool>
+
+<Tool name="Wiza" href="https://wiza.co" art="bulk">
+Wiza finds emails and mobile numbers from LinkedIn profiles, and it also
+takes a work email.
+
+It found 8 of our 100, the most of any single provider we asked. A phone
+costs 5 API credits, 12.5 cents. More in our [Wiza review](/reviews/wiza).
+</Tool>
+
+<Tool name="LeadMagic" href="https://leadmagic.io" art="checks">
+LeadMagic is a low-cost contact data API: work emails, mobile numbers and
+email verification.
+
+It found 6 of our 100. A mobile costs 5 credits, about 10 cents. More in our
+[LeadMagic review](/reviews/leadmagic).
+</Tool>
+
+<Tool name="Crustdata" href="https://crustdata.com" art="database">
+Crustdata is a people and company data API. It takes a work email or a
+LinkedIn profile.
+
+It found 4 of our 100. A phone costs 2 credits, and a miss is free. More in
+our [Crustdata review](/reviews/crustdata).
+</Tool>
+
+## Find mobile numbers from emails in pipe0 [#pipe0]
+
+<Ways
+  pipe="person:identity:email:waterfall@2,person:mobile:profileurl:waterfall@1"
+  ask="Find the mobile numbers for these email addresses."
+>
+
+| Email `email` | LinkedIn profile | Mobile number |
+| --- | --- | --- |
+| lucia.ferraro@northwind.com | https://www.linkedin.com/in/lucia-ferraro | +1 415 555 0142 |
+| noah.becker@brightpath.io | https://www.linkedin.com/in/noah-becker | +1 646 555 0173 |
+| amara@kettle.co | https://www.linkedin.com/in/amara-okafor | +44 7700 900158 |
+
+</Ways>
+
+## How we tested [#method]
+
+We used 100 real work email addresses from a proprietary dataset. Every
+provider got the same 100 addresses. The pipe0 direct figure adds up each
+provider's answers in pipe0's default order. For the lookup via LinkedIn,
+pipe0's reverse lookup found the profiles, and pipe0's phone waterfall ran
+live on those profiles.
