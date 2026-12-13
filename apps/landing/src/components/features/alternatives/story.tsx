@@ -315,9 +315,19 @@ export function Shell({
 }
 
 /** The sheet beside the agent's window: the agent's rows come in over a
- *  line from its window, and then a pointer comes to rest on them. */
-export function Opened({ progress, y, from }: Drawn & { y: number; from: number }) {
+ *  line from its window, and then a pointer comes to rest on them. It is
+ *  pipe0's sheet unless `tool` names another. With `builds`, the person
+ *  then adds a step of their own: a new column at the sheet's right. */
+export function Opened({
+  progress,
+  y,
+  from,
+  tool = "pipe0",
+  builds = false,
+}: Drawn & { y: number; from: number; tool?: Tool; builds?: boolean }) {
+  const colour = inkOf(tool);
   const top = y - (APP.rows * APP.row) / 2;
+  const added = useAppear(progress, from + 0.42, from + 0.5);
   const here = useAppear(progress, from, from + 0.08);
   const joined = useTransform(
     progress,
@@ -341,7 +351,7 @@ export function Opened({ progress, y, from }: Drawn & { y: number; from: number 
         y1={y}
         x2={joined}
         y2={y}
-        stroke={INDIGO}
+        stroke={colour}
         strokeWidth={LINE}
         style={{ opacity: here }}
       />
@@ -353,12 +363,34 @@ export function Opened({ progress, y, from }: Drawn & { y: number; from: number 
           rows={APP.rows}
           row={APP.row}
           filled={filled}
+          colour={colour}
         />
       </motion.g>
+      {builds && (
+        <motion.g style={{ opacity: added }}>
+          <rect
+            x={APP.x + APP.width}
+            y={top}
+            width={APP.width / 3}
+            height={APP.rows * APP.row}
+            fill="#fff"
+            stroke={colour}
+            strokeWidth={LINE}
+          />
+          <rect
+            x={APP.x + APP.width}
+            y={top}
+            width={APP.width / 3}
+            height={APP.row}
+            fill={colour}
+            fillOpacity={0.28}
+          />
+        </motion.g>
+      )}
       <motion.path
         d={POINTER}
         fill="#fff"
-        stroke={INDIGO}
+        stroke={colour}
         strokeWidth={LINE}
         strokeLinejoin="round"
         style={{ x: px, y: py, opacity: pointing }}
@@ -644,7 +676,8 @@ export const levels = (rows: Ran[]): Art =>
    goes out and back for every call the agent makes, a tick under the line
    counts it, and every call brings the job a step closer: the sheet fills
    in by the share of the calls made. All rows go at one speed, so the row
-   with the fewest calls is done first. */
+   with the fewest calls is done first. Two rows stand at a third and two
+   thirds of the paper, three in its bands. */
 export type Calls = { tool: Tool; calls: number };
 const AGENT = 8.2;
 const OUT = { from: 9.5, to: 19.6 };
@@ -750,6 +783,7 @@ export const trips = (rows: Calls[]): Art =>
   function Trips({ progress }) {
     const most = Math.max(...rows.map(({ calls }) => calls));
     const each = (TRIPS.to - TRIPS.from) / most;
+    const ys = rows.length === 2 ? [3.2, 8.8] : BANDS;
     return (
       <>
         {rows.map((row, index) => (
@@ -757,7 +791,7 @@ export const trips = (rows: Calls[]): Art =>
             key={row.tool}
             progress={progress}
             {...row}
-            y={BANDS[index]}
+            y={ys[index]}
             each={each}
           />
         ))}
@@ -1183,6 +1217,326 @@ export const asks = (rows: Asks[]): Art =>
       <>
         {rows.map((row, index) => (
           <Asking key={row.tool} progress={progress} {...row} y={ys[index]} />
+        ))}
+      </>
+    );
+  };
+
+/* ---- What a verifier says -------------------------------------------- */
+
+/* A list of addresses, checked one after another. Each goes from the list
+   to the mail server, and the verifier's verdict lands in a row beside it:
+   a filled circle for valid, a cross for invalid, a dashed ring where the
+   verifier can't tell (a catch-all domain says yes to every address), and
+   a red circle for a fake it passed as valid. */
+export type Verdict = "valid" | "invalid" | "unsure" | "passed";
+export type Says = { tool: Tool; verdicts: Verdict[] };
+const CHECKS = { x: 6.6, width: 2.8, row: 0.5 };
+const SERVER = 13.4;
+const RULED = { x: 17.2, pitch: 1.5 };
+const checked = (address: number) => 0.08 + address * 0.11;
+
+function Ruling({
+  progress,
+  verdict,
+  x,
+  y,
+  at,
+  colour,
+}: Drawn & { verdict: Verdict; x: number; y: number; at: number; colour: string }) {
+  const opacity = useAppear(progress, at, at + 0.05);
+  const r = 0.42;
+  return (
+    <motion.g style={{ opacity }}>
+      {verdict === "valid" && (
+        <circle cx={x} cy={y} r={r} fill={colour} fillOpacity={0.16} stroke={colour} strokeWidth={LINE} />
+      )}
+      {verdict === "invalid" && (
+        <path
+          d={`M${x - r} ${y - r}L${x + r} ${y + r}M${x + r} ${y - r}L${x - r} ${y + r}`}
+          stroke={colour}
+          strokeWidth={LINE}
+          strokeLinecap="round"
+        />
+      )}
+      {verdict === "unsure" && (
+        <circle cx={x} cy={y} r={r} fill="#fff" stroke={GREY} strokeWidth={LINE} strokeDasharray="0.2 0.16" />
+      )}
+      {verdict === "passed" && (
+        <circle cx={x} cy={y} r={r} fill={CORAL.light} stroke={CORAL.shade} strokeWidth={LINE} />
+      )}
+    </motion.g>
+  );
+}
+
+function Address({
+  progress,
+  address,
+  y,
+  colour,
+}: Drawn & { address: number; y: number; colour: string }) {
+  const start = CHECKS.x + CHECKS.width;
+  const end = SERVER - 0.9;
+  const t0 = checked(address);
+  const t1 = t0 + 0.07;
+  const x = useTransform(progress, (p) => start + (end - start) * span(p, t0, t1));
+  const shown = useTransform(progress, (p) => (p < t0 || p > t1 ? 0 : 1));
+  return <motion.circle cx={x} cy={y} r={0.2} fill={colour} style={{ opacity: shown }} />;
+}
+
+function Checking({ progress, tool, verdicts, y }: Drawn & Says & { y: number }) {
+  const colour = inkOf(tool);
+  const n = verdicts.length;
+  const height = n * CHECKS.row;
+  const top = y - height / 2;
+  let lines = "";
+  for (let r = 1; r < n; r++)
+    lines += `M${CHECKS.x} ${top + r * CHECKS.row}H${CHECKS.x + CHECKS.width}`;
+  return (
+    <>
+      <Stamp tool={tool} x={WHOSE} y={y} />
+      <path
+        d={`M${CHECKS.x + CHECKS.width} ${y}H${SERVER - 0.9}M${SERVER + 0.9} ${y}H${RULED.x - 0.9}`}
+        stroke={colour}
+        strokeOpacity={0.35}
+        strokeWidth={LINE}
+      />
+      <rect x={CHECKS.x} y={top} width={CHECKS.width} height={height} fill="#fff" />
+      <path d={lines} stroke={colour} strokeOpacity={0.45} strokeWidth={LINE} />
+      <rect x={CHECKS.x} y={top} width={CHECKS.width} height={height} stroke={colour} strokeWidth={LINE} />
+      {verdicts.map((verdict, address) => (
+        <g key={address}>
+          <Address progress={progress} address={address} y={y} colour={colour} />
+          <Ruling
+            progress={progress}
+            verdict={verdict}
+            x={RULED.x + address * RULED.pitch}
+            y={y}
+            at={checked(address) + 0.07}
+            colour={colour}
+          />
+        </g>
+      ))}
+      <Store x={SERVER} y={y} colour={colour} />
+    </>
+  );
+}
+
+/** What each verifier says about the same addresses, a row for each tool:
+ *  two rows at a third and two thirds of the paper, three in its bands. */
+export const verdicts = (rows: Says[]): Art =>
+  function Verdicts({ progress }) {
+    const ys = rows.length === 3 ? BANDS : [3.2, 8.8];
+    return (
+      <>
+        {rows.map((row, index) => (
+          <Checking key={row.tool} progress={progress} {...row} y={ys[index]} />
+        ))}
+      </>
+    );
+  };
+
+/* ---- The ways into a verifier --------------------------------------- */
+
+/* What an email verifier is, in one picture: two ways in on the left, a
+   list uploaded in its app (a browser window) and one address at a time
+   through its API (a terminal), both going to the same check against the
+   mail server, and its answers landing in a row on the right, with the
+   marks of `verdicts`. Addresses come from the app and the API in turn. */
+const UPLOADS = { x: 5.4, y: 1.4, width: 4, height: 3.6 };
+const API = { x: 5.8, y: 7.4, width: 3.2, height: 2.4 };
+const MEETS = { x: SERVER - 0.9, y: 6 };
+
+function Way({
+  progress,
+  address,
+  from,
+  colour,
+}: Drawn & { address: number; from: { x: number; y: number }; colour: string }) {
+  const t0 = checked(address);
+  const t1 = t0 + 0.07;
+  const cx = useTransform(progress, (p) => from.x + (MEETS.x - from.x) * span(p, t0, t1));
+  const cy = useTransform(progress, (p) => from.y + (MEETS.y - from.y) * span(p, t0, t1));
+  const shown = useTransform(progress, (p) => (p < t0 || p > t1 ? 0 : 1));
+  return <motion.circle cx={cx} cy={cy} r={0.2} fill={colour} style={{ opacity: shown }} />;
+}
+
+export const ways = (tool: Tool, said: Verdict[]): Art =>
+  function Ways({ progress }) {
+    const colour = inkOf(tool);
+    const stroke = { stroke: colour, strokeWidth: LINE };
+    const faint = { stroke: colour, strokeOpacity: 0.45, strokeWidth: LINE };
+    const fromApp = { x: UPLOADS.x + UPLOADS.width, y: UPLOADS.y + UPLOADS.height / 2 };
+    const fromApi = { x: API.x + API.width, y: API.y + API.height / 2 };
+    let rows = "";
+    for (let r = 1; r < 5; r++)
+      rows += `M${UPLOADS.x + 0.5} ${UPLOADS.y + 0.8 + r * 0.5}H${UPLOADS.x + UPLOADS.width - 0.5}`;
+    return (
+      <>
+        <Stamp tool={tool} x={WHOSE} y={MEETS.y} />
+        <path
+          d={`M${fromApp.x} ${fromApp.y}L${MEETS.x} ${MEETS.y}M${fromApi.x} ${fromApi.y}L${MEETS.x} ${MEETS.y}M${SERVER + 0.9} ${MEETS.y}H${RULED.x - 0.9}`}
+          stroke={colour}
+          strokeOpacity={0.35}
+          strokeWidth={LINE}
+        />
+        {/* The app: a browser window with a list in it. */}
+        <rect x={UPLOADS.x} y={UPLOADS.y} width={UPLOADS.width} height={UPLOADS.height} rx={0.2} fill="#fff" {...stroke} />
+        <path d={`M${UPLOADS.x} ${UPLOADS.y + 0.55}H${UPLOADS.x + UPLOADS.width}`} {...stroke} />
+        <path d={rows} {...faint} />
+        <rect x={UPLOADS.x + 0.5} y={UPLOADS.y + 1.3} width={UPLOADS.width - 1} height={2} fill="none" {...faint} />
+        {/* The API: a terminal with its prompt. */}
+        <rect x={API.x} y={API.y} width={API.width} height={API.height} rx={0.2} fill="#fff" {...stroke} />
+        <path
+          d={`M${API.x + 0.6} ${API.y + 0.8}L${API.x + 1.1} ${API.y + 1.2}L${API.x + 0.6} ${API.y + 1.6}M${API.x + 1.4} ${API.y + 1.7}H${API.x + 2.2}`}
+          {...stroke}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {said.map((verdict, address) => (
+          <g key={address}>
+            <Way
+              progress={progress}
+              address={address}
+              from={address % 2 ? fromApi : fromApp}
+              colour={colour}
+            />
+            <Ruling
+              progress={progress}
+              verdict={verdict}
+              x={RULED.x + address * RULED.pitch}
+              y={MEETS.y}
+              at={checked(address) + 0.07}
+              colour={colour}
+            />
+          </g>
+        ))}
+        <Store x={SERVER} y={MEETS.y} colour={colour} />
+      </>
+    );
+  };
+
+/* ---- What a source can see ------------------------------------------- */
+
+/* A company's tools, as six pieces: the three left of the dashed line
+   show on its website (a shop platform, analytics, an ad pixel), the three
+   right of it work inside the company (accounting, HR, a data warehouse).
+   A source is read from left to right, and a tool it can see fills in as
+   the reading passes it; one it can't see stays a grey outline. A website
+   source is drawn as a browser window, job posts as a page of text, and
+   several sources behind one interface as a fanned stack of the two. */
+export type Reads = { tool: Tool; from: "site" | "posts" | "many"; sees: boolean[] };
+const SOURCE = { x: 6.4, width: 3, height: 2.4 };
+const TOOLS = { x: 13.2, pitch: 2.1, scale: 0.85 };
+const read = (piece: number) => 0.16 + piece * 0.11;
+
+function Source({ from, y, colour }: { from: Reads["from"]; y: number; colour: string }) {
+  if (from === "many")
+    // A website in front of a job post in front of a third page, each set
+    // back up and to the left of the one before.
+    return (
+      <>
+        {[2, 1, 0].map((back) => (
+          <g key={back} transform={`translate(${-0.45 * back} ${-0.4 * back})`}>
+            <Source from={back === 1 ? "posts" : "site"} y={y} colour={colour} />
+          </g>
+        ))}
+      </>
+    );
+  const { x, width, height } = SOURCE;
+  const top = y - height / 2;
+  const stroke = { stroke: colour, strokeWidth: LINE };
+  if (from === "site")
+    return (
+      <>
+        <rect x={x} y={top} width={width} height={height} rx={0.2} fill="#fff" {...stroke} />
+        <path d={`M${x} ${top + 0.55}H${x + width}`} {...stroke} />
+        <path
+          d={`M${x + 0.4} ${top + 1.1}H${x + width - 0.4}M${x + 0.4} ${top + 1.55}H${x + width - 1}M${x + 0.4} ${top + 2}H${x + width - 0.7}`}
+          stroke={colour}
+          strokeOpacity={0.45}
+          strokeWidth={LINE}
+        />
+      </>
+    );
+  // A job post: a page with a folded corner and lines of text.
+  const left = x + 0.4;
+  const right = x + width - 0.4;
+  return (
+    <>
+      <path
+        d={`M${left} ${top}H${right - 0.6}L${right} ${top + 0.6}V${top + height}H${left}Z`}
+        fill="#fff"
+        {...stroke}
+        strokeLinejoin="round"
+      />
+      <path
+        d={`M${left + 0.35} ${top + 0.7}H${right - 0.35}M${left + 0.35} ${top + 1.15}H${right - 0.35}M${left + 0.35} ${top + 1.6}H${right - 0.7}M${left + 0.35} ${top + 2.05}H${right - 0.5}`}
+        stroke={colour}
+        strokeOpacity={0.45}
+        strokeWidth={LINE}
+      />
+    </>
+  );
+}
+
+function Seen({
+  progress,
+  piece,
+  seen,
+  y,
+  colour,
+}: Drawn & { piece: number; seen: boolean; y: number; colour: string }) {
+  const lit = useTransform(progress, (p) => (seen ? 0.16 * span(p, read(piece), read(piece) + 0.05) : 0));
+  const x = TOOLS.x + piece * TOOLS.pitch + (piece > 2 ? 0.6 : 0);
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <Piece kind={KINDS[piece % 3]} lit={lit} colour={seen ? colour : GREY} scale={TOOLS.scale} />
+    </g>
+  );
+}
+
+function Reading({ progress, tool, from, sees, y }: Drawn & Reads & { y: number }) {
+  const colour = inkOf(tool);
+  const start = SOURCE.x + SOURCE.width;
+  const end = TOOLS.x + 5 * TOOLS.pitch + 0.6 + 1.2;
+  const x = useTransform(progress, (p) => start + (end - start) * span(p, 0.1, 0.84));
+  const shown = useTransform(progress, (p) => (p < 0.1 || p > 0.84 ? 0 : 1));
+  const divider = TOOLS.x + 2.5 * TOOLS.pitch + 0.3;
+  return (
+    <>
+      <Stamp tool={tool} x={WHOSE} y={y} />
+      <path
+        d={`M${start} ${y}H${end}`}
+        stroke={colour}
+        strokeOpacity={0.25}
+        strokeWidth={LINE}
+        strokeDasharray="0.3 0.24"
+      />
+      <path
+        d={`M${divider} ${y - 1.5}V${y + 1.5}`}
+        stroke={GREY}
+        strokeWidth={LINE}
+        strokeDasharray="0.3 0.24"
+      />
+      <Source from={from} y={y} colour={colour} />
+      {sees.map((seen, piece) => (
+        <Seen key={piece} progress={progress} piece={piece} seen={seen} y={y} colour={colour} />
+      ))}
+      <motion.circle cx={x} cy={y + 1.3} r={0.2} fill={colour} style={{ opacity: shown }} />
+    </>
+  );
+}
+
+/** Which of a company's tools each source sees, a row for each tool: two
+ *  rows at a third and two thirds of the paper, three in its bands. */
+export const scans = (rows: Reads[]): Art =>
+  function Scans({ progress }) {
+    const ys = rows.length === 3 ? BANDS : [3.2, 8.8];
+    return (
+      <>
+        {rows.map((row, index) => (
+          <Reading key={row.tool} progress={progress} {...row} y={ys[index]} />
         ))}
       </>
     );

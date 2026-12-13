@@ -69,6 +69,14 @@ export const alternatives = [
     covers: ["Clay", "Deepline", "pipe0"],
   },
   {
+    tool: "Freckle",
+    href: "/alternatives/freckle",
+    logo: "/media/reviews/logos/freckle.png",
+    summary:
+      "Freckle is a GTM orchestrator built for coding agents. Clay, Deepline and pipe0 compared on who builds the workflow, what a month costs and compliance.",
+    covers: ["Clay", "Deepline", "pipe0"],
+  },
+  {
     tool: "RocketReach",
     href: "/alternatives/rocketreach",
     logo: "/media/reviews/logos/rocketreach.png",
@@ -107,6 +115,38 @@ export const alternatives = [
     summary:
       "lemlist puts email, LinkedIn, WhatsApp and calls in one sequence. Instantly, Amplemarket, Nooks and HeyReach compared on channels, fresh lists and price.",
     covers: ["Instantly", "Amplemarket", "Nooks", "HeyReach"],
+  },
+  {
+    tool: "AI Ark",
+    href: "/alternatives/ai-ark",
+    logo: "/media/reviews/logos/ai-ark.png",
+    summary:
+      "AI Ark answers every lookup from one database. Surfe, Blitz and pipe0 compared on the work emails each found for 120 people, and what a month costs.",
+    covers: ["Surfe", "Blitz", "pipe0"],
+  },
+  {
+    tool: "ZeroBounce",
+    href: "/alternatives/zerobounce",
+    logo: "/media/reviews/logos/zerobounce.png",
+    summary:
+      "ZeroBounce checks an address without sending to it. LeadMagic, Bouncer and pipe0 compared on catch-all work domains, our test of 100 addresses and price.",
+    covers: ["LeadMagic", "Bouncer", "pipe0"],
+  },
+  {
+    tool: "Bouncer",
+    href: "/alternatives/bouncer",
+    logo: "/media/reviews/logos/bouncer.png",
+    summary:
+      "Bouncer gives clear answers on catch-all domains for less. ZeroBounce, LeadMagic and pipe0 compared on what you would send, compliance and price.",
+    covers: ["ZeroBounce", "LeadMagic", "pipe0"],
+  },
+  {
+    tool: "BuiltWith",
+    href: "/alternatives/builtwith",
+    logo: "/media/reviews/logos/builtwith.png",
+    summary:
+      "BuiltWith sees only what a company's website shows. Wappalyzer, TheirStack and pipe0, which combines several sources, compared on coverage and price.",
+    covers: ["Wappalyzer", "TheirStack", "pipe0"],
   },
   {
     tool: "Clay",

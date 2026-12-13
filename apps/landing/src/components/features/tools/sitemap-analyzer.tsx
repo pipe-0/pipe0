@@ -319,7 +319,7 @@ export function SitemapAnalyzer({ initialSite }: { initialSite?: string }) {
       if (request !== latest.current) return;
       if (!res.ok || !res.body) {
         const body = (await res.json().catch(() => ({}))) as { error?: SitemapError };
-        setError(errors[body.error ?? "unavailable"] ?? errors.unavailable);
+        if (asked) setError(errors[body.error ?? "unavailable"] ?? errors.unavailable);
         return;
       }
       const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -341,11 +341,14 @@ export function SitemapAnalyzer({ initialSite }: { initialSite?: string }) {
       }
       cancelAnimationFrame(frame.current);
       show();
+      // The example the page opens on says nothing when it fails: no one
+      // asked for it.
+      if (!asked) return;
       if (failure) setError(errors[failure]);
       else if (!current.pages.length) setError(errors.empty);
-      else if (asked) track("sitemap_read", { pages: current.pages.length });
+      else track("sitemap_read", { pages: current.pages.length });
     } catch {
-      if (request === latest.current) setError(errors.unavailable);
+      if (request === latest.current && asked) setError(errors.unavailable);
     } finally {
       current.done = true;
       if (request === latest.current) setLoading(false);

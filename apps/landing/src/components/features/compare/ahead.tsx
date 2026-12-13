@@ -93,6 +93,26 @@ const palettes: Record<Rival, Record<Paint, Shade>> = {
     b: ["#ffd0e8", "#f472b6", "#c0407f"],
     c: grey,
   },
+  "AI Ark": { a: ["#9cb8ff", "#2563eb", "#1440a8"], b: grey, c: ink },
+  Blitz: { a: ["#a3c4ff", "#2f6bff", "#1a44b0"], b: grey, c: ink },
+  ZeroBounce: { a: ink, b: ["#fff0a0", "#f2c200", "#b08800"], c: grey },
+  Bouncer: {
+    a: ["#b0a8e8", "#4b3fb0", "#2a2070"],
+    b: ["#a8e8c8", "#2db37a", "#1a7a50"],
+    c: ink,
+  },
+  LeadMagic: { a: ["#c4a8ff", "#7b3ff0", "#4a1aa8"], b: grey, c: ink },
+  MillionVerifier: { a: ["#a8e0dc", "#2aa198", "#1a6e68"], b: grey, c: ink },
+  BuiltWith: { a: ["#a8d8a0", "#2e7d1f", "#1a4d10"], b: grey, c: ink },
+  Wappalyzer: { a: ["#b8a0f0", "#5b2bd0", "#3a1490"], b: grey, c: ink },
+  TheirStack: { a: ink, b: grey, c: ["#c9d0ff", "#7f8cf2", "#4a56c4"] },
+  Freckle: { a: ["#6b6f9e", "#2b2f5e", "#151838"], b: ["#efeaff", "#cfc3f5", "#a493dc"], c: grey },
+  DataForSEO: {
+    a: ["#a8c8f0", "#1a5fb4", "#0f3c78"],
+    b: ["#fff0a0", "#f2c200", "#b08800"],
+    c: ink,
+  },
+  Emailable: { a: ink, b: grey, c: ["#c9d0ff", "#7f8cf2", "#4a56c4"] },
 };
 
 /** A tool's own colour: what its mark and the icons under its name are

@@ -43,16 +43,21 @@ import { Route as ArticleBlogRssDotxmlRouteImport } from './routes/_article/blog
 import { Route as ArticleBlogChar123slugChar125DotmdRouteImport } from './routes/_article/blog/{$slug}[.]md'
 import { Route as ArticleReviewsIndexRouteImport } from './routes/_article/reviews/index'
 import { Route as ArticleReviewsChar123slugChar125DotmdRouteImport } from './routes/_article/reviews/{$slug}[.]md'
+import { Route as LandingAlternativesAiArkRouteImport } from './routes/_landing/alternatives/ai-ark'
 import { Route as LandingAlternativesBitscaleRouteImport } from './routes/_landing/alternatives/bitscale'
+import { Route as LandingAlternativesBouncerRouteImport } from './routes/_landing/alternatives/bouncer'
+import { Route as LandingAlternativesBuiltwithRouteImport } from './routes/_landing/alternatives/builtwith'
 import { Route as LandingAlternativesCognismRouteImport } from './routes/_landing/alternatives/cognism'
 import { Route as LandingAlternativesDeeplineRouteImport } from './routes/_landing/alternatives/deepline'
 import { Route as LandingAlternativesFloqerRouteImport } from './routes/_landing/alternatives/floqer'
+import { Route as LandingAlternativesFreckleRouteImport } from './routes/_landing/alternatives/freckle'
 import { Route as LandingAlternativesInstantlyRouteImport } from './routes/_landing/alternatives/instantly'
 import { Route as LandingAlternativesLemlistRouteImport } from './routes/_landing/alternatives/lemlist'
 import { Route as LandingAlternativesLushaRouteImport } from './routes/_landing/alternatives/lusha'
 import { Route as LandingAlternativesMonidRouteImport } from './routes/_landing/alternatives/monid'
 import { Route as LandingAlternativesRocketreachRouteImport } from './routes/_landing/alternatives/rocketreach'
 import { Route as LandingAlternativesTregRouteImport } from './routes/_landing/alternatives/treg'
+import { Route as LandingAlternativesZerobounceRouteImport } from './routes/_landing/alternatives/zerobounce'
 import { Route as LandingComparePipe0VsApolloRouteImport } from './routes/_landing/compare/pipe0-vs-apollo'
 import { Route as LandingComparePipe0VsClayRouteImport } from './routes/_landing/compare/pipe0-vs-clay'
 import { Route as LandingComparePipe0VsDeeplineRouteImport } from './routes/_landing/compare/pipe0-vs-deepline'
@@ -257,10 +262,28 @@ const ArticleReviewsChar123slugChar125DotmdRoute =
     path: '/reviews/{$slug}.md',
     getParentRoute: () => ArticleRoute,
   } as any)
+const LandingAlternativesAiArkRoute =
+  LandingAlternativesAiArkRouteImport.update({
+    id: '/alternatives/ai-ark',
+    path: '/alternatives/ai-ark',
+    getParentRoute: () => LandingRoute,
+  } as any)
 const LandingAlternativesBitscaleRoute =
   LandingAlternativesBitscaleRouteImport.update({
     id: '/alternatives/bitscale',
     path: '/alternatives/bitscale',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingAlternativesBouncerRoute =
+  LandingAlternativesBouncerRouteImport.update({
+    id: '/alternatives/bouncer',
+    path: '/alternatives/bouncer',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingAlternativesBuiltwithRoute =
+  LandingAlternativesBuiltwithRouteImport.update({
+    id: '/alternatives/builtwith',
+    path: '/alternatives/builtwith',
     getParentRoute: () => LandingRoute,
   } as any)
 const LandingAlternativesCognismRoute =
@@ -279,6 +302,12 @@ const LandingAlternativesFloqerRoute =
   LandingAlternativesFloqerRouteImport.update({
     id: '/alternatives/floqer',
     path: '/alternatives/floqer',
+    getParentRoute: () => LandingRoute,
+  } as any)
+const LandingAlternativesFreckleRoute =
+  LandingAlternativesFreckleRouteImport.update({
+    id: '/alternatives/freckle',
+    path: '/alternatives/freckle',
     getParentRoute: () => LandingRoute,
   } as any)
 const LandingAlternativesInstantlyRoute =
@@ -316,6 +345,12 @@ const LandingAlternativesTregRoute = LandingAlternativesTregRouteImport.update({
   path: '/alternatives/treg',
   getParentRoute: () => LandingRoute,
 } as any)
+const LandingAlternativesZerobounceRoute =
+  LandingAlternativesZerobounceRouteImport.update({
+    id: '/alternatives/zerobounce',
+    path: '/alternatives/zerobounce',
+    getParentRoute: () => LandingRoute,
+  } as any)
 const LandingComparePipe0VsApolloRoute =
   LandingComparePipe0VsApolloRouteImport.update({
     id: '/compare/pipe0-vs-apollo',
@@ -518,16 +553,21 @@ export interface FileRoutesByFullPath {
   '/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
+  '/alternatives/ai-ark': typeof LandingAlternativesAiArkRoute
   '/alternatives/bitscale': typeof LandingAlternativesBitscaleRoute
+  '/alternatives/bouncer': typeof LandingAlternativesBouncerRoute
+  '/alternatives/builtwith': typeof LandingAlternativesBuiltwithRoute
   '/alternatives/cognism': typeof LandingAlternativesCognismRoute
   '/alternatives/deepline': typeof LandingAlternativesDeeplineRoute
   '/alternatives/floqer': typeof LandingAlternativesFloqerRoute
+  '/alternatives/freckle': typeof LandingAlternativesFreckleRoute
   '/alternatives/instantly': typeof LandingAlternativesInstantlyRoute
   '/alternatives/lemlist': typeof LandingAlternativesLemlistRoute
   '/alternatives/lusha': typeof LandingAlternativesLushaRoute
   '/alternatives/monid': typeof LandingAlternativesMonidRoute
   '/alternatives/rocketreach': typeof LandingAlternativesRocketreachRoute
   '/alternatives/treg': typeof LandingAlternativesTregRoute
+  '/alternatives/zerobounce': typeof LandingAlternativesZerobounceRoute
   '/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
   '/compare/pipe0-vs-clay': typeof LandingComparePipe0VsClayRoute
   '/compare/pipe0-vs-deepline': typeof LandingComparePipe0VsDeeplineRoute
@@ -591,16 +631,21 @@ export interface FileRoutesByTo {
   '/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
+  '/alternatives/ai-ark': typeof LandingAlternativesAiArkRoute
   '/alternatives/bitscale': typeof LandingAlternativesBitscaleRoute
+  '/alternatives/bouncer': typeof LandingAlternativesBouncerRoute
+  '/alternatives/builtwith': typeof LandingAlternativesBuiltwithRoute
   '/alternatives/cognism': typeof LandingAlternativesCognismRoute
   '/alternatives/deepline': typeof LandingAlternativesDeeplineRoute
   '/alternatives/floqer': typeof LandingAlternativesFloqerRoute
+  '/alternatives/freckle': typeof LandingAlternativesFreckleRoute
   '/alternatives/instantly': typeof LandingAlternativesInstantlyRoute
   '/alternatives/lemlist': typeof LandingAlternativesLemlistRoute
   '/alternatives/lusha': typeof LandingAlternativesLushaRoute
   '/alternatives/monid': typeof LandingAlternativesMonidRoute
   '/alternatives/rocketreach': typeof LandingAlternativesRocketreachRoute
   '/alternatives/treg': typeof LandingAlternativesTregRoute
+  '/alternatives/zerobounce': typeof LandingAlternativesZerobounceRoute
   '/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
   '/compare/pipe0-vs-clay': typeof LandingComparePipe0VsClayRoute
   '/compare/pipe0-vs-deepline': typeof LandingComparePipe0VsDeeplineRoute
@@ -668,16 +713,21 @@ export interface FileRoutesById {
   '/_article/blog/rss.xml': typeof ArticleBlogRssDotxmlRoute
   '/_article/blog/{$slug}.md': typeof ArticleBlogChar123slugChar125DotmdRoute
   '/_article/reviews/{$slug}.md': typeof ArticleReviewsChar123slugChar125DotmdRoute
+  '/_landing/alternatives/ai-ark': typeof LandingAlternativesAiArkRoute
   '/_landing/alternatives/bitscale': typeof LandingAlternativesBitscaleRoute
+  '/_landing/alternatives/bouncer': typeof LandingAlternativesBouncerRoute
+  '/_landing/alternatives/builtwith': typeof LandingAlternativesBuiltwithRoute
   '/_landing/alternatives/cognism': typeof LandingAlternativesCognismRoute
   '/_landing/alternatives/deepline': typeof LandingAlternativesDeeplineRoute
   '/_landing/alternatives/floqer': typeof LandingAlternativesFloqerRoute
+  '/_landing/alternatives/freckle': typeof LandingAlternativesFreckleRoute
   '/_landing/alternatives/instantly': typeof LandingAlternativesInstantlyRoute
   '/_landing/alternatives/lemlist': typeof LandingAlternativesLemlistRoute
   '/_landing/alternatives/lusha': typeof LandingAlternativesLushaRoute
   '/_landing/alternatives/monid': typeof LandingAlternativesMonidRoute
   '/_landing/alternatives/rocketreach': typeof LandingAlternativesRocketreachRoute
   '/_landing/alternatives/treg': typeof LandingAlternativesTregRoute
+  '/_landing/alternatives/zerobounce': typeof LandingAlternativesZerobounceRoute
   '/_landing/compare/pipe0-vs-apollo': typeof LandingComparePipe0VsApolloRoute
   '/_landing/compare/pipe0-vs-clay': typeof LandingComparePipe0VsClayRoute
   '/_landing/compare/pipe0-vs-deepline': typeof LandingComparePipe0VsDeeplineRoute
@@ -744,16 +794,21 @@ export interface FileRouteTypes {
     | '/blog/rss.xml'
     | '/blog/{$slug}.md'
     | '/reviews/{$slug}.md'
+    | '/alternatives/ai-ark'
     | '/alternatives/bitscale'
+    | '/alternatives/bouncer'
+    | '/alternatives/builtwith'
     | '/alternatives/cognism'
     | '/alternatives/deepline'
     | '/alternatives/floqer'
+    | '/alternatives/freckle'
     | '/alternatives/instantly'
     | '/alternatives/lemlist'
     | '/alternatives/lusha'
     | '/alternatives/monid'
     | '/alternatives/rocketreach'
     | '/alternatives/treg'
+    | '/alternatives/zerobounce'
     | '/compare/pipe0-vs-apollo'
     | '/compare/pipe0-vs-clay'
     | '/compare/pipe0-vs-deepline'
@@ -817,16 +872,21 @@ export interface FileRouteTypes {
     | '/blog/rss.xml'
     | '/blog/{$slug}.md'
     | '/reviews/{$slug}.md'
+    | '/alternatives/ai-ark'
     | '/alternatives/bitscale'
+    | '/alternatives/bouncer'
+    | '/alternatives/builtwith'
     | '/alternatives/cognism'
     | '/alternatives/deepline'
     | '/alternatives/floqer'
+    | '/alternatives/freckle'
     | '/alternatives/instantly'
     | '/alternatives/lemlist'
     | '/alternatives/lusha'
     | '/alternatives/monid'
     | '/alternatives/rocketreach'
     | '/alternatives/treg'
+    | '/alternatives/zerobounce'
     | '/compare/pipe0-vs-apollo'
     | '/compare/pipe0-vs-clay'
     | '/compare/pipe0-vs-deepline'
@@ -893,16 +953,21 @@ export interface FileRouteTypes {
     | '/_article/blog/rss.xml'
     | '/_article/blog/{$slug}.md'
     | '/_article/reviews/{$slug}.md'
+    | '/_landing/alternatives/ai-ark'
     | '/_landing/alternatives/bitscale'
+    | '/_landing/alternatives/bouncer'
+    | '/_landing/alternatives/builtwith'
     | '/_landing/alternatives/cognism'
     | '/_landing/alternatives/deepline'
     | '/_landing/alternatives/floqer'
+    | '/_landing/alternatives/freckle'
     | '/_landing/alternatives/instantly'
     | '/_landing/alternatives/lemlist'
     | '/_landing/alternatives/lusha'
     | '/_landing/alternatives/monid'
     | '/_landing/alternatives/rocketreach'
     | '/_landing/alternatives/treg'
+    | '/_landing/alternatives/zerobounce'
     | '/_landing/compare/pipe0-vs-apollo'
     | '/_landing/compare/pipe0-vs-clay'
     | '/_landing/compare/pipe0-vs-deepline'
@@ -1198,11 +1263,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticleReviewsChar123slugChar125DotmdRouteImport
       parentRoute: typeof ArticleRoute
     }
+    '/_landing/alternatives/ai-ark': {
+      id: '/_landing/alternatives/ai-ark'
+      path: '/alternatives/ai-ark'
+      fullPath: '/alternatives/ai-ark'
+      preLoaderRoute: typeof LandingAlternativesAiArkRouteImport
+      parentRoute: typeof LandingRoute
+    }
     '/_landing/alternatives/bitscale': {
       id: '/_landing/alternatives/bitscale'
       path: '/alternatives/bitscale'
       fullPath: '/alternatives/bitscale'
       preLoaderRoute: typeof LandingAlternativesBitscaleRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/alternatives/bouncer': {
+      id: '/_landing/alternatives/bouncer'
+      path: '/alternatives/bouncer'
+      fullPath: '/alternatives/bouncer'
+      preLoaderRoute: typeof LandingAlternativesBouncerRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/alternatives/builtwith': {
+      id: '/_landing/alternatives/builtwith'
+      path: '/alternatives/builtwith'
+      fullPath: '/alternatives/builtwith'
+      preLoaderRoute: typeof LandingAlternativesBuiltwithRouteImport
       parentRoute: typeof LandingRoute
     }
     '/_landing/alternatives/cognism': {
@@ -1224,6 +1310,13 @@ declare module '@tanstack/react-router' {
       path: '/alternatives/floqer'
       fullPath: '/alternatives/floqer'
       preLoaderRoute: typeof LandingAlternativesFloqerRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/alternatives/freckle': {
+      id: '/_landing/alternatives/freckle'
+      path: '/alternatives/freckle'
+      fullPath: '/alternatives/freckle'
+      preLoaderRoute: typeof LandingAlternativesFreckleRouteImport
       parentRoute: typeof LandingRoute
     }
     '/_landing/alternatives/instantly': {
@@ -1266,6 +1359,13 @@ declare module '@tanstack/react-router' {
       path: '/alternatives/treg'
       fullPath: '/alternatives/treg'
       preLoaderRoute: typeof LandingAlternativesTregRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/alternatives/zerobounce': {
+      id: '/_landing/alternatives/zerobounce'
+      path: '/alternatives/zerobounce'
+      fullPath: '/alternatives/zerobounce'
+      preLoaderRoute: typeof LandingAlternativesZerobounceRouteImport
       parentRoute: typeof LandingRoute
     }
     '/_landing/compare/pipe0-vs-apollo': {
@@ -1520,16 +1620,21 @@ interface LandingRouteChildren {
   LandingPrivacyRequestRoute: typeof LandingPrivacyRequestRoute
   LandingSupportRoute: typeof LandingSupportRoute
   LandingIndexRoute: typeof LandingIndexRoute
+  LandingAlternativesAiArkRoute: typeof LandingAlternativesAiArkRoute
   LandingAlternativesBitscaleRoute: typeof LandingAlternativesBitscaleRoute
+  LandingAlternativesBouncerRoute: typeof LandingAlternativesBouncerRoute
+  LandingAlternativesBuiltwithRoute: typeof LandingAlternativesBuiltwithRoute
   LandingAlternativesCognismRoute: typeof LandingAlternativesCognismRoute
   LandingAlternativesDeeplineRoute: typeof LandingAlternativesDeeplineRoute
   LandingAlternativesFloqerRoute: typeof LandingAlternativesFloqerRoute
+  LandingAlternativesFreckleRoute: typeof LandingAlternativesFreckleRoute
   LandingAlternativesInstantlyRoute: typeof LandingAlternativesInstantlyRoute
   LandingAlternativesLemlistRoute: typeof LandingAlternativesLemlistRoute
   LandingAlternativesLushaRoute: typeof LandingAlternativesLushaRoute
   LandingAlternativesMonidRoute: typeof LandingAlternativesMonidRoute
   LandingAlternativesRocketreachRoute: typeof LandingAlternativesRocketreachRoute
   LandingAlternativesTregRoute: typeof LandingAlternativesTregRoute
+  LandingAlternativesZerobounceRoute: typeof LandingAlternativesZerobounceRoute
   LandingComparePipe0VsApolloRoute: typeof LandingComparePipe0VsApolloRoute
   LandingComparePipe0VsClayRoute: typeof LandingComparePipe0VsClayRoute
   LandingComparePipe0VsDeeplineRoute: typeof LandingComparePipe0VsDeeplineRoute
@@ -1558,16 +1663,21 @@ const LandingRouteChildren: LandingRouteChildren = {
   LandingPrivacyRequestRoute: LandingPrivacyRequestRoute,
   LandingSupportRoute: LandingSupportRoute,
   LandingIndexRoute: LandingIndexRoute,
+  LandingAlternativesAiArkRoute: LandingAlternativesAiArkRoute,
   LandingAlternativesBitscaleRoute: LandingAlternativesBitscaleRoute,
+  LandingAlternativesBouncerRoute: LandingAlternativesBouncerRoute,
+  LandingAlternativesBuiltwithRoute: LandingAlternativesBuiltwithRoute,
   LandingAlternativesCognismRoute: LandingAlternativesCognismRoute,
   LandingAlternativesDeeplineRoute: LandingAlternativesDeeplineRoute,
   LandingAlternativesFloqerRoute: LandingAlternativesFloqerRoute,
+  LandingAlternativesFreckleRoute: LandingAlternativesFreckleRoute,
   LandingAlternativesInstantlyRoute: LandingAlternativesInstantlyRoute,
   LandingAlternativesLemlistRoute: LandingAlternativesLemlistRoute,
   LandingAlternativesLushaRoute: LandingAlternativesLushaRoute,
   LandingAlternativesMonidRoute: LandingAlternativesMonidRoute,
   LandingAlternativesRocketreachRoute: LandingAlternativesRocketreachRoute,
   LandingAlternativesTregRoute: LandingAlternativesTregRoute,
+  LandingAlternativesZerobounceRoute: LandingAlternativesZerobounceRoute,
   LandingComparePipe0VsApolloRoute: LandingComparePipe0VsApolloRoute,
   LandingComparePipe0VsClayRoute: LandingComparePipe0VsClayRoute,
   LandingComparePipe0VsDeeplineRoute: LandingComparePipe0VsDeeplineRoute,

@@ -45,6 +45,7 @@ import { cn } from "@/lib/utils";
    (tool-mark.tsx). */
 const uncompared = [
   "Bitscale",
+  "Freckle",
   "Floqer",
   "RocketReach",
   "Cognism",
@@ -57,6 +58,17 @@ const uncompared = [
   "Amplemarket",
   "Nooks",
   "HeyReach",
+  "AI Ark",
+  "Blitz",
+  "ZeroBounce",
+  "Bouncer",
+  "LeadMagic",
+  "MillionVerifier",
+  "BuiltWith",
+  "Wappalyzer",
+  "TheirStack",
+  "DataForSEO",
+  "Emailable",
 ] as const;
 
 /** A tool a figure can stand for. */
