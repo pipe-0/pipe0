@@ -9,7 +9,7 @@ import { facts, kinds, type Answer, type Kind } from "@/lib/compare/alternatives
 import { quotes, type Job, type ToolName } from "@/lib/pricing/alternatives";
 import { RECORD_STEPS, fmt, usd } from "@/lib/pricing/clay";
 import { cn } from "@/lib/utils";
-import { Editor, controlLabel, track } from "./editor";
+import { Editor, controlLabel, figure as figureType, track } from "./editor";
 
 /**
  * The Clay alternatives calculator: two tools side by side, and what a
@@ -470,7 +470,7 @@ export function ClayAlternatives() {
                   animate={{ y: 0, opacity: 1 }}
                   transition={spring}
                   className={cn(
-                    "text-[40px] font-medium leading-none tracking-[-0.04em] sm:text-[56px]",
+                    figureType,
                     bright ? "text-primary" : "text-foreground",
                   )}
                 >

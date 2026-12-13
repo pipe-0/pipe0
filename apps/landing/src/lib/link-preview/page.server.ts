@@ -1,4 +1,5 @@
 import { decodeEntities } from "@/lib/html-entities";
+import { fetchPublic, upTo } from "@/lib/tools/fetch.server";
 import type { PageTags, ReadError } from "./types";
 import { pageUrl } from "./url";
 
@@ -10,7 +11,6 @@ import { pageUrl } from "./url";
  */
 
 const TIMEOUT_MS = 7000;
-const MAX_REDIRECTS = 5;
 /** Tags sit in the head; a megabyte is far past it. */
 const MAX_BYTES = 1_000_000;
 
@@ -27,25 +27,6 @@ export type ReadResult =
 
 const fail = (status: 400 | 404 | 415 | 502, error: ReadError) =>
   ({ ok: false, status, error }) as const;
-
-/** The first `max` bytes of a body, then the end. */
-function start(body: ReadableStream<Uint8Array>, max: number) {
-  const reader = body.getReader();
-  let seen = 0;
-  return new ReadableStream<Uint8Array>({
-    async pull(controller) {
-      const { done, value } = await reader.read();
-      if (done) return controller.close();
-      seen += value.byteLength;
-      controller.enqueue(value);
-      if (seen >= max) {
-        controller.close();
-        void reader.cancel();
-      }
-    },
-    cancel: (reason) => reader.cancel(reason),
-  });
-}
 
 const clean = (text: string) => decodeEntities(text).replace(/\s+/g, " ").trim();
 
@@ -80,24 +61,16 @@ async function imageFacts(image: string) {
 }
 
 export async function readPage(first: URL): Promise<ReadResult> {
-  let url = first;
-  let res: Response | undefined;
-  for (let hop = 0; ; hop++) {
-    res = await fetch(url, {
-      headers: {
-        "User-Agent": USER_AGENT,
-        Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
-        "Accept-Language": "en",
-      },
-      redirect: "manual",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    }).catch(() => undefined);
-    if (!res) return fail(502, "unavailable");
-    if (res.status < 300 || res.status >= 400) break;
-    const next = pageUrl(absolute(res.headers.get("location") ?? "", url.href) ?? "");
-    if (!next || hop === MAX_REDIRECTS) return fail(502, "unavailable");
-    url = next;
-  }
+  const answer = await fetchPublic(first, {
+    headers: {
+      "User-Agent": USER_AGENT,
+      Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
+      "Accept-Language": "en",
+    },
+    timeoutMs: TIMEOUT_MS,
+  });
+  if (!answer) return fail(502, "unavailable");
+  const { res, url } = answer;
 
   if (res.status === 404 || res.status === 410) return fail(404, "not_found");
   if (res.status === 401 || res.status === 403 || res.status === 429) {
@@ -141,7 +114,7 @@ export async function readPage(first: URL): Promise<ReadResult> {
         }
       },
     })
-    .transform(new Response(start(res.body, MAX_BYTES), { headers: res.headers }))
+    .transform(new Response(upTo(res.body, MAX_BYTES), { headers: res.headers }))
     .arrayBuffer()
     .catch(() => undefined);
 

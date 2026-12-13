@@ -40,6 +40,14 @@ export const toolPages = [
       "Free Open Graph preview, always free and with no sign-up. Paste a link and see its picture, title and description as X, LinkedIn, WhatsApp, Slack and four more apps show them.",
   },
   {
+    slug: "sitemap-extractor",
+    name: "Sitemap extractor",
+    icon: "/media/website/logos/sitemap.svg",
+    title: "Free sitemap extractor and analyzer",
+    description:
+      "Free sitemap extractor and analyzer, always free and with no sign-up. Enter a domain to find its sitemaps, count its pages, sort them into blog posts, comparison pages, integrations and 45 more kinds, see the competitors it names, and download every URL.",
+  },
+  {
     slug: "clay-alternatives-calculator",
     name: "Clay alternatives calculator",
     icon: "/media/reviews/logos/clay.png",

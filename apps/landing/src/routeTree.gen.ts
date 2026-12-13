@@ -28,6 +28,7 @@ import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiChatIndexDotjsonRouteImport } from './routes/api/chat-index[.]json'
 import { Route as ApiLinkPreviewRouteImport } from './routes/api/link-preview'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
+import { Route as ApiSitemapsRouteImport } from './routes/api/sitemaps'
 import { Route as DataChar123Char125DotjsonRouteImport } from './routes/data/{$}[.]json'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsSplatRouteImport } from './routes/docs/$'
@@ -68,6 +69,7 @@ import { Route as LandingToolsGoogleSearchConsoleScreenshotGeneratorRouteImport 
 import { Route as LandingToolsLemlistApiKeyEncoderRouteImport } from './routes/_landing/tools/lemlist-api-key-encoder'
 import { Route as LandingToolsLinkedinPostScreenshotGeneratorRouteImport } from './routes/_landing/tools/linkedin-post-screenshot-generator'
 import { Route as LandingToolsOpenGraphPreviewRouteImport } from './routes/_landing/tools/open-graph-preview'
+import { Route as LandingToolsSitemapExtractorRouteImport } from './routes/_landing/tools/sitemap-extractor'
 import { Route as LandingToolsTweetScreenshotGeneratorRouteImport } from './routes/_landing/tools/tweet-screenshot-generator'
 import { Route as DocsPipeCatalogIndexRouteImport } from './routes/docs/pipe-catalog/index'
 import { Route as DocsPipeCatalogSplatRouteImport } from './routes/docs/pipe-catalog/$'
@@ -173,6 +175,11 @@ const ApiLinkPreviewRoute = ApiLinkPreviewRouteImport.update({
 const ApiSearchRoute = ApiSearchRouteImport.update({
   id: '/api/search',
   path: '/api/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSitemapsRoute = ApiSitemapsRouteImport.update({
+  id: '/api/sitemaps',
+  path: '/api/sitemaps',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DataChar123Char125DotjsonRoute =
@@ -404,6 +411,12 @@ const LandingToolsOpenGraphPreviewRoute =
     path: '/tools/open-graph-preview',
     getParentRoute: () => LandingRoute,
   } as any)
+const LandingToolsSitemapExtractorRoute =
+  LandingToolsSitemapExtractorRouteImport.update({
+    id: '/tools/sitemap-extractor',
+    path: '/tools/sitemap-extractor',
+    getParentRoute: () => LandingRoute,
+  } as any)
 const LandingToolsTweetScreenshotGeneratorRoute =
   LandingToolsTweetScreenshotGeneratorRouteImport.update({
     id: '/tools/tweet-screenshot-generator',
@@ -494,6 +507,7 @@ export interface FileRoutesByFullPath {
   '/api/chat-index.json': typeof ApiChatIndexDotjsonRoute
   '/api/link-preview': typeof ApiLinkPreviewRoute
   '/api/search': typeof ApiSearchRoute
+  '/api/sitemaps': typeof ApiSitemapsRoute
   '/data/{$}.json': typeof DataChar123Char125DotjsonRoute
   '/docs/$': typeof DocsSplatRoute
   '/docs/{$}.mdx': typeof DocsChar123Char125DotmdxRoute
@@ -530,6 +544,7 @@ export interface FileRoutesByFullPath {
   '/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
   '/tools/linkedin-post-screenshot-generator': typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
   '/tools/open-graph-preview': typeof LandingToolsOpenGraphPreviewRoute
+  '/tools/sitemap-extractor': typeof LandingToolsSitemapExtractorRoute
   '/tools/tweet-screenshot-generator': typeof LandingToolsTweetScreenshotGeneratorRoute
   '/docs/pipe-catalog/$': typeof DocsPipeCatalogSplatRoute
   '/docs/pipe-catalog/{$}.mdx': typeof DocsPipeCatalogChar123Char125DotmdxRoute
@@ -565,6 +580,7 @@ export interface FileRoutesByTo {
   '/api/chat-index.json': typeof ApiChatIndexDotjsonRoute
   '/api/link-preview': typeof ApiLinkPreviewRoute
   '/api/search': typeof ApiSearchRoute
+  '/api/sitemaps': typeof ApiSitemapsRoute
   '/data/{$}.json': typeof DataChar123Char125DotjsonRoute
   '/docs/$': typeof DocsSplatRoute
   '/docs/{$}.mdx': typeof DocsChar123Char125DotmdxRoute
@@ -601,6 +617,7 @@ export interface FileRoutesByTo {
   '/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
   '/tools/linkedin-post-screenshot-generator': typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
   '/tools/open-graph-preview': typeof LandingToolsOpenGraphPreviewRoute
+  '/tools/sitemap-extractor': typeof LandingToolsSitemapExtractorRoute
   '/tools/tweet-screenshot-generator': typeof LandingToolsTweetScreenshotGeneratorRoute
   '/docs/pipe-catalog/$': typeof DocsPipeCatalogSplatRoute
   '/docs/pipe-catalog/{$}.mdx': typeof DocsPipeCatalogChar123Char125DotmdxRoute
@@ -639,6 +656,7 @@ export interface FileRoutesById {
   '/api/chat-index.json': typeof ApiChatIndexDotjsonRoute
   '/api/link-preview': typeof ApiLinkPreviewRoute
   '/api/search': typeof ApiSearchRoute
+  '/api/sitemaps': typeof ApiSitemapsRoute
   '/data/{$}.json': typeof DataChar123Char125DotjsonRoute
   '/docs/$': typeof DocsSplatRoute
   '/docs/{$}.mdx': typeof DocsChar123Char125DotmdxRoute
@@ -676,6 +694,7 @@ export interface FileRoutesById {
   '/_landing/tools/lemlist-api-key-encoder': typeof LandingToolsLemlistApiKeyEncoderRoute
   '/_landing/tools/linkedin-post-screenshot-generator': typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
   '/_landing/tools/open-graph-preview': typeof LandingToolsOpenGraphPreviewRoute
+  '/_landing/tools/sitemap-extractor': typeof LandingToolsSitemapExtractorRoute
   '/_landing/tools/tweet-screenshot-generator': typeof LandingToolsTweetScreenshotGeneratorRoute
   '/docs/pipe-catalog/$': typeof DocsPipeCatalogSplatRoute
   '/docs/pipe-catalog/{$}.mdx': typeof DocsPipeCatalogChar123Char125DotmdxRoute
@@ -714,6 +733,7 @@ export interface FileRouteTypes {
     | '/api/chat-index.json'
     | '/api/link-preview'
     | '/api/search'
+    | '/api/sitemaps'
     | '/data/{$}.json'
     | '/docs/$'
     | '/docs/{$}.mdx'
@@ -750,6 +770,7 @@ export interface FileRouteTypes {
     | '/tools/lemlist-api-key-encoder'
     | '/tools/linkedin-post-screenshot-generator'
     | '/tools/open-graph-preview'
+    | '/tools/sitemap-extractor'
     | '/tools/tweet-screenshot-generator'
     | '/docs/pipe-catalog/$'
     | '/docs/pipe-catalog/{$}.mdx'
@@ -785,6 +806,7 @@ export interface FileRouteTypes {
     | '/api/chat-index.json'
     | '/api/link-preview'
     | '/api/search'
+    | '/api/sitemaps'
     | '/data/{$}.json'
     | '/docs/$'
     | '/docs/{$}.mdx'
@@ -821,6 +843,7 @@ export interface FileRouteTypes {
     | '/tools/lemlist-api-key-encoder'
     | '/tools/linkedin-post-screenshot-generator'
     | '/tools/open-graph-preview'
+    | '/tools/sitemap-extractor'
     | '/tools/tweet-screenshot-generator'
     | '/docs/pipe-catalog/$'
     | '/docs/pipe-catalog/{$}.mdx'
@@ -858,6 +881,7 @@ export interface FileRouteTypes {
     | '/api/chat-index.json'
     | '/api/link-preview'
     | '/api/search'
+    | '/api/sitemaps'
     | '/data/{$}.json'
     | '/docs/$'
     | '/docs/{$}.mdx'
@@ -895,6 +919,7 @@ export interface FileRouteTypes {
     | '/_landing/tools/lemlist-api-key-encoder'
     | '/_landing/tools/linkedin-post-screenshot-generator'
     | '/_landing/tools/open-graph-preview'
+    | '/_landing/tools/sitemap-extractor'
     | '/_landing/tools/tweet-screenshot-generator'
     | '/docs/pipe-catalog/$'
     | '/docs/pipe-catalog/{$}.mdx'
@@ -927,6 +952,7 @@ export interface RootRouteChildren {
   ApiChatIndexDotjsonRoute: typeof ApiChatIndexDotjsonRoute
   ApiLinkPreviewRoute: typeof ApiLinkPreviewRoute
   ApiSearchRoute: typeof ApiSearchRoute
+  ApiSitemapsRoute: typeof ApiSitemapsRoute
   DataChar123Char125DotjsonRoute: typeof DataChar123Char125DotjsonRoute
   ResourcesLegalRoute: typeof ResourcesLegalRouteWithChildren
   ApiPostsPlatformIdRoute: typeof ApiPostsPlatformIdRoute
@@ -1065,6 +1091,13 @@ declare module '@tanstack/react-router' {
       path: '/api/search'
       fullPath: '/api/search'
       preLoaderRoute: typeof ApiSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sitemaps': {
+      id: '/api/sitemaps'
+      path: '/api/sitemaps'
+      fullPath: '/api/sitemaps'
+      preLoaderRoute: typeof ApiSitemapsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/data/{$}.json': {
@@ -1347,6 +1380,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LandingToolsOpenGraphPreviewRouteImport
       parentRoute: typeof LandingRoute
     }
+    '/_landing/tools/sitemap-extractor': {
+      id: '/_landing/tools/sitemap-extractor'
+      path: '/tools/sitemap-extractor'
+      fullPath: '/tools/sitemap-extractor'
+      preLoaderRoute: typeof LandingToolsSitemapExtractorRouteImport
+      parentRoute: typeof LandingRoute
+    }
     '/_landing/tools/tweet-screenshot-generator': {
       id: '/_landing/tools/tweet-screenshot-generator'
       path: '/tools/tweet-screenshot-generator'
@@ -1506,6 +1546,7 @@ interface LandingRouteChildren {
   LandingToolsLemlistApiKeyEncoderRoute: typeof LandingToolsLemlistApiKeyEncoderRoute
   LandingToolsLinkedinPostScreenshotGeneratorRoute: typeof LandingToolsLinkedinPostScreenshotGeneratorRoute
   LandingToolsOpenGraphPreviewRoute: typeof LandingToolsOpenGraphPreviewRoute
+  LandingToolsSitemapExtractorRoute: typeof LandingToolsSitemapExtractorRoute
   LandingToolsTweetScreenshotGeneratorRoute: typeof LandingToolsTweetScreenshotGeneratorRoute
 }
 
@@ -1547,6 +1588,7 @@ const LandingRouteChildren: LandingRouteChildren = {
   LandingToolsLinkedinPostScreenshotGeneratorRoute:
     LandingToolsLinkedinPostScreenshotGeneratorRoute,
   LandingToolsOpenGraphPreviewRoute: LandingToolsOpenGraphPreviewRoute,
+  LandingToolsSitemapExtractorRoute: LandingToolsSitemapExtractorRoute,
   LandingToolsTweetScreenshotGeneratorRoute:
     LandingToolsTweetScreenshotGeneratorRoute,
 }
@@ -1613,6 +1655,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiChatIndexDotjsonRoute: ApiChatIndexDotjsonRoute,
   ApiLinkPreviewRoute: ApiLinkPreviewRoute,
   ApiSearchRoute: ApiSearchRoute,
+  ApiSitemapsRoute: ApiSitemapsRoute,
   DataChar123Char125DotjsonRoute: DataChar123Char125DotjsonRoute,
   ResourcesLegalRoute: ResourcesLegalRouteWithChildren,
   ApiPostsPlatformIdRoute: ApiPostsPlatformIdRoute,

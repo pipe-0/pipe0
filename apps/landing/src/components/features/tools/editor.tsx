@@ -14,6 +14,10 @@ export function track(event: string, properties: Record<string, unknown>) {
 /** A control's name above it. */
 export const controlLabel = cn(type.small, "font-medium text-foreground");
 
+/** The one number a tool's stage is there for: the largest thing on it. */
+export const figure =
+  "text-[40px] font-medium leading-none tracking-[-0.04em] sm:text-[56px]";
+
 /**
  * The editor every free tool is: what the result is made from in a sidebar,
  * the result on a dotted stage beside it. A tool brings its input (a link, a
