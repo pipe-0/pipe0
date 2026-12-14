@@ -17,6 +17,10 @@
 #   3. geq: a floor shadow can run to the frame's edge. The outer pixels are
 #      faded to white.
 # Check afterwards that the still's edges read 253 or brighter.
+#
+# TONE, if set, is one point of a curve applied before the knee, as
+# "in/out": it moves a render's middle tone so that a set of stills is
+# equally light (the pale level pictures, scenes_fal.md).
 set -e
 NAME="$1"
 IN="$2"
@@ -27,6 +31,7 @@ R="${6:-0.992}"
 G="${7:-0.992}"
 B="${8:-0.992}"
 KNEE="${KNEE:-0.94/0.94 0.98/1}"
+TONE="${TONE:+curves=all='0/0 $TONE 1/1',}"
 OUT="$(dirname "$0")/../../public/media/website/illustrations"
 TMP="$(mktemp -d)"
 
@@ -35,7 +40,7 @@ M="(1-$E*$E*(3-2*$E))"
 ffmpeg -y -loglevel error -i "$IN" -frames:v 1 -vf "\
 crop=$CROP,scale=$W:$H:flags=lanczos,\
 colorlevels=rimax=$R:gimax=$G:bimax=$B,\
-curves=all='0/0 $KNEE 1/1',format=gbrp,\
+${TONE}curves=all='0/0 $KNEE 1/1',format=gbrp,\
 geq=r='r(X,Y)+(255-r(X,Y))*$M':g='g(X,Y)+(255-g(X,Y))*$M':b='b(X,Y)+(255-b(X,Y))*$M'" \
   "$TMP/$NAME.png"
 cwebp -quiet -q 84 "$TMP/$NAME.png" -o "$OUT/scene-$NAME.webp"

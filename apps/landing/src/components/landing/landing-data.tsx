@@ -234,14 +234,32 @@ const kinds: { name: string; icon: ReactNode }[] = [
 const item =
   "flex items-center gap-2.5 whitespace-nowrap sm:gap-3 [&>svg]:size-6 [&>svg]:shrink-0 sm:[&>svg]:size-7";
 
-export function LandingData() {
+export function LandingData({
+  card,
+}: {
+  /** Set in a column of its own (the homepage): two columns of kinds,
+   *  and no room of its own around them. */
+  card?: boolean;
+}) {
   return (
-    <div className="px-6 pb-20 pt-2 sm:bg-background sm:px-10 sm:pb-36 sm:pt-8">
+    <div
+      className={
+        card
+          ? undefined
+          : "px-6 pb-20 pt-2 sm:bg-background sm:px-10 sm:pb-36 sm:pt-8"
+      }
+    >
       <OurPaint>
         {/* One tight group in the middle of the band, with wide margins to
             the rails: columns as wide as their longest name, a fixed gap
             between them. On a phone the two columns take the full width. */}
-        <ul className="grid grid-cols-2 gap-y-8 max-sm:grid-cols-[auto_auto] max-sm:justify-between sm:mx-auto sm:w-fit sm:gap-x-14 sm:gap-y-9 lg:grid-cols-4">
+        <ul
+          className={
+            card
+              ? "grid grid-cols-2 gap-x-6 gap-y-7"
+              : "grid grid-cols-2 gap-y-8 max-sm:grid-cols-[auto_auto] max-sm:justify-between sm:mx-auto sm:w-fit sm:gap-x-14 sm:gap-y-9 lg:grid-cols-4"
+          }
+        >
           {kinds.map((kind) => (
             <li
               key={kind.name}

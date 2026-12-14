@@ -3,7 +3,10 @@ import { useEffect, useRef, useState } from "react";
 
 /* ---- The stack pipe0 collapses ----
 
-   Eight tools, one cell each, crossed off when the block scrolls into view.
+   Eight tools in two columns, crossed off when the block scrolls into view.
+   It stands in a column on the homepage, beside the data kinds and on their
+   rows, so it has no walls and no padding of its own (until 2026-12-14 each
+   tool had a cell).
    Logos are recognised before names are read, which is the whole point of a
    "simplify your stack" section. The rule is drawn over the lockup, leaving
    each third-party mark itself intact (no distortion or recolouring of the
@@ -68,17 +71,14 @@ export function LandingReplaces() {
     <div ref={host}>
       <ul
         aria-label="Tools pipe0 replaces"
-        className="grid grid-cols-2 gap-px border-t border-[var(--rule)] bg-[var(--rule)] sm:grid-cols-4"
+        className="grid grid-cols-2 gap-x-6 gap-y-7"
       >
         {tools.map((tool, i) => (
-          <li
-            key={tool.name}
-            className="flex h-28 items-center justify-center bg-background px-4 sm:h-32"
-          >
+          <li key={tool.name} className="flex items-center">
             <span
-              className="relative flex items-center gap-3 transition-[opacity,filter] duration-500 motion-reduce:transition-none"
+              className="relative flex items-center gap-2.5 whitespace-nowrap transition-[opacity,filter] duration-500 motion-reduce:transition-none sm:gap-3"
               style={{
-                opacity: struck ? 0.4 : 1,
+                opacity: struck ? 0.5 : 1,
                 filter: struck ? "grayscale(1)" : "none",
                 transitionDelay: struck
                   ? `${i * STAGGER_MS + FADE_LAG_MS}ms`
@@ -90,7 +90,7 @@ export function LandingReplaces() {
                 alt=""
                 width={32}
                 height={32}
-                className="size-6 shrink-0 rounded-[4px] object-contain"
+                className="size-6 shrink-0 rounded-[4px] object-contain sm:size-7"
               />
               <span className="text-[16px] font-medium tracking-[-0.015em] text-foreground">
                 {tool.name}

@@ -266,9 +266,9 @@ export function FilmButton({
       <button
         type="button"
         onClick={() => play()}
-        className="group inline-flex h-11 items-center gap-3 rounded-[6px] border border-[var(--rule-strong)] bg-background pl-1.5 pr-4 text-[14px] font-medium text-foreground outline-none transition-colors hover:bg-[var(--well)] focus-visible:ring-2 focus-visible:ring-primary"
+        className="group inline-flex h-11 items-center gap-3 rounded-[8px] border border-[var(--rule-strong)] bg-background pl-1.5 pr-4 text-[14px] font-medium text-foreground outline-none transition-colors hover:bg-[var(--well)] focus-visible:ring-2 focus-visible:ring-primary"
       >
-        <span className="grid size-8 place-items-center rounded-[4px] bg-primary text-white">
+        <span className="grid size-8 place-items-center rounded-[5px] bg-primary text-white">
           <PlayGlyph className="size-3" />
         </span>
         {/* The accessible name keeps the visible label in it, so voice

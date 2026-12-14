@@ -14,7 +14,7 @@ import {
   useSyncExternalStore,
 } from "react";
 
-import { buttonSkin } from "@/components/grid";
+import { buttonSkin, skyInset } from "@/components/grid";
 import { Image } from "@/components/image";
 import { LinkLogoSmall } from "@/components/logo";
 import {
@@ -124,9 +124,12 @@ const lifted =
 function ProductsMenu({
   active,
   floating,
+  inverse,
 }: {
   active: boolean;
   floating: boolean;
+  /** On the sky: the label is white. The menu itself stays a white card. */
+  inverse?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   /* Which product's drawing the menu shows; follows hover and focus. */
@@ -172,8 +175,9 @@ function ProductsMenu({
         aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          "flex cursor-pointer items-center gap-1 transition-colors hover:text-foreground",
-          active && "text-foreground",
+          "flex cursor-pointer items-center gap-1 transition-colors",
+          !inverse && "hover:text-foreground",
+          active && !inverse && "text-foreground",
         )}
       >
         Products
@@ -279,7 +283,14 @@ export function Header() {
      page's own rails. Once the page moves, it lifts off as a small bar
      that floats over the content. The change between the two is animated
      only while the page is not settling (see `Bar`). */
-  const { floating, settling } = useBar();
+  const bar = useBar();
+  /* A page that opens on the sky (film-hero.tsx `SkyHero`) has its header
+     on the sky: white, with nothing behind it, and part of the page. It
+     scrolls away with the hero and never lifts off as a bar. Florian's
+     experiment of 2026-12-14, on the homepage. */
+  const onSky = Boolean(matchRoute({ to: "/" }));
+  const floating = !onSky && bar.floating;
+  const { settling } = bar;
   const glide = (properties: string) =>
     !settling &&
     `${properties} duration-300 ease-out motion-reduce:transition-none`;
@@ -288,9 +299,10 @@ export function Header() {
     <header
       className={cn(
         // Clicks beside the floating bar go to the page under it.
-        "landing pointer-events-none sticky top-0 z-50 w-full border-b",
+        "landing pointer-events-none top-0 z-50 w-full border-b",
+        onSky ? cn("absolute inset-x-0", skyInset) : "sticky",
         glide("transition-[background-color,border-color]"),
-        floating
+        floating || onSky
           ? "border-transparent bg-transparent"
           : cn(
               "bg-background",
@@ -352,9 +364,17 @@ export function Header() {
               <LinkLogoSmall />
             </span>
             {/* Dark, semibold labels with a soft pill on hover. */}
-            <nav className="hidden items-center gap-1 text-[14px] font-semibold text-foreground md:flex [&>*]:rounded-[8px] [&>*]:px-3 [&>*]:py-1.5 [&>*]:transition-colors [&>*:hover]:bg-[var(--well)]">
+            <nav
+              className={cn(
+                "hidden items-center gap-1 text-[14px] font-semibold md:flex [&>*]:rounded-[8px] [&>*]:px-3 [&>*]:py-1.5 [&>*]:transition-colors",
+                onSky
+                  ? "text-white [&>*:hover]:bg-white/[0.12]"
+                  : "text-foreground [&>*:hover]:bg-[var(--well)]",
+              )}
+            >
               <ProductsMenu
                 floating={floating}
+                inverse={onSky}
                 active={
                   !!matchRoute({ to: "/enrichment-api" }) ||
                   !!matchRoute({ to: "/mcp" })
@@ -379,7 +399,12 @@ export function Header() {
             <a
               href={appInfo.links.loginUrl}
               rel="nofollow"
-              className="rounded-[8px] px-3 py-1.5 text-[14px] font-semibold text-foreground transition-colors hover:bg-[var(--well)]"
+              className={cn(
+                "rounded-[8px] px-3 py-1.5 text-[14px] font-semibold transition-colors",
+                onSky
+                  ? "text-white hover:bg-white/[0.12]"
+                  : "text-foreground hover:bg-[var(--well)]",
+              )}
             >
               Log in
             </a>
@@ -388,7 +413,7 @@ export function Header() {
               rel="nofollow"
               className={cn(
                 "ml-2 inline-flex h-9 items-center whitespace-nowrap rounded-[8px] border px-4 text-[14px] font-medium",
-                buttonSkin.primary,
+                onSky ? buttonSkin.inversePrimary : buttonSkin.primary,
               )}
             >
               Start free
@@ -403,7 +428,7 @@ export function Header() {
               rel="nofollow"
               className={cn(
                 "mr-2 inline-flex h-9 items-center whitespace-nowrap rounded-[8px] border px-3.5 text-[14px] font-medium",
-                buttonSkin.primary,
+                onSky ? buttonSkin.inversePrimary : buttonSkin.primary,
               )}
             >
               Start free
@@ -415,7 +440,7 @@ export function Header() {
                   aria-label="Toggle menu"
                   className={cn(
                     "inline-flex size-9 items-center justify-center rounded-[8px] border",
-                    buttonSkin.secondary,
+                    onSky ? buttonSkin.inverseSecondary : buttonSkin.secondary,
                   )}
                 >
                   <Menu className="size-[18px]" strokeWidth={2} />

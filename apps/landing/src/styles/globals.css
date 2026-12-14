@@ -581,6 +581,9 @@ div[style*="--callout-color"] p:not([class*="font-medium"]) {
   --mark-text-large: hsl(228 14% 60%);
   --mark-text: hsl(228 14% 50%);
   --well: hsl(228 33% 98%);
+  /* The ground of a page without rails: a step more muted than the well,
+     so a white card stands on it with no outline. */
+  --paper: hsl(228 33% 96.4%);
 }
 /* Fine diagonal hatch for media wells — a blueprint fill that says "this is
    a stage" without competing with what stands on it. */
@@ -657,6 +660,69 @@ div[style*="--callout-color"] p:not([class*="font-medium"]) {
       rgba(150, 170, 255, 0) 70%
     );
   transform: translate3d(-1%, -1%, 0) scale(1.14);
+}
+
+/* The sky of a hero that runs to the top of the page (film-hero.tsx,
+   `SkyHero`): the header and the headline stand on it in white, so the deep
+   indigo holds for the upper third and the horizon sits behind the film. */
+.hero-sky-tall {
+  background: linear-gradient(
+    180deg,
+    #232b94 0%,
+    #2a35a4 20%,
+    #3645be 34%,
+    #4d61d6 47%,
+    #7b94e8 60%,
+    #b5d2f6 73%,
+    #cde4fb 87%,
+    #d6e9fc 100%
+  );
+}
+/* Two more skies, laid over the day one. The film sets how much of each
+   shows (--night, --dawn on the panel): night while a white sheet stands on
+   the sky, dawn after it. Neither reaches the top, so the words up there
+   never change their ground. */
+.hero-night,
+.hero-dawn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 6%, #000 44%);
+  mask-image: linear-gradient(180deg, transparent 6%, #000 44%);
+}
+.hero-night {
+  opacity: var(--night, 0);
+  background:
+    radial-gradient(1.4px 1.4px at 7% 52%, #fff 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 13% 71%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 19% 40%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 26% 58%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 34% 37%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(1px 1px at 43% 43%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 58% 39%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 66% 45%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 74% 36%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 81% 62%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 88% 44%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 93% 74%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 96% 55%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(60% 50% at 50% 108%, rgba(84, 98, 226, 0.5) 0%, transparent 70%),
+    linear-gradient(180deg, #232b94 0%, #1b217a 34%, #141a5e 62%, #0f1448 100%);
+}
+.hero-dawn {
+  opacity: var(--dawn, 0);
+  background:
+    radial-gradient(70% 46% at 50% 104%, rgba(255, 214, 178, 0.95) 0%, transparent 72%),
+    linear-gradient(
+      180deg,
+      #2a35a4 0%,
+      #3f46bc 30%,
+      #6d68d4 48%,
+      #a694e4 63%,
+      #d9b7e6 78%,
+      #f6d3cf 91%,
+      #fde2cc 100%
+    );
 }
 
 /* ---- Product materials, ported from apps/dash/src/index.css ----
@@ -751,6 +817,16 @@ div[style*="--callout-color"] p:not([class*="font-medium"]) {
      is simply dropped and the scene renders at its full 1200px. */
   scale: var(--hero-scale, 1);
   font-family: var(--font-schibsted), "Helvetica Neue", Helvetica, sans-serif;
+}
+
+/* On a phone the homepage's film is one frame at a readable size, cut off
+   by the sky's edges (hero-morph.tsx `useCrop`), so its box has a height of
+   its own. */
+@media (max-width: 639px) {
+  .hero-scene-crop {
+    aspect-ratio: auto;
+    height: 290px;
+  }
 }
 
 /* Collection-switcher dropdown rows — keep a flat hover, never a gradient

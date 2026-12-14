@@ -22,18 +22,10 @@ export type Faq = {
 
 export const faqItems: Faq[] = [
   {
-    q: "Do I have to rebuild my Clay tables?",
-    a: "No. Export the table as a CSV and import it into a sheet, or describe the workflow and let the agent add the columns. The rows you already enriched stay as they are.",
-  },
-  {
     q: "How is pipe0 different from Clay?",
-    a: "Clay made spreadsheet enrichment mainstream and has the larger template library. pipe0 gives you the same table workflow with tables up to 2M records, plus a full API and MCP server on the same engine, so agents can build and run the work too.",
+    /* Florian's wording (2026-12-14), his sharpened point of view. */
+    a: "pipe0 is built on a universal engine that can power tables similar to Clay, which grow much larger and can be used faster with AI. But the same engine can also efficiently power fully stateless MCP servers and APIs. It is a new way to think about sales automation for AI-first teams.",
     link: { href: "/compare/pipe0-vs-clay", label: "Full comparison" },
-  },
-  {
-    q: "How do you keep the data accurate?",
-    a: "A waterfall stops at the first answer, so the first provider decides accuracy. We benchmark providers against premium data and only add one when it finds data the others miss. Before you send, run email verification as its own step.",
-    link: { href: "/blog/cheapest-first-waterfall", label: "How we benchmark" },
   },
   {
     q: "Can pipe0 do CRM enrichment?",

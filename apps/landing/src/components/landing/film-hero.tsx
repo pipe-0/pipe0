@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Band, panel, type } from "@/components/grid";
+import { Band, panel, skyGap, type } from "@/components/grid";
 import { Image } from "@/components/image";
 import { cn } from "@/lib/utils";
 
@@ -28,6 +28,61 @@ export function FilmHero({
         {children}
       </div>
     </Band>
+  );
+}
+
+/**
+ * The hero as one piece: the sky runs from the very top of the page, behind
+ * the header, down to the foot of the film. The header and the claim stand
+ * on it in white, and the film under them. The homepage's (2026-12-14);
+ * `FilmHero` and `FilmSky` are the two-part top the other product pages
+ * still have.
+ *
+ * It is a card on the paper, like the white ones below it: rounded on all
+ * four corners, with a slim strip of paper above it (grid.tsx `skyGap`:
+ * 8px, 12px from 2xl). From 2xl its width is the film panel's (`panel`),
+ * 95% of the screen; below that the strip beside it is the 8px as well.
+ * (Until 2026-12-14 it began at the top of the page with square
+ * corners.)
+ *
+ * The header is not inside it. It lies over its first 64px (header.tsx,
+ * `onSky`, which sets it down by the same strip).
+ *
+ * `data-sky` is where a film sets the hour (--night, --dawn; see
+ * .hero-night in globals.css).
+ */
+export function SkyHero({
+  title,
+  actions,
+  children,
+}: {
+  title: ReactNode;
+  /** The action under the claim. */
+  actions: ReactNode;
+  /** The film. */
+  children: ReactNode;
+}) {
+  return (
+    <section className={cn("relative", skyGap)}>
+      <div data-sky className={cn(panel, "rounded-[20px] sm:rounded-[28px]")}>
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
+          <div className="hero-sky hero-sky-tall absolute inset-0" />
+          <div className="hero-night" />
+          <div className="hero-dawn" />
+        </div>
+        <div className="relative z-10 pt-16">
+          <div className="flex flex-col items-center px-6 pb-[clamp(2rem,5svh,3.5rem)] pt-[clamp(2rem,5.5svh,4rem)] text-center sm:px-10 lg:px-12">
+            <h1 className="text-balance text-[9.4vw] font-normal leading-[1.06] tracking-[-0.045em] text-white sm:text-[clamp(40px,4.4vw,62px)]">
+              {title}
+            </h1>
+            {actions}
+          </div>
+          <div className="flex items-center pb-[clamp(2.5rem,6svh,5rem)] [--film-max:clamp(1200px,calc((100svh_-_35.5rem)_*_2.4),1400px)] sm:px-10 2xl:[--film-max:clamp(1200px,calc((100svh_-_35.75rem)_*_2.4),1400px)]">
+            {children}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

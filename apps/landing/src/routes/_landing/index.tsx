@@ -1,10 +1,9 @@
 import { seo, SITE_DESCRIPTION } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
-import { FilmHero, FilmSky } from "@/components/landing/film-hero";
+import { SkyHero } from "@/components/landing/film-hero";
 import { HeroMorph } from "@/components/landing/hero-morph";
-import { KnifeLoop } from "@/components/landing/knife-loop";
 import { LandingData } from "@/components/landing/landing-data";
-import { LandingFaq, faqItems } from "@/components/landing/landing-faq";
+import { faqItems } from "@/components/landing/landing-faq";
 import { LandingFounder } from "@/components/landing/landing-founder";
 import { LandingReplaces } from "@/components/landing/landing-replaces";
 // Off the homepage for now; see where it used to render, below.
@@ -13,13 +12,22 @@ import { LandingLevels } from "@/components/landing/landing-story";
 import { LandingWell } from "@/components/landing/landing-well";
 import { LandingValue } from "@/components/landing/landing-value";
 import {
-  Band,
   GridCtas,
-  SectionHead,
+  PaperHead,
+  Section,
+  frameBox,
+  paperCard,
+  paperPad,
   type,
 } from "@/components/grid";
 import { cn } from "@/lib/utils";
-import { CloseBand } from "@/components/landing-shell";
+import { QuestionList } from "@/components/features/compare/questions";
+import {
+  ContractKind,
+  ProxyKind,
+  TableKind,
+} from "@/components/landing/landing-kinds";
+import type { ReactNode } from "react";
 import {
   jsonLd,
   faqJsonLd,
@@ -191,71 +199,69 @@ export const Route = createFileRoute("/_landing/")({
   component: Home,
 });
 
+/** One kind of tool, and why an agent is slow with it: the drawing across
+ *  the top of a card (landing-kinds.tsx), the words under it. */
+/** The room a drawing has at the top of its card: the card's own at the
+ *  sides and above, and none below, where its words begin. */
+const figureRoom = "px-6 pt-8 sm:px-10 sm:pt-10";
+
+function Kind({
+  figure,
+  title,
+  children,
+}: {
+  figure: ReactNode;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <article className={cn(paperCard, "min-w-0 overflow-hidden")}>
+      {figure}
+      <div className={paperPad}>
+        <h3 className={type.heading}>{title}</h3>
+        <p className={cn("mt-3 max-w-[52ch] text-pretty", type.body)}>
+          {children}
+        </p>
+      </div>
+    </article>
+  );
+}
+
 function Home() {
   return (
     <>
-      {/* ===== Hero — the claim and the way in, nothing else. The film
-              under it is the explanation, so the hero is kept short: its
-              padding follows the screen's height, and gives the film the
-              rest of the first screen. ===== */}
-      {/* The claim, with the knife living in it: its tools are agents, and
-          they flip out one by one (knife-loop.tsx). Two lines from sm. On a
-          phone the first wraps once more, and the knife stays with its word:
-          "The Swiss / Army knife / for agentic GTM." */}
-      <FilmHero
-        title={
-          <>
-            The Swiss{" "}
-            <span className="whitespace-nowrap">
-              Army <KnifeLoop className="align-[-0.2em]" /> knife
-            </span>
-            <br /> for agentic GTM.
-          </>
-        }
-      >
-        <GridCtas className="mt-8 justify-center" />
-      </FilmHero>
-
-      {/* ===== Product film — the one saturated surface near the top, and
-              nothing on it but the film. Below 2xl the sky runs edge to
-              edge. From 2xl it is a rounded panel, 95% of the screen and
-              always wider than the rails. There is no rule above or below
-              it at any width: the sky's own edges are where the sections
-              end, and the page's grid starts under it (see the customers
-              band).
+      {/* ===== Hero: the sky runs from the top of the page, behind the
+              header, to the foot of the film. On it, in white, the claim
+              and the way in; under them the film, which is the
+              explanation. Nothing else. Sizes: film-hero.tsx `SkyHero`.
 
               The film's size follows the screen's height. Up to about
-              1060px of height it is the 1200px it always was. On taller
-              screens it grows into the room the hero leaves (--film-max:
-              what is left of the screen under the header, the hero and the
-              panel's own padding, at the film's 12:5), up to 1400px.
-
-              Not on phones: its type is unreadable that small, and the
-              headline already carries a picture. The page goes straight
-              from the hero to who uses it. ===== */}
-      <FilmSky>
+              1060px of height it is 1200px wide. On taller screens it
+              grows into the room the claim leaves (--film-max), up to
+              1400px. ===== */}
+      <SkyHero
+        title="Agentic GTM to scale human ideas"
+        actions={<GridCtas tone="inverse" className="mt-8 justify-center" />}
+      >
         <HeroMorph />
-      </FilmSky>
+      </SkyHero>
 
-      {/* ===== Customers — one cell per mark. This is where the page's
-              grid begins, and it begins gradually: no rule and no crosses
-              above it; the rails and the cells' walls fade in from white
-              under the film. The marks and the label stand above the fade,
-              so only the lines are affected. ===== */}
-      <Band marks={false} inner="sm:pt-3">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -inset-x-px top-0 z-10 h-28 bg-gradient-to-b from-background to-transparent max-sm:hidden"
-        />
-        {/* On desktop the label and seven marks make the first row, and
-            eight marks the second, on the same columns. Below lg three
-            marks drop, so twelve fill even rows (2 or 3 across). */}
-        <div className="grid grid-cols-2 gap-px bg-[var(--rule)] sm:grid-cols-3 lg:grid-cols-[1.4fr_repeat(7,1fr)]">
-          <div className="col-span-2 flex items-center bg-background px-6 py-5 sm:col-span-3 sm:px-10 lg:col-span-1 lg:px-8">
-            <span className={cn(type.small, "relative z-20 leading-snug")}>
-              Used by GTM and product teams at
-            </span>
-          </div>
+      {/* From here the page is paper (grid.tsx, "Paper"): no rails, no
+          rules. Type and drawings stand on it, and white cards. */}
+
+      {/* ===== Customers: one quiet line and the marks, straight on the
+              paper. From tablet width up they are all there, in rows. A
+              phone gets one row to swipe through, with the next mark
+              showing at the edge, so the reader reaches what pipe0 is
+              before reading fifteen names. Nothing moves by itself. ===== */}
+      <section className="pb-4 pt-10 sm:pb-8 sm:pt-14">
+        <p className={cn(type.small, "px-6 text-center")}>
+          Used by GTM and product teams at
+        </p>
+        <ul
+          aria-label="Customers"
+          className="mx-auto mt-6 flex max-w-[1280px] items-center max-sm:snap-x max-sm:gap-x-11 max-sm:overflow-x-auto max-sm:px-6 max-sm:[mask-image:linear-gradient(90deg,#000_82%,transparent)] max-sm:[scrollbar-width:none] sm:mt-8 sm:flex-wrap sm:justify-center sm:gap-y-9 sm:px-6 max-sm:[&::-webkit-scrollbar]:hidden"
+        >
           {trustedLogos.flat().map((logo) => {
             const mark = (
               <Image
@@ -263,58 +269,63 @@ function Home() {
                 alt={logo.name ? "" : `${logo.alt} logo`}
                 width={logo.width}
                 height={logo.height}
-                // Fixed height in a narrow cell: the browser's max-width
-                // caps the width, and without object-contain the mark is
-                // squeezed rather than scaled down.
-                className={`${logo.className} max-w-full object-contain`}
+                className={`${logo.className} max-w-none object-contain`}
               />
             );
             return (
-              <div
+              <li
                 key={logo.alt}
                 className={cn(
-                  "flex h-24 items-center justify-center bg-background px-4",
+                  // Eight to a row on a desktop, so fifteen make two
+                  // rows; four to a row on a tablet.
+                  "flex h-9 shrink-0 snap-start items-center opacity-70 sm:basis-1/4 sm:justify-center lg:basis-[12.5%]",
                   !logo.asIs && "[&_img]:brightness-0",
-                  logo.wide && "max-lg:hidden",
                 )}
               >
                 {logo.name ? (
                   // A mark without a wordmark is set with its name.
-                  <span className="relative z-20 flex items-center gap-2 opacity-70">
+                  <span className="flex items-center gap-2">
                     {mark}
                     <span className="text-[18px] font-semibold tracking-[-0.02em] text-black">
                       {logo.name}
                     </span>
                   </span>
                 ) : (
-                  <span className="contents [&_img]:relative [&_img]:z-20 [&_img]:opacity-70">
-                    {mark}
-                  </span>
+                  mark
                 )}
-              </div>
+              </li>
             );
           })}
-        </div>
-      </Band>
+          {/* Room after the last mark, so it can be swiped clear of the
+              fade. */}
+          <li aria-hidden className="w-10 shrink-0 sm:hidden" />
+        </ul>
+      </section>
 
-      {/* ===== What pipe0 is, first under the customers: the three kinds
-              of product it combines, by name, falling into one. A head
-              and one drawing, in the page's own hairlines. ===== */}
-      <Band>
-        <SectionHead
-          title={`Tables, MCP servers, and data APIs, forged into one product. It makes sense the moment you try it.`}
+      {/* ===== What pipe0 is: the three kinds of product it combines, by
+              name, falling into one. A head and one drawing, the width of
+              the screen, moved by the reader's scrolling. ===== */}
+      <Section className="lg:pb-16">
+        {/* The words stay in front of a cloud that drifts up over them. */}
+        <PaperHead
+          className="z-10"
+          title={"Tables, MCP servers, and data\u00a0APIs, forged into one product."}
+          lede="It makes sense the moment you try it."
         />
-        <LandingWell />
-      </Band>
+        <div className="mt-6 sm:mt-8">
+          <LandingWell />
+        </div>
+      </Section>
 
       {/* ===== What that makes possible: the three levels go-to-market
               work happens on, and what pipe0 does on each. ===== */}
-      <Band>
-        <SectionHead
-          title="One framework for three levels of GTM."
+      <Section>
+        {/* The head is the levels' own: it stops with them while the
+            page's scrolling goes through the three. */}
+        <LandingLevels
+          head={<PaperHead title="One framework for three levels of GTM." />}
         />
-        <LandingLevels />
-      </Band>
+      </Section>
 
       {/* ===== Surfaces ("Work anywhere."): the row of interface cards that
               moves sideways as the page scrolls. Commented out on purpose
@@ -326,48 +337,119 @@ function Home() {
       <LandingSpotlight />
           ===== */}
 
-      {/* ===== The stack it replaces. No crosses: the levels' indigo row
-              ends on this band's top corners. ===== */}
-      <Band marks={false}>
-        <SectionHead
-          title="Replace a tangled stack with one system."
-        />
-        <LandingReplaces />
-      </Band>
+      {/* ===== Our point of view, from /mcp: the two kinds of tool an
+              agent is slow with, each drawn, and then what pipe0 does
+              instead. The two kinds are cards; pipe0's answer is one wide
+              card under them, its words beside its drawing. No tool is
+              named. ===== */}
+      <Section>
+        <PaperHead title="Why today’s agentic GTM tools are slow." />
+        <div className={cn(frameBox, "mt-10 grid gap-3 sm:mt-14 lg:grid-cols-2")}>
+          <Kind figure={<TableKind className={figureRoom} />} title="Table-based tools">
+            The work lives in remote tables, outside the
+            agent&apos;s context. The agent reads a table, changes it, and reads it
+            again to check. Simple questions turn into complex constructions that confuse agents.
+          </Kind>
+          <Kind figure={<ProxyKind className={figureRoom} />} title="Proxy-based tools">
+            A proxy forwards single calls. The agent reads every answer and
+            works out how it fits the next one. It invents the workflow from
+            scratch, every time.
+          </Kind>
+          <article
+            className={cn(
+              paperCard,
+              "min-w-0 overflow-hidden lg:col-span-2 lg:grid lg:grid-cols-2",
+            )}
+          >
+            <div className={cn(paperPad, "flex flex-col justify-center")}>
+              <h3 className={cn(type.runIn, "max-w-[20em]")}>
+                <span className="text-foreground">
+                  Why pipe0 is 9–30x faster.
+                </span>{" "}
+                It never needs to{" "}
+                <span className="whitespace-nowrap">look at the data.</span>
+              </h3>
+              <div
+                className={cn("mt-5 max-w-[46ch] space-y-4 text-pretty", type.body)}
+              >
+                <p>
+                  pipe0 works off a definition, and the server guarantees the
+                  shape of the data.
+                </p>
+                <p>
+                  So the agent works with a slim contract and applies its
+                  changes there. The platform applies the changes to the data, not the agent.
+                </p>
+              </div>
+            </div>
+            <ContractKind
+              className={cn(paperPad, "self-center max-lg:pt-0 sm:max-lg:pt-0")}
+            />
+          </article>
+        </div>
+      </Section>
 
-      {/* ===== What the one system holds: far more kinds of data than
-              the emails and mobile numbers the proof below is about. A
-              head and one line of the kinds, with nothing else in the
-              band; shared with /mcp. ===== */}
-      <Band inner="sm:pt-8">
-        <SectionHead
-          title="An entire catalog of GTM data."
-          lede="High-quality & curated."
-        />
-        <LandingData />
-      </Band>
+      {/* ===== The stack it replaces, and what the one system holds:
+              two columns straight on the paper, with no card. After two
+              sections of cards the page needs a place that is only type
+              and small things, and before the charts' cards it gets one.
+              Each column has its sentence and its list. ===== */}
+      <Section>
+        <div
+          className={cn(
+            frameBox,
+            "grid gap-x-20 gap-y-20 max-sm:px-6 lg:grid-cols-2",
+          )}
+        >
+          <div>
+            <h2 className={type.displayHalf}>
+              <span className="text-foreground">Replace a tangled stack</span>{" "}
+              <span className="whitespace-nowrap">with one system.</span>
+            </h2>
+            <div className="mt-10 max-w-[30rem] sm:mt-12">
+              <LandingReplaces />
+            </div>
+          </div>
+          <div>
+            <h2 className={type.displayHalf}>
+              <span className="text-foreground">
+                An entire catalog of GTM data.
+              </span>{" "}
+              <span className="whitespace-nowrap">
+                High&#8209;quality &amp; curated.
+              </span>
+            </h2>
+            <div className="mt-10 max-w-[30rem] sm:mt-12">
+              <LandingData card />
+            </div>
+          </div>
+        </div>
+      </Section>
 
       {/* ===== Proof: how much comes back and what it costs, side by
-              side. From here the page stands on the muted ground. ===== */}
-      <Band tone="muted">
-        <SectionHead
-          title={`Companies running data-quality benchmarks choose pipe0 9 out of 10 times.`}
-        />
-        <LandingValue />
-      </Band>
+              side. ===== */}
+      <Section>
+        <PaperHead title={"Built for companies betting on world-class data quality."} />
+        <LandingValue paper />
+      </Section>
 
-      {/* ===== Founder ===== */}
-      <Band tone="muted">
+      {/* ===== Founder: a person and a sentence, with no card. ===== */}
+      <Section>
         <LandingFounder />
-      </Band>
+      </Section>
 
-      {/* ===== Questions ===== */}
-      <Band tone="muted">
-        <SectionHead title="Questions teams ask before switching." />
-        <LandingFaq />
-      </Band>
+      {/* ===== Questions: closed, in one column. Every answer is in the
+              page either way. ===== */}
+      <Section className="lg:pt-16">
+        <PaperHead title="Questions teams ask before switching." />
+        <div className={cn(frameBox, "mt-8 max-sm:px-6 sm:mt-12")}>
+          <div className="mx-auto max-w-[760px]">
+            <QuestionList items={faqItems} />
+          </div>
+        </div>
+      </Section>
 
-      <CloseBand />
+      {/* The page's close is its footer: _landing.tsx, `Footer paper`. */}
     </>
   );
 }

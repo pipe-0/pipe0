@@ -4,6 +4,8 @@ import { getRouteApi } from "@tanstack/react-router";
 import { comparePages } from "@/lib/compare/pages";
 import { toolPages, toolPath } from "@/lib/tools/pages";
 import { appInfo } from "@/lib/const";
+import { GridCtas, frameBox, paperCard, type } from "@/components/grid";
+import { cn } from "@/lib/utils";
 import { Linkedin } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -221,23 +223,59 @@ function FooterAnchor({
   );
 }
 
-export function Footer() {
+export function Footer({
+  paper,
+}: {
+  /** On a page without rails (the homepage): the footer is one white card
+   *  on the paper, and it is also the page's close. It opens with the
+   *  closing line, what pipe0 is in a sentence, and the two ways in; the
+   *  links follow; the name, very large and very faint, runs off its foot.
+   *  Elsewhere the page's own closing band does that job, above the
+   *  footer. */
+  paper?: boolean;
+}) {
   const { reviews, year } = siteFrame.useLoaderData();
   return (
     /* Sits inside the landing frame (LandingShell) on a muted band: the link
        grid is one white panel; the copyright row below it is muted and its
        rule runs the full width of the frame. */
-    <footer className="landing">
-      <div>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 bg-background px-6 pb-14 pt-14 sm:px-10 md:grid-cols-[1.4fr_1fr_1fr_1.1fr] md:gap-x-8 lg:px-12">
+    <footer className={cn("landing", paper && cn(frameBox, "pb-4 sm:pb-6"))}>
+      <div className={cn(paper && cn(paperCard, "relative overflow-hidden"))}>
+        {paper && (
+          /* Centred, like the claim at the top of the page: the page
+             ends the way it began. */
+          <div className="px-6 pb-10 pt-14 sm:px-10 sm:pb-16 sm:pt-24 sm:text-center">
+            <h2 className={cn("max-w-[16em] sm:mx-auto", type.display)}>
+              Give your GTM team its AI moment.
+            </h2>
+            <p
+              className={cn(
+                "mt-4 max-w-[52ch] text-pretty sm:mx-auto sm:mt-5 sm:text-balance",
+                type.displayLede,
+              )}
+            >
+              pipe0 finds and enriches people and companies across 50+ data
+              providers: in a table, through an API, or from your agent.
+            </p>
+            <GridCtas className="mt-8 sm:justify-center" />
+          </div>
+        )}
+        <div
+          className={cn(
+            "grid grid-cols-2 gap-x-6 gap-y-10 px-6 pb-14 pt-14 sm:px-10 md:grid-cols-[1.4fr_1fr_1fr_1.1fr] md:gap-x-8",
+            !paper && "bg-background lg:px-12",
+          )}
+        >
           {/* Brand */}
           <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
             <Link to="/" className="inline-flex">
               <LogoRaw />
             </Link>
-            <p className="max-w-[240px] text-sm leading-relaxed text-muted-foreground">
-              Give your GTM team its AI moment.
-            </p>
+            {!paper && (
+              <p className="max-w-[240px] text-sm leading-relaxed text-muted-foreground">
+                Give your GTM team its AI moment.
+              </p>
+            )}
             <ul className="mt-1 space-y-2.5">
               {socialLinks.map((social) => (
                 <li key={social.label}>
@@ -299,13 +337,33 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-[var(--rule)] bg-[var(--well)] px-6 py-6 text-[14px] text-muted-foreground sm:flex-row sm:justify-between sm:px-10 lg:px-12">
+        <div
+          className={cn(
+            "relative z-10 flex flex-col gap-2 px-6 py-6 text-[14px] text-muted-foreground sm:flex-row sm:justify-between sm:px-10",
+            !paper && "border-t border-[var(--rule)] bg-[var(--well)] lg:px-12",
+          )}
+        >
           <span>
             © {year} {appInfo.productName}. All rights reserved. Other
             trademarks belong to their owners.
           </span>
           <span>Built quietly.</span>
         </div>
+        {/* The name, as large as the card is wide, fading out downward and
+            cut off by the card's foot. */}
+        {paper && (
+          <div
+            aria-hidden
+            className="pointer-events-none select-none overflow-hidden text-center"
+          >
+            {/* It has faded to nothing where the card cuts it, so the cut
+                is not seen. Nudged left by the room the tight tracking
+                leaves after the last letter. */}
+            <span className="-mb-[0.17em] block -translate-x-[0.03em] bg-gradient-to-b from-[hsl(236_60%_55%/0.15)] from-25% to-[hsl(236_60%_55%/0)] to-[82%] bg-clip-text text-[clamp(110px,26vw,380px)] font-medium leading-[0.86] tracking-[-0.065em] text-transparent">
+              pipe0
+            </span>
+          </div>
+        )}
       </div>
     </footer>
   );

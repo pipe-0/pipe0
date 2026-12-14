@@ -26,16 +26,12 @@ type Plan = {
   featured?: boolean;
 };
 
-/* The $49 plan is no longer sold (its subscribers keep it), so the page
-   starts at $149. */
-const offered = ladder.filter((plan) => plan.price !== 49);
-
-/* What each of the first three plans on sale has beyond its credits and
-   slots: the rows a sheet holds, then anything else. */
+/* What each of the first three plans has beyond its credits and slots: the
+   rows a sheet holds, then anything else. */
 const planPoints = [
+  ["40k rows per sheet"],
   ["100k rows per sheet"],
   ["200k rows per sheet", "Actions at $3 per 100k"],
-  ["2M rows per sheet", "Actions at $3 per 100k"],
 ];
 
 const dollars = (amount: number) => "$" + amount.toFixed(3);
@@ -54,7 +50,7 @@ const plans: Plan[] = [
     ],
     featured: true,
   },
-  ...offered.slice(0, planPoints.length).map((plan, i) => {
+  ...ladder.slice(0, planPoints.length).map((plan, i) => {
     const [rows, ...rest] = planPoints[i];
     return {
       name: plan.credits.toLocaleString("en-US") + " credits a month",
@@ -64,7 +60,9 @@ const plans: Plan[] = [
       perCredit: dollars(perCredit(plan)) + " per credit",
       points: [
         rows,
-        plan.slots + " high-volume billing slots",
+        plan.slots +
+          " high-volume billing " +
+          (plan.slots === 1 ? "slot" : "slots"),
         ...rest,
       ],
     };

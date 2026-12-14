@@ -293,6 +293,22 @@ export const type = {
   /** A section's title. */
   title:
     "text-balance text-[clamp(26px,2.3vw,32px)] font-medium leading-[1.14] tracking-[-0.035em] text-foreground",
+  /** A section's title on a page without rails (see "Paper" below): larger
+   *  and in the regular weight. Size does the work that weight did, so the
+   *  line reads as said, not announced. The homepage is the first page on
+   *  it; when the others follow, `title` goes. */
+  display:
+    "text-balance text-[clamp(28px,3.1vw,46px)] font-normal leading-[1.08] tracking-[-0.04em] text-foreground",
+  /** The sentence under a display title. */
+  displayLede:
+    "text-[17px] leading-[1.5] text-muted-foreground sm:text-[20px]",
+  /** A display title in a column half the frame wide. */
+  displayHalf:
+    "text-pretty text-[clamp(26px,2.5vw,36px)] font-normal leading-[1.12] tracking-[-0.038em] text-muted-foreground",
+  /** A card's title that runs on into its sentence: the name in ink (wrap
+   *  it in `text-foreground`), the rest in this grey. */
+  runIn:
+    "text-pretty text-[22px] font-medium leading-[1.22] tracking-[-0.03em] text-muted-foreground sm:text-[26px]",
   /** The sentence under a title, and under the hero's headline. */
   lede: "text-[16px] leading-[1.55] text-muted-foreground sm:text-[18px]",
   /** The title of a card or a cell, and a quote. */
@@ -325,6 +341,16 @@ export const radius = {
  */
 export const panel =
   "relative overflow-hidden 2xl:mx-auto 2xl:w-[max(95%,1320px+5rem)] 2xl:rounded-[28px]";
+
+/** The strip of paper around the homepage's sky, which is this panel as a
+ *  card: above it, and beside it below 2xl, where the panel has no margin
+ *  of its own. The strip above is slim at every width: 8px, and 12px from
+ *  2xl, where the panel is 95% wide and has far more beside it. (For an
+ *  hour on 2026-12-14 the top matched the sides there, about 43px.
+ *  Florian: "much slimmer".) */
+export const skyGap = "px-2 pt-2 2xl:px-0 2xl:pt-3";
+/** The same strip as a margin, for the header that lies over the sky. */
+export const skyInset = "mt-2 2xl:mt-3";
 
 /**
  * A section's head: the title, and under it one or two sentences, a clear
@@ -407,6 +433,104 @@ export function SectionHead({
       )}
     >
       <Head title={title} lede={lede} align={align} />
+    </div>
+  );
+}
+
+/* ---- Paper ---------------------------------------------------------------
+   A page without the line grid: no rails, no rules, no crosses. The page is
+   one sheet of faintly tinted paper (--paper), and what stands on it is
+   either type and drawings, straight on the paper, or a white card with no
+   outline and no shadow. Tone does what the hairlines did. Sections are
+   told apart by the room between them.
+
+   The homepage is the first page built this way (2026-12-14). The parts:
+   `Section` for the room, `PaperHead` for a section's words, `paperCard`
+   for a card, `frameBox` and `wideBox` for the two widths. */
+
+/** A white card on paper: the film panel's radius, a step down on phones,
+ *  and nothing drawn around it. */
+export const paperCard = "rounded-[20px] bg-white sm:rounded-[28px]";
+/** The room inside one, around its words: the same in every card. */
+export const paperPad = "px-6 py-8 sm:p-10";
+
+/** The frame's width with no rails: where a paper section's text and cards
+ *  stand. */
+export const frameBox =
+  "relative mx-auto w-full max-w-330 px-4 sm:w-[calc(100%-3rem)] sm:px-0";
+
+/** The film panel's width, for the few things that are shown, not read: a
+ *  drawing, a row of pictures. Edge to edge on phones. */
+export const wideBox =
+  "relative mx-auto w-full sm:w-[calc(100%-3rem)] 2xl:w-[max(95%,1320px+5rem)]";
+
+/** A section on paper. The room above and below is the only thing that
+ *  separates it from its neighbours, so it is the same everywhere. */
+export function Section({
+  children,
+  id,
+  className,
+}: {
+  children: ReactNode;
+  id?: string;
+  className?: string;
+}) {
+  return (
+    <section
+      id={id}
+      className={cn("relative py-14 sm:py-20 lg:py-28", className)}
+    >
+      {children}
+    </section>
+  );
+}
+
+/**
+ * A paper section's words: a title, and under it at most one sentence in
+ * grey. Never a line above the title. Centred like the hero from tablet
+ * width up, on the left edge on phones; `align="start"` keeps it on the
+ * left at every width, for a section that argues.
+ */
+export function PaperHead({
+  title,
+  lede,
+  align = "center",
+  className,
+}: {
+  title: ReactNode;
+  lede?: ReactNode;
+  align?: "center" | "start";
+  className?: string;
+}) {
+  const centred = align === "center";
+  return (
+    <div
+      className={cn(
+        frameBox,
+        "max-sm:px-6",
+        centred && "sm:text-center",
+        className,
+      )}
+    >
+      <h2
+        className={cn(
+          type.display,
+          centred ? "sm:mx-auto sm:max-w-[22em]" : "max-w-[24em]",
+        )}
+      >
+        {title}
+      </h2>
+      {lede && (
+        <p
+          className={cn(
+            "mt-4 text-pretty sm:mt-5",
+            centred ? "max-w-[58ch] sm:mx-auto sm:text-balance" : "max-w-[62ch]",
+            type.displayLede,
+          )}
+        >
+          {lede}
+        </p>
+      )}
     </div>
   );
 }

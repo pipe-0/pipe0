@@ -173,6 +173,11 @@ the white cell: no dotted stage, no brackets, no frame.
 
 ## Level pictures (homepage)
 
+Since 2026-12-14 the homepage shows the pale set made from these: see
+"Pale level pictures" at the end of this file. The three coloured stills
+stay in place, because they are the references the pale set and the well's
+clouds (`well_sume.md`) were rendered from.
+
 `scene-research`, `scene-systems` and `scene-infrastructure`, the three
 pictures in the "three levels" cards, are a simpler set of their own: one
 object each, in solid glossy colour. The stills above (sheets, mcp, slack,
@@ -279,3 +284,99 @@ sh scenes_encode.sh systems        scenes/levels/systems.webp        2080:1560:3
 sh scenes_encode.sh infrastructure scenes/levels/infrastructure.webp 2133:1600:206:120 1000 750 1 1 1
 ```
 
+## Pale level pictures (Sume)
+
+`scene-research-pale`, `scene-systems-pale` and
+`scene-infrastructure-pale`: the three level pictures as the homepage shows
+them (`landing-story.tsx`, `still`). The same scenes, cast in one pale
+lavender plastic with no second colour and no face, "like something fresh
+out of a mould" (Florian, 2026-12-14). The well's clouds set the palette
+for everything rendered: their lavender, their saturation. The coloured
+set above was far more saturated than they are.
+
+Needs `SUME_KEY`; the call is described in `well_sume.md`.
+`model: "nano-banana-pro"`, `aspect_ratio: "4:3"`, `resolution: "2K"`, and
+as `image_urls` the coloured still of the same scene as it is live
+(`https://pipe0.com/media/website/illustrations/scene-<name>.webp`). One
+render each; the first of each was used. The renders are kept in
+`scenes/pale/`.
+
+The prompt is a shared opening, the scene, the material and a shared
+close.
+
+> Create a new premium 3D illustration that shows the same scene as the
+> reference image: the same objects in the same positions, at the same
+> sizes, seen from the same camera angle, with the same composition and
+> framing. Change the material and the colour of everything.
+
+Scenes:
+
+- `research`:
+  > The scene: a small profile card lies on the floor in three-quarter view, a
+  > rounded rectangle with a simple round head-and-shoulders figure raised on
+  > its left side and three short rounded bars raised on its right side. A
+  > large magnifying glass lies across the upper right part of the card, its
+  > round rim over the bars, its straight handle pointing toward the lower
+  > right corner of the frame. The lens inside the rim is a thin disc of
+  > clear, very pale lavender plastic, and the bars under it show through it,
+  > slightly enlarged. Only these two objects and nothing else.
+- `systems`:
+  > The scene: one small machine and nothing else. Its housing is a rounded
+  > box. On top sits a funnel. On its front are two plain round knobs: flat
+  > discs with nothing on them, which must not look like eyes. On its side is
+  > a lever with a round knob. A short conveyor belt comes out of the front of
+  > the machine and runs toward the lower right corner of the frame, carrying
+  > a neat row of three small envelopes, each closed with a small raised round
+  > seal. Nothing is glass, nothing is transparent.
+- `infrastructure` (the helper in the hard hat is left out: no
+  characters in this set):
+  > The scene: one pipe and one small bin, and nothing else. A single thick
+  > pipe stands on a small round base at the left, rises, makes one smooth
+  > bend like an arched tap, and ends in an open outlet that points down
+  > toward the lower right. One valve wheel with spokes sits on the pipe. Two
+  > small balls are dropping from the outlet into a small round bin that
+  > stands on the floor at the lower right. Leave out the small character with
+  > the hard hat that stands in the reference: there is no character in this
+  > picture. Nothing is glass, nothing is transparent.
+
+Material:
+
+> Every object is cast in one single piece of pale lavender plastic
+> (#cbc5f7), as if it had just come out of the mould and had never been
+> painted. Smooth, hard, glossy solid plastic like a premium vinyl designer
+> toy: perfectly even surfaces, soft rounded edges, clear soft studio
+> reflections, a bright white highlight along the top of each shape and a
+> deeper lavender indigo only where a shape lies in its own shade. One
+> colour only, monochrome: no indigo blue, no yellow, no orange, no red, no
+> white parts, no grey parts, no black, no colour accents of any kind. Parts
+> that had a different colour in the reference are now the same pale
+> lavender plastic and can be told apart only by their shape, as raised
+> relief. Simple, chunky and a little abstract, with very few details, like
+> an unpainted toy model. No faces, no eyes, no mouths, no characters.
+
+Close:
+
+> Pure seamless white background (#ffffff), no floor line, only a very soft,
+> small, pale contact shadow under the objects. Bright soft studio lighting,
+> crisp detail. The scene sits in the middle of the frame with wide white
+> margins on all sides and nothing touches the edges. No text, no letters,
+> no numbers, no logos.
+
+### Encode
+
+The renders come back a little deeper than the clouds and not equally
+light, so each gets one point of a tone curve (`TONE`, its middle tone to
+0.84) that brings the three to the clouds' lightness. The machine and the
+pipe fill the frame's height, so the renders are padded with white first
+(to 2640 by 1980, the render at 120, 94) and cropped from that. The
+backdrop reads 254.
+
+```sh
+for n in research systems infrastructure; do
+  ffmpeg -i $n.png -vf "pad=2640:1980:120:94:color=white" $n-pad.png
+done
+export KNEE="0.965/0.965 0.992/1"
+TONE="0.805/0.84" sh scenes_encode.sh research-pale       research-pad.png       2360:1770:119:103 1000 750 0.996 0.996 0.996
+TONE="0.716/0.84" sh scenes_encode.sh systems-pale        systems-pad.png        2560:1920:49:55   1000 750 0.996 0.996 0.996
+TONE="0.707/0.84" sh scenes_encode.sh infrastructure-pale infrastructure-pad.png 2560:1920:70:52   1000 750 0.996 0.996 0.996
+```

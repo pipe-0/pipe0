@@ -1,4 +1,4 @@
-import { Check, Mail, Play, Send, Sparkles, User } from "lucide-react";
+import { ArrowUp, Mail, Sparkles, User } from "lucide-react";
 import {
   useEffect,
   useRef,
@@ -8,18 +8,13 @@ import {
   type RefObject,
 } from "react";
 import {
-  BLOB,
   Face,
   LAVENDER,
-  MEDIA,
   MONO,
-  POSE,
   S,
-  Tile,
   abs,
   clamp01,
   ease,
-  glide,
   inOut,
   keystrokes,
   last,
@@ -27,56 +22,55 @@ import {
   prog,
   spring,
   useFilmFrame,
-  useSceneScale,
-  type Pose,
 } from "@/components/landing/film-kit";
-import {
-  tag,
-  type Colour,
-} from "@/components/landing/landing-well";
+import { tag, type Colour } from "@/components/landing/landing-well";
 
 /**
- * Hero film: one piece of work, in three places, moved along by three
- * short prompts.
+ * Hero film: one list, in the three places people work on it.
  *
  * It opens in a coding agent's terminal. Someone asks for a list; the agent
  * calls pipe0 over MCP and prints three people. Then they type "Move this
- * data to a sheet.", and the terminal becomes one: its window widens, its
- * dark rolls up like a blind into a bar that keeps the prompt, and the
- * three printed lines grow into three rows, their pixel portraits
- * sharpening into photographs. The terminal's cursor drops off the prompt
- * into the first empty cell, and when it lands it is the pipe0 helper: it
- * was the same thing all along. It works row by row, trying providers one
- * tile at a time until one finds the address, then reading up why now is
- * the moment to write. The team shows up to look.
+ * data to a sheet.", and the terminal becomes one: its window widens far
+ * past what the sky can show, its dark rolls up like a blind into a bar
+ * that keeps the prompt, and the three printed lines grow into three large
+ * rows, their pixel portraits sharpening into photographs. Two columns
+ * fill in, top to bottom: each person's address, and why now is the moment
+ * to write.
  *
- * Then a third prompt, in the sheet's own bar: "Reach out to 2 people on
- * this list per day." A column for it grows in, and Run becomes an alarm
- * clock. Night passes with nobody there; the clock rings, and the helper
- * sends the day's two on its own. Then it hops back onto the prompt,
- * squares off into a cursor, and the blind comes down.
+ * Then a question, typed in the sheet's bar: "Who should I write to
+ * first?" The view pulls back. The bar lifts off and becomes the question
+ * in a chat with Claude; the sheet shrinks into the table that stands in
+ * the answer; the answer names a row. So the agent's bar was in the sheet,
+ * and now the sheet is in the agent. The chat's window darkens, its
+ * composer becomes the terminal's prompt, and the film is back where it
+ * began.
  *
- * The sheet is not a copy of the product. It is the idea of it at a size a
- * landing page can show: a few big rows, a column that is a job done for
- * every row, a waterfall of providers per cell, and somebody doing the
- * work. No provider logos; the providers are the plastic tiles.
+ * Nothing else happens. There is no character in it and no clock: an
+ * earlier cut had a helper that hopped from cell to cell and an alarm that
+ * rang in the morning, and they were louder than the point (Florian,
+ * 2026-12-14; that cut is hero-morph-v2.tsx). What carries the film now is
+ * size: a small dark window, a sheet too large for the frame, a small pale
+ * window. One thing changes at a time.
  *
- * Flat things are DOM, so type stays crisp and nothing loads but a few
- * small pictures: the helper's poses, the clock and the portraits, made
- * with fal.ai (assets/illustrations/film_fal.md). The helper is animated
- * pose to pose, like a toy in stop motion, and moved from here. It moves
- * calmly on purpose: one thing at a time, low hops, no flicker.
+ * The sky follows the interface that stands on it, by contrast: day behind
+ * the dark terminal, night behind the white sheet, dawn behind the chat.
+ * The film sets the hour on the panel it is in (--night, --dawn on the
+ * nearest [data-sky]; the skies are in globals.css).
  *
- * Authored in a fixed 1200x500 space and scaled by `.hero-scene`; every
- * number below is in that space. Frames are 30 a second. To look at one
- * frame, open the page with ?film=<frame>.
+ * Flat things are DOM, so type stays crisp and nothing loads but the
+ * portraits. Authored in a fixed 1200x500 space and scaled by
+ * `.hero-scene`; every number below is in that space. Frames are 30 a
+ * second. To look at one frame, open the page with ?film=<frame>.
  *
- * Earlier films, both kept: hero-morph-v1.tsx (one prompt, a teammate
- * presses Run, a new row arrives) and hero-film.tsx.
+ * On a phone the film is too small to read, so it is one frame of it at a
+ * size that can be read: the sheet, with its rows running off the screen.
+ *
+ * Earlier films, all kept: hero-morph-v2.tsx (the helper and the clock),
+ * hero-morph-v1.tsx and hero-film.tsx.
  */
 
 /** The scene's box is 500 tall; the sheet runs on below it and is cut off
- *  by the band's edge. */
+ *  by the sky's edge. */
 const DEPTH = 700;
 
 /* ---- The story's data ---- */
@@ -88,8 +82,6 @@ type Person = {
   email: string;
   /** Its square in faces.webp. */
   face: number;
-  /** The providers tried for its email, in order; the last one finds it. */
-  tries: Colour[];
   tags: [string, Colour][];
 };
 
@@ -101,7 +93,6 @@ const PEOPLE: Person[] = [
     company: "Fernhill",
     email: "lucia@fernhill.com",
     face: 0,
-    tries: ["indigo"],
     tags: [
       ["Raised Series B", "indigo"],
       ["Hiring SDRs", "yellow"],
@@ -113,7 +104,6 @@ const PEOPLE: Person[] = [
     company: "Oakridge",
     email: "noah@oakridge.so",
     face: 1,
-    tries: ["indigo", "yellow"],
     tags: [
       ["New CRO", "coral"],
       ["Opened Berlin", "indigo"],
@@ -125,7 +115,6 @@ const PEOPLE: Person[] = [
     company: "Vireo",
     email: "amara@vireo.app",
     face: 2,
-    tries: ["yellow", "coral"],
     tags: [
       ["EU launch", "yellow"],
       ["New pricing", "indigo"],
@@ -137,11 +126,9 @@ const PEOPLE: Person[] = [
     company: "Helio Labs",
     email: "maya@heliolabs.com",
     face: 4,
-    tries: ["indigo"],
     tags: [],
   },
 ];
-const TEAM_FACES = [5, 6, 7];
 
 /** The three prompts: in the terminal, in the terminal again, and in the
  *  sheet's own bar. */
@@ -150,7 +137,10 @@ const ASK = [
   "with their work emails and why now.",
 ];
 const MOVE = "Move this data to a sheet.";
-const AUTO = "Reach out to 2 people on this list per day.";
+const WHO = "Who should I write to first?";
+/** What the chat answers, a word at a time. The row it names is the second. */
+const ANSWER = "Start with Noah. Oakridge just hired a new CRO.".split(" ");
+const PICKED = 1;
 
 /* ---- Geometry ---- */
 
@@ -183,21 +173,12 @@ const ROW = 88;
 /** Where the dark stops, and where the rows start. */
 const TOP = B.y + BAR;
 const ROWS = TOP + HEAD;
-/** The walls after each column but the last: three columns while the sheet
- *  fills (the third number is the sheet's own edge), four once it is
- *  automated. */
+/** The walls after each column (the third number is the sheet's own
+ *  edge). */
 const W3 = [B.x + 372, B.x + 706, B.x + B.w];
-const W4 = [B.x + 318, B.x + 580, B.x + 842];
 const FACE_X = B.x + 24;
 const TEXT_X = B.x + 96;
 const slotY = (slot: number) => ROWS + ROW * slot + ROW / 2;
-/** Where the helper's feet stand in a row. */
-const feet = (slot: number) => ROWS + ROW * (slot + 1) - 9;
-/** It stands at the right of a cell, so what it finds can sit at the left
- *  and the column's name stays in view above it. */
-const MAIL_X = W3[0] + 272;
-const WHY_X = W3[1] + 290;
-const SEND_X = W4[2] + 152;
 
 /** The terminal's printed lines. */
 const LINE_Y = (i: number) => A.y + TERM.line + TERM.pitch * i;
@@ -208,145 +189,92 @@ const BAR_CW = 8.7;
 const BAR_Y = B.y + BAR / 2;
 /** The cursor's seat at the end of a prompt in the bar. */
 const seat = (text: string) => BAR_X + text.length * BAR_CW + 6;
-const RUN_X = B.x + B.w - 54;
-const PERCH = { x: RUN_X - 88, y: B.y + 9 };
+
+/** The chat's window, and what stands in it. */
+const C = { x: 170, y: 20, w: 860, h: 460 };
+const CHAT = { pad: 40, strip: 34 };
+/** How much smaller the sheet is in the chat, and the box it is shown in:
+ *  all three columns, the head and the three rows. */
+const SMALL = (C.w - CHAT.pad * 2) / B.w;
+const WIDGET = {
+  x: C.x + CHAT.pad,
+  y: C.y + 94,
+  w: B.w * SMALL,
+  h: (HEAD + 3 * ROW) * SMALL,
+};
+/** The question, as a message. Its width is set once the type is measured. */
+const BUBBLE = { right: C.x + C.w - CHAT.pad, y: C.y + 44, h: 38, pad: 16 };
+const REPLY_Y = WIDGET.y + WIDGET.h + 24;
+const COMPOSER = {
+  x: C.x + CHAT.pad,
+  y: C.y + C.h - 68,
+  w: C.w - CHAT.pad * 2,
+  h: 48,
+};
+/** The terminal's first prompt box, which the composer turns back into. */
+const BOX = { x: A.x + TERM.pad, y: A.y + 50, w: A.w - TERM.pad * 2, h: 40 };
 
 /* ---- Time, in frames ---- */
 
 /* One: the question, and the agent's answer. */
 const KEYS = [keystrokes(ASK[0], 12, 1)];
 KEYS.push(keystrokes(ASK[1], last(KEYS[0]) + 1.5, 2));
-const ENTER = last(KEYS[1]) + 5;
+const ENTER = last(KEYS[1]) + 6;
 const TOOL1 = ENTER + 8;
-const FOUND = TOOL1 + 15;
-const LINE = [FOUND + 2, FOUND + 8, FOUND + 14];
+const FOUND = TOOL1 + 16;
+const LINE = [FOUND + 3, FOUND + 10, FOUND + 17];
 /* Two: "Move this data to a sheet.", and the terminal becomes one. */
-const TYPE2 = LINE[2] + 14;
+const TYPE2 = LINE[2] + 22;
 const KEYS2 = keystrokes(MOVE, TYPE2, 5, 0.12);
-const ENTER2 = last(KEYS2) + 5;
+const ENTER2 = last(KEYS2) + 6;
 const TOOL2 = ENTER2 + 2;
 const MADE = TOOL2 + 13;
-const M = MADE + 7;
-/** The cursor tips off the prompt; and the frame it lands as the helper. */
-const TIP = M + 44;
-const BORN = TIP + 17;
+const M = MADE + 8;
+/** The columns fill, one after the other, each from the top. */
+const STEP = 7;
+const MAIL = M + 58;
+const WHY = MAIL + 3 * STEP + 16;
+const FILLED = WHY + 3 * STEP + 18;
+/* Three: "Who should I write to first?", typed in the bar. */
+const TYPE3 = FILLED + 14;
+const KEYS3 = keystrokes(WHO, TYPE3, 9, 0.12);
+const ENTER3 = last(KEYS3) + 8;
+/** The view pulls back: the sheet is in a chat. */
+const PULL = ENTER3 + 4;
+const REPLY = PULL + 46;
+const PICK = REPLY + 4;
+/** The chat's window becomes the terminal's again. */
+const CLOSE = REPLY + ANSWER.length * 3 + 70;
+const DURATION = CLOSE + 48;
+/** The frame a reduced-motion visitor sees, and a phone: the sheet, full. */
+const STILL = FILLED + 4;
 
-type Job = { start: number; done: number; leave: number };
-/** An email cell: a glance, then one try every ten frames. */
-const mailJob = (start: number, tries: number): Job => {
-  const done = start + 8 + (tries - 1) * 10 + 6;
-  return { start, done, leave: done + 11 };
-};
-const whyJob = (start: number): Job => ({
-  start,
-  done: start + 9,
-  leave: start + 17,
-});
-const sendJob = (start: number): Job => ({
-  start,
-  done: start + 8,
-  leave: start + 17,
-});
-/** Hops, in frames: across a row, and down to the start of the next. */
-const ACROSS = 11;
-const DOWN = 12;
-/** Row by row: the address, then the reason. */
-const MAIL: Job[] = [];
-const WHY: Job[] = [];
-PEOPLE.slice(0, 3).forEach((p, i) => {
-  MAIL.push(mailJob(i ? WHY[i - 1].leave + DOWN : BORN + 2, p.tries.length));
-  WHY.push(whyJob(MAIL[i].leave + ACROSS));
-});
-/** The team arrives while the last row is being done. */
-const TEAM = MAIL[2].start;
-/** The sheet is full; the helper goes up to the top edge to watch. */
-const FILLED = WHY[2].leave + 2;
-const TO_PERCH = 14;
-/* Three: "Reach out to 2 people on this list per day.", typed in the bar. */
-const TYPE3 = FILLED + 10;
-const KEYS3 = keystrokes(AUTO, TYPE3, 9, 0.12);
-const ENTER3 = last(KEYS3) + 6;
-/** Run starts turning into the clock. */
-const SET = ENTER3 + 2;
-const NIGHT = ENTER3 + 16;
-const DAWN = NIGHT + 40;
-const RING = DAWN + 12;
-const WAKE = RING + 2;
-/** The day's two, sent by the helper on its own. */
-const SEND: Job[] = [sendJob(RING + 24)];
-SEND.push(sendJob(SEND[0].leave + DOWN));
-/** The helper goes home and the blind comes down. */
-const CLOSE = SEND[1].leave + 8;
-const HOME = CLOSE + 12;
-const DURATION = CLOSE + 60;
-/** The frame a reduced-motion visitor sees: two rows done, the helper
- *  holding up the third address, the team looking on. */
-const STILL = MAIL[2].leave - 2;
+/** Below this width the film is one frame, shown large (see `useCrop`). */
+const PHONE = 640;
+const PHONE_SCALE = 0.74;
 
-/* ---- The helper's path ---- */
+/* ---- Scale ---- */
 
-/** Where it stands, and when it sets off for there (`hop` frames away). */
-const STOPS = [
-  { go: BORN, hop: 0, x: MAIL_X, y: feet(0) },
-  ...[0, 1, 2].flatMap((i) => [
-    ...(i ? [{ go: WHY[i - 1].leave, hop: DOWN, x: MAIL_X, y: feet(i) }] : []),
-    { go: MAIL[i].leave, hop: ACROSS, x: WHY_X, y: feet(i) },
-  ]),
-  { go: FILLED, hop: TO_PERCH, x: PERCH.x, y: PERCH.y },
-  { go: SEND[0].start - 13, hop: 13, x: SEND_X, y: feet(0) },
-  { go: SEND[0].leave, hop: DOWN, x: SEND_X, y: feet(1) },
-  { go: CLOSE, hop: 12, x: seat(AUTO) + 4, y: BAR_Y + 10 },
-];
-
-function blobAt(frame: number) {
-  let k = 0;
-  for (let i = 0; i < STOPS.length; i++) if (frame >= STOPS[i].go) k = i;
-  const to = STOPS[k];
-  const from = STOPS[Math.max(0, k - 1)];
-  const p = to.hop ? clamp01((frame - to.go) / to.hop) : 1;
-  const far = Math.hypot(to.x - from.x, to.y - from.y);
-  /* Low, unhurried hops. */
-  const lift = p < 1 ? (14 + far * 0.09) * 4 * p * (1 - p) : 0;
-  const next = STOPS[k + 1];
-  /* Squash and stretch, a little of each: it crouches before a hop,
-     stretches in the air and settles when it lands. */
-  const crouch = next ? clamp01((frame - (next.go - 3)) / 3) : 0;
-  const since = frame - (to.go + to.hop);
-  const settle =
-    since >= 0 ? Math.exp(-since / 2.6) * Math.cos(since * 1.05) : 0;
-  const air = p > 0 && p < 1 ? Math.sin(Math.PI * p) : 0;
-  const sy = 1 + 0.06 * air - 0.11 * settle - 0.07 * crouch;
-  return {
-    x: lerp(from.x, to.x, glide(p)),
-    ground: lerp(from.y, to.y, p),
-    lift,
-    sy,
-    sx: 1 / Math.sqrt(Math.max(0.5, sy)),
-    flying: p < 1,
-  };
-}
-
-function poseAt(frame: number, flying: boolean): Pose {
-  // It lands with its eyes shut, then opens them.
-  if (frame < BORN + 4) return "blink";
-  if (flying) return "idle";
-  for (const job of MAIL) {
-    if (frame < job.start || frame >= job.leave) continue;
-    if (frame < job.start + 1) return "idle";
-    if (frame < job.start + 7) return "glance";
-    return frame < job.done ? "look" : "mail";
-  }
-  for (const job of WHY)
-    if (frame >= job.start + 1 && frame < job.start + 11) return "look";
-  // Sending: it holds the letter up.
-  for (const job of SEND)
-    if (frame >= job.start + 2 && frame < job.leave - 2) return "mail";
-  // On the top edge: it watches the prompt being typed, then sleeps.
-  const perched = FILLED + TO_PERCH;
-  if (frame >= perched + 2 && frame < ENTER3) return "glance";
-  if (frame >= NIGHT + 12 && frame < WAKE) return "sleep";
-  if (frame >= NIGHT + 4 && frame < WAKE + 2) return "blink";
-  return frame % 67 < 3 ? "blink" : "idle";
+/** Keep the scene the size of its box: --hero-scale is its width over 1200
+ *  (see .hero-scene-inner). On a phone the scene is not fitted but shown at
+ *  a size that can be read, with the sheet's corner in the box's corner, so
+ *  the sheet runs off to the right and off the foot. */
+function useCrop(host: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    const apply = () => {
+      const phone = window.innerWidth < PHONE;
+      const scale = phone ? PHONE_SCALE : el.clientWidth / 1200;
+      el.style.setProperty("--hero-scale", String(scale));
+      el.style.setProperty("--hero-left", phone ? `${16 - B.x * scale}px` : "0px");
+      el.style.setProperty("--hero-top", phone ? `${-B.y * scale}px` : "0px");
+    };
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [host]);
 }
 
 /* ---- Measuring ---- */
@@ -383,6 +311,19 @@ const N = {
   green: "#5fd6a0",
   orange: "#f2924f",
 };
+/** The chat. */
+const P = {
+  page: "#faf9f5",
+  ink: "#29261b",
+  soft: "#73726c",
+  line: "#e8e4d8",
+  bubble: "#efebe0",
+  clay: "#d97757",
+};
+/** The dark the terminal's window is made of. */
+const DARK =
+  "radial-gradient(130% 120% at 18% 0%, #1c2148 0%, #11142e 46%, #0c0e22 100%)";
+
 /* ---- Pieces ---- */
 
 /** The coding agent's mark: a pixel crab, as on the hero's knife. */
@@ -535,36 +476,68 @@ function Measure({
 
 export function HeroMorph() {
   const host = useRef<HTMLDivElement>(null);
-  const frame = useFilmFrame(host, DURATION, STILL);
-  useSceneScale(host);
+  const frame = useFilmFrame(host, DURATION, STILL, PHONE);
+  useCrop(host);
   const widths = useWidths(host);
 
-  /* Where the film is: frames into the morph, and frames into the close. */
+  /* Where the film is: frames into the morph, the pull back, the close. */
   const mf = Math.max(0, frame - M);
+  const pf = frame - PULL;
   const c = frame - CLOSE;
-  const closing = c > 0;
-  const back = closing ? spring(c, 30, 20, 0.15) : 0;
+  const pulled = pf >= 0;
+  const closing = c >= 0;
 
-  /* The window. Its lines lead and it follows: wider first, then deeper. */
-  const wide = closing ? 1 - back : spring(mf, 2, 20, 0.2);
-  const tall = closing ? 1 - back : spring(mf, 6, 22, 0.12);
-  const win = {
-    x: lerp(A.x, B.x, wide),
-    y: lerp(A.y, B.y, tall),
-    w: lerp(A.w, B.w, wide),
-    h: lerp(A.h, B.h, tall),
-  };
-  const radius = lerp(14, 18, wide);
+  /* ---- The hour ---- */
+  const night = prog(mf, 12, 40) * (1 - prog(frame, PULL, 44));
+  const dawn = prog(frame, PULL + 6, 44) * (1 - prog(frame, CLOSE + 6, 36));
+  useEffect(() => {
+    const sky = host.current?.closest<HTMLElement>("[data-sky]");
+    if (!sky) return;
+    sky.style.setProperty("--night", night.toFixed(3));
+    sky.style.setProperty("--dawn", dawn.toFixed(3));
+  }, [night, dawn]);
+
+  /* ---- The window ---- */
+  /* Terminal to sheet. Its lines lead and it follows: wider first, then
+     deeper. */
+  const wide = spring(mf, 2, 20, 0.2);
+  const tall = spring(mf, 6, 22, 0.12);
+  /* Sheet to chat, and chat back to terminal. */
+  const out = pulled ? spring(pf, 2, 26, 0.1) : 0;
+  /* The close is the blind again, the other way: the dark comes down over
+     the chat, and then the window settles to the terminal's size. */
+  const down = closing ? inOut(clamp01((c - 2) / 20)) : 0;
+  const back = closing ? spring(c, 16, 24, 0.08) : 0;
+  const win = closing
+    ? {
+        x: lerp(C.x, A.x, back),
+        y: lerp(C.y, A.y, back),
+        w: lerp(C.w, A.w, back),
+        h: lerp(C.h, A.h, back),
+      }
+    : pulled
+      ? {
+          x: lerp(B.x, C.x, out),
+          y: lerp(B.y, C.y, out),
+          w: lerp(B.w, C.w, out),
+          h: lerp(B.h, C.h, out),
+        }
+      : {
+          x: lerp(A.x, B.x, wide),
+          y: lerp(A.y, B.y, tall),
+          w: lerp(A.w, B.w, wide),
+          h: lerp(A.h, B.h, tall),
+        };
+  const radius = closing ? lerp(16, 14, back) : pulled ? lerp(18, 16, out) : lerp(14, 18, wide);
   /* The blind: the dark rolls up into the bar, and the sheet is under it. */
-  const blind = closing
-    ? 1 - inOut(clamp01((c - 14) / 16))
-    : inOut(clamp01((mf - 18) / 24));
+  const blind = inOut(clamp01((mf - 18) / 24));
   const edge = lerp(win.y + win.h, win.y + BAR, blind);
   /* How far the terminal's things have gone to their places in the bar. */
-  const pm = closing ? 1 - back : spring(mf, 0, 22, 0.1);
-  /* The terminal's own furniture: title strip, tool lines, input boxes. */
-  const chrome = closing ? prog(c, 42, 12) : 1 - prog(mf, 0, 8);
-  const inTerminal = frame < M + 10 && !closing;
+  const pm = spring(mf, 0, 22, 0.1);
+  /* The terminal's own furniture: title strip, tool lines, input boxes.
+     There at the start, gone in the sheet, and back as the film closes. */
+  const chrome = closing ? prog(c, 30, 10) : 1 - prog(mf, 0, 8);
+  const inTerminal = frame < M + 10;
 
   /* The rows growing out of the lines: the lowest first, so each makes
      room for the one above it, and the blind meets them in that order. */
@@ -573,10 +546,6 @@ export function HeroMorph() {
   const sharpen = (i: number) => clamp01((mf - 14 - 3 * (2 - i)) / 22);
   /* The portraits keep one left edge on the way. */
   const faceAlong = spring(mf, 8, 18, 0.25);
-
-  /* The automation's column growing in: the walls move over to make room. */
-  const col = spring(frame, ENTER3 + 2, 18, 0.15);
-  const wall = W3.map((x, k) => lerp(x, W4[k], col));
 
   /* The two rules of the printed list. They shoot sideways past the window
      before it widens; they end as the head's rule and the third row's. */
@@ -595,11 +564,11 @@ export function HeroMorph() {
   const typed = KEYS.map(count);
   const moved = count(KEYS2);
   const asked = count(KEYS3);
-  const boxTall = closing ? 0 : spring(frame, KEYS[1][0] - 1, 9, 0.2);
+  const boxTall = spring(frame, KEYS[1][0] - 1, 9, 0.2);
   /* The bar's line: the second prompt once the blind is up, then the third
-     typed over it. */
-  const barInk = closing ? 1 - prog(c, 18, 10) : prog(mf, 12, 8);
-  const moveInk = 1 - prog(frame, TYPE3 - 8, 6);
+     typed in its place. */
+  const barInk = prog(mf, 12, 8);
+  const moveInk = 1 - prog(frame, TYPE3 - 10, 7);
 
   /* ---- A person, on either side of the blind ---- */
   const person = (
@@ -694,7 +663,7 @@ export function HeroMorph() {
     );
   };
 
-  /* ---- A row's jobs ---- */
+  /* ---- A row's two cells ---- */
   const waiting = (x: number, yc: number, on: number, width = 118) => (
     <span
       style={abs({
@@ -708,65 +677,37 @@ export function HeroMorph() {
       })}
     />
   );
-  const jobs = (
-    p: Person,
-    key: string,
-    yc: number,
-    mail?: Job,
-    why?: Job,
-    send?: Job,
-  ) => {
-    const mx = wall[0] + 24;
-    const wx = wall[1] + 24;
-    const sx = wall[2] + 24;
-    const flash = mail ? clamp01(1 - (frame - mail.done) / 20) : 0;
+  const cells = (p: Person, i: number, yc: number) => {
+    const mx = W3[0] + 24;
+    const wx = W3[1] + 24;
+    /* The fourth row is one of the many still to come. */
+    const mailAt = i < 3 ? MAIL + STEP * i : Infinity;
+    const whyAt = i < 3 ? WHY + STEP * i : Infinity;
+    const mail = prog(frame, mailAt + 2, 9);
     return (
-      <div key={key} style={abs({ left: 0, top: 0 })}>
-        {/* Work email: a soft green as it lands, the tries, the address. */}
-        {mail && frame >= mail.done && flash > 0 && (
+      <div key={`cells-${p.name}`} style={abs({ left: 0, top: 0 })}>
+        {waiting(mx, yc, 1 - prog(frame, mailAt, 5))}
+        {mail > 0 && (
           <span
             style={abs({
-              left: wall[0] + 1,
-              top: yc - ROW / 2 + 1,
-              width: wall[1] - wall[0] - 1,
-              height: ROW - 1,
-              background: `rgba(95,214,160,${0.16 * flash})`,
-            })}
-          />
-        )}
-        {waiting(mx, yc, mail ? 1 - prog(frame, mail.start - 2, 4) : 1)}
-        {mail &&
-          p.tries.map((colour, k) => (
-            <Tile
-              key={k}
-              frame={frame}
-              at={mail.start + 8 + 10 * k}
-              colour={colour}
-              hit={k === p.tries.length - 1}
-              x={mx}
-              y={yc}
-            />
-          ))}
-        {mail && frame >= mail.done && (
-          <span
-            style={abs({
-              left: mx + 32,
-              top: yc - 12,
+              left: mx,
+              top: yc - 12 + (1 - mail) * 5,
               lineHeight: "24px",
               fontSize: 17,
               color: S.ink,
               whiteSpace: "nowrap",
+              opacity: mail,
             })}
           >
-            {p.email.slice(0, Math.floor((frame - mail.done) * 2))}
+            {p.email}
           </span>
         )}
         {/* Why now: what has just happened there, as tags. */}
-        {waiting(wx, yc, why ? 1 - prog(frame, why.start - 2, 4) : 1, 96)}
-        {why && (
+        {waiting(wx, yc, 1 - prog(frame, whyAt, 5), 96)}
+        {frame >= whyAt && (
           <span style={abs({ left: wx, top: yc - 15, display: "flex", gap: 8 })}>
             {p.tags.map(([name, colour], j) => {
-              const at = why.start + 8 + 4 * j;
+              const on = prog(frame, whyAt + 2 + 4 * j, 9);
               return (
                 <span
                   key={name}
@@ -779,8 +720,8 @@ export function HeroMorph() {
                     fontWeight: 600,
                     lineHeight: "28px",
                     whiteSpace: "nowrap",
-                    opacity: clamp01((frame - at) / 3),
-                    transform: `scale(${0.7 + 0.3 * spring(frame, at, 11, 0.3)})`,
+                    opacity: on,
+                    transform: `translateY(${(1 - on) * 5}px)`,
                   }}
                 >
                   {name}
@@ -789,115 +730,184 @@ export function HeroMorph() {
             })}
           </span>
         )}
-        {/* Outreach: sent for today's two; the rest wait their turn. */}
-        {send
-          ? frame >= send.done && (
-              <span
-                style={{
-                  ...tag("indigo"),
-                  position: "absolute",
-                  left: sx,
-                  top: yc - 15,
-                  height: 30,
-                  padding: "0 12px 0 9px",
-                  borderRadius: 8,
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 5,
-                  fontSize: 13.5,
-                  fontWeight: 600,
-                  whiteSpace: "nowrap",
-                  opacity: clamp01((frame - send.done) / 3),
-                  transformOrigin: "0 50%",
-                  transform: `scale(${0.7 + 0.3 * spring(frame, send.done, 11, 0.3)})`,
-                }}
-              >
-                <Check size={14} strokeWidth={2.8} /> Sent
-              </span>
-            )
-          : frame >= SEND[1].done && (
-              <span
-                style={abs({
-                  left: sx,
-                  top: yc - 12,
-                  lineHeight: "24px",
-                  fontSize: 14.5,
-                  color: S.muted,
-                  opacity: prog(frame, SEND[1].done + 4, 12),
-                })}
-              >
-                Tomorrow
-              </span>
-            )}
       </div>
     );
   };
 
-  /* ---- The helper ---- */
-  const blob = blobAt(frame);
-  const pose = poseAt(frame, blob.flying);
-  const birth = spring(frame, BORN - 1, 12, 0.45);
-  const home = clamp01((frame - HOME) / 3);
-  /* Little lifts in place: something found or sent, a ring that wakes it. */
-  const lifted = [...MAIL, ...SEND].find(
-    (j) => frame >= j.done && frame < j.done + 9,
+  /* ---- The sheet, drawn in the scene's own coordinates ---- */
+  const picked = pulled ? prog(frame, PICK, 14) : 0;
+  const sheet = (
+    <>
+      {/* The row the chat names. */}
+      {picked > 0 && (
+        <span
+          style={abs({
+            left: B.x,
+            top: ROWS + ROW * PICKED,
+            width: B.w,
+            height: ROW,
+            background: "#3b49e0",
+            opacity: 0.075 * picked,
+          })}
+        />
+      )}
+      {PEOPLE.map((p, i) => {
+        const yc = i < 3 ? lerp(LINE_Y(i), slotY(i), spread(i)) : slotY(i);
+        return (
+          <div key={p.name}>
+            {person(p, "light", yc, i < 3 ? i : undefined)}
+            {cells(p, i, yc)}
+          </div>
+        );
+      })}
+      {/* Row lines. The third is the printed list's lower rule. */}
+      {[1, 2, 4, 5].map((k) => (
+        <span
+          key={k}
+          style={abs({
+            left: B.x,
+            top: ROWS + ROW * k,
+            width: B.w,
+            height: 1,
+            background: S.line,
+          })}
+        />
+      ))}
+      <span
+        style={abs({
+          left: rule.left,
+          top: rule.y[1],
+          width: rule.right - rule.left,
+          height: 1,
+          background: S.line,
+        })}
+      />
+      {/* The head. */}
+      <div
+        style={abs({
+          left: B.x,
+          top: TOP,
+          width: B.w,
+          height: HEAD,
+          background: S.head,
+        })}
+      />
+      <span
+        style={abs({
+          left: rule.left,
+          top: rule.y[0],
+          width: rule.right - rule.left,
+          height: 1,
+          background: S.line,
+        })}
+      />
+      {W3.slice(0, 2).map((x) => (
+        <span
+          key={x}
+          style={abs({
+            left: x,
+            top: TOP,
+            width: 1,
+            height: DEPTH,
+            background: S.soft,
+          })}
+        />
+      ))}
+      {[
+        { x: B.x + 24, icon: <User size={15} />, label: "Person" },
+        { x: W3[0] + 24, icon: <Mail size={15} />, label: "Work email" },
+        { x: W3[1] + 24, icon: <Sparkles size={15} />, label: "Why now" },
+      ].map((col) => (
+        <span
+          key={col.label}
+          style={abs({
+            left: col.x,
+            top: TOP,
+            height: HEAD,
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            fontSize: 13.5,
+            fontWeight: 500,
+            color: S.muted,
+            whiteSpace: "nowrap",
+          })}
+        >
+          {col.icon}
+          {col.label}
+        </span>
+      ))}
+    </>
   );
-  const jump =
-    (lifted ? 5 * Math.sin((Math.PI * (frame - lifted.done)) / 9) : 0) +
-    (frame >= WAKE && frame < WAKE + 9
-      ? 13 * Math.sin((Math.PI * (frame - WAKE)) / 9)
-      : 0);
-  const breath = pose === "sleep" ? 0.025 * Math.sin(frame / 6) : 0;
-  const blobOn = clamp01((frame - (BORN - 2)) / 2) * (1 - home);
-  const blobSx = blob.sx * lerp(1.35, 1, birth) * lerp(1, 0.4, home) - breath;
-  const blobSy = blob.sy * lerp(0.4, 1, birth) * lerp(1, 0.5, home) + breath;
 
-  /* ---- The cursor ---- */
+  /* ---- The sheet's box ----
+     Until the pull back it is the window under the blind's edge. Then it
+     shrinks into the chat: smaller, and cut to its first two columns. */
+  const shrink = pulled ? spring(pf, 0, 28, 0.08) : 0;
+  const k = lerp(1, SMALL, shrink);
+  const sheetBox = pulled
+    ? {
+        x: lerp(B.x, WIDGET.x, shrink),
+        y: lerp(TOP, WIDGET.y, shrink),
+        w: lerp(B.w, WIDGET.w, shrink),
+        h: lerp(B.y + B.h - TOP, WIDGET.h, shrink),
+        /* What of the scene stands in its corner. */
+        ox: B.x,
+        oy: TOP,
+        round: `${lerp(0, 12, shrink)}px ${lerp(0, 12, shrink)}px ${lerp(18, 12, shrink)}px ${lerp(18, 12, shrink)}px`,
+      }
+    : {
+        x: win.x,
+        y: edge,
+        w: win.w,
+        h: Math.max(0, win.y + win.h - edge),
+        ox: win.x,
+        oy: edge,
+        round: `0 0 ${radius}px ${radius}px`,
+      };
+  /* What the chat holds stays until the dark has come down over it. */
+  const held = closing && c > 24 ? 0 : 1;
+
+  /* ---- The question, on its way from the bar to a message ---- */
+  const fly = pulled ? spring(pf, 0, 24, 0.12) : 0;
+  const askW = (widths.q || WHO.length * 7.6) + BUBBLE.pad * 2;
+  const bubble = {
+    x: lerp(B.x, BUBBLE.right - askW, fly),
+    y: lerp(B.y, BUBBLE.y, fly),
+    w: lerp(B.w, askW, fly),
+    h: lerp(BAR, BUBBLE.h, fly),
+  };
+
+  /* ---- The cursor: a block of lavender, wherever the typing is ---- */
   const cursor = (() => {
     const blinkOn = Math.floor(frame / 9) % 2 === 0;
-    const block = { rot: 0, round: 1.5, on: 1 };
+    const block = { w: CW, h: 20, on: 1 };
     /* In the terminal's lower box, after whatever has been typed there. */
     const lower = {
       x: A.x + TERM.text + moved * CW,
       y: A.y + TERM.box + 19,
     };
-    if (frame >= TIP && frame < HOME) {
-      if (frame >= BORN) return null;
-      // It tips off the end of the prompt and drops into the first cell,
-      // rounding off and filling out on the way: half block, half helper.
-      const q = clamp01((frame - TIP) / 14);
-      const squash = clamp01((frame - TIP - 14) / 3);
-      const w = lerp(BAR_CW, 30, q * q);
-      const h = lerp(18, 28, q * q);
-      return {
-        x: lerp(seat(MOVE), MAIL_X - 15, glide(q)),
-        y:
-          lerp(BAR_Y, feet(0) - 14, q * q) -
-          44 * Math.sin(Math.PI * q) * (1 - q),
-        w: w * (1 + 0.9 * squash),
-        h: h * (1 - 0.55 * squash),
-        rot: -360 * glide(q),
-        round: lerp(1.5, 12, q),
-        on: 1,
-      };
+    if (closing) {
+      // Back on the first line, once the terminal is.
+      return c < 34
+        ? null
+        : { ...block, x: A.x + TERM.text, y: A.y + TERM.ask, on: prog(c, 34, 6) };
     }
-    if (frame >= HOME) {
-      // Back from being the helper: it sits at the prompt, then rides the
-      // window back to the terminal's first line.
-      const grow = clamp01((frame - HOME) / 3);
+    if (pulled) return null;
+    if (frame >= TYPE3 - 10) {
+      // In the bar, after whatever of the question has been typed.
+      const typing = frame >= TYPE3 && frame < ENTER3 - 5;
       return {
-        ...block,
-        x: lerp(seat(AUTO), A.x + TERM.text, back),
-        y: lerp(BAR_Y, A.y + TERM.ask, back),
-        w: lerp(BAR_CW * 3, lerp(BAR_CW, CW, back), grow),
-        h: lerp(8, lerp(18, 20, back), grow),
-        round: lerp(8, 1.5, grow),
+        x: lerp(seat(MOVE), BAR_X + asked * BAR_CW, prog(frame, TYPE3 - 10, 8)),
+        y: BAR_Y,
+        w: BAR_CW,
+        h: 18,
+        on: typing || blinkOn ? 1 : 0,
       };
     }
     if (frame >= M) {
       // It rides up into the bar, to the end of the line it just typed.
       return {
-        ...block,
         x: lerp(lower.x, seat(MOVE), pm),
         y: lerp(lower.y, BAR_Y, pm) - 22 * Math.sin(Math.PI * clamp01(pm)),
         w: lerp(CW, BAR_CW, pm),
@@ -907,7 +917,7 @@ export function HeroMorph() {
     }
     if (frame >= ENTER) {
       const typing = frame >= TYPE2 && frame < ENTER2 - 4;
-      return { ...block, ...lower, w: CW, h: 20, on: typing || blinkOn ? 1 : 0 };
+      return { ...block, ...lower, on: typing || blinkOn ? 1 : 0 };
     }
     const line = typed[1] > 0 ? 1 : 0;
     const typing = frame >= 12 && frame < ENTER - 4;
@@ -915,28 +925,9 @@ export function HeroMorph() {
       ...block,
       x: A.x + TERM.text + typed[line] * CW,
       y: A.y + TERM.ask + TERM.lead * line,
-      w: CW,
-      h: 20,
       on: typing || blinkOn ? 1 : 0,
     };
   })();
-
-  /* ---- The team: here while the sheet fills, gone by night ---- */
-  const teamOn = (k: number) =>
-    spring(frame, TEAM + k * 5, 12, 0.3) * (1 - prog(frame, NIGHT - 4 + k * 2, 8));
-
-  /* ---- Run, which becomes the alarm clock ---- */
-  const runOn = closing ? 0 : prog(mf, 46, 10);
-  const pressed = frame >= ENTER3 && frame < ENTER3 + 3;
-  const toClock = clamp01((frame - SET) / 8);
-  const clockIn = spring(frame, SET + 7, 12, 0.4);
-  const clockOn = frame >= SET + 7 ? 1 - (closing ? prog(c, 0, 8) : 0) : 0;
-  /* Night: five in the afternoon to nine in the morning, hands running. */
-  const night = prog(frame, NIGHT, 18) * (1 - prog(frame, DAWN, 16));
-  const hours = inOut(clamp01((frame - NIGHT - 2) / (DAWN + 10 - NIGHT - 2)));
-  const ringing =
-    frame >= RING && frame < RING + 16 ? 1 - (frame - RING) / 20 : 0;
-  const shake = ringing ? ((frame - RING) % 4 < 2 ? 1 : -1) * 6 * ringing : 0;
 
   const tool = (
     y: number,
@@ -973,7 +964,7 @@ export function HeroMorph() {
         />
         <span>
           <span style={{ fontWeight: 600 }}>pipe0</span>
-          <span style={{ color: N.soft }}> – {label}</span>
+          <span style={{ color: N.soft }}> - {label}</span>
           <span style={{ color: N.dim }}> (MCP)</span>
         </span>
         <span style={{ marginLeft: "auto", color: done ? N.green : N.dim }}>
@@ -988,14 +979,64 @@ export function HeroMorph() {
     background: "rgba(255,255,255,0.03)",
   };
 
+  /* The window's three lights, the one thing every window keeps. */
+  const lights = (on: number) =>
+    ["#ff5f57", "#febc2e", "#28c840"].map((light, n) => (
+      <span
+        key={light}
+        style={abs({
+          left: win.x + 17 + n * 19,
+          top: win.y + 12.5,
+          width: 11,
+          height: 11,
+          borderRadius: "50%",
+          background: light,
+          opacity: on,
+        })}
+      />
+    ));
+  /* The terminal's title, and the rule under its strip. */
+  const title = (on: number) => (
+    <>
+      <span
+        style={abs({
+          left: win.x + win.w / 2 - 34,
+          top: win.y + 6,
+          lineHeight: "24px",
+          fontFamily: MONO,
+          fontSize: 13,
+          color: N.soft,
+          whiteSpace: "nowrap",
+          opacity: on,
+        })}
+      >
+        claude · ~/gtm
+      </span>
+      <span
+        style={abs({
+          left: win.x,
+          top: win.y + TERM.strip - 1,
+          width: win.w,
+          height: 1,
+          background: N.line,
+          opacity: on,
+        })}
+      />
+    </>
+  );
+
   return (
     <div
       ref={host}
-      className="hero-scene mx-auto w-full min-w-0 max-w-[var(--film-max,1200px)]"
+      className="hero-scene hero-scene-crop mx-auto w-full min-w-0 max-w-[var(--film-max,1200px)]"
       role="img"
-      aria-label="In a terminal, an agent finds a list of people through pipe0. Asked to move it to a sheet, the terminal becomes one, and its cursor turns into a small helper that fills in each person's work email and why to write now. Asked to reach out to two people a day, the sheet gets an alarm clock; overnight nobody is there, and in the morning the helper sends the day's two on its own."
+      aria-label="In a terminal, an agent finds a list of people through pipe0. Asked to move it to a sheet, the terminal becomes one, far larger than the frame, and each person's work email and the reason to write now fill in. Asked who to write to first, the sheet shrinks into a chat with Claude, where the same table stands above the answer."
     >
-      <div className="hero-scene-inner" aria-hidden>
+      <div
+        className="hero-scene-inner"
+        aria-hidden
+        style={{ left: "var(--hero-left, 0px)", top: "var(--hero-top, 0px)" }}
+      >
         {/* Hidden copies, to measure how wide the sheet's type sets each
             word. */}
         {PEOPLE.slice(0, 3).map((p, i) => (
@@ -1005,52 +1046,14 @@ export function HeroMorph() {
             <Measure id={`c${i}`} text={`· ${p.company}`} size={14.5} weight={400} />
           </span>
         ))}
-
-        {/* Night, over the whole band, behind everything. The band runs
-            edge to edge, so this reaches far past the scene on both sides;
-            the stars stay where they were (x is offset by the extra 1500). */}
-        <div
-          style={abs({
-            left: -2400,
-            top: -400,
-            width: 6000,
-            height: 1500,
-            opacity: night,
-            background:
-              "linear-gradient(180deg, #0a0d2a 0%, #10143c 38%, #1c2460 62%, #2c3684 100%)",
-          })}
-        >
-          {[
-            [1040, 470, 2.4],
-            [1270, 505, 1.8],
-            [1480, 452, 2],
-            [1650, 520, 1.6],
-            [1830, 468, 2.2],
-            [1960, 512, 1.6],
-            [1160, 540, 1.4],
-          ].map(([x, y, r]) => (
-            <span
-              key={x}
-              style={abs({
-                left: x + 1500,
-                top: y,
-                width: r * 2,
-                height: r * 2,
-                borderRadius: "50%",
-                background: "#fff",
-                opacity: 0.75,
-              })}
-            />
-          ))}
-        </div>
+        <Measure id="q" text={WHO} size={15.5} weight={500} />
 
         {/* The printed list's rules, where they run past the window. */}
         {mf > 0 &&
           mf < 34 &&
-          !closing &&
-          rule.y.map((y, k) => (
+          rule.y.map((y, n) => (
             <span
-              key={k}
+              key={n}
               style={abs({
                 left: rule.left,
                 top: y,
@@ -1075,124 +1078,63 @@ export function HeroMorph() {
           })}
         />
 
-        {/* The window: one box, dark above the blind's edge and a sheet
-            below it. Both halves are drawn in the same coordinates. */}
+        {/* The chat's page: there from the moment the view pulls back,
+            behind the sheet, so it is what the sheet turns out to lie on. */}
+        {pulled && (
+          <div
+            style={abs({
+              left: win.x,
+              top: win.y,
+              width: win.w,
+              height: win.h,
+              borderRadius: radius,
+              background: P.page,
+              boxShadow: "inset 0 1px 0 #fff",
+              opacity: prog(pf, 0, 5),
+            })}
+          />
+        )}
+
+        {/* The sheet. */}
         <div
           style={abs({
-            left: 0,
-            top: 0,
-            width: 1200,
-            height: DEPTH,
-            clipPath: `inset(${win.y}px ${1200 - win.x - win.w}px ${DEPTH - win.y - win.h}px ${win.x}px round ${radius}px)`,
+            left: sheetBox.x,
+            top: sheetBox.y,
+            width: sheetBox.w,
+            height: sheetBox.h,
+            borderRadius: sheetBox.round,
+            overflow: "hidden",
+            background: "#fff",
+            color: S.ink,
+            boxShadow: pulled
+              ? `0 0 0 1px rgba(232,228,216,${shrink}), 0 1px 3px rgba(60,50,30,${0.06 * shrink})`
+              : undefined,
+            opacity: held,
           })}
         >
-          {/* ---- The sheet ---- */}
           <div
             style={abs({
-              inset: 0,
-              clipPath: `inset(${edge}px 0 0 0)`,
-              background: "#fff",
-              color: S.ink,
+              left: 0,
+              top: 0,
+              width: 1200,
+              height: DEPTH,
+              transformOrigin: "0 0",
+              transform: `scale(${k}) translate(${-sheetBox.ox}px, ${-sheetBox.oy}px)`,
             })}
           >
-            {PEOPLE.map((p, i) => {
-              const yc =
-                i < 3 ? lerp(LINE_Y(i), slotY(i), spread(i)) : slotY(i);
-              return (
-                <div key={p.name}>
-                  {person(p, "light", yc, i < 3 ? i : undefined)}
-                  {jobs(p, `jobs-${p.name}`, yc, MAIL[i], WHY[i], SEND[i])}
-                </div>
-              );
-            })}
-            {/* Row lines. The third is the printed list's lower rule. */}
-            {[1, 2, 4, 5].map((k) => (
-              <span
-                key={k}
-                style={abs({
-                  left: B.x,
-                  top: ROWS + ROW * k,
-                  width: B.w,
-                  height: 1,
-                  background: S.line,
-                })}
-              />
-            ))}
-            <span
-              style={abs({
-                left: rule.left,
-                top: rule.y[1],
-                width: rule.right - rule.left,
-                height: 1,
-                background: S.line,
-              })}
-            />
-            {/* The head: three columns, and a fourth once the sheet is told
-                to reach out. */}
-            <div
-              style={abs({
-                left: B.x,
-                top: TOP,
-                width: B.w,
-                height: HEAD,
-                background: S.head,
-              })}
-            />
-            <span
-              style={abs({
-                left: rule.left,
-                top: rule.y[0],
-                width: rule.right - rule.left,
-                height: 1,
-                background: S.line,
-              })}
-            />
-            {wall.map((x, k) => (
-              <span
-                key={k}
-                style={abs({
-                  left: x,
-                  top: TOP,
-                  width: 1,
-                  height: DEPTH,
-                  background: S.soft,
-                  opacity: k === 2 ? col : 1,
-                })}
-              />
-            ))}
-            {[
-              { x: B.x + 24, icon: <User size={15} />, label: "Person", on: 1 },
-              { x: wall[0] + 24, icon: <Mail size={15} />, label: "Work email", on: 1 },
-              { x: wall[1] + 24, icon: <Sparkles size={15} />, label: "Why now", on: 1 },
-              { x: wall[2] + 24, icon: <Send size={15} />, label: "Outreach", on: col },
-            ].map((head) => (
-              <span
-                key={head.label}
-                style={abs({
-                  left: head.x,
-                  top: TOP,
-                  height: HEAD,
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                  fontSize: 13.5,
-                  fontWeight: 500,
-                  color: S.muted,
-                  whiteSpace: "nowrap",
-                  opacity: head.on,
-                })}
-              >
-                {head.icon}
-                {head.label}
-              </span>
-            ))}
+            {sheet}
           </div>
+        </div>
 
-          {/* ---- The dark: the whole terminal, then the sheet's bar ---- */}
+        {/* ---- The dark: the whole terminal, then the sheet's bar ---- */}
+        {!pulled && (
           <div
             style={abs({
-              inset: 0,
-              clipPath: `inset(0 0 ${DEPTH - edge}px 0)`,
+              left: 0,
+              top: 0,
+              width: 1200,
+              height: DEPTH,
+              clipPath: `inset(${win.y}px ${1200 - win.x - win.w}px ${DEPTH - edge}px ${win.x}px round ${radius}px ${radius}px ${blind > 0 ? 0 : radius}px ${blind > 0 ? 0 : radius}px)`,
               color: N.ink,
               fontFamily: MONO,
               fontSize: 16,
@@ -1205,57 +1147,13 @@ export function HeroMorph() {
                 width: win.w,
                 height: win.h,
                 borderRadius: `${radius}px ${radius}px 0 0`,
-                background:
-                  "radial-gradient(130% 120% at 18% 0%, #1c2148 0%, #11142e 46%, #0c0e22 100%)",
+                background: DARK,
                 boxShadow:
                   "inset 0 1px 0 rgba(255,255,255,0.16), inset 0 0 0 1px rgba(255,255,255,0.06)",
               })}
             />
-            {/* Title strip. */}
-            <div
-              style={abs({
-                left: win.x,
-                top: win.y,
-                width: win.w,
-                height: TERM.strip,
-                opacity: chrome,
-              })}
-            >
-              {["#ff5f57", "#febc2e", "#28c840"].map((light, k) => (
-                <span
-                  key={light}
-                  style={abs({
-                    left: 17 + k * 19,
-                    top: 12.5,
-                    width: 11,
-                    height: 11,
-                    borderRadius: "50%",
-                    background: light,
-                  })}
-                />
-              ))}
-              <span
-                style={abs({
-                  left: win.w / 2 - 34,
-                  top: 6,
-                  lineHeight: "24px",
-                  fontSize: 13,
-                  color: N.soft,
-                  whiteSpace: "nowrap",
-                })}
-              >
-                claude — ~/gtm
-              </span>
-              <span
-                style={abs({
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  height: 1,
-                  background: N.line,
-                })}
-              />
-            </div>
+            {lights(chrome)}
+            {title(chrome)}
             <Crab
               x={lerp(win.x + win.w / 2 - 60, win.x + 20, pm)}
               y={lerp(win.y + 11.5, win.y + BAR / 2 - 6.5, pm)}
@@ -1266,14 +1164,14 @@ export function HeroMorph() {
             <div
               style={abs({
                 ...box,
-                left: A.x + TERM.pad,
-                top: A.y + 50,
-                width: A.w - TERM.pad * 2,
-                height: lerp(40, 66, boxTall),
-                opacity: closing ? chrome : 1 - prog(frame, ENTER, 5),
+                left: BOX.x,
+                top: BOX.y,
+                width: BOX.w,
+                height: lerp(BOX.h, 66, boxTall),
+                opacity: 1 - prog(frame, ENTER, 5),
               })}
             />
-            {(inTerminal || closing) && (
+            {inTerminal && (
               <span
                 style={abs({
                   left: A.x + TERM.mark,
@@ -1396,26 +1294,12 @@ export function HeroMorph() {
                   >
                     {MOVE.slice(0, moved)}
                   </span>
-                  <span
-                    style={abs({
-                      right: 15,
-                      top: 6,
-                      lineHeight: "24px",
-                      fontSize: 13,
-                      color: N.dim,
-                    })}
-                  >
-                    {(frame >= ENTER && frame < FOUND) ||
-                    (frame >= ENTER2 && frame < MADE)
-                      ? "esc to interrupt"
-                      : "? for shortcuts"}
-                  </span>
                 </div>
               </>
             )}
 
             {/* The bar's line: "Move this data to a sheet.", and later the
-                third prompt typed over it. */}
+                question typed in its place. */}
             {frame >= M && barInk > 0 && (
               <>
                 <span
@@ -1443,38 +1327,24 @@ export function HeroMorph() {
                   {frame < TYPE3 ? (
                     <span style={{ opacity: moveInk }}>{MOVE}</span>
                   ) : (
-                    AUTO.slice(0, asked)
+                    WHO.slice(0, asked)
                   )}
                 </span>
-                {/* A plain caret for this one: the cursor is busy being
-                    the helper. */}
-                {frame >= TYPE3 - 3 && frame < ENTER3 + 3 && (
-                  <span
-                    style={abs({
-                      left: BAR_X + asked * BAR_CW + 1,
-                      top: win.y + BAR / 2 - 9,
-                      width: 2,
-                      height: 18,
-                      borderRadius: 1,
-                      background: LAVENDER,
-                    })}
-                  />
-                )}
               </>
             )}
 
             {/* The printed list: two rules and three people. */}
-            {frame < M + 64 && !closing && (
+            {frame < M + 64 && (
               <>
-                {rule.y.map((y, k) => (
+                {rule.y.map((y, n) => (
                   <span
-                    key={k}
+                    key={n}
                     style={abs({
                       left: rule.left,
                       top: y,
                       width:
                         (rule.right - rule.left) *
-                        prog(frame, k ? LINE[2] + 4 : FOUND, 6),
+                        prog(frame, n ? LINE[2] + 4 : FOUND, 6),
                       height: 1,
                       background: "rgba(255,255,255,0.2)",
                     })}
@@ -1493,65 +1363,12 @@ export function HeroMorph() {
                 )}
               </>
             )}
-
-            {/* The bar's right end: the team, and Run. */}
-            {TEAM_FACES.map((face, k) => {
-              const on = teamOn(k);
-              return on <= 0.01 ? null : (
-                <span
-                  key={face}
-                  style={abs({
-                    left: RUN_X - 212 + k * 21,
-                    top: BAR_Y - 14,
-                    width: 28,
-                    height: 28,
-                    transform: `scale(${on})`,
-                  })}
-                >
-                  <Face index={face} x={0} y={0} size={28} radius={14} />
-                  <span
-                    style={abs({
-                      left: -2,
-                      top: -2,
-                      width: 32,
-                      height: 32,
-                      borderRadius: "50%",
-                      border: "2px solid #14173a",
-                    })}
-                  />
-                </span>
-              );
-            })}
-            {runOn > 0 && frame < SET && (
-              <span
-                style={abs({
-                  left: RUN_X - 38,
-                  top: BAR_Y - 15,
-                  width: 76,
-                  height: 30,
-                  borderRadius: 15,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 6,
-                  fontFamily: "var(--font-schibsted), sans-serif",
-                  fontSize: 13.5,
-                  fontWeight: 600,
-                  color: "#fff",
-                  background: "linear-gradient(180deg, #6f7af0 0%, #3b49e0 62%)",
-                  boxShadow:
-                    "inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(0,0,0,0.16), 0 1px 2px rgba(0,0,0,0.3)",
-                  opacity: runOn,
-                  transform: pressed ? "scale(0.93)" : undefined,
-                })}
-              >
-                <Play size={11} fill="#fff" /> Run
-              </span>
-            )}
           </div>
+        )}
 
-          {/* The blind's roll: a line of light along the edge while it
-              moves. */}
+        {/* The blind's roll: a line of light along the edge while it
+            moves. */}
+        {!pulled && blind > 0.02 && blind < 0.98 && (
           <span
             style={abs({
               left: win.x,
@@ -1560,174 +1377,216 @@ export function HeroMorph() {
               height: 4,
               background:
                 "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(203,197,247,0.9) 60%, rgba(255,255,255,0.6) 100%)",
-              opacity: blind > 0.02 && blind < 0.98 ? 1 : 0,
-            })}
-          />
-          {/* Night on the sheet: a little of the sky's blue. */}
-          <span
-            style={abs({
-              left: win.x,
-              top: edge,
-              width: win.w,
-              height: DEPTH,
-              background: "#141a5c",
-              opacity: 0.1 * night,
-            })}
-          />
-        </div>
-
-        {/* ---- On top of the window ---- */}
-
-        {/* Run on its way to being the clock, then the clock, standing on
-            the sheet's top edge. */}
-        {frame >= SET && frame < SET + 11 && (
-          <span
-            style={abs({
-              left: RUN_X - lerp(38, 28, toClock),
-              top: lerp(BAR_Y - 15, B.y - 54, toClock),
-              width: lerp(76, 56, toClock),
-              height: lerp(30, 56, toClock),
-              borderRadius: 28,
-              background: `linear-gradient(180deg, ${toClock > 0.5 ? "#ffe38f" : "#6f7af0"} 0%, ${toClock > 0.5 ? "#f6bf38" : "#3b49e0"} 62%)`,
-              boxShadow:
-                "inset 0 1px 0 rgba(255,255,255,0.5), 0 2px 6px rgba(20,26,90,0.25)",
-              opacity: 1 - clamp01((frame - SET - 8) / 3),
             })}
           />
         )}
-        {clockOn > 0 && (
-          <div
-            style={abs({
-              left: RUN_X - 37,
-              top: B.y - 76,
-              width: 74,
-              height: 84,
-              transformOrigin: "50% 92%",
-              transform: `rotate(${shake}deg) scale(${(0.6 + 0.4 * clockIn) * clockOn})`,
-            })}
-          >
-            <span
+
+        {/* ---- The chat ---- */}
+        {pulled && (
+          <>
+            {/* The question: the sheet's bar, lifted off and set as a
+                message. Its dark gives way to the chat's own paper. */}
+            <div
               style={abs({
-                left: 9,
-                top: 22,
-                width: 56,
-                height: 56,
-                borderRadius: "50%",
-                background:
-                  "radial-gradient(circle at 40% 30%, #ffffff 0%, #f1f3fb 100%)",
+                left: bubble.x,
+                top: bubble.y,
+                width: bubble.w,
+                height: bubble.h,
+                borderRadius: `${lerp(18, 20, fly)}px ${lerp(18, 20, fly)}px ${lerp(0, 20, fly)}px ${lerp(0, 20, fly)}px`,
+                background: P.bubble,
+                opacity: held,
+                overflow: "hidden",
               })}
-            />
-            <span
-              style={abs({
-                inset: 0,
-                backgroundImage: `url(${MEDIA}/clock.webp)`,
-                backgroundSize: "100% 100%",
-              })}
-            />
-            {[
-              { deg: 150 + 480 * hours, w: 3.6, len: 13 },
-              { deg: 1080 * hours, w: 2.6, len: 19 },
-            ].map((hand) => (
-              <span
-                key={hand.len}
+            >
+              <div
                 style={abs({
-                  left: 37 - hand.w / 2,
-                  top: 50 - hand.len,
-                  width: hand.w,
-                  height: hand.len,
-                  borderRadius: hand.w,
-                  background: "#2a35b0",
-                  transformOrigin: "50% 100%",
-                  transform: `rotate(${hand.deg}deg)`,
+                  inset: 0,
+                  background: DARK,
+                  opacity: 1 - prog(pf, 3, 12),
                 })}
               />
-            ))}
+            </div>
+            <div style={abs({ left: 0, top: 0, opacity: held })}>
+              {(() => {
+                /* The words ride in the bar: always the same place in it. */
+                const at = {
+                  x: bubble.x + lerp(BAR_X - B.x, BUBBLE.pad, fly),
+                  y: bubble.y + bubble.h / 2,
+                };
+                return (
+                  <Reset
+                    text={WHO}
+                    t={inOut(clamp01((pf - 2) / 16))}
+                    from={{ ...at, size: 14.5 }}
+                    to={{ ...at, size: 15.5 }}
+                    width={widths.q}
+                    ink={pf < 9 ? N.ink : P.ink}
+                    weight={500}
+                  />
+                );
+              })()}
+            </div>
+
+            {/* The chat's strip: the lights, and whose chat it is. */}
+            {lights(prog(pf, 14, 12))}
             <span
               style={abs({
-                left: 34,
-                top: 47,
-                width: 6,
-                height: 6,
-                borderRadius: "50%",
-                background: "#f0593f",
+                left: win.x + win.w / 2 - 34,
+                top: win.y + 5,
+                display: "flex",
+                alignItems: "center",
+                gap: 7,
+                lineHeight: "24px",
+                fontSize: 13.5,
+                fontWeight: 500,
+                color: P.soft,
+                whiteSpace: "nowrap",
+                opacity: prog(pf, 16, 12) * (closing ? 1 - prog(c, 2, 8) : 1),
               })}
-            />
-            {ringing > 0 &&
-              [-1, 1].map((side) => (
-                <svg
-                  key={side}
-                  width="18"
-                  height="26"
-                  viewBox="0 0 18 26"
+            >
+              <img
+                src="/media/website/logos/agent-claude.svg"
+                alt=""
+                width={14}
+                height={14}
+              />
+              Claude
+            </span>
+
+            {/* The answer, a word at a time, under the table. */}
+            <span
+              style={abs({
+                left: WIDGET.x,
+                top: REPLY_Y - 12,
+                lineHeight: "24px",
+                fontSize: 17,
+                color: P.ink,
+                whiteSpace: "pre",
+                opacity: held,
+              })}
+            >
+              {ANSWER.map((w, i) => (
+                <span key={i} style={{ opacity: prog(frame, REPLY + 3 * i, 6) }}>
+                  {w}{" "}
+                </span>
+              ))}
+            </span>
+
+            {/* The composer. */}
+            {(() => {
+              const on = prog(pf, 20, 14) * held;
+              return (
+                <div
                   style={abs({
-                    left: side < 0 ? -20 : 76,
-                    top: -4,
-                    opacity: ringing,
-                    transform: `scaleX(${side})`,
+                    left: COMPOSER.x,
+                    top: COMPOSER.y + (1 - prog(pf, 20, 14)) * 10,
+                    width: COMPOSER.w,
+                    height: COMPOSER.h,
+                    borderRadius: 16,
+                    border: `1px solid ${P.line}`,
+                    background: "#fff",
+                    boxShadow: "0 2px 10px rgba(60,50,30,0.06)",
+                    opacity: on,
                   })}
                 >
-                  <path
-                    d="M4 3q8 4 10 10M2 12q5 2 7 7"
-                    fill="none"
-                    stroke="#fff"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
+                  <span
+                    style={abs({
+                      left: 18,
+                      top: 12,
+                      lineHeight: "24px",
+                      fontSize: 15.5,
+                      color: "#9d9a90",
+                      whiteSpace: "nowrap",
+                    })}
+                  >
+                    Reply to Claude
+                  </span>
+                  <span
+                    style={abs({
+                      right: 8,
+                      top: 8,
+                      width: 30,
+                      height: 30,
+                      borderRadius: 9,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      background: P.clay,
+                      color: "#fff",
+                    })}
+                  >
+                    <ArrowUp size={17} strokeWidth={2.4} />
+                  </span>
+                </div>
+              );
+            })()}
+
+            {/* Closing: the dark comes down, and the window under it is the
+                terminal the film began in. */}
+            {closing && (
+              <>
+                <div
+                  style={abs({
+                    left: win.x,
+                    top: win.y,
+                    width: win.w,
+                    height: win.h * down,
+                    borderRadius:
+                      down > 0.97
+                        ? radius
+                        : `${radius}px ${radius}px 0 0`,
+                    background: DARK,
+                    backgroundSize: `${win.w}px ${win.h}px`,
+                    boxShadow:
+                      "inset 0 1px 0 rgba(255,255,255,0.16), inset 0 0 0 1px rgba(255,255,255,0.06)",
+                  })}
+                />
+                {down > 0.02 && down < 0.98 && (
+                  <span
+                    style={abs({
+                      left: win.x,
+                      top: win.y + win.h * down - 1,
+                      width: win.w,
+                      height: 4,
+                      background:
+                        "linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(203,197,247,0.9) 40%, rgba(255,255,255,0) 100%)",
+                    })}
                   />
-                </svg>
-              ))}
-          </div>
+                )}
+                {lights(1)}
+                {title(chrome)}
+                <div style={abs({ left: 0, top: 0, opacity: chrome })}>
+                  <Crab x={win.x + win.w / 2 - 60} y={win.y + 11.5} unit={1.6} />
+                </div>
+                <div
+                  style={abs({
+                    ...box,
+                    left: BOX.x,
+                    top: BOX.y,
+                    width: BOX.w,
+                    height: BOX.h,
+                    opacity: chrome,
+                  })}
+                />
+                <span
+                  style={abs({
+                    left: A.x + TERM.mark,
+                    top: A.y + TERM.ask - 12,
+                    lineHeight: "24px",
+                    fontFamily: MONO,
+                    fontSize: 16,
+                    color: LAVENDER,
+                    opacity: chrome,
+                  })}
+                >
+                  &gt;
+                </span>
+              </>
+            )}
+          </>
         )}
 
-        {/* The helper, and the shadow it throws on whatever it is over. */}
-        <div
-          style={abs({
-            left: blob.x - 30,
-            top: blob.ground - 5,
-            width: 60,
-            height: 11,
-            borderRadius: "50%",
-            background:
-              "radial-gradient(closest-side, rgba(32,38,120,0.3), rgba(32,38,120,0))",
-            opacity: blobOn * clamp01(1 - blob.lift / 70),
-            transform: `scale(${1 - blob.lift / 160})`,
-          })}
-        />
-        <div
-          style={abs({
-            left: blob.x - BLOB.w / 2,
-            top: blob.ground - blob.lift - jump - BLOB.h + 3,
-            width: BLOB.w,
-            height: BLOB.h,
-            backgroundImage: `url(${MEDIA}/blob.webp)`,
-            backgroundSize: `${BLOB.w * 7}px ${BLOB.h}px`,
-            backgroundPosition: `${-POSE[pose] * BLOB.w}px 0`,
-            transformOrigin: "50% 100%",
-            transform: `scale(${blobSx}, ${blobSy})`,
-            opacity: blobOn,
-          })}
-        />
-        {pose === "sleep" &&
-          [0, 14].map((lag) => {
-            const z = ((frame + lag) % 28) / 28;
-            return (
-              <span
-                key={lag}
-                style={abs({
-                  left: blob.x + 22 + z * 12,
-                  top: blob.ground - BLOB.h - 2 - z * 22,
-                  fontSize: 11 + z * 6,
-                  fontWeight: 700,
-                  lineHeight: 1,
-                  color: "#fff",
-                  opacity: Math.sin(Math.PI * z) * 0.9 * night,
-                })}
-              >
-                z
-              </span>
-            );
-          })}
-
-        {/* The terminal's cursor: a block of the helper's lavender. */}
+        {/* The cursor. */}
         {cursor && (
           <span
             style={abs({
@@ -1735,10 +1594,9 @@ export function HeroMorph() {
               top: cursor.y - cursor.h / 2,
               width: cursor.w,
               height: cursor.h,
-              borderRadius: cursor.round,
+              borderRadius: 1.5,
               background: LAVENDER,
               opacity: cursor.on,
-              transform: `rotate(${cursor.rot}deg)`,
             })}
           />
         )}

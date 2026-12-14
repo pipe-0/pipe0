@@ -1,7 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { PaperBars } from "@/components/charts/paper-bars";
-import { Cell, Cells, radius, type } from "@/components/grid";
+import { Columns } from "@/components/charts/columns";
+import { PaperBars, type PaperBar } from "@/components/charts/paper-bars";
+import {
+  Cell,
+  Cells,
+  frameBox,
+  paperCard,
+  radius,
+  type,
+} from "@/components/grid";
+import type { ReactNode } from "react";
 import { costBars, rows as products } from "@/components/landing/landing-economics";
 import { coverage, coverageBars } from "@/components/landing/landing-proof";
 import { cn } from "@/lib/utils";
@@ -21,6 +30,11 @@ import { cn } from "@/lib/utils";
  * which also document their sources, so a figure can only be changed in one
  * place. Cost is pipe0's high-volume price, the one most teams end up on.
  * /pricing shows both.
+ *
+ * On a page without rails (`paper`, the homepage) the two are white cards
+ * side by side, and the chart in each is the paper pages' own
+ * (components/charts/columns.tsx): columns on a hairline, with no blueprint
+ * paper under them. Its room is the cards' (grid.tsx `paperPad`).
  */
 
 /** What the switch calls each result; the card's title has the full name. */
@@ -37,24 +51,60 @@ const titleRow =
   "flex min-h-[98px] flex-wrap items-center justify-between gap-x-4 gap-y-3 px-6 py-8 sm:px-10 lg:px-12";
 const foot = cn("px-6 py-6 sm:px-10 lg:px-12", type.small);
 const paper = "border-y border-[var(--rule)]";
+/* The same three parts in a card on paper. */
+const cardTitleRow =
+  "flex min-h-[100px] flex-wrap items-center justify-between gap-x-4 gap-y-3 px-6 pt-8 sm:min-h-[116px] sm:px-10 sm:pt-10";
+const cardFoot = cn("px-6 pb-8 pt-7 sm:px-10 sm:pb-10", type.small);
 
-export function LandingValue() {
+/** A card's chart: columns on paper, bars on blueprint paper elsewhere. */
+function Chart({
+  paper: onPaper,
+  bars,
+  shows,
+}: {
+  paper?: boolean;
+  bars: PaperBar[];
+  shows: string;
+}) {
+  return onPaper ? (
+    <Columns bars={bars} shows={shows} className="px-6 sm:px-10" />
+  ) : (
+    <PaperBars bars={bars} shows={shows} rows={3} className={paper} />
+  );
+}
+
+/* The pair, and one of the two: cells with a shared wall, or cards. */
+function Pair({ paper: onPaper, children }: { paper?: boolean; children: ReactNode }) {
+  return onPaper ? (
+    <div className={cn(frameBox, "mt-10 grid gap-3 sm:mt-14 lg:grid-cols-2")}>
+      {children}
+    </div>
+  ) : (
+    <Cells className="border-t border-[var(--rule)] lg:grid-cols-2">
+      {children}
+    </Cells>
+  );
+}
+function One({ paper: onPaper, children }: { paper?: boolean; children: ReactNode }) {
+  return onPaper ? (
+    <div className={cn(paperCard, "min-w-0 overflow-hidden")}>{children}</div>
+  ) : (
+    <Cell>{children}</Cell>
+  );
+}
+
+export function LandingValue({ paper: onPaper }: { paper?: boolean }) {
   const [shown, setShown] = useState(0);
 
   return (
-    <Cells className="border-t border-[var(--rule)] lg:grid-cols-2">
+    <Pair paper={onPaper}>
       {/* ---- Coverage ---- */}
-      <Cell>
-        <div className={titleRow}>
+      <One paper={onPaper}>
+        <div className={onPaper ? cardTitleRow : titleRow}>
           <h3 className={type.heading}>Mobile numbers found</h3>
         </div>
-        <PaperBars
-          bars={coverageBars}
-          shows={coverage}
-          rows={3}
-          className={paper}
-        />
-        <p className={foot}>
+        <Chart paper={onPaper} bars={coverageBars} shows={coverage} />
+        <p className={onPaper ? cardFoot : foot}>
           A traditional waterfall asks the cheapest provider first.{" "}
           <Link
             to="/blog/$slug"
@@ -64,11 +114,11 @@ export function LandingValue() {
             Method and data
           </Link>
         </p>
-      </Cell>
+      </One>
 
       {/* ---- Cost ---- */}
-      <Cell>
-        <div className={titleRow}>
+      <One paper={onPaper}>
+        <div className={onPaper ? cardTitleRow : titleRow}>
           <h3 className={type.heading}>
             Cost per {products[shown].label.toLowerCase()}
           </h3>
@@ -76,7 +126,12 @@ export function LandingValue() {
             role="tablist"
             aria-label="Result"
             className={cn(
-              "inline-flex shrink-0 gap-0.5 border border-[var(--rule)] bg-[var(--well)] p-0.5",
+              "inline-flex shrink-0 gap-0.5 border p-0.5",
+              // On a white card the switch lies in a dip of the page's
+              // paper, with no line around it.
+              onPaper
+                ? "border-transparent bg-[var(--paper)]"
+                : "border-[var(--rule)] bg-[var(--well)]",
               radius.control,
             )}
           >
@@ -113,20 +168,16 @@ export function LandingValue() {
             aria-labelledby={`cost-tab-${i}`}
             hidden={i !== shown}
           >
-            <PaperBars
-              {...costBars(product, "volume")}
-              rows={3}
-              className={paper}
-            />
+            <Chart paper={onPaper} {...costBars(product, "volume")} />
           </div>
         ))}
-        <p className={foot}>
+        <p className={onPaper ? cardFoot : foot}>
           Misses cost nothing.{" "}
           <Link to="/pricing" className={link}>
             See pricing
           </Link>
         </p>
-      </Cell>
-    </Cells>
+      </One>
+    </Pair>
   );
 }

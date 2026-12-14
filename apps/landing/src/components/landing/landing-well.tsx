@@ -1,4 +1,6 @@
 import {
+  MOUTH_Y,
+  R_MOUTH,
   R_THROAT,
   TAU,
   WellSheet,
@@ -22,11 +24,18 @@ import { useEffect, useRef } from "react";
  * three colours: indigo, yellow, coral. The lines are the page's own. This
  * section is where the two meet, which is the point of it visually as well.
  *
- * Motion is the three marbles and nothing else. Each follows its own spiral
- * and speeds up as it falls, the way a thing in a well does. They run only
- * while the section is on screen, and not at all for readers who have asked
- * for less motion: the page then shows them at rest, part of the way in,
- * which is also what the server renders.
+ * Around them, clouds: a handful of glossy toy clouds (one render, cut
+ * into four; assets/illustrations/well_sume.md) that come in from beyond
+ * the screen's edges, gather over the rim and wind down into the mouth.
+ * They are what makes the pull visible from across the page.
+ *
+ * All of it is moved by the reader's scrolling and by nothing else. As the
+ * section comes up the screen, the clouds and the marbles fall further in;
+ * by the time it leaves, everything has gone into the light, and the light
+ * has grown. Scroll back and it comes out again. When the page stands
+ * still, so does the scene. Readers who have asked for less motion get it
+ * at rest, half way in, which is also what the server renders. (Until
+ * 2026-12-14 the marbles ran on a clock and there were no clouds.)
  *
  * The scene is authored around its own centre and scaled to cover its box,
  * so the labels can be placed from the same numbers the lines are drawn
@@ -34,8 +43,9 @@ import { useEffect, useRef } from "react";
  * .hero-scene-inner).
  */
 
-/** The view the scene is authored in: 1200 by 480 around the well's mouth. */
-const VIEW: View = { x: -600, y: -206, w: 1200, h: 480 };
+/** The view the scene is authored in: 1520 by 480 around the well's mouth.
+ *  Wider than the page's frame: the section runs the width of the screen. */
+const VIEW: View = { x: -760, y: -206, w: 1520, h: 480 };
 
 /* ---- The three blocks ----------------------------------------------------
    Each starts on the rim at its own angle and winds in on a logarithmic
@@ -111,9 +121,54 @@ const blocks = (
 });
 
 /* ---- Motion --------------------------------------------------------------
-   One fall takes SECONDS; the three are a third of a fall apart. */
+   `p` is how far the section has come up the screen: 0 as its top edge
+   reaches the foot of the window, 1 as its foot leaves the top. */
 
-const SECONDS = 9;
+/** Where a marble is on its path at `p`: from where it rests on arrival to
+ *  the light, which all three reach a little before the section leaves. */
+const fall = (rest: number, p: number) =>
+  Math.min(1, rest * 0.4 + p * (1 - rest * 0.4) * 1.16);
+
+/* ---- The clouds ----------------------------------------------------------
+   Each starts far out at its own angle and winds in on the same kind of
+   spiral as the marbles, later or sooner (`lead`). `size` is its width in
+   the scene's units, out at the start. */
+
+const media = "/media/website/well";
+const clouds = [
+  { img: 1, at: 198, from: 700, turns: 0.82, size: 168, lead: 0.0 },
+  { img: 2, at: 12, from: 640, turns: 0.74, size: 178, lead: 0.1 },
+  { img: 3, at: 118, from: 560, turns: 0.9, size: 124, lead: 0.2 },
+  { img: 4, at: 312, from: 760, turns: 0.7, size: 150, lead: 0.05 },
+  { img: 2, at: 152, from: 820, turns: 0.62, size: 112, lead: 0.26 },
+  { img: 3, at: 262, from: 520, turns: 0.98, size: 98, lead: 0.15 },
+];
+/** How wide each picture is for its height. */
+const ratio = [0, 920 / 720, 960 / 560, 760 / 560, 960 / 530];
+
+/** A cloud at `p`: where it is on screen (scene units, from the middle of
+ *  the view), how large, how solid, and where its shadow lies. */
+function drift(cloud: (typeof clouds)[number], p: number) {
+  const u = Math.min(1, Math.max(0, p * 1.3 - cloud.lead));
+  // Slow far out, fast near the mouth.
+  const s = u ** 1.7;
+  const end = R_MOUTH * 1.15;
+  const r = cloud.from * (end / cloud.from) ** s;
+  const theta = (cloud.at * Math.PI) / 180 + cloud.turns * TAU * s;
+  const [x, y] = project(r, theta);
+  const near = Math.sqrt(r / cloud.from);
+  // It floats above the sheet, and comes down onto it as it falls.
+  const lift = 54 * near;
+  const scale = 0.24 + 0.76 * near;
+  const leave = Math.min(1, (1 - s) / 0.1);
+  return {
+    x,
+    y: y - lift * scale,
+    floor: y,
+    scale,
+    opacity: leave,
+  };
+}
 /** The trail behind a marble: a few dashes of its path, all ending at the
  *  marble, short and strong near it, long and faint behind. */
 const trail = [
@@ -166,57 +221,122 @@ export const tag = (colour: Colour) => {
   };
 };
 
+/** How far the section has come up the screen (see "Motion"). */
+function progress(el: HTMLElement) {
+  const box = el.getBoundingClientRect();
+  const span = window.innerHeight + box.height;
+  return Math.min(1, Math.max(0, (window.innerHeight - box.top) / span));
+}
+
+/** What the server prints, and what stands still for readers who have
+ *  asked for less motion: half way in, the clouds over the rim. */
+const REST = 0.5;
+
+/** How far past the scene's top and foot a cloud may go, in pixels. */
+const SPILL = 160;
+
+const cx = VIEW.x + VIEW.w / 2;
+const cy = VIEW.y + VIEW.h / 2;
+/** A place in the scene as a CSS position in its box. */
+const place = (x: number, y: number) => ({
+  left: `calc(50% + var(--well-scale, 1) * ${n(x - cx)}px)`,
+  top: `calc(50% + var(--well-scale, 1) * ${n(y - cy)}px)`,
+});
+
 export function LandingWell() {
   const host = useRef<HTMLDivElement>(null);
   const marbles = useRef<(SVGGElement | null)[]>([]);
   const trails = useRef<(SVGPathElement | null)[][]>([[], [], []]);
+  const puffs = useRef<(HTMLImageElement | null)[]>([]);
+  const shades = useRef<(HTMLSpanElement | null)[]>([]);
+  const glow = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = host.current;
     if (!el) return;
+    let scale = 1;
     // The scene covers its box, so its scale is whichever axis needs more.
-    const fit = () =>
-      el.style.setProperty(
-        "--well-scale",
-        String(Math.max(el.clientWidth / VIEW.w, el.clientHeight / VIEW.h)),
-      );
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
+    const fit = () => {
+      scale = Math.max(el.clientWidth / VIEW.w, el.clientHeight / VIEW.h);
+      el.style.setProperty("--well-scale", String(scale));
+    };
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return () => ro.disconnect();
-
-    let raf = 0;
-    let origin = 0;
-    const tick = (now: number) => {
-      if (!origin) origin = now;
-      const turn = (now - origin) / 1000 / SECONDS;
+    const draw = (p: number) => {
       for (const block of blocks) {
-        // Each marble picks up from where it rests, so nothing jumps when
-        // the motion starts.
-        const p = pose(block, (block.rest + turn) % 1);
+        const at = pose(block, fall(block.rest, p));
         const marble = marbles.current[block.index];
         if (marble) {
-          marble.setAttribute("transform", p.transform);
-          marble.setAttribute("opacity", p.opacity);
+          marble.setAttribute("transform", at.transform);
+          marble.setAttribute("opacity", at.opacity);
         }
         trails.current[block.index].forEach((path, k) => {
           if (path)
-            path.style.strokeDashoffset = String(trail[k].length - p.s);
+            path.style.strokeDashoffset = String(trail[k].length - at.s);
         });
       }
-      raf = requestAnimationFrame(tick);
+      clouds.forEach((cloud, i) => {
+        const at = drift(cloud, p);
+        const puff = puffs.current[i];
+        if (puff) {
+          puff.style.transform = `translate3d(${((at.x - cx) * scale).toFixed(1)}px, ${((at.y - cy) * scale).toFixed(1)}px, 0) translate(-50%, -50%) scale(${(at.scale * scale).toFixed(3)})`;
+          puff.style.opacity = at.opacity.toFixed(3);
+          // Nearer the viewer, further forward.
+          puff.style.zIndex = String(Math.round(at.floor + 400));
+        }
+        const shade = shades.current[i];
+        if (shade) {
+          shade.style.transform = `translate3d(${((at.x - cx) * scale).toFixed(1)}px, ${((at.floor - cy) * scale).toFixed(1)}px, 0) translate(-50%, -50%) scale(${(at.scale * scale).toFixed(3)})`;
+          shade.style.opacity = (at.opacity * 0.9).toFixed(3);
+        }
+      });
+      // The light grows as things arrive in it.
+      if (glow.current) {
+        const lit = Math.min(1, Math.max(0, (p - 0.5) / 0.42));
+        const eased = lit * lit * (3 - 2 * lit);
+        glow.current.style.opacity = (0.15 + 0.85 * eased).toFixed(3);
+        glow.current.style.transform = `translate(-50%, -50%) scale(${((0.7 + 0.8 * eased) * scale).toFixed(3)})`;
+      }
+    };
+
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let shown = still ? REST : progress(el);
+    fit();
+    draw(shown);
+    const ro = new ResizeObserver(() => {
+      fit();
+      draw(shown);
+    });
+    ro.observe(el);
+    if (still) return () => ro.disconnect();
+
+    /* The scene follows the scroll a little behind it, so a mouse wheel's
+       steps come out as one movement. It runs only while it has somewhere
+       to go. */
+    let raf = 0;
+    const step = () => {
+      const want = progress(el);
+      shown += (want - shown) * 0.14;
+      if (Math.abs(want - shown) < 0.0004) shown = want;
+      draw(shown);
+      raf = shown === want ? 0 : requestAnimationFrame(step);
+    };
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(step);
     };
     // Only while the well is on screen.
     const io = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(raf);
-      if (entry.isIntersecting) raf = requestAnimationFrame(tick);
+      if (entry.isIntersecting) {
+        window.addEventListener("scroll", wake, { passive: true });
+        wake();
+      } else {
+        window.removeEventListener("scroll", wake);
+      }
     });
     io.observe(el);
     return () => {
       ro.disconnect();
       io.disconnect();
+      window.removeEventListener("scroll", wake);
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -224,7 +344,11 @@ export function LandingWell() {
   return (
     <div
       ref={host}
-      className="relative h-[320px] overflow-hidden sm:h-[400px] lg:h-[460px]"
+      // Clipped at the sides only, where the scene runs past the screen.
+      // Above and below, the clouds and the light go as far as they go:
+      // a cloud cut by a straight line in the middle of the page reads as
+      // a mistake (Florian, 2026-12-14).
+      className="relative h-[380px] overflow-x-clip sm:h-[480px] lg:h-[560px] 2xl:h-[640px]"
     >
       <WellSheet view={VIEW}>
         <defs>
@@ -243,7 +367,7 @@ export function LandingWell() {
           ))}
         </defs>
         {blocks.map((block) => {
-          const p = pose(block, block.rest);
+          const p = pose(block, fall(block.rest, REST));
           const [, body, edge] = colours[block.colour];
           return (
             <g key={block.name}>
@@ -259,7 +383,7 @@ export function LandingWell() {
                 cx={n(block.x)}
                 cy={n(block.y)}
                 r="3"
-                fill="var(--background)"
+                fill="var(--paper)"
                 stroke={edge}
                 strokeOpacity="0.7"
                 strokeWidth="1"
@@ -311,17 +435,73 @@ export function LandingWell() {
         })}
       </WellSheet>
 
+      {/* The light, growing as things arrive. */}
+      <span
+        ref={glow}
+        aria-hidden
+        className="pointer-events-none absolute size-[300px] rounded-full bg-[radial-gradient(closest-side,rgba(59,73,224,0.5)_0%,rgba(95,106,232,0.2)_38%,rgba(143,160,255,0)_100%)]"
+        style={{
+          ...place(0, MOUTH_Y),
+          opacity: 0.15,
+          transform: "translate(-50%, -50%) scale(calc(var(--well-scale, 1) * 0.7))",
+        }}
+      />
+
+      {/* The clouds, and under each its shadow on the sheet. They fade in
+          from the sides, so nothing is cut off by the screen's edge. The
+          layer is taller than the scene by `SPILL` above and below (a mask
+          also cuts at its box), so a cloud over the rim is whole. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 [mask-image:linear-gradient(90deg,transparent,#000_9%,#000_91%,transparent)]"
+        style={{ top: -SPILL, bottom: -SPILL }}
+      >
+        {clouds.map((cloud, i) => {
+          const at = drift(cloud, REST);
+          return (
+            <span key={i}>
+              <span
+                ref={(node) => {
+                  shades.current[i] = node;
+                }}
+                className="absolute left-1/2 top-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(28,36,102,0.2),rgba(28,36,102,0))] will-change-transform"
+                style={{
+                  width: cloud.size * 0.86,
+                  height: cloud.size * 0.2,
+                  opacity: at.opacity * 0.9,
+                  transform: `translate3d(calc(var(--well-scale, 1) * ${n(at.x - cx)}px), calc(var(--well-scale, 1) * ${n(at.floor - cy)}px), 0) translate(-50%, -50%) scale(calc(var(--well-scale, 1) * ${at.scale.toFixed(3)}))`,
+                }}
+              />
+              <img
+                ref={(node) => {
+                  puffs.current[i] = node;
+                }}
+                src={`${media}/cloud-${cloud.img}.webp`}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width={cloud.size}
+                height={Math.round(cloud.size / ratio[cloud.img])}
+                className="absolute left-1/2 top-1/2 max-w-none will-change-transform"
+                style={{
+                  width: cloud.size,
+                  opacity: at.opacity,
+                  zIndex: Math.round(at.floor + 400),
+                  transform: `translate3d(calc(var(--well-scale, 1) * ${n(at.x - cx)}px), calc(var(--well-scale, 1) * ${n(at.y - cy)}px), 0) translate(-50%, -50%) scale(calc(var(--well-scale, 1) * ${at.scale.toFixed(3)}))`,
+                }}
+              />
+            </span>
+          );
+        })}
+      </div>
+
       {/* The names, in the page's own type at its own size, placed from the
-          same numbers as the lines. */}
+          same numbers as the lines. Above the clouds, always. */}
       {blocks.map((block) => (
         <span
           key={block.name}
-          className={`absolute whitespace-nowrap rounded-[8px] px-3 py-1 text-[14px] font-semibold leading-5 ${labelSide[block.side]}`}
-          style={{
-            ...tag(block.colour),
-            left: `calc(50% + var(--well-scale, 1) * ${n(block.x - (VIEW.x + VIEW.w / 2))}px)`,
-            top: `calc(50% + var(--well-scale, 1) * ${n(block.y - (VIEW.y + VIEW.h / 2))}px)`,
-          }}
+          className={`absolute z-[1000] whitespace-nowrap rounded-[8px] px-3 py-1 text-[14px] font-semibold leading-5 ${labelSide[block.side]}`}
+          style={{ ...tag(block.colour), ...place(block.x, block.y) }}
         >
           <span className="sm:hidden">{block.short}</span>
           <span className="max-sm:hidden">{block.name}</span>

@@ -244,8 +244,12 @@ export function Runner({
   end?: number;
 }) {
   const covered = (p: number) => way.total * span(p, RUN.from, end);
-  const x = useTransform(progress, (p) => way.at(covered(p))[0]);
-  const y = useTransform(progress, (p) => way.at(covered(p))[1]);
+  // Where it starts is in the markup, and the motion values are how far it
+  // has gone from there: the server prints none of them, and placed only
+  // by them the agent lay in the sheet's corner until the script had run.
+  const [x0, y0] = way.at(0);
+  const x = useTransform(progress, (p) => way.at(covered(p))[0] - x0);
+  const y = useTransform(progress, (p) => way.at(covered(p))[1] - y0);
   const drawn = useTransform(progress, (p) => span(p, RUN.from, end));
   const spin = useTransform(progress, (p) => covered(p) * 22);
   const dizzy = useTransform(progress, (p) =>
@@ -259,9 +263,11 @@ export function Runner({
         strokeWidth={LINE * weight}
         style={{ pathLength: drawn }}
       />
-      <motion.g style={{ x, y }}>
-        <Spark r={1} spin={spin} dizzy={dizzy} />
-      </motion.g>
+      <g transform={`translate(${x0} ${y0})`}>
+        <motion.g style={{ x, y }}>
+          <Spark r={1} spin={spin} dizzy={dizzy} />
+        </motion.g>
+      </g>
     </>
   );
 }

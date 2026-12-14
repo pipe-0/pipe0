@@ -1,6 +1,8 @@
-import { Cells, type } from "@/components/grid";
+import { frameBox, paperCard, type } from "@/components/grid";
 import { Image } from "@/components/image";
 import { cn } from "@/lib/utils";
+import { Plus } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * What pipe0 is, said early: the three levels go-to-market work happens on.
@@ -9,21 +11,36 @@ import { cn } from "@/lib/utils";
  * systems (plays that scale one person), infrastructure (what the whole
  * company runs on).
  *
- * The section is a small sheet: three columns, two rows. The upper row is
- * the work (a picture, the level's name, what it is, in grey). The lower
- * row is pipe0's: what it does about each level, in one sentence set as a
- * heading. (Each cell used to open with a short claim, "Answer any research
- * question." and so on, above that sentence. The claims only repeated the
- * level's name from the cell above, so they went, 2026-11-17.) The
- * whole row is in the glossy indigo of the primary button
- * (the buttons' gloss: the lit face, the darker rim, the highlight along the
- * top), with the words in white, and a tab at its corner in the same
- * material carries pipe0's mark. Indigo means pipe0 on this page, so the
- * row says whose it is before anything is read.
+ * Three white cards on the paper, side by side, and one of them is open.
+ * The open card is wide: the level's name with what it is, as one sentence
+ * in two tones, pipe0's line about it, and its picture, large. The other
+ * two are narrow: the name and the picture. So the three names and the
+ * three pictures are always there, and one level at a time is read.
  *
- * Three versions came before it: a 2px primary outline around a pale row
- * (too loud), a thin pale outline (too weak), and a pale row with only the
- * tab in indigo (the tab looked stranded).
+ * The reader's scrolling opens them, one after the other (Florian,
+ * 2026-12-14: "we scroll and then see the different levels"). The head and
+ * the row stop in the middle of the screen, and while they stand there the
+ * page's travel goes through the three levels; then the row leaves with
+ * the third open. Scrolling back closes them in turn. A click on a card
+ * still opens it, by taking the page to that card's place. Hovering opens
+ * nothing. See "Stopping" below for when the row does not stop.
+ *
+ * Below xl there is no room for a narrow card, so the three are stacked,
+ * all open, each with its picture beside its words (on a phone, above
+ * them). There the scrolling shows one after the other by itself.
+ *
+ * Each name has a small mark of three bars before it, one more filled per
+ * level. That is the only place the page says "level one, two, three",
+ * and it says it without a label above the name.
+ *
+ * pipe0's line stands at the foot of the open card behind pipe0's mark,
+ * which says whose line it is.
+ *
+ * Before 2026-12-14 this was a sheet of six cells, with pipe0's row as one
+ * glossy indigo bar under the three. The words are the same; Florian liked
+ * them and not the cells. Earlier versions of that bar: a 2px primary
+ * outline around a pale row (too loud), a thin pale outline (too weak), a
+ * pale row with only the tab in indigo (the tab looked stranded).
  *
  * The lines are sentences on purpose. A version with one large figure per
  * cell ("~17x", "1 prompt", "2M") was tried and dropped: the figures took
@@ -32,10 +49,13 @@ import { cn } from "@/lib/utils";
  *
  * Pictures are stills on purpose. A reader is reading here, and anything
  * that moves beside the words competes with them. Each is one simple
- * object in solid glossy colour: indigo, yellow, coral and white (fal.ai,
- * assets/illustrations/scenes_fal.md), rendered on white and multiplied
- * onto the page. All three point the same way, down to the right, so the
- * row reads as a set.
+ * object cast in one pale lavender plastic, the clouds' own, as if it had
+ * just come out of the mould: no second colour, no face
+ * (assets/illustrations/scenes_fal.md, "Pale level pictures"). Until
+ * 2026-12-14 they were indigo with yellow and coral accents; Florian: far
+ * more saturated than the clouds, which set the page's palette. They are
+ * rendered on white, the card's own colour, and all three point the same
+ * way, down to the right, so the row reads as a set.
  */
 
 const media = "/media/website/illustrations";
@@ -67,12 +87,6 @@ export function Scene({
   );
 }
 
-/* Where the object is in each 1000 by 750 still (the solid part, without
-   its floor shadow), measured from the files: left edge, bottom edge. The
-   pictures are set by these, not by their frames, so the three objects
-   start on the words' left edge and stand on one floor. `scale` evens out
-   their weight: the profile card lies flat, so it is drawn a little larger
-   than the two that stand. */
 const levels: {
   key: string;
   name: string;
@@ -80,7 +94,6 @@ const levels: {
   /** What pipe0 does about this level: the one line in its cell. */
   here: string;
   alt: string;
-  still: { left: number; bottom: number; scale: number };
 }[] = [
     {
       key: "research",
@@ -89,9 +102,6 @@ const levels: {
       /* Florian's figure, from his own testing (2026-11-13). */
       here: "Answers any research question up to 17x faster than competing systems.",
       alt: "A profile card under a magnifying glass",
-      /* The card is white on white: its left corner is at 64, far left
-         of the first coloured pixel. */
-      still: { left: 64, bottom: 628, scale: 0.27 },
     },
     {
       key: "systems",
@@ -100,119 +110,292 @@ const levels: {
       /* A non-breaking hyphen: "non-" must not end a line. */
       here: "Technical and non\u2011technical users create any GTM play or automation with pipe0.",
       alt: "A small machine turning out a row of envelopes",
-      still: { left: 171, bottom: 698, scale: 0.26 },
     },
     {
       key: "infrastructure",
       name: "Infrastructure",
       what: "What the whole company runs on: signal engines, CRM enrichment, lead routing.",
       here: "Tables up to 2M records, signals, webhooks, and a stateless API to power production.",
-      alt: "A helper in a hard hat beside a pipe that drops coloured balls into a bin",
-      still: { left: 177, bottom: 696, scale: 0.26 },
+      alt: "A pipe with a valve that drops balls into a bin",
     },
   ];
 
-/* Explicit columns from lg, so the two cells of a level sit one above the
-   other while the DOM keeps them together (a phone shows them as one card). */
-const column = ["lg:col-start-1", "lg:col-start-2", "lg:col-start-3"];
+/** The still of a level: the pale set. */
+const still = (key: string) => `${key}-pale`;
 
-/* pipe0's row, in the glossy material of the buttons: the face lit from above,
-   a darker rim, a highlight along the top edge. */
-const glossy =
-  "border border-[#2c37b0] bg-[linear-gradient(180deg,#5f6ae8_0%,#3b49e0_60%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.34),inset_0_-1px_0_rgba(0,0,0,0.12),0_1px_2px_rgba(14,17,23,0.18)]";
+/* ---- Stopping ----------------------------------------------------------
 
-const cellPad = "px-6 sm:px-10 lg:px-12";
+   The row stops only where it fits and where motion is welcome: from xl,
+   on a screen at least 700px high, for a reader who has not asked for less
+   motion. That is decided in CSS alone (the classes below), so the server
+   prints the right page and nothing jumps when the script arrives. The
+   script only measures: if there is room to travel, the scrolling picks
+   the open card; if there is none, a click does.
 
-/** Whose row it is: pipe0's mark on a tab that grows out of the row's top
- *  left corner. Its face ends on the colour the row's face starts with,
- *  and its foot covers the row's rim and highlight, so tab and row are one
- *  piece. */
-function Tab({ className }: { className?: string }) {
+   Tailwind reads class names as they are written, so the condition is
+   spelled out in each. */
+const stops =
+  "xl:motion-safe:[@media(min-height:700px)]:sticky xl:motion-safe:[@media(min-height:700px)]:top-[max(1.5rem,calc(50svh-17.75rem))]";
+/** The page's travel while the row stands still. */
+const travels =
+  "hidden h-[80svh] xl:motion-safe:[@media(min-height:700px)]:block";
+/** Where along that travel the second and the third level open. The first
+ *  is already open when the row arrives, so it needs the least of it. */
+const TURN = [0.2, 0.58] as const;
+
+/** How far the page has travelled past the standing row, 0 to 1, or null
+ *  where the row does not stop. */
+function along(track: HTMLElement, stage: HTMLElement) {
+  const travel = track.offsetHeight - stage.offsetHeight;
+  if (travel <= 1) return null;
+  const top = parseFloat(getComputedStyle(stage).top) || 0;
+  const gone = top - track.getBoundingClientRect().top;
+  return { travel, top, at: Math.min(1, Math.max(0, gone / travel)) };
+}
+
+/** How much wider the open card is than a closed one. */
+const OPEN = 2.2;
+const GAP = 12;
+/* A card's two layouts are set at the widths the cards end up at, not at
+   the width the card has while it is opening, so no line of text re-wraps
+   on the way. The widths come from the row's own (100cqw). */
+const row = `(100cqw - ${GAP * 2}px)`;
+const wide = `calc(${row} * ${OPEN} / ${OPEN + 2})`;
+const narrow = `calc(${row} / ${OPEN + 2})`;
+
+/** The level's place among the three: one bar more filled each time. */
+function Rung({ level }: { level: number }) {
   return (
-    <span
+    <svg
       aria-hidden
-      className={cn(
-        "absolute -left-px bottom-full -mb-[2px] flex h-[42px] w-11 items-center justify-center rounded-t-[9px] border border-b-0 border-[#2c37b0] bg-[linear-gradient(180deg,#6e79ee_0%,#5f6ae8_100%)] pb-[2px] shadow-[inset_0_1px_0_rgba(255,255,255,0.34)]",
-        className,
-      )}
+      viewBox="0 0 18 16"
+      className="inline-block h-[0.62em] w-auto shrink-0 -translate-y-[0.04em]"
     >
-      <img
-        src="/logo-small-dark.svg"
-        alt=""
-        width={50}
-        height={50}
-        className="h-[26px] w-auto"
-      />
+      {[0, 1, 2].map((i) => (
+        <rect
+          key={i}
+          x={i * 7}
+          y={10 - i * 5}
+          width="4"
+          height={6 + i * 5}
+          rx="1.5"
+          className={i <= level ? "fill-primary" : "fill-[var(--rule-strong)]"}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** pipe0's mark, as it stands in the header: bare, with nothing behind
+ *  it. (It stood on an indigo tile until 2026-12-14; Florian: no blue
+ *  around the logo.) */
+function Mark() {
+  return (
+    <img
+      aria-hidden
+      src="/logo-small-light.svg"
+      alt=""
+      width={50}
+      height={50}
+      className="-mt-0.5 h-8 w-auto shrink-0"
+    />
+  );
+}
+
+function Name({ level, i }: { level: (typeof levels)[number]; i: number }) {
+  return (
+    <span className="inline-flex items-baseline gap-[0.4em] text-foreground">
+      <Rung level={i} />
+      {level.name}
     </span>
   );
 }
 
-export function LandingLevels() {
+/** A level, whole: what a phone shows for each, and what the open card
+ *  shows from lg. */
+function Whole({
+  level,
+  i,
+  className,
+}: {
+  level: (typeof levels)[number];
+  i: number;
+  className?: string;
+}) {
   return (
-    <Cells className="border-t border-[var(--rule)] lg:grid-cols-3">
-      {levels.map((level, i) => (
-        // One card on a phone; from sm its two cells join the grid.
-        <div key={level.key} className="sm:contents">
-          {/* ---- The work ---- */}
-          <div
+    <div className={cn("flex flex-col", className)}>
+      <h3 className={cn("max-w-[26ch]", type.runIn)}>
+        <Name level={level} i={i} />. {level.what}
+      </h3>
+      <p className="mt-auto flex max-w-[30ch] items-start gap-3.5 pt-8">
+        <Mark />
+        <span
+          className={cn("text-pretty", type.subheading, "text-foreground")}
+        >
+          {level.here}
+        </span>
+      </p>
+    </div>
+  );
+}
+
+export function LandingLevels({ head }: { head: ReactNode }) {
+  const [open, setOpen] = useState(0);
+  const track = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = track.current;
+    const row = stage.current;
+    if (!el || !row) return;
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const now = along(el, row);
+      if (now) setOpen(now.at < TURN[0] ? 0 : now.at < TURN[1] ? 1 : 2);
+    };
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    // Only while the section is on screen.
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        window.addEventListener("scroll", wake, { passive: true });
+        wake();
+      } else {
+        window.removeEventListener("scroll", wake);
+      }
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", wake);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  /** Opens a level: where the row stops, by going to its place in the
+   *  page's travel, so the scrolling and the row never disagree. */
+  const show = (i: number) => {
+    const now =
+      track.current && stage.current
+        ? along(track.current, stage.current)
+        : null;
+    if (!now || !track.current) return setOpen(i);
+    const place = [TURN[0] / 2, (TURN[0] + TURN[1]) / 2, (TURN[1] + 1) / 2][i];
+    window.scrollTo({
+      top:
+        window.scrollY +
+        track.current.getBoundingClientRect().top -
+        now.top +
+        place * now.travel,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <div ref={track}>
+    <div ref={stage} className={stops}>
+    {head}
+    <div className={cn(frameBox, "mt-10 sm:mt-14")}>
+      {/* ---- Below xl: three cards, stacked, all open ---- */}
+      <ul className="grid gap-3 xl:hidden">
+        {levels.map((level, i) => (
+          // On a phone the picture is above the words; on a tablet it is
+          // beside them, as in the open card on a desktop.
+          <li
+            key={level.key}
             className={cn(
-              "min-w-0 bg-background pb-14 pt-10 max-sm:rounded-t-[14px] max-sm:border max-sm:border-b-0 max-sm:border-[var(--rule)] sm:pb-12 sm:pt-12 lg:row-start-1",
-              cellPad,
-              column[i],
+              paperCard,
+              "overflow-hidden px-6 pb-8 pt-6 sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:items-center sm:gap-4 sm:px-10 sm:py-8",
             )}
           >
-            {/* The stage: every object starts on the left edge of the
-                words and stands on its floor. Shadows fall below it. */}
-            <div className="relative h-[176px]">
-              <Image
-                src={`${media}/scene-${level.key}.webp`}
-                alt={level.alt}
-                width={1000}
-                height={750}
-                sizes="300px"
-                className="absolute h-auto max-w-none mix-blend-multiply"
-                style={{
-                  width: 1000 * level.still.scale,
-                  left: -level.still.left * level.still.scale,
-                  bottom: -(750 - level.still.bottom) * level.still.scale,
-                }}
-              />
-            </div>
-            <h3 className={cn("mt-11", type.heading)}>{level.name}</h3>
-            <p className={cn("mt-3 max-w-[36ch] text-pretty", type.body)}>
-              {level.what}
-            </p>
-          </div>
-          {/* ---- What pipe0 does about it ---- */}
-          {/* Each cell lies one pixel over the walls around it, so the
-              rim replaces them, and neighbours share one rim: from lg the
-              three read as one bar in three parts. */}
-          <div
-            className={cn(
-              "relative z-10 min-w-0 py-8 max-sm:rounded-b-[14px] sm:-m-px sm:py-9 lg:row-start-2",
-              glossy,
-              cellPad,
-              // The line may run closer to the wall than the grey text
-              // above it: that is what lets it stand on two lines.
-              "lg:pr-4",
-              column[i],
-            )}
-          >
-            {/* One tab for the row. Below lg the levels are stacked, so
-                each answer carries its own. */}
-            <Tab className={i > 0 ? "lg:hidden" : undefined} />
-            <p
+            <Scene
+              name={still(level.key)}
+              alt={level.alt}
+              className="-ml-[8%] w-[76%] max-w-[340px] sm:order-2 sm:ml-0 sm:w-full sm:max-w-none"
+            />
+            <Whole
+              level={level}
+              i={i}
+              className="mt-2 sm:order-1 sm:mt-0 sm:h-full sm:py-2"
+            />
+          </li>
+        ))}
+      </ul>
+
+      {/* ---- From xl: one row, one card open ---- */}
+      <div
+        className="hidden h-[460px] xl:flex [container-type:inline-size]"
+        style={{ gap: GAP }}
+      >
+        {levels.map((level, i) => {
+          const on = i === open;
+          return (
+            <section
+              key={level.key}
+              aria-label={level.name}
               className={cn(
-                "max-w-[38ch] text-balance lg:max-w-none",
-                type.subheading,
-                "text-white",
+                paperCard,
+                "relative min-w-0 basis-0 overflow-hidden transition-[flex-grow] duration-500 ease-[cubic-bezier(0.3,0.9,0.3,1)] motion-reduce:transition-none",
               )}
+              style={{ flexGrow: on ? OPEN : 1 }}
             >
-              {level.here}
-            </p>
-          </div>
-        </div>
-      ))}
-    </Cells>
+              {/* Closed: the name and the picture, and the whole card is
+                  the button that opens it. */}
+              <button
+                type="button"
+                aria-expanded={on}
+                aria-controls={`level-${level.key}`}
+                tabIndex={on ? -1 : 0}
+                onClick={() => show(i)}
+                className={cn(
+                  "group absolute inset-y-0 left-0 flex flex-col text-left outline-none transition-opacity duration-300 motion-reduce:transition-none",
+                  on ? "pointer-events-none opacity-0" : "cursor-pointer opacity-100 delay-150",
+                )}
+                style={{ width: narrow }}
+              >
+                <span className="flex w-full items-start justify-between gap-3 px-10 pt-10">
+                  <span className={type.runIn}>
+                    <Name level={level} i={i} />
+                  </span>
+                  {/* The questions' own plus, further down the page. */}
+                  <Plus
+                    aria-hidden
+                    strokeWidth={2}
+                    className="mt-2 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary group-focus-visible:text-primary"
+                  />
+                </span>
+                <span className="mt-auto block w-full px-3 pb-7">
+                  <Scene name={still(level.key)} alt="" className="w-full" />
+                </span>
+              </button>
+
+              {/* Open: the sentence, pipe0's line, and the picture. */}
+              <div
+                id={`level-${level.key}`}
+                inert={!on}
+                className={cn(
+                  "absolute inset-y-0 left-0 grid grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] items-center transition-opacity duration-300 motion-reduce:transition-none",
+                  on ? "opacity-100 delay-200" : "pointer-events-none opacity-0",
+                )}
+                style={{ width: wide }}
+              >
+                <Whole level={level} i={i} className="h-full py-10 pl-10" />
+                <Scene
+                  name={still(level.key)}
+                  alt={level.alt}
+                  className="w-full pr-4"
+                />
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+    </div>
+    {/* The room the page travels while the row stands. */}
+    <div aria-hidden className={travels} />
+    </div>
   );
 }
