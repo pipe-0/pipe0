@@ -1,7 +1,7 @@
 import {
   Link,
   linkOptions,
-  useLocation,
+  useMatches,
   useMatchRoute,
   useRouter,
 } from "@tanstack/react-router";
@@ -270,25 +270,19 @@ function ProductsMenu({
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const matchRoute = useMatchRoute();
-  const pathname = useLocation({ select: (location) => location.pathname });
-  /* A page that opens on a film has no rails at its top: they start under
-     the film. The free tools are outside the line grid altogether. */
-  const opensOnFilm =
-    Boolean(matchRoute({ to: "/" })) ||
-    Boolean(matchRoute({ to: "/mcp" })) ||
-    Boolean(matchRoute({ to: "/enrichment-api" })) ||
-    pathname.startsWith("/tools/");
   /* Two states. At the top of a page the header is part of the page: the
-     logo, the sections and Log in, with nothing drawn around them but the
-     page's own rails. Once the page moves, it lifts off as a small bar
+     logo, the sections and Log in, straight on the paper with nothing
+     drawn around them. Once the page moves, it lifts off as a small bar
      that floats over the content. The change between the two is animated
      only while the page is not settling (see `Bar`). */
   const bar = useBar();
-  /* A page that opens on the sky (film-hero.tsx `SkyHero`) has its header
-     on the sky: white, with nothing behind it, and part of the page. It
-     scrolls away with the hero and never lifts off as a bar. Florian's
-     experiment of 2026-12-14, on the homepage. */
-  const onSky = Boolean(matchRoute({ to: "/" }));
+  /* A page that opens on the sky (film-hero.tsx `SkyHero`, and the route's
+     `staticData.sky`) has its header on the sky: white, with nothing
+     behind it, and part of the page. It scrolls away with the hero and
+     never lifts off as a bar (Florian, 2026-12-14). */
+  const onSky = Boolean(
+    useMatches({ select: (matches) => matches.at(-1)?.staticData.sky }),
+  );
   const floating = !onSky && bar.floating;
   const { settling } = bar;
   const glide = (properties: string) =>
@@ -299,15 +293,8 @@ export function Header() {
     <header
       className={cn(
         // Clicks beside the floating bar go to the page under it.
-        "landing pointer-events-none top-0 z-50 w-full border-b",
+        "landing pointer-events-none top-0 z-50 w-full",
         onSky ? cn("absolute inset-x-0", skyInset) : "sticky",
-        glide("transition-[background-color,border-color]"),
-        floating || onSky
-          ? "border-transparent bg-transparent"
-          : cn(
-              "bg-background",
-              opensOnFilm ? "border-transparent" : "border-[var(--rule)]",
-            ),
       )}
     >
       {/* What scrolls up past the floating bar goes out of focus on its
@@ -322,8 +309,7 @@ export function Header() {
           floating ? "opacity-100" : "opacity-0",
         )}
       />
-      {/* As wide as the page's frame (grid.tsx `frame`), so at the top the
-          bar's sides are the rails. */}
+      {/* As wide as the page's frame (grid.tsx `frame`). */}
       <div
         className={cn(
           "mx-auto flex h-16 max-w-[calc(82.5rem+3rem)] items-start justify-center sm:px-6",
@@ -347,10 +333,7 @@ export function Header() {
                   "mt-3 h-[52px] rounded-[14px] border-transparent bg-background px-[7px] md:grow-0",
                   lifted,
                 )
-              : cn(
-                  "h-16 rounded-none border-transparent px-3 sm:px-5",
-                  !opensOnFilm && "sm:border-x-[var(--rule)]",
-                ),
+              : "h-16 rounded-none border-transparent px-3 sm:px-5",
           )}
         >
           <div

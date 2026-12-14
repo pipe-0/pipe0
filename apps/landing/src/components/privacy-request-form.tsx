@@ -14,7 +14,7 @@ const requestTypes = [
   },
   {
     value: "access",
-    label: "Access: tell me who retrieved my details and where they came from",
+    label: "Access: ask about my details and where they came from",
   },
   { value: "deletion", label: "Deletion: have my details deleted" },
   { value: "other", label: "Something else" },
@@ -75,7 +75,7 @@ export function PrivacyRequestForm() {
           Request sent
         </h2>
         <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">
-          We reply to {status.email} within one month.
+          We reply to {status.email}.
         </p>
       </div>
     );

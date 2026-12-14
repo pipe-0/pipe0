@@ -23,7 +23,7 @@ import {
   word,
   type Tool,
 } from "@/components/features/compare/blueprint";
-import { type } from "@/components/grid";
+import { Cell, type } from "@/components/grid";
 import { cn } from "@/lib/utils";
 
 /**
@@ -68,8 +68,8 @@ export function Limitation({
   const progress = usePlayOnce(sheet, seconds);
 
   return (
-    <section className="lg:grid lg:grid-cols-2">
-      <div className="px-6 pb-10 pt-12 sm:px-10 lg:px-12 lg:py-16">
+    <Cell className="lg:grid lg:grid-cols-2">
+      <div className="px-6 pb-10 pt-10 sm:px-10 lg:py-14">
         <h3 className={type.heading}>
           {n}. {title}
         </h3>
@@ -85,7 +85,7 @@ export function Limitation({
         <div style={{ aspectRatio: `${W} / ${H}` }} />
         <Figure progress={progress} them={them} />
       </figure>
-    </section>
+    </Cell>
   );
 }
 

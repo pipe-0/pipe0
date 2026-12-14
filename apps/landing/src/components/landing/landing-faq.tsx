@@ -1,14 +1,11 @@
-import { Link } from "@tanstack/react-router";
-import { Cell, Cells, pad, type } from "@/components/grid";
-import { cn } from "@/lib/utils";
 
 /**
- * Questions buyers ask before they switch, answered in place.
+ * Questions buyers ask before they switch, and their answers.
  *
- * Static rather than an accordion: every answer is short, nothing jumps when
- * it is read, and search engines and answer engines see the whole text. The
- * same strings feed the page's FAQPage JSON-LD (see `faqItems`), so the
- * markup and the structured data can't drift apart.
+ * Set by `Questions` (features/compare/questions.tsx): a column of
+ * questions that open, with every answer in the HTML while it is closed.
+ * The same strings feed the page's FAQPage JSON-LD, so the markup and the
+ * structured data can't drift apart.
  *
  * Each answer is a fact from the docs or the positioning evidence file; keep
  * it that way.
@@ -51,29 +48,3 @@ export const faqItems: Faq[] = [
     a: "No. Most work starts as a sentence to the agent, and every column can be adjusted by hand. Engineers get the same engine as an API, a TypeScript SDK, and an MCP server.",
   },
 ];
-
-export function LandingFaq({ items = faqItems }: { items?: Faq[] }) {
-  return (
-    <Cells className="border-t border-[var(--rule)] sm:grid-cols-2">
-      {items.map((item) => (
-        <Cell key={item.q} className={pad}>
-          <h3 className={type.subheading}>{item.q}</h3>
-          <p className={cn("mt-3 max-w-[60ch]", type.body)}>
-            {item.a}
-            {item.link && (
-              <>
-                {" "}
-                <Link
-                  to={item.link.href}
-                  className="font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
-                >
-                  {item.link.label}
-                </Link>
-              </>
-            )}
-          </p>
-        </Cell>
-      ))}
-    </Cells>
-  );
-}

@@ -15,7 +15,7 @@ import {
   usePlayOnce,
   type Tool,
 } from "@/components/features/compare/blueprint";
-import { type } from "@/components/grid";
+import { Cell, Cells, type } from "@/components/grid";
 import { cn } from "@/lib/utils";
 
 /**
@@ -98,7 +98,8 @@ export function Versus({
   const tool: Record<Side, Tool | undefined> = { pipe0: "pipe0", them };
 
   return (
-    <div className="border-t border-[var(--rule)]">
+    <Cells>
+      <Cell>
       <Strip
         ref={strip}
         cells={56}
@@ -206,7 +207,8 @@ export function Versus({
           ))}
         </tbody>
       </table>
-    </div>
+      </Cell>
+    </Cells>
   );
 }
 

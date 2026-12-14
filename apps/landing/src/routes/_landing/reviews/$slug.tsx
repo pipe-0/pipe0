@@ -11,7 +11,6 @@ import { Disclosure, ReviewHero } from "@/components/features/review/hero";
 import { Ratings } from "@/components/features/review/ratings";
 import { Band, SectionHead } from "@/components/grid";
 import { Image } from "@/components/image";
-import { CloseBand } from "@/components/landing-shell";
 import { ToolLogo } from "@/components/reviews/review-parts";
 import {
   CRITERIA,
@@ -65,6 +64,12 @@ const content = browserCollections.reviews.createClientLoader({
 });
 
 export const Route = createFileRoute("/_landing/reviews/$slug")({
+  staticData: {
+    close: (data: { review: { data: { closing?: string } } }) => ({
+      title: data.review.data.closing,
+      lede: "The first 20 credits are on us. No credit card required.",
+    }),
+  },
   loader: async ({ params }) => {
     const { reviewPage } = await import("@/lib/reviews");
     const data = reviewPage(params.slug);
@@ -199,7 +204,7 @@ function Review() {
 
       {/* ===== Who it is for ===== */}
       <Band>
-        <SectionHead align="start" boxed title={`Who ${tool} is for.`} />
+        <SectionHead align="start" title={`Who ${tool} is for.`} />
         <Fit good={d.bestFor} poor={d.skipIf} />
       </Band>
 
@@ -223,11 +228,6 @@ function Review() {
           />
         </Band>
       )}
-
-      <CloseBand
-        title={d.closing}
-        lede="The first 20 credits are on us. No credit card required."
-      />
 
       {d.sources.length > 0 && (
         <Sources

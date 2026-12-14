@@ -31,6 +31,7 @@ const channels = [
 ];
 
 export const Route = createFileRoute("/_landing/support")({
+  staticData: { close: false },
   head: () => ({
     ...seo({
       title: "Support",

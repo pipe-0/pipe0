@@ -1,10 +1,11 @@
 import { seo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { LandingEconomics } from "@/components/landing/landing-economics";
-import { LandingFaq, type Faq } from "@/components/landing/landing-faq";
+import type { Faq } from "@/components/landing/landing-faq";
+import { Questions } from "@/components/features/compare/questions";
 import CalButton from "@/components/cal-button";
 import { Band, Cell, Cells, SectionHead, buttonSkin } from "@/components/grid";
-import { CloseBand, PageHero } from "@/components/landing-shell";
+import { PageHero } from "@/components/landing-shell";
 import { jsonLd, faqJsonLd } from "@/components/seo/json-ld";
 import { appInfo } from "@/lib/const";
 import {
@@ -99,6 +100,12 @@ const faqs: Faq[] = [
 ];
 
 export const Route = createFileRoute("/_landing/pricing")({
+  staticData: {
+    close: {
+      title: "Start with credits that never expire.",
+      lede: "Run a few rows of a list you already know. Compare the hit rate and the cost per contact.",
+    },
+  },
   head: () => ({
     ...seo({
       title: "Pricing — Pay as you go, no subscription",
@@ -125,12 +132,6 @@ function Pricing() {
         <Cells className="sm:grid-cols-2 lg:grid-cols-4">
           {plans.map((plan) => (
             <Cell key={plan.name} className="flex flex-col px-6 py-10 sm:px-8">
-              {plan.featured && (
-                <span
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-[3px] bg-primary"
-                />
-              )}
               <p className="text-[15px] font-medium text-foreground">
                 {plan.name}
               </p>
@@ -168,34 +169,36 @@ function Pricing() {
         </Cells>
 
         {/* Shared by every plan — said once instead of on every card. */}
-        <div className="flex flex-col gap-3 border-t border-[var(--rule)] px-6 py-5 text-[14.5px] sm:px-8 lg:flex-row lg:items-center lg:gap-8">
+        <div className="flex flex-col gap-3 px-6 py-6 text-[14.5px] sm:px-8 lg:flex-row lg:items-center lg:gap-8">
           <span className="font-medium text-foreground">
             Every plan includes
           </span>
           <span className="text-muted-foreground">{included.join(" · ")}</span>
         </div>
 
-        <div className="flex flex-col gap-5 border-t border-[var(--rule)] px-6 py-8 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <p className="text-[17px] font-medium text-foreground">
-              Larger volumes and enterprise
-            </p>
-            <p className="mt-1 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">
-              Bigger monthly plans are in the app. For custom terms and
-              dedicated support, tell us what you run and we&apos;ll put a plan
-              together.
-            </p>
-          </div>
-          <CalButton
-            variant="ghost"
-            className={cn(
-              "inline-flex h-11 shrink-0 items-center justify-center rounded-[8px] border px-5 text-[15px] font-medium",
-              buttonSkin.secondary,
-            )}
-          >
-            Book a call
-          </CalButton>
-        </div>
+        <Cells>
+          <Cell className="flex flex-col gap-5 px-6 py-8 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="text-[17px] font-medium text-foreground">
+                Larger volumes and enterprise
+              </p>
+              <p className="mt-1 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">
+                Bigger monthly plans are in the app. For custom terms and
+                dedicated support, tell us what you run and we&apos;ll put a plan
+                together.
+              </p>
+            </div>
+            <CalButton
+              variant="ghost"
+              className={cn(
+                "inline-flex h-11 shrink-0 items-center justify-center rounded-[8px] border px-5 text-[15px] font-medium",
+                buttonSkin.secondary,
+              )}
+            >
+              Book a call
+            </CalButton>
+          </Cell>
+        </Cells>
       </Band>
 
       {/* ===== What a result costs ===== */}
@@ -204,18 +207,13 @@ function Pricing() {
           title="What a result costs."
           lede="Measured averages against the public list prices of waterfall providers. Misses cost nothing."
         />
-        <LandingEconomics pricingLink={false} />
+        <LandingEconomics />
       </Band>
 
       <Band>
         <SectionHead title="Questions about pricing." />
-        <LandingFaq items={faqs} />
+        <Questions items={faqs} />
       </Band>
-
-      <CloseBand
-        title="Start with credits that never expire."
-        lede="Run a few rows of a list you already know. Compare the hit rate and the cost per contact."
-      />
     </>
   );
 }

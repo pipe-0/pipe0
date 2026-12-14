@@ -28,9 +28,9 @@ import {
   type VersusRow,
 } from "@/components/features/compare/versus";
 import { VersusFriends } from "@/components/features/compare/versus-friends";
-import { Band, SectionHead } from "@/components/grid";
+import { Band, Cells, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
-import { CloseBand, PageHero } from "@/components/landing-shell";
+import { PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
 import { Term } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
@@ -155,6 +155,12 @@ const faqs: Faq[] = [
 ];
 
 export const Route = createFileRoute("/_landing/compare/pipe0-vs-clay")({
+  staticData: {
+    close: {
+      title: "Operate at infinite scale.",
+      lede: "The first 20 credits are on us. No credit card required.",
+    },
+  },
   head: () => ({
     ...seo({ title, documentTitle: title, description, path }),
     scripts: [
@@ -196,16 +202,15 @@ function ClayPage() {
       <Band>
         <SectionHead
           align="start"
-          boxed
           title="Six limitations in Clay and how we addressed them."
           lede=""
         />
-        {/* Set like an article: each limitation is a passage on the left
-            half and a figure on the right half, on blueprint paper. No
-            walls between them; the right halves make one sheet. Every
+        {/* Set like an article: each limitation is a card, a passage on
+            its left half and a figure on its right half, on blueprint
+            paper. Every
             passage says what Clay does and then what pipe0 does, each
             under its mark. */}
-        <div className="border-t border-[var(--rule)]">
+        <Cells>
           <Limitation
             n={1}
             them="Clay"
@@ -326,14 +331,13 @@ function ClayPage() {
               benchmarked premium providers at custom rates.
             </Said>
           </Limitation>
-        </div>
+        </Cells>
       </Band>
 
       {/* ===== Sheets and tables ===== */}
       <Band>
         <SectionHead
           align="start"
-          boxed
           title="Comparing pipe0 sheets and Clay tables."
         />
         <Versus
@@ -352,7 +356,6 @@ function ClayPage() {
       <Band>
         <SectionHead
           align="start"
-          boxed
           title="Comparing API and MCP server."
         />
         <Versus
@@ -376,11 +379,6 @@ function ClayPage() {
         <SectionHead title="Common questions." />
         <Questions items={faqs} />
       </Band>
-
-      <CloseBand
-        title="Operate at infinite scale."
-        lede="The first 20 credits are on us. No credit card required."
-      />
 
       <Sources items={sources} checked="November 2026" />
     </>

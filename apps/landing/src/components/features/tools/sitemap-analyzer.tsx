@@ -223,7 +223,6 @@ function GroupRow({
         <ToolBar
           share={longest ? group.count / longest : 0}
           said={<span className="normal-nums">{number(group.count)}</span>}
-          flat
           slim
         />
       </button>

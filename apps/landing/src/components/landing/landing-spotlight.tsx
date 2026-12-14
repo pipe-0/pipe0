@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Break, BreakHead, card, ground, type } from "@/components/grid";
+import { card, PaperHead, type } from "@/components/grid";
 import { Scene } from "@/components/landing/landing-story";
 import { cn } from "@/lib/utils";
 import {
@@ -19,8 +19,8 @@ import {
 /**
  * Interfaces — the same core, reached four ways.
  *
- * A break from the line grid (`Break` in grid.tsx): four white cards in a
- * row that is wider than the screen. This is where the product is used, not
+ * Four white cards in a row that is wider than the screen, on a ground a
+ * shade deeper than the paper while they pass (`ground`). This is where the product is used, not
  * what it is; that was said above, so the cards stay quiet.
  *
  * On a wide screen the row is pinned while the reader scrolls and moves
@@ -90,6 +90,9 @@ const ramp = (v: number, from: number, to: number) => {
   const t = Math.min(1, Math.max(0, (v - from) / (to - from)));
   return t * t * (3 - 2 * t);
 };
+/** The ground the cards pass on. */
+const ground = "var(--well)";
+
 const EDGES =
   "linear-gradient(to bottom, transparent 0, #000 12rem, #000 calc(100% - 12rem), transparent 100%)";
 
@@ -188,9 +191,8 @@ export function LandingSpotlight() {
     /* Pinned, the section tints its own ground as the row moves. Anywhere
        else it is an ordinary break, whose ground fades in and out with the
        page as it scrolls by. */
-    <Break
-      tint={
-        pinned ? (
+    <section className="relative isolate">
+      {pinned && (
           <motion.div
             aria-hidden
             className="pointer-events-none absolute inset-0 -z-10"
@@ -202,9 +204,7 @@ export function LandingSpotlight() {
               WebkitMaskImage: EDGES,
             }}
           />
-        ) : undefined
-      }
-    >
+      )}
       <div
         ref={wrap}
         style={
@@ -218,8 +218,10 @@ export function LandingSpotlight() {
           className={cn("flex flex-col", pinned && "sticky")}
           style={pinned ? { top: STAGE_TOP, height: STAGE_H } : undefined}
         >
-          <BreakHead
-            tight={pinned}
+          <PaperHead
+            // Less room while pinned: every pixel of the stage's height is
+            // taken from the cards under the head.
+            className={pinned ? "pb-8 pt-12" : "pb-10 pt-14 sm:pb-14 sm:pt-20"}
             title="Work anywhere."
             lede="In a sheet, from your coding agent, in Slack, or from your own code."
           />
@@ -301,6 +303,6 @@ export function LandingSpotlight() {
 
       {/* Room for the ground to fade back to white under the cards. */}
       <div aria-hidden className="h-12 sm:h-24" />
-    </Break>
+    </section>
   );
 }

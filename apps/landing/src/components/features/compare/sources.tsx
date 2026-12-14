@@ -18,7 +18,7 @@ export function Sources({
   plain?: boolean;
 }) {
   return (
-    <Band plain={plain}>
+    <Band>
       <p className="px-6 py-6 text-[14px] leading-relaxed text-muted-foreground sm:px-10 lg:px-12">
         <span className="font-medium text-foreground">Sources</span>
         <span aria-hidden> · </span>

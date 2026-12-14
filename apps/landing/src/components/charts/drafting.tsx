@@ -76,7 +76,7 @@ export function Sheet({
       ref={ref}
       className={cn(
         "relative",
-        !faded && "overflow-hidden bg-[var(--well)]",
+        !faded && "overflow-hidden bg-white",
         className,
       )}
     >
@@ -102,7 +102,7 @@ export function Sheet({
           aria-hidden
           className={cn(
             "absolute -translate-y-1/2 pr-1.5",
-            faded ? "bg-background" : "bg-[var(--well)]",
+            faded ? "bg-background" : "bg-white",
             word,
           )}
           style={{

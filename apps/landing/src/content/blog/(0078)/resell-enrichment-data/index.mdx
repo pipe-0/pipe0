@@ -19,8 +19,9 @@ faq:
       a: "You can store results for the user or company that requested
         them and show them to that user as often as you like. You cannot keep
         a shared cache that answers one user's request with a result another
-        user paid a lookup for. A user is the customer you bill, not a seat:
-        colleagues in one organization share its results."
+        user paid a lookup for. A user is one organization, not a seat:
+        colleagues share its results. If your customers resell, each of
+        their customers is a user of its own."
     - q: "Do my customers have to accept pipe0's terms?"
       a: "No. Your own terms with them have to carry the limits on pipe0 data:
         no cross-user cache, no extraction, business use only. If they resell
@@ -29,9 +30,8 @@ faq:
     - q: "Who handles a GDPR request about data delivered by pipe0?"
       a: "The data source answers for how it collected the data, and only it
         can remove someone from its database. The company that used the data
-        answers for why it used it. pipe0 retrieves the data as that
-        company's processor, tells the person which customers and sources
-        were involved, and passes the request on."
+        answers for why it used it, and acts on the request. pipe0
+        retrieves the data as that company's processor."
 draft: false
 authors:
     - name: Florian
@@ -48,36 +48,30 @@ FACT BASE
   passes the limits on to its customers, recursively, for pipe0 data only.
 - No commitment or extra agreement needed for any of it: Florian,
   2026-12-04 (MarketSizer reply).
-- What one user is: Florian, 2026-12-06. The entity the reseller bills, one
-  customer organization. Everyone in it shares the results.
+- What one user is: ToS 20261214 section 2 ("Requester"). One organization,
+  whoever sends the request or is billed. Everyone in it shares the
+  results. In a resale chain each end customer is a user of its own
+  (Florian, 2026-12-13, MarketSizer reply).
 - Provider agreements: Florian, 2026-12-04. Providers are vetted on a call
-  and agree in writing that pipe0 may resell their data.
-- Purpose limits: DPA 20261014, section 15.2.
-- GDPR requests: DPA 20261014 sections 3.1 to 3.3 (customer is controller,
+  and agree in writing that pipe0 may resell their data. Florian,
+  2026-12-14: every provider agreement allows resale by our customers.
+- The terms now say all of this: ToS 20261214 sections 5.1 (allowed uses),
+  5.2 (the two limits), 5.5 (passing the limits on), 10.4 (results may be
+  kept).
+- Purpose limits: DPA 20261214, section 15.2.
+- GDPR requests: DPA 20261214 sections 3.1 to 3.3 (customer is controller,
   pipe0 processor, Data Sources independent controllers under their own
   terms and privacy notice), 6.4 (customer acts on objections within 30
   days), 11.1 (pipe0 refers requests to the customer and the Data Source);
-  privacy policy 20261113 section 6A (what pipe0 does with a request; only
-  the source can remove someone from its database). Florian, 2026-12-06:
-  this is how past complaints were handled.
+  privacy policy 20261214 section 6A (only the source can remove someone
+  from its database). The post promises nothing beyond these.
 - Opening pitch: Florian, 2026-12-06. He wrote "data provider"; the post
   says "data API" because the ToS (3.2) and DPA (3.3) say pipe0 supplies no
   data of its own, which the GDPR section relies on. "More than 50 data
   providers" and "billed only when a provider finds something": brain
   positioning README.
 
-[NEEDS: the live terms still say the opposite. ToS 20261030 section 5.1
-allows "your own internal business purposes" only, and section 5.2 and DPA
-section 15.2 forbid making Output Data available to third parties. Keep
-draft: true until the new terms version is published, then link it in the
-last section.]
-[NEEDS: Google Maps, X, Exa and DataForSEO: their standard terms forbid
-resale. Confirm pipe0 has agreements with them before the post says resale
-is agreed with every provider.]
-[NEEDS: some providers attach their own rules (Google Maps: only place IDs
-may be stored, coordinates for 30 days). Decide whether the post names them
-and where the catalog shows them. Held: the post doesn't mention them yet.]
-[NEEDS: counsel to read the sample clause before publishing.]
+[NEEDS: counsel to read the sample clause and ToS section 5.5.]
 */}
 
 At pipe0, we're building the most reliable, highest-quality B2B data API in
@@ -95,6 +89,8 @@ and [privacy policy](/resources/legal/privacy-policy) are binding documents.
 
 Every use below is allowed on any pipe0 plan, without a separate agreement
 or a commitment.
+[Section 5 of our terms](/resources/legal/terms-of-service#5-permitted-use-and-restrictions)
+says the same in legal language.
 
 | What you do | Example |
 | --- | --- |
@@ -131,8 +127,10 @@ never the first user's copy.
 
 </Figure>
 
-A user is the customer you bill: a company, not a seat. Everyone in that
-organization shares its records.
+A user is one organization, not a seat. Everyone in it shares its records.
+
+If your customers resell to customers of their own, each of those is a user
+too. It makes no difference who sends the request or who pays for it.
 
 ## Forbidden: extracting the database [#extraction]
 
@@ -213,9 +211,7 @@ customer's instruction, as their processor, and keep no database of our
 own. Each data source collects its data under its own terms and privacy
 notice, and only the source can remove someone from its database.
 
-When a request reaches us, we tell the person which of our customers
-retrieved their details and which sources they came from. We pass the
-objection on to those customers and point the person to each source's
-opt-out. Our customers act on it within 30 days. If you resell, you pass it
-on to the customers who got the data from you, the same way the limits
-travel.
+The company that holds the data acts on an objection or a deletion
+request. Our customers do so within 30 days.
+
+If you resell, telling the customers who got the data from you is your part.

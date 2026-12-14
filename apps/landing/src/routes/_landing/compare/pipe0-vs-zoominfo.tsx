@@ -23,9 +23,9 @@ import {
   type VersusRow,
 } from "@/components/features/compare/versus";
 import { Friends } from "@/components/features/compare/versus-friends";
-import { Band, SectionHead } from "@/components/grid";
+import { Band, Cells, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
-import { CloseBand, PageHero } from "@/components/landing-shell";
+import { PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
 import { Term } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
@@ -155,6 +155,12 @@ const faqs: Faq[] = [
 ];
 
 export const Route = createFileRoute("/_landing/compare/pipe0-vs-zoominfo")({
+  staticData: {
+    close: {
+      title: "Start without the sales call.",
+      lede: "The first 20 credits are on us. No credit card required.",
+    },
+  },
   head: () => ({
     ...seo({ title, documentTitle: title, description, path }),
     scripts: [
@@ -200,14 +206,13 @@ function ZoomInfoPage() {
       <Band>
         <SectionHead
           align="start"
-          boxed
           title="Four ZoomInfo limitations and how we addressed them."
         />
         {/* Set like an article: each limitation is a passage on the left
             half and a figure on the right half, on blueprint paper. Every
             passage says what ZoomInfo does and then what pipe0 does, each
             under its mark. */}
-        <div className="border-t border-[var(--rule)]">
+        <Cells>
           <Limitation
             n={1}
             them="ZoomInfo"
@@ -285,12 +290,12 @@ function ZoomInfoPage() {
               enrichment: one flexible orchestration layer.
             </Said>
           </Limitation>
-        </div>
+        </Cells>
       </Band>
 
       {/* ===== Comparing data ===== */}
       <Band>
-        <SectionHead align="start" boxed title="Comparing data." />
+        <SectionHead align="start" title="Comparing data." />
         <Versus
           them="ZoomInfo"
           label="pipe0's data compared with ZoomInfo's"
@@ -305,7 +310,6 @@ function ZoomInfoPage() {
       <Band>
         <SectionHead
           align="start"
-          boxed
           title="Comparing API and MCP server."
         />
         <Versus
@@ -329,11 +333,6 @@ function ZoomInfoPage() {
         <SectionHead title="Common questions." />
         <Questions items={faqs} />
       </Band>
-
-      <CloseBand
-        title="Start without the sales call."
-        lede="The first 20 credits are on us. No credit card required."
-      />
 
       <Sources items={sources} checked="November 2026" />
     </>

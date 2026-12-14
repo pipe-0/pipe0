@@ -1,40 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Questions } from "@/components/features/compare/questions";
-import {
-  Cloud,
-  Contract,
-  Models,
-  Overflows,
-  ProxyTool,
-  TableTool,
-} from "@/components/features/mcp-page/figures";
+import { Cloud, Models, Overflows } from "@/components/features/mcp-page/figures";
 import { InlineTable } from "@/components/features/mcp-page/inline-table";
 import { CopyCommand } from "@/components/copy-command";
 import {
   Band,
-  Break,
-  breakFrame,
-  BreakHead,
   Cell,
   Cells,
+  paperPad,
   SectionHead,
   type,
 } from "@/components/grid";
 import { Image } from "@/components/image";
 import { AgentFilm } from "@/components/landing/agent-film";
 import { Tile, tiles } from "@/components/landing/figure-tile";
-import {
-  filmCell,
-  filmCellText,
-  FilmHero,
-  FilmRow,
-  FilmSky,
-  InlineScene,
-} from "@/components/landing/film-hero";
+import { MarkRow, SkyHero } from "@/components/landing/film-hero";
 import { LandingData } from "@/components/landing/landing-data";
 import type { Faq } from "@/components/landing/landing-faq";
+import { LandingPov } from "@/components/landing/landing-pov";
 import { LandingValue } from "@/components/landing/landing-value";
-import { CloseBand } from "@/components/landing-shell";
 import {
   faqJsonLd,
   jsonLd,
@@ -119,6 +103,12 @@ const faqs: Faq[] = [
 /* ---- Page --------------------------------------------------------------- */
 
 export const Route = createFileRoute("/_landing/mcp")({
+  staticData: {
+    sky: true,
+    close: {
+      title: "Ask your agent for a list.",
+    },
+  },
   head: () => ({
     ...seo({ title: "GTM MCP server for AI agents", description, path }),
     scripts: [
@@ -132,41 +122,36 @@ export const Route = createFileRoute("/_landing/mcp")({
 function McpPage() {
   return (
     <>
-      {/* ===== Hero: the claim, and the one thing to copy. The agents, all
-              plugged into one hub, stand in the line of type. ===== */}
-      <FilmHero
+      {/* ===== Hero: the claim, the one thing to copy, and the film, on
+              the sky (film-hero.tsx `SkyHero`). ===== */}
+      <SkyHero
         title={
           <>
-            The fastest way for{" "}
-            <span className="whitespace-nowrap">
-              agents <InlineScene name="mcp" />
-            </span>
+            The fastest way for agents
             <br className="max-sm:hidden" /> to work with GTM data.
           </>
         }
+        actions={
+          <CopyCommand
+            command={MCP_URL}
+            prompt={false}
+            label="Copy URL"
+            className="mt-8 max-w-[430px]"
+          />
+        }
       >
-        <CopyCommand
-          command={MCP_URL}
-          prompt={false}
-          label="Copy URL"
-          className="mt-8 max-w-[430px]"
-        />
-      </FilmHero>
-
-      <FilmSky>
         <AgentFilm />
-      </FilmSky>
+      </SkyHero>
 
-      <FilmRow label="Works in every agent that speaks MCP">
+      <MarkRow label="Works in every agent that speaks MCP">
         {agents.map((agent) => (
-          <Link
-            key={agent.name}
-            to="/docs/$"
-            params={{ _splat: "sdks/mcp" }}
-            hash={agent.setup}
-            className={filmCell}
-          >
-            <span className={filmCellText}>
+          <li key={agent.name}>
+            <Link
+              to="/docs/$"
+              params={{ _splat: "sdks/mcp" }}
+              hash={agent.setup}
+              className="flex items-center gap-2.5 whitespace-nowrap rounded-[8px] text-[18px] font-medium tracking-[-0.02em] text-foreground outline-none transition-opacity hover:opacity-70 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
+            >
               <Image
                 src={`${media}/${agent.logo}`}
                 alt=""
@@ -175,56 +160,21 @@ function McpPage() {
                 className="size-[22px]"
               />
               {agent.name}
-            </span>
-          </Link>
+            </Link>
+          </li>
         ))}
-      </FilmRow>
+      </MarkRow>
 
-      {/* ===== Why they are slow ===== */}
+      {/* ===== Why they are slow, and why pipe0 is fast: the homepage's
+              point of view (landing-pov.tsx). ===== */}
       <Band>
-        <SectionHead boxed title="Why today's agentic tools are slow." />
-        <Cells className={tiles}>
-          <Tile figure={<TableTool />} title="Table-based tools">
-            The work lives in a table or a workflow on a server, outside the
-            agent&apos;s context. The agent reads it, changes it, and reads it
-            again to check.
-          </Tile>
-          <Tile figure={<ProxyTool />} title="Proxy-based tools">
-            A proxy forwards single calls. The agent reads every answer and
-            works out how it fits the next one. It invents the workflow from
-            scratch, every time.
-          </Tile>
-        </Cells>
-      </Band>
-
-      {/* ===== Why pipe0 is fast ===== */}
-      <Band>
-        <div className="lg:grid lg:grid-cols-2">
-          <div className="flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-12">
-            <h2 className={type.title}>Why pipe0 is 9–30x faster.</h2>
-            <div
-              className={cn("mt-5 max-w-[44ch] space-y-4 text-pretty", type.lede)}
-            >
-              <p>
-                pipe0 never needs to look at the data. It works off a
-                definition, and the server guranees the shape of the data.
-              </p>
-              <p>
-                So the agent works with a slim contract and applies its changes
-                there. The platform does the rest.
-              </p>
-            </div>
-          </div>
-          <Contract className="max-lg:border-t lg:border-l border-[var(--rule)]" />
-        </div>
+        <SectionHead title="Why today&#8217;s agentic tools are slow." />
+        <LandingPov />
       </Band>
 
       {/* ===== Larger lists ===== */}
       <Band>
-        <SectionHead
-          boxed
-          title="Agentic tools break when lists grow. pipe0 doesn't."
-        />
+        <SectionHead title="Agentic tools break when lists grow. pipe0 doesn&#8217;t." />
         <Cells className={tiles}>
           <Tile figure={<Overflows />} title="Other tools overflow the context">
             Every row is loaded into the agent&apos;s context. Large lists don&apos;t fit. The agent offloads to files. Eventually things break.
@@ -238,22 +188,21 @@ function McpPage() {
       {/* ===== The cloud ===== */}
       <Band>
         <SectionHead
-          boxed
           title="Local agents where they shine. The cloud for everything else."
           lede="Data moves between the two effortlessly. It makes sense the moment you try it."
         />
-        <div className="border-t border-[var(--rule)] max-sm:mb-4">
-          <Cloud />
-        </div>
         <Cells className={tiles}>
-          <Cell className="px-6 pb-10 pt-8 sm:px-10 lg:px-12 lg:pb-12 lg:pt-9">
+          <Cell className="lg:col-span-2">
+            <Cloud />
+          </Cell>
+          <Cell className={paperPad}>
             <h3 className={type.heading}>In your agent</h3>
             <p className={cn("mt-3 max-w-[50ch] text-pretty", type.body)}>
               Ask a question, research an account, build a list. The answer is
               right there.
             </p>
           </Cell>
-          <Cell className="px-6 pb-10 pt-8 sm:px-10 lg:px-12 lg:pb-12 lg:pt-9">
+          <Cell className={paperPad}>
             <h3 className={type.heading}>In the cloud</h3>
             <p className={cn("mt-3 max-w-[50ch] text-pretty", type.body)}>
               For work that outgrows the context, or needs webhooks, signals,
@@ -263,19 +212,16 @@ function McpPage() {
         </Cells>
       </Band>
 
-      {/* ===== The UI: a picture and nothing to read. The page's one break
-              from the grid: a card on the muted ground. ===== */}
-      <Break>
-        <BreakHead title="A beautiful UI, right inside your agent." />
-        <div className={breakFrame}>
+      {/* ===== The UI: a picture and nothing to read. ===== */}
+      <Band>
+        <SectionHead title="A beautiful UI, right inside your agent." />
+        <div className="px-4 sm:px-10">
           <InlineTable className="mx-auto max-w-[1040px]" />
         </div>
-        {/* Room for the ground to settle under the card. */}
-        <div aria-hidden className="h-24 sm:h-44" />
-      </Break>
+      </Band>
 
       {/* ===== Which data, as on the homepage ===== */}
-      <Band inner="sm:pt-8">
+      <Band>
         <SectionHead
           title="An entire catalog of GTM data."
           lede="High-quality & curated."
@@ -284,7 +230,7 @@ function McpPage() {
       </Band>
 
       {/* ===== Data quality and cost ===== */}
-      <Band tone="muted">
+      <Band>
         <SectionHead title="More numbers found, at a lower price." />
         <LandingValue />
       </Band>
@@ -294,8 +240,6 @@ function McpPage() {
         <SectionHead title="Common questions." />
         <Questions items={faqs} />
       </Band>
-
-      <CloseBand title="Ask your agent for a list." />
     </>
   );
 }

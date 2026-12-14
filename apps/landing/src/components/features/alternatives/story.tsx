@@ -20,7 +20,7 @@ import {
   MAP,
   place,
 } from "@/components/features/review/treg-figures";
-import { type } from "@/components/grid";
+import { paperCard, type } from "@/components/grid";
 import { cn } from "@/lib/utils";
 
 /**
@@ -109,7 +109,7 @@ function Sheet({ seconds, figure: Figure, shows }: Played) {
       air={2}
       place="middle"
       caption={shows}
-      className="mt-12 lg:mt-16"
+      className={cn("mt-12 max-sm:mx-4 lg:mt-16", paperCard)}
     >
       <Figure progress={progress} />
     </Strip>

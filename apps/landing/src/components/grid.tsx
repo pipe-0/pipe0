@@ -9,75 +9,42 @@ import {
 } from "react";
 
 /**
- * The landing page's line grid.
+ * The marketing pages' layout parts.
  *
- * The whole page sits in one frame: two rails (the `border-x` of every band)
- * run from the header to the footer, each band closes with a full-bleed rule,
- * and a small cross marks every point where a rule meets a rail. Inside a
- * band, content is laid out in cells that share 1px walls — drawn with the
- * gap-px-over-a-rule-coloured-background trick, so walls never double up and
- * never need per-cell border bookkeeping.
+ * A page is one sheet of faintly tinted paper (--paper, set by the layout
+ * route). What stands on it is either type and drawings, straight on the
+ * paper, or a white card with no outline and no shadow. Sections are told
+ * apart by the room between them and by tone, not by lines.
  *
- * Nothing here is rounded. Radius belongs to the product UI shown inside the
- * cells, not to the page around it; that contrast is what makes the product
- * read as the subject.
+ * Until 2026-12-14 every page but the homepage sat in a line grid: two
+ * rails from header to footer, a rule under every band, a cross where they
+ * met, and cells that shared 1px walls. The parts kept their names (`Band`,
+ * `Cells`, `Cell`, `SectionHead`) and lost their lines, so every page built
+ * from them moved to paper at once.
  */
 
-/** The frame: rails either side from `sm` up; on phones the content runs
- *  edge to edge with section rules only — rails and crosses are clutter at
- *  that width. */
-export const frame =
-  "relative mx-auto w-full max-w-330 border-[var(--rule)] sm:w-[calc(100%-3rem)] sm:border-x";
+/** The frame: the width a page's words and cards stand in. Edge to edge
+ *  on phones, where each part brings its own side padding. */
+export const frame = "relative mx-auto w-full max-w-330 sm:w-[calc(100%-3rem)]";
 
-/** A full-bleed band: rule below, rails either side, crosses on top. */
+/** A band of a page: the frame, and whatever stands in it. It draws
+ *  nothing itself. The room around its content is the content's own (a
+ *  `SectionHead` brings a section's room above it). */
 export function Band({
   children,
   className,
   inner,
-  marks = true,
-  marksClassName,
   id,
-  tone = "default",
-  plain = false,
 }: {
   children: ReactNode;
   className?: string;
-  /** For pages outside the line grid, such as the free tools: the frame's
-   *  width and padding with no rails, no rule below and no crosses. */
-  plain?: boolean;
-  /** "muted" lays the band, edge to edge, on the well colour. Cells stay
-   *  white, so the grid reads as white panels on a muted ground. */
-  tone?: "default" | "muted";
   /** Classes for the framed inner box. */
   inner?: string;
-  /** Crosses where the band's top edge meets the rails. */
-  marks?: boolean;
-  /** Classes for both crosses, e.g. to hide them where no rule is drawn. */
-  marksClassName?: string;
   id?: string;
 }) {
   return (
-    <section
-      id={id}
-      className={cn(
-        // On phones a band of cells is a stack of bordered cards; a rule
-        // right under the last card would be a second line doing the same
-        // job, so the band drops it there.
-        "relative border-b border-[var(--rule)] max-sm:has-[[data-cells]]:border-b-0",
-        tone === "muted" && "bg-[var(--well)]",
-        plain && "border-b-0",
-        className,
-      )}
-    >
-      <div className={cn(frame, plain && "sm:border-transparent", inner)}>
-        {marks && !plain && (
-          <>
-            <Cross className={cn("-left-[6px] -top-[6px]", marksClassName)} />
-            <Cross className={cn("-right-[6px] -top-[6px]", marksClassName)} />
-          </>
-        )}
-        {children}
-      </div>
+    <section id={id} className={cn("relative", className)}>
+      <div className={cn(frame, inner)}>{children}</div>
     </section>
   );
 }
@@ -108,30 +75,16 @@ export const pill = {
   off: "inline-flex items-center gap-1.5 rounded-full border border-dashed border-[var(--rule-strong)] px-3 py-1 text-[13px] text-muted-foreground",
 } as const;
 
-/**
- * A registration cross on whole pixels. 11px box, 1px arms at pixel 5, so the
- * centre pixel sits exactly on a 1px rule when the box is offset by -6px from
- * the padding edge (the rail border and the rule above both sit 1px outside
- * it). No percentages or half-pixel translates — those rendered the arms
- * blurred and a pixel off the rails.
- */
-export function Cross({ className }: { className?: string }) {
-  return (
-    <span
-      aria-hidden
-      data-cross
-      className={cn(
-        "pointer-events-none absolute z-20 size-[11px] max-sm:hidden",
-        className,
-      )}
-    >
-      <span className="absolute left-[5px] top-0 h-[11px] w-px bg-[var(--mark)]" />
-      <span className="absolute left-0 top-[5px] h-px w-[11px] bg-[var(--mark)]" />
-    </span>
-  );
-}
+/** Cards inside a card are its compartments: no gap and no corners of
+ *  their own, and a hairline where two of them meet. */
+const within = {
+  cells:
+    "[[data-cell]_&]:gap-px [[data-cell]_&]:border-t! [[data-cell]_&]:border-[var(--rule)] [[data-cell]_&]:bg-[var(--rule)] [[data-cell]_&]:px-0",
+  cell: "[[data-cell]_&]:rounded-none",
+};
 
-/** Cells that share 1px walls. Children should each be a <Cell>. */
+/** White cards side by side, with the same gap between them everywhere.
+ *  Children should each be a <Cell>. */
 export function Cells({
   children,
   className,
@@ -140,15 +93,14 @@ export function Cells({
   className?: string;
 }) {
   return (
-    /* Desktop: cells share 1px walls. Phones: the same cells become stacked
-       rounded cards with breathing room — hairline walls alone don't give
-       enough separation on a narrow screen. */
     <div
       data-cells
       className={cn(
-        // Most callers add a rule above the cells. On phones the cards
-        // carry their own border, so that rule goes too.
-        "grid gap-px bg-[var(--rule)] max-sm:gap-3 max-sm:!border-t-0 max-sm:bg-transparent max-sm:px-4 max-sm:pb-6 max-sm:pt-0",
+        // Callers from the line grid still ask for a rule above the cells;
+        // cards carry no rule. Two groups, one under the other, keep the
+        // cards' gap between them.
+        "grid gap-3 border-0! max-sm:px-4 [[data-cells]+&]:mt-3",
+        within.cells,
         className,
       )}
     >
@@ -157,6 +109,7 @@ export function Cells({
   );
 }
 
+/** One of them: a white card on the paper (`paperCard`). */
 export function Cell({
   children,
   className,
@@ -166,8 +119,11 @@ export function Cell({
 }) {
   return (
     <div
+      data-cell
       className={cn(
-        "relative min-w-0 bg-[var(--cell-bg,var(--background))] max-sm:overflow-hidden max-sm:rounded-[14px] max-sm:border max-sm:border-[var(--rule)]",
+        "relative min-w-0 overflow-hidden",
+        paperCard,
+        within.cell,
         className,
       )}
     >
@@ -187,33 +143,16 @@ export const dotsStyle = {
   backgroundSize: "8px 8px",
 } as const;
 
-/* Everything pipe0 is compared against is hatched in one grey, as it is in
-   the blueprint figures. */
-const compared = {
-  background:
-    "repeating-linear-gradient(135deg, #8a91a8 0 1px, #fff 1px 6px)",
-  border: "1px solid #8a91a8",
-} as const;
-
 /**
- * Bar fills for comparison charts drawn in HTML, in the manner of the
- * blueprint charts (components/charts/paper-bars.tsx): flat indigo for
- * pipe0, hatching for everything else. Colour on this site means "pipe0" or
- * "you can press this"; a chart that used yellow and coral for the others
- * was louder than its own message. Until 2026-12-01 these were glossy, like
- * the buttons. Inline styles, like `dotsStyle`, so they don't depend on
- * globals.css.
+ * Bar fills for comparison charts: indigo for pipe0, one quiet grey for
+ * everything else. Colour on this site means "pipe0" or "you can press
+ * this"; a chart that used a colour for each of the others would spend it
+ * on nothing. (The others were hatched until 2026-12-14; Florian does not
+ * like the hatching.)
  */
 export const barSkin = {
   win: { background: "#3b49e0", border: "1px solid #3b49e0" },
-  lose: compared,
-  /* Kept as its own key for the charts that mark their weakest row; it is
-     the same hatching, and the bar's length says the rest. */
-  worst: compared,
-  /* The same comparison without the hatching: one quiet grey. Florian does
-     not like the hatching (2026-12-10); the free calculator is the first to
-     use this, and `lose` is to follow if he says so. */
-  flat: {
+  lose: {
     background: "var(--rule-strong)",
     border: "1px solid var(--rule-strong)",
   },
@@ -290,21 +229,17 @@ export const pad = "px-6 py-10 sm:px-10 sm:py-12 lg:px-12";
  * Controls (buttons, the nav) are 14 or 16 and medium.
  */
 export const type = {
-  /** A section's title. */
-  title:
-    "text-balance text-[clamp(26px,2.3vw,32px)] font-medium leading-[1.14] tracking-[-0.035em] text-foreground",
-  /** A section's title on a page without rails (see "Paper" below): larger
-   *  and in the regular weight. Size does the work that weight did, so the
-   *  line reads as said, not announced. The homepage is the first page on
-   *  it; when the others follow, `title` goes. */
+  /** A section's title: one sentence, centred, in the regular weight. Size
+   *  does the work weight would, so the line reads as said, not announced. */
   display:
     "text-balance text-[clamp(28px,3.1vw,46px)] font-normal leading-[1.08] tracking-[-0.04em] text-foreground",
-  /** The sentence under a display title. */
+  /** The sentence under it. */
   displayLede:
     "text-[17px] leading-[1.5] text-muted-foreground sm:text-[20px]",
-  /** A display title in a column half the frame wide. */
-  displayHalf:
-    "text-pretty text-[clamp(26px,2.5vw,36px)] font-normal leading-[1.12] tracking-[-0.038em] text-muted-foreground",
+  /** A title in a column: a chapter of a page that is read, or one half of
+   *  a section in two halves. A step under `display`, the same weight. */
+  title:
+    "text-balance text-[clamp(26px,2.5vw,36px)] font-normal leading-[1.12] tracking-[-0.038em] text-foreground",
   /** A card's title that runs on into its sentence: the name in ink (wrap
    *  it in `text-foreground`), the rest in this grey. */
   runIn:
@@ -375,20 +310,23 @@ function Head({
 }) {
   const centred = align === "center";
   return (
-    <div
-      className={cn("sm:max-w-[820px]", centred && "sm:mx-auto sm:text-center")}
-    >
-      <h2 className={type.title}>{title}</h2>
+    <div className={cn(centred && "sm:text-center")}>
+      <h2
+        className={cn(
+          type.display,
+          centred ? "sm:mx-auto sm:max-w-[22em]" : "max-w-[24em]",
+        )}
+      >
+        {title}
+      </h2>
       {lede && (
         <p
           className={cn(
-            "mt-3 text-pretty sm:mt-4",
+            "mt-4 text-pretty sm:mt-5",
             // On the left edge the line under a title can run to a
             // paragraph, so it gets a reading measure and is not balanced.
-            centred
-              ? "max-w-[58ch] sm:mx-auto sm:text-balance"
-              : "max-w-[66ch]",
-            type.lede,
+            centred ? "max-w-[58ch] sm:mx-auto sm:text-balance" : "max-w-[62ch]",
+            type.displayLede,
           )}
         >
           {lede}
@@ -398,22 +336,19 @@ function Head({
   );
 }
 
-/** The space a head stands in: generous above, so a section starts with
- *  air, and a little less below, so the head belongs to what follows. */
-const headSpace = "pb-9 pt-12 sm:pb-14 sm:pt-20";
-/** The same with less of it, for a head inside a pinned stage, where every
- *  pixel of height is taken from the content under it. */
-const headSpaceTight = "pb-8 pt-12";
-/** The same room above and below, for a head that a rule closes off from
- *  what follows: it stands in a box of its own, and less room below makes
- *  that box look top-heavy. */
-const headSpaceBoxed = "py-10 sm:py-16";
-
+/** The room between two sections of a page, as a top padding: what
+ *  stands above a section's head, and above the footer. */
+export const sectionRoom = "pt-28 sm:pt-40 lg:pt-56";
+/** The room a head stands in inside a band: the section's room above it,
+ *  and a quarter of that below, so the head belongs to what follows. */
+const headSpace = cn(sectionRoom, "pb-10 sm:pb-14");
+/** A section's head inside a `Band`. Its side padding is a card's, so a
+ *  head on the left edge starts where the words in the cards under it
+ *  start. */
 export function SectionHead({
   title,
   lede,
   align,
-  boxed,
 }: {
   title: ReactNode;
   lede?: ReactNode;
@@ -421,32 +356,15 @@ export function SectionHead({
    *  that carries real text: a centred paragraph is hard to read, and
    *  nothing under it lines up with it. Centred when left out. */
   align?: "center" | "start";
-  /** Set where a full-width rule follows the head. It is then centred
-   *  between that rule and the band's own. */
-  boxed?: boolean;
 }) {
   return (
-    <div
-      className={cn(
-        "px-6 sm:bg-background sm:px-10 lg:px-12",
-        boxed ? headSpaceBoxed : headSpace,
-      )}
-    >
+    <div className={cn("px-6 sm:px-10", headSpace)}>
       <Head title={title} lede={lede} align={align} />
     </div>
   );
 }
 
-/* ---- Paper ---------------------------------------------------------------
-   A page without the line grid: no rails, no rules, no crosses. The page is
-   one sheet of faintly tinted paper (--paper), and what stands on it is
-   either type and drawings, straight on the paper, or a white card with no
-   outline and no shadow. Tone does what the hairlines did. Sections are
-   told apart by the room between them.
-
-   The homepage is the first page built this way (2026-12-14). The parts:
-   `Section` for the room, `PaperHead` for a section's words, `paperCard`
-   for a card, `frameBox` and `wideBox` for the two widths. */
+/* ---- Cards, widths and sections -------------------------------------- */
 
 /** A white card on paper: the film panel's radius, a step down on phones,
  *  and nothing drawn around it. */
@@ -454,18 +372,20 @@ export const paperCard = "rounded-[20px] bg-white sm:rounded-[28px]";
 /** The room inside one, around its words: the same in every card. */
 export const paperPad = "px-6 py-8 sm:p-10";
 
-/** The frame's width with no rails: where a paper section's text and cards
- *  stand. */
-export const frameBox =
-  "relative mx-auto w-full max-w-330 px-4 sm:w-[calc(100%-3rem)] sm:px-0";
+/** The frame, for what stands outside a `Band`: on phones it keeps a
+ *  card's distance from the screen's edge. */
+export const frameBox = cn(frame, "max-sm:px-4");
 
 /** The film panel's width, for the few things that are shown, not read: a
  *  drawing, a row of pictures. Edge to edge on phones. */
 export const wideBox =
   "relative mx-auto w-full sm:w-[calc(100%-3rem)] 2xl:w-[max(95%,1320px+5rem)]";
 
-/** A section on paper. The room above and below is the only thing that
- *  separates it from its neighbours, so it is the same everywhere. */
+/** A section whose parts choose their own width (the homepage's: a
+ *  drawing as wide as the screen, a row that stops while the page
+ *  scrolls). It only brings the room: half of `sectionRoom` above and half
+ *  below, so two of them stand as far apart as two bands do. Anything that
+ *  fits the frame is a `Band` with a `SectionHead`. */
 export function Section({
   children,
   id,
@@ -486,10 +406,9 @@ export function Section({
 }
 
 /**
- * A paper section's words: a title, and under it at most one sentence in
- * grey. Never a line above the title. Centred like the hero from tablet
- * width up, on the left edge on phones; `align="start"` keeps it on the
- * left at every width, for a section that argues.
+ * The same head as `SectionHead`, in the frame and with no room of its
+ * own: for a `Section`, and for a head its container places (one that
+ * stops with the row under it).
  */
 export function PaperHead({
   title,
@@ -502,119 +421,20 @@ export function PaperHead({
   align?: "center" | "start";
   className?: string;
 }) {
-  const centred = align === "center";
   return (
-    <div
-      className={cn(
-        frameBox,
-        "max-sm:px-6",
-        centred && "sm:text-center",
-        className,
-      )}
-    >
-      <h2
-        className={cn(
-          type.display,
-          centred ? "sm:mx-auto sm:max-w-[22em]" : "max-w-[24em]",
-        )}
-      >
-        {title}
-      </h2>
-      {lede && (
-        <p
-          className={cn(
-            "mt-4 text-pretty sm:mt-5",
-            centred ? "max-w-[58ch] sm:mx-auto sm:text-balance" : "max-w-[62ch]",
-            type.displayLede,
-          )}
-        >
-          {lede}
-        </p>
-      )}
+    <div className={cn(frameBox, "max-sm:px-6", className)}>
+      <Head title={title} lede={lede} align={align} />
     </div>
   );
 }
 
-/* ---- Breaks from the grid ------------------------------------------------
-   Most of the page is hairlines and shared walls. A break is a section
-   where the rails stop: the ground fades from white into a muted tone,
-   and what stands on it are white cards with a radius and a shadow,
-   objects rather than cells. It marks a change of subject. Use it
-   sparingly; a page of breaks has no grid to break from. */
-
-/** The ground of a break: a step more muted than the well, so a white card
- *  reads against it. */
-export const ground = "hsl(228 33% 96.4%)";
-
-/** A white card on the ground of a break. */
+/** A white card that is an object on a stage (a tool's editor, a table in
+ *  a film), not a surface for a section's words: it keeps an outline and a
+ *  shadow, which `paperCard` does not have. */
 export const card = cn(
   radius.card,
   "border border-[var(--rule)] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_18px_44px_-20px_rgba(28,35,80,0.2)]",
 );
-
-/**
- * A full-bleed section without rails. The ground fades in from white at the
- * top. At the bottom it fades back to white, or, with `into="well"`, settles
- * into the well colour when the bands that follow are muted ones.
- *
- * A section that tints its own ground (the surfaces row does, while its
- * cards move) passes it as `tint`: the section is then white, and the tint
- * is drawn behind its content.
- */
-export function Break({
-  children,
-  into = "background",
-  tint,
-  id,
-}: {
-  children: ReactNode;
-  into?: "background" | "well";
-  tint?: ReactNode;
-  id?: string;
-}) {
-  return (
-    <section
-      id={id}
-      className="relative isolate border-b border-[var(--rule)] bg-background"
-      style={
-        tint
-          ? undefined
-          : {
-              background: `linear-gradient(to bottom, var(--background) 0, ${ground} 11rem, ${ground} calc(100% - 10rem), var(--${into}) calc(100% - 1rem))`,
-            }
-      }
-    >
-      {tint}
-      {/* The marks where the rails of the band above come to an end. */}
-      <div aria-hidden className={cn(frame, "h-0 border-transparent")}>
-        <Cross className="-left-[6px] -top-[6px]" />
-        <Cross className="-right-[6px] -top-[6px]" />
-      </div>
-      {children}
-    </section>
-  );
-}
-
-/** The frame's box with no rails drawn: content in a break stands on the
- *  same left and right edges as content in a band. */
-export const breakFrame = cn(frame, "border-transparent px-6 sm:px-10 lg:px-12");
-
-/** A section head inside a break. */
-export function BreakHead({
-  title,
-  lede,
-  tight = false,
-}: {
-  title: ReactNode;
-  lede?: ReactNode;
-  tight?: boolean;
-}) {
-  return (
-    <div className={cn(breakFrame, tight ? headSpaceTight : headSpace)}>
-      <Head title={title} lede={lede} />
-    </div>
-  );
-}
 
 /** Four corner brackets, inset a few pixels from the parent's edge. */
 export function Brackets({
@@ -646,32 +466,6 @@ export function Brackets({
   );
 }
 
-const RowAnchor = forwardRef<HTMLAnchorElement, ComponentPropsWithoutRef<"a">>(
-  function RowAnchor({ children, className, ...props }, ref) {
-    return (
-      <a
-        ref={ref}
-        className={cn(
-          "group flex h-14 items-center justify-between border-t border-[var(--rule)] px-6 text-[16px] font-medium text-foreground transition-colors hover:bg-[var(--well)] sm:px-10 lg:px-12",
-          className,
-        )}
-        {...props}
-      >
-        {children}
-        <span
-          aria-hidden
-          className="text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
-        >
-          &rarr;
-        </span>
-      </a>
-    );
-  },
-);
-
-/** A link that runs the full width of its cell, as the cell's last row. */
-export const RowLink = createLink(RowAnchor);
-
 const btn =
   "inline-flex h-11 items-center justify-center rounded-[8px] border px-5 text-[16px] font-medium transition-[background,border-color] outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 
@@ -693,7 +487,7 @@ export const buttonSkin = {
 
 const ButtonAnchor = forwardRef<
   HTMLAnchorElement,
-  ComponentPropsWithoutRef<"a"> & { tone?: "primary" | "secondary" }
+  ComponentPropsWithoutRef<"a"> & { tone?: keyof typeof buttonSkin }
 >(function ButtonAnchor({ tone = "primary", className, ...props }, ref) {
   return (
     <a ref={ref} className={cn(btn, buttonSkin[tone], className)} {...props} />

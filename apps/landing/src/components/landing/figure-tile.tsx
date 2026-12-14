@@ -1,11 +1,15 @@
 import type { ReactNode } from "react";
-import { Cell, type } from "@/components/grid";
+import { Cell, paperPad, type } from "@/components/grid";
 import { cn } from "@/lib/utils";
 
-/** The cells two tiles stand in, under a section's head. */
-export const tiles = "border-t border-[var(--rule)] lg:grid-cols-2";
+/** The columns two tiles stand in, under a section's head. */
+export const tiles = "lg:grid-cols-2";
 
-/** A figure, and under it what it shows. */
+/** The room a drawing has at the top of its card: the card's own at the
+ *  sides and above, and none below, where its words begin. */
+export const figureRoom = "px-6 pt-8 sm:px-10 sm:pt-10";
+
+/** A figure across the top of a card, and under it what it shows. */
 export function Tile({
   figure,
   title,
@@ -18,13 +22,11 @@ export function Tile({
   return (
     <Cell>
       {figure}
-      <div className="border-t border-[var(--rule)] px-6 pb-10 pt-8 sm:px-10 lg:px-12 lg:pb-12 lg:pt-9">
+      <div className={paperPad}>
         <h3 className={type.heading}>{title}</h3>
-        <div
-          className={cn("mt-3 max-w-[50ch] text-pretty", type.body)}
-        >
+        <p className={cn("mt-3 max-w-[52ch] text-pretty", type.body)}>
           {children}
-        </div>
+        </p>
       </div>
     </Cell>
   );

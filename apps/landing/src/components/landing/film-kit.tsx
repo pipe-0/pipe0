@@ -85,9 +85,6 @@ export function useFilmFrame(
   host: RefObject<HTMLDivElement | null>,
   duration: number,
   still: number,
-  /** A screen narrower than this gets the still too: a film scaled down
-   *  that far cannot be read, and its page shows the one frame large. */
-  stillBelow = 0,
 ) {
   const [frame, setFrame] = useState(0);
   useEffect(() => {
@@ -98,10 +95,7 @@ export function useFilmFrame(
       setFrame((((Number(held) || 0) % duration) + duration) % duration);
       return;
     }
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      window.innerWidth < stillBelow
-    ) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setFrame(still);
       return;
     }
@@ -134,7 +128,7 @@ export function useFilmFrame(
       io.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [host, duration, still, stillBelow]);
+  }, [host, duration, still]);
   return frame;
 }
 

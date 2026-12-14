@@ -42,6 +42,7 @@ const faqs = [
 ];
 
 export const Route = createFileRoute("/_landing/tools/tweet-screenshot-generator")({
+  staticData: { close: false },
   // ?url= opens the page on that post, for links and bookmarklets.
   validateSearch: (search: Record<string, unknown>): { url?: string } =>
     typeof search.url === "string" ? { url: search.url } : {},
@@ -81,25 +82,24 @@ function TweetScreenshotGeneratorPage() {
   return (
     <>
       <PageHero
-        plain
         title="Free tweet screenshot generator."
         lede="Paste a link to a post on X. You get a clean image of it on a gradient, with the quoted post and the counts, ready to download."
         actions={false}
       />
 
-      <Band plain>
+      <Band>
         <div className="px-4 pb-16 sm:px-10 lg:px-12">
           <PostScreenshot platform="x" initialUrl={url} />
         </div>
       </Band>
 
-      <Band plain>
+      <Band>
         <div className={pad}>
           <ProductAd variant="sky" />
         </div>
       </Band>
 
-      <Band plain>
+      <Band>
         <SectionHead title="Frequently asked questions." />
         <Questions items={faqs} />
       </Band>

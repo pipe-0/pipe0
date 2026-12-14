@@ -5,20 +5,21 @@ import { PrivacyRequestForm } from "@/components/privacy-request-form";
 import { seo } from "@/lib/seo";
 
 const steps = [
-  "We look for searches and enrichments that retrieved your details.",
-  "We tell you which customers retrieved them and which data sources they came from, where we can identify them.",
-  "We pass your objection or deletion request on to those customers and point you to the opt-out of each data source. Only a data source can remove you from its own database.",
+  "We read your request and handle it as the data protection law that applies to you requires.",
+  "The customer that holds your details is responsible for acting on an objection or a deletion request.",
+  "Only a data source can remove you from its own database, through the opt-out its privacy notice describes.",
 ];
 
 const link =
   "font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary";
 
 export const Route = createFileRoute("/_landing/privacy-request")({
+  staticData: { close: false },
   head: () => ({
     ...seo({
       title: "Privacy request",
       description:
-        "If a pipe0 customer looked up your details, use this form to opt out, to find out who retrieved them and where they came from, or to ask for deletion.",
+        "If a pipe0 customer looked up your details, use this form to opt out, to ask about them, or to ask for deletion.",
       path: "/privacy-request",
     }),
   }),
@@ -30,7 +31,7 @@ function PrivacyRequestPage() {
     <>
       <PageHero
         title="Opt out or ask about your data."
-        lede="If a pipe0 customer looked up your details, use this form to object, to find out who retrieved them and where they came from, or to ask for deletion. You do not need an account."
+        lede="If a pipe0 customer looked up your details, use this form to object, to ask about them, or to ask for deletion. You do not need an account."
         actions={false}
       />
 

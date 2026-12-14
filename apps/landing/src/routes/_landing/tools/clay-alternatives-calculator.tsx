@@ -56,6 +56,7 @@ const faqs = [
 ];
 
 export const Route = createFileRoute("/_landing/tools/clay-alternatives-calculator")({
+  staticData: { close: false },
   head: () => ({
     ...seo({
       title: tool.title,
@@ -100,7 +101,6 @@ function ClayAlternativesCalculatorPage() {
   return (
     <>
       <PageHero
-        plain
         title={
           <>
             Free{" "}
@@ -118,19 +118,19 @@ function ClayAlternativesCalculatorPage() {
         actions={false}
       />
 
-      <Band plain>
+      <Band>
         <div className="px-4 pb-16 sm:px-10 lg:px-12">
           <ClayAlternatives />
         </div>
       </Band>
 
-      <Band plain>
+      <Band>
         <div className={pad}>
           <ProductAd variant="sky" />
         </div>
       </Band>
 
-      <Band plain>
+      <Band>
         <SectionHead title="Frequently asked questions." />
         <Questions items={faqs} />
       </Band>

@@ -53,6 +53,7 @@ function Block({ block }: { block: AiBlock }) {
 }
 
 export const Route = createFileRoute("/_landing/ai-instructions")({
+  staticData: { close: false },
   head: () =>
     seo({
       title: "AI Instructions",

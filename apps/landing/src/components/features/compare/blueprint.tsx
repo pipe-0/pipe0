@@ -357,7 +357,7 @@ export function Plate({
         preserveAspectRatio="xMidYMid meet"
         fill="none"
         aria-hidden
-        className="absolute inset-0 size-full bg-[var(--well)]"
+        className="absolute inset-0 size-full bg-white"
       >
         <g transform={`translate(0 ${-DEEP / 2})`}>
           <Grid width={W} height={DEEP} phase={phase} />
@@ -372,7 +372,7 @@ export function Plate({
         preserveAspectRatio="xMidYMin meet"
         fill="none"
         aria-hidden
-        className="absolute inset-0 size-full bg-[var(--well)]"
+        className="absolute inset-0 size-full bg-white"
       >
         <Grid width={W} height={DEEP} phase={phase} />
         {children}
@@ -446,7 +446,7 @@ export function Strip({
       ref={ref}
       className={cn(
         "relative aspect-[var(--phone)] overflow-hidden lg:aspect-[var(--desk)]",
-        !faded && "bg-[var(--well)]",
+        !faded && "bg-white",
         className,
       )}
       style={

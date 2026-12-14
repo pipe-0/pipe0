@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 /**
  * Bars, one row per tool, drawn in HTML on a plain ground: the tool's mark
  * and name, a bar, the number at the bar's end. pipe0's bar is indigo and
- * its number is in ink; the others are hatched (or plain grey, with `flat`)
+ * its number is in ink; the others are one plain grey
  * with their numbers in grey, as in the site's other charts. The blog's
  * `Chart` is built from the row and the bar; the Clay alternatives
  * calculator uses the label and the bar in a layout of its own.
@@ -51,7 +51,6 @@ export function ToolBar({
   share,
   said,
   ours,
-  flat,
   slim,
   shade = 1,
 }: {
@@ -61,8 +60,6 @@ export function ToolBar({
   said: ReactNode;
   /** pipe0's bar. */
   ours?: boolean;
-  /** Another tool's bar in plain grey, without the hatching. */
-  flat?: boolean;
   /** A thinner bar with a smaller number, for a row that has several. */
   slim?: boolean;
   /** The bar's strength, for the later of several series. */
@@ -80,7 +77,7 @@ export function ToolBar({
         style={{
           /* The longest bar leaves room for its number. */
           width: `max(calc((100% - 6rem) * ${share}), 3px)`,
-          ...(ours ? barSkin.win : flat ? barSkin.flat : barSkin.lose),
+          ...(ours ? barSkin.win : barSkin.lose),
           opacity: shade,
         }}
       />

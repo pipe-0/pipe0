@@ -819,13 +819,12 @@ div[style*="--callout-color"] p:not([class*="font-medium"]) {
   font-family: var(--font-schibsted), "Helvetica Neue", Helvetica, sans-serif;
 }
 
-/* On a phone the homepage's film is one frame at a readable size, cut off
-   by the sky's edges (hero-morph.tsx `useCrop`), so its box has a height of
-   its own. */
-@media (max-width: 639px) {
-  .hero-scene-crop {
-    aspect-ratio: auto;
-    height: 290px;
+/* The customers' marks on a phone (routes/_landing/index.tsx): one row,
+   set twice end to end, that moves left by one copy of itself and starts
+   again, so it never ends. */
+@keyframes marks-drift {
+  to {
+    transform: translateX(-50%);
   }
 }
 

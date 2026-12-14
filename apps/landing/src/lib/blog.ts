@@ -2,7 +2,6 @@ import {
   CATEGORY_DESCRIPTIONS,
   categoryFromSlug,
   categorySlug,
-  formatDate,
   lastRevised,
   postCover,
   SHADOWED_POST,
@@ -10,7 +9,7 @@ import {
   type Category,
 } from "@/components/blog/blog-utils";
 import type { FeedPost } from "@/components/blog/post-feed";
-import { authorDisplayName, getAuthorBySlug } from "@/lib/authors";
+import { getAuthorBySlug } from "@/lib/authors";
 import {
   contentPages,
   type ContentPage,
@@ -64,21 +63,11 @@ function relatedPosts(current: BlogPost, count: number): BlogPost[] {
 }
 
 function toFeedPost(post: BlogPost, ratio: number): FeedPost {
-  const author = post.data.authors?.[0];
   return {
     url: post.url,
     title: post.data.title,
     excerpt: post.data.excerpt,
     cover: postCover(post, ratio),
-    authorName: author ? authorDisplayName(author.name) : "pipe0 team",
-    authorMeta:
-      [
-        author?.title ?? null,
-        post.data.date ? formatDate(post.data.date) : null,
-      ]
-        .filter(Boolean)
-        .join(" · ") || undefined,
-    category: post.data.category,
     draft: post.data.draft === true,
   };
 }

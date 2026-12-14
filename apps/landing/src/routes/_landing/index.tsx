@@ -1,7 +1,7 @@
 import { seo, SITE_DESCRIPTION } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
-import { SkyHero } from "@/components/landing/film-hero";
-import { HeroMorph } from "@/components/landing/hero-morph";
+import { MarkRow, SkyHero } from "@/components/landing/film-hero";
+import { HeroMorph, HeroStill } from "@/components/landing/hero-morph";
 import { LandingData } from "@/components/landing/landing-data";
 import { faqItems } from "@/components/landing/landing-faq";
 import { LandingFounder } from "@/components/landing/landing-founder";
@@ -10,23 +10,18 @@ import { LandingReplaces } from "@/components/landing/landing-replaces";
 // import { LandingSpotlight } from "@/components/landing/landing-spotlight";
 import { LandingLevels } from "@/components/landing/landing-story";
 import { LandingWell } from "@/components/landing/landing-well";
+import { LandingPov } from "@/components/landing/landing-pov";
 import { LandingValue } from "@/components/landing/landing-value";
 import {
   GridCtas,
   PaperHead,
   Section,
+  frame,
   frameBox,
-  paperCard,
-  paperPad,
   type,
 } from "@/components/grid";
 import { cn } from "@/lib/utils";
 import { QuestionList } from "@/components/features/compare/questions";
-import {
-  ContractKind,
-  ProxyKind,
-  TableKind,
-} from "@/components/landing/landing-kinds";
 import type { ReactNode } from "react";
 import {
   jsonLd,
@@ -183,6 +178,7 @@ const trustedLogos: Logo[][] = [
 ];
 
 export const Route = createFileRoute("/_landing/")({
+  staticData: { sky: true },
   head: () => {
     const page = seo({
       description: SITE_DESCRIPTION,
@@ -199,33 +195,9 @@ export const Route = createFileRoute("/_landing/")({
   component: Home,
 });
 
-/** One kind of tool, and why an agent is slow with it: the drawing across
- *  the top of a card (landing-kinds.tsx), the words under it. */
-/** The room a drawing has at the top of its card: the card's own at the
- *  sides and above, and none below, where its words begin. */
-const figureRoom = "px-6 pt-8 sm:px-10 sm:pt-10";
-
-function Kind({
-  figure,
-  title,
-  children,
-}: {
-  figure: ReactNode;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <article className={cn(paperCard, "min-w-0 overflow-hidden")}>
-      {figure}
-      <div className={paperPad}>
-        <h3 className={type.heading}>{title}</h3>
-        <p className={cn("mt-3 max-w-[52ch] text-pretty", type.body)}>
-          {children}
-        </p>
-      </div>
-    </article>
-  );
-}
+/** A column's title that runs on: the name in ink (wrap it in
+ *  `text-foreground`), the rest of the sentence in grey. */
+const halfTitle = cn(type.title, "text-pretty text-muted-foreground");
 
 function Home() {
   return (
@@ -242,6 +214,7 @@ function Home() {
       <SkyHero
         title="Agentic GTM to scale human ideas"
         actions={<GridCtas tone="inverse" className="mt-8 justify-center" />}
+        still={<HeroStill />}
       >
         <HeroMorph />
       </SkyHero>
@@ -250,57 +223,51 @@ function Home() {
           rules. Type and drawings stand on it, and white cards. */}
 
       {/* ===== Customers: one quiet line and the marks, straight on the
-              paper. From tablet width up they are all there, in rows. A
-              phone gets one row to swipe through, with the next mark
-              showing at the edge, so the reader reaches what pipe0 is
-              before reading fifteen names. Nothing moves by itself. ===== */}
-      <section className="pb-4 pt-10 sm:pb-8 sm:pt-14">
-        <p className={cn(type.small, "px-6 text-center")}>
-          Used by GTM and product teams at
-        </p>
-        <ul
-          aria-label="Customers"
-          className="mx-auto mt-6 flex max-w-[1280px] items-center max-sm:snap-x max-sm:gap-x-11 max-sm:overflow-x-auto max-sm:px-6 max-sm:[mask-image:linear-gradient(90deg,#000_82%,transparent)] max-sm:[scrollbar-width:none] sm:mt-8 sm:flex-wrap sm:justify-center sm:gap-y-9 sm:px-6 max-sm:[&::-webkit-scrollbar]:hidden"
-        >
-          {trustedLogos.flat().map((logo) => {
-            const mark = (
-              <Image
-                src={logo.src}
-                alt={logo.name ? "" : `${logo.alt} logo`}
-                width={logo.width}
-                height={logo.height}
-                className={`${logo.className} max-w-none object-contain`}
-              />
-            );
-            return (
-              <li
-                key={logo.alt}
-                className={cn(
-                  // Eight to a row on a desktop, so fifteen make two
-                  // rows; four to a row on a tablet.
-                  "flex h-9 shrink-0 snap-start items-center opacity-70 sm:basis-1/4 sm:justify-center lg:basis-[12.5%]",
-                  !logo.asIs && "[&_img]:brightness-0",
-                )}
-              >
-                {logo.name ? (
-                  // A mark without a wordmark is set with its name.
-                  <span className="flex items-center gap-2">
-                    {mark}
-                    <span className="text-[18px] font-semibold tracking-[-0.02em] text-black">
-                      {logo.name}
-                    </span>
+              paper. From tablet width up they are all there, in rows. On a
+              phone they are one row that drifts by on its own, so the
+              reader reaches what pipe0 is without reading fifteen names
+              and without having to swipe (Florian, 2026-12-14: "definitely
+              not a horizontal scroll"). ===== */}
+      <MarkRow
+        label="Used by GTM and product teams at"
+        drift
+        className="sm:gap-x-0 sm:gap-y-9"
+      >
+        {trustedLogos.flat().map((logo) => {
+          const mark = (
+            <Image
+              src={logo.src}
+              alt={logo.name ? "" : `${logo.alt} logo`}
+              width={logo.width}
+              height={logo.height}
+              className={`${logo.className} max-w-none object-contain`}
+            />
+          );
+          return (
+            <li
+              key={logo.alt}
+              className={cn(
+                // Eight to a row on a desktop, so fifteen make two
+                // rows; four to a row on a tablet.
+                "flex h-9 shrink-0 items-center opacity-70 sm:basis-1/4 sm:justify-center lg:basis-[12.5%]",
+                !logo.asIs && "[&_img]:brightness-0",
+              )}
+            >
+              {logo.name ? (
+                // A mark without a wordmark is set with its name.
+                <span className="flex items-center gap-2">
+                  {mark}
+                  <span className="text-[18px] font-semibold tracking-[-0.02em] text-black">
+                    {logo.name}
                   </span>
-                ) : (
-                  mark
-                )}
-              </li>
-            );
-          })}
-          {/* Room after the last mark, so it can be swiped clear of the
-              fade. */}
-          <li aria-hidden className="w-10 shrink-0 sm:hidden" />
-        </ul>
-      </section>
+                </span>
+              ) : (
+                mark
+              )}
+            </li>
+          );
+        })}
+      </MarkRow>
 
       {/* ===== What pipe0 is: the three kinds of product it combines, by
               name, falling into one. A head and one drawing, the width of
@@ -343,49 +310,9 @@ function Home() {
               card under them, its words beside its drawing. No tool is
               named. ===== */}
       <Section>
-        <PaperHead title="Why today’s agentic GTM tools are slow." />
-        <div className={cn(frameBox, "mt-10 grid gap-3 sm:mt-14 lg:grid-cols-2")}>
-          <Kind figure={<TableKind className={figureRoom} />} title="Table-based tools">
-            The work lives in remote tables, outside the
-            agent&apos;s context. The agent reads a table, changes it, and reads it
-            again to check. Simple questions turn into complex constructions that confuse agents.
-          </Kind>
-          <Kind figure={<ProxyKind className={figureRoom} />} title="Proxy-based tools">
-            A proxy forwards single calls. The agent reads every answer and
-            works out how it fits the next one. It invents the workflow from
-            scratch, every time.
-          </Kind>
-          <article
-            className={cn(
-              paperCard,
-              "min-w-0 overflow-hidden lg:col-span-2 lg:grid lg:grid-cols-2",
-            )}
-          >
-            <div className={cn(paperPad, "flex flex-col justify-center")}>
-              <h3 className={cn(type.runIn, "max-w-[20em]")}>
-                <span className="text-foreground">
-                  Why pipe0 is 9–30x faster.
-                </span>{" "}
-                It never needs to{" "}
-                <span className="whitespace-nowrap">look at the data.</span>
-              </h3>
-              <div
-                className={cn("mt-5 max-w-[46ch] space-y-4 text-pretty", type.body)}
-              >
-                <p>
-                  pipe0 works off a definition, and the server guarantees the
-                  shape of the data.
-                </p>
-                <p>
-                  So the agent works with a slim contract and applies its
-                  changes there. The platform applies the changes to the data, not the agent.
-                </p>
-              </div>
-            </div>
-            <ContractKind
-              className={cn(paperPad, "self-center max-lg:pt-0 sm:max-lg:pt-0")}
-            />
-          </article>
+        <PaperHead title="Why today’s agentic GTM tools are slow & brittle." />
+        <div className={cn(frame, "mt-10 sm:mt-14")}>
+          <LandingPov />
         </div>
       </Section>
 
@@ -402,7 +329,7 @@ function Home() {
           )}
         >
           <div>
-            <h2 className={type.displayHalf}>
+            <h2 className={halfTitle}>
               <span className="text-foreground">Replace a tangled stack</span>{" "}
               <span className="whitespace-nowrap">with one system.</span>
             </h2>
@@ -411,7 +338,7 @@ function Home() {
             </div>
           </div>
           <div>
-            <h2 className={type.displayHalf}>
+            <h2 className={halfTitle}>
               <span className="text-foreground">
                 An entire catalog of GTM data.
               </span>{" "}
@@ -430,7 +357,9 @@ function Home() {
               side. ===== */}
       <Section>
         <PaperHead title={"Built for companies betting on world-class data quality."} />
-        <LandingValue paper />
+        <div className={cn(frame, "mt-10 sm:mt-14")}>
+          <LandingValue />
+        </div>
       </Section>
 
       {/* ===== Founder: a person and a sentence, with no card. ===== */}
@@ -440,7 +369,8 @@ function Home() {
 
       {/* ===== Questions: closed, in one column. Every answer is in the
               page either way. ===== */}
-      <Section className="lg:pt-16">
+      {/* No room under it: the footer brings its own. */}
+      <Section className="pb-0 sm:pb-0 lg:pb-0 lg:pt-16">
         <PaperHead title="Questions teams ask before switching." />
         <div className={cn(frameBox, "mt-8 max-sm:px-6 sm:mt-12")}>
           <div className="mx-auto max-w-[760px]">

@@ -6,7 +6,7 @@ import type { BlogIndexData } from "@/lib/blog";
 import { cn, getBaseUrl } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@/components/image";
-import { PostByline, PostFeed, PostLabel, type FeedPost } from "./post-feed";
+import { DraftMark, PostFeed, type FeedPost } from "./post-feed";
 import { SummarizeActions } from "./share-actions";
 import { PreferredSourceButton } from "./preferred-source-button";
 
@@ -141,8 +141,8 @@ function FeaturedPost({ post }: { post: FeedPost }) {
         className="aspect-[16/9] w-full min-w-0 flex-[1.1_1_360px] rounded-lg object-cover ring-1 ring-fd-foreground/10 transition-opacity group-hover:opacity-90"
       />
       <div className="flex flex-[1_1_300px] flex-col">
-        <PostLabel post={post} />
-        <h2 className="font-blog mt-1.5 text-[26px] font-bold leading-[1.18] tracking-[-0.01em] text-fd-foreground text-pretty md:text-[30px]">
+        <DraftMark post={post} />
+        <h2 className="font-blog text-[26px] font-bold leading-[1.18] tracking-[-0.01em] text-fd-foreground text-pretty md:text-[30px] [div+&]:mt-1.5">
           {post.title}
         </h2>
         {post.excerpt && (
@@ -150,7 +150,6 @@ function FeaturedPost({ post }: { post: FeedPost }) {
             {post.excerpt}
           </p>
         )}
-        <PostByline post={post} className="mt-5" />
       </div>
     </Link>
   );

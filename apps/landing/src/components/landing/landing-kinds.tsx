@@ -1,5 +1,5 @@
 import { motion, useTransform, type MotionValue } from "motion/react";
-import { useId, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import {
   caption,
   clamp01,
@@ -7,7 +7,6 @@ import {
   span,
   usePlayOnce,
 } from "@/components/features/compare/blueprint";
-import { colours } from "@/components/landing/landing-well";
 import { cn } from "@/lib/utils";
 
 /**
@@ -148,10 +147,12 @@ function Drawing({
 
 /* ---- Parts --------------------------------------------------------------- */
 
-/** The agent: one marble, in the coral of the well's. It sits at `seat`,
- *  which is in the markup, and `x` and `y` are how far it has gone from
- *  there: the server prints no motion values, and a marble placed only by
- *  them lies in the picture's corner until the page's script has run. */
+/** The agent: one ball of the pale plastic the page's pictures are cast
+ *  in (a render, assets/illustrations/scenes_fal.md, "The ball"). It was a
+ *  coral marble drawn here until 2026-12-14; Florian: not red. It sits at
+ *  `seat`, which is in the markup, and `x` and `y` are how far it has gone
+ *  from there: the server prints no motion values, and a ball placed only
+ *  by them lies in the picture's corner until the page's script has run. */
 function Marble({
   seat,
   x,
@@ -161,28 +162,16 @@ function Marble({
   x: MotionValue<number>;
   y?: MotionValue<number>;
 }) {
-  const id = useId();
-  const [light, body, edge] = colours.coral;
   return (
     <g transform={`translate(${seat[0]} ${seat[1]})`}>
       <motion.g style={{ x, y }}>
-        <defs>
-          <radialGradient id={id} cx="36%" cy="30%" r="72%">
-            <stop offset="0" stopColor={light} />
-            <stop offset="0.6" stopColor={body} />
-            <stop offset="1" stopColor={edge} />
-          </radialGradient>
-        </defs>
-        <ellipse cx="3" cy="10" rx="9.5" ry="3.2" fill="#1c2466" opacity="0.14" />
-        <circle r="9.5" fill={`url(#${id})`} stroke={edge} strokeWidth="0.7" />
-        <ellipse
-          cx="-3"
-          cy="-3.8"
-          rx="3.4"
-          ry="2.1"
-          fill="#fff"
-          opacity="0.6"
-          transform="rotate(-28 -3 -3.8)"
+        <ellipse cx="2.5" cy="11" rx="10" ry="3.2" fill="#1c2466" opacity="0.12" />
+        <image
+          href="/media/website/illustrations/ball-pale.webp"
+          x={-11}
+          y={-11}
+          width={22}
+          height={22}
         />
       </motion.g>
     </g>

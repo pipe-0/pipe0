@@ -1,4 +1,4 @@
-import type { PaperBar } from "@/components/charts/paper-bars";
+import type { PaperBar } from "@/components/charts/columns";
 
 /**
  * Proof: one benchmark. The numbers, kept in one place for every chart and

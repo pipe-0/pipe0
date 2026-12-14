@@ -21,9 +21,9 @@ import { Questions } from "@/components/features/compare/questions";
 import { Sources } from "@/components/features/compare/sources";
 import { Friends } from "@/components/features/compare/versus-friends";
 import { Pieces } from "@/components/features/review/treg-figures";
-import { Band, SectionHead } from "@/components/grid";
+import { Band, Cells, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
-import { CloseBand, PageHero } from "@/components/landing-shell";
+import { PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
 import { Term } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
@@ -134,6 +134,12 @@ const faqs: Faq[] = [
 ];
 
 export const Route = createFileRoute("/_landing/compare/pipe0-vs-monid")({
+  staticData: {
+    close: {
+      title: "Ask your agent for a list.",
+      lede: "The first 20 credits are on us. No credit card required.",
+    },
+  },
   head: () => ({
     ...seo({ title, documentTitle: title, description, path }),
     scripts: [
@@ -175,14 +181,13 @@ function MonidPage() {
       <Band>
         <SectionHead
           align="start"
-          boxed
           title="Six limitations in Monid and how we addressed them."
         />
         {/* Set like an article: each limitation is a passage on the left
             half and a figure on the right half, on blueprint paper. Every
             passage says what Monid does and then what pipe0 does, each
             under its mark. */}
-        <div className="border-t border-[var(--rule)]">
+        <Cells>
           <Limitation
             n={1}
             them="Monid"
@@ -306,7 +311,7 @@ function MonidPage() {
               every automation.
             </Said>
           </Limitation>
-        </div>
+        </Cells>
       </Band>
 
       {/* ===== Honest verdict ===== */}
@@ -320,11 +325,6 @@ function MonidPage() {
         <SectionHead title="Common questions." />
         <Questions items={faqs} />
       </Band>
-
-      <CloseBand
-        title="Ask your agent for a list."
-        lede="The first 20 credits are on us. No credit card required."
-      />
 
       <Sources items={sources} checked="December 2026" />
     </>

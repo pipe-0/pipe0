@@ -1,5 +1,4 @@
 import { Band, GridCtas, type } from "@/components/grid";
-import { WellSheet } from "@/components/well-sheet";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
@@ -38,7 +37,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <Band plain={plain}>
+    <Band>
       <div
         className={cn(
           "flex flex-col items-center px-6 pb-12 text-center sm:px-10 sm:pb-14 lg:px-12",
@@ -76,60 +75,6 @@ export function PageHero({
         )}
       </div>
       {children}
-    </Band>
-  );
-}
-
-/**
- * Closing indigo band — the page ends on the colour it opens with. It sits
- * inside the rails like every other band (a rounded panel wider than the
- * rails, matching the homepage's film, was tried on 2026-11-17 and taken
- * back the same day). No corner marks, and no sentence under the title
- * unless a page passes one.
- */
-export function CloseBand({
-  title = "Give your GTM team its AI moment.",
-  lede,
-}: {
-  title?: ReactNode;
-  lede?: ReactNode;
-}) {
-  return (
-    <Band tone="muted">
-      <div className="relative overflow-hidden px-6 py-20 sm:px-10 sm:py-28 lg:px-12">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(90% 120% at 88% 0%, rgba(120, 140, 255, 0.45) 0%, transparent 60%), linear-gradient(165deg, #232b94 0%, #2c37b8 55%, #3846d6 100%)",
-          }}
-        />
-        {/* The well from the homepage, in white: the page ends where its
-            argument does. */}
-        <WellSheet
-          view={{ x: -700, y: -352, w: 1400, h: 560 }}
-          tone="inverse"
-          className="opacity-70"
-        />
-        {/* The hero's shape, in white: a centred title and the way in. A
-            page may add one sentence between them. */}
-        <div className="relative z-10 sm:mx-auto sm:max-w-[820px] sm:text-center">
-          <h2 className={cn(type.title, "text-white")}>{title}</h2>
-          {lede && (
-            <p
-              className={cn(
-                "mt-3 max-w-[52ch] text-pretty sm:mx-auto sm:mt-4 sm:text-balance",
-                type.lede,
-                "text-white/75",
-              )}
-            >
-              {lede}
-            </p>
-          )}
-          <GridCtas tone="inverse" className="mt-8 sm:justify-center" />
-        </div>
-      </div>
     </Band>
   );
 }

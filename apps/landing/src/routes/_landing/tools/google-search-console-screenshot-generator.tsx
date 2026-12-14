@@ -50,6 +50,7 @@ const faqs = [
 export const Route = createFileRoute(
   "/_landing/tools/google-search-console-screenshot-generator",
 )({
+  staticData: { close: false },
   head: () => ({
     ...seo({
       title: tool.title,
@@ -86,25 +87,24 @@ function SearchConsoleScreenshotGeneratorPage() {
   return (
     <>
       <PageHero
-        plain
         title="Free Google Search Console screenshot generator."
         lede="Upload the export from your Performance report. You get a clean image of your clicks and impressions, or a video of the chart drawing itself, made in your browser."
         actions={false}
       />
 
-      <Band plain>
+      <Band>
         <div className="px-4 pb-16 sm:px-10 lg:px-12">
           <ReportScreenshot source="search-console" />
         </div>
       </Band>
 
-      <Band plain>
+      <Band>
         <div className={pad}>
           <ProductAd variant="sky" />
         </div>
       </Band>
 
-      <Band plain>
+      <Band>
         <SectionHead title="Frequently asked questions." />
         <Questions items={faqs} />
       </Band>

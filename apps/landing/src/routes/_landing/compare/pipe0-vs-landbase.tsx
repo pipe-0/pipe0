@@ -21,9 +21,9 @@ import {
   type VersusRow,
 } from "@/components/features/compare/versus";
 import { Friends } from "@/components/features/compare/versus-friends";
-import { Band, SectionHead } from "@/components/grid";
+import { Band, Cells, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
-import { CloseBand, PageHero } from "@/components/landing-shell";
+import { PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
 import { Term } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
@@ -150,6 +150,12 @@ const faqs: Faq[] = [
 ];
 
 export const Route = createFileRoute("/_landing/compare/pipe0-vs-landbase")({
+  staticData: {
+    close: {
+      title: "Start at $49, or free.",
+      lede: "The first 20 credits are on us. No credit card required.",
+    },
+  },
   head: () => ({
     ...seo({ title, documentTitle: title, description, path }),
     scripts: [
@@ -195,14 +201,13 @@ function LandbasePage() {
       <Band>
         <SectionHead
           align="start"
-          boxed
           title="Three limitations and how we addressed them."
         />
         {/* Set like an article: each limitation is a passage on the left
             half and a figure on the right half, on blueprint paper. Every
             passage says what Landbase does and then what pipe0 does, each
             under its mark. */}
-        <div className="border-t border-[var(--rule)]">
+        <Cells>
           <Limitation
             n={1}
             them="Landbase"
@@ -257,14 +262,13 @@ function LandbasePage() {
               results you get.
             </Said>
           </Limitation>
-        </div>
+        </Cells>
       </Band>
 
       {/* ===== Comparing results in a test of 20 records ===== */}
       <Band>
         <SectionHead
           align="start"
-          boxed
           title="Comparing results in a test of 20 records."
         />
         <Versus
@@ -280,7 +284,7 @@ function LandbasePage() {
 
       {/* ===== Comparing price and API ===== */}
       <Band>
-        <SectionHead align="start" boxed title="Comparing price and API." />
+        <SectionHead align="start" title="Comparing price and API." />
         <Versus
           them="Landbase"
           label="pipe0's prices and API compared with Landbase's"
@@ -302,11 +306,6 @@ function LandbasePage() {
         <SectionHead title="Common questions." />
         <Questions items={faqs} />
       </Band>
-
-      <CloseBand
-        title="Start at $49, or free."
-        lede="The first 20 credits are on us. No credit card required."
-      />
 
       <Sources items={sources} checked="November 2026" />
     </>

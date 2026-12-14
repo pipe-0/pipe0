@@ -54,10 +54,15 @@ export function Section({
 }) {
   return (
     <Band>
-      <SectionHead align="start" boxed title={inlined(title)} />
-      <div className="[&>section+figure[data-chart=side]]:border-t-0 [&>section:first-of-type]:border-t [&>section:first-of-type]:border-[var(--rule)]">
+      <SectionHead align="start" title={inlined(title)} />
+      {/* The chapter is one card: its passages, tables and figures stand
+          in it, told apart by hairlines. Nothing is ruled along the
+          card's own top edge. */}
+      <Cells>
+        <Cell className="[&>*:first-child]:border-t-0 [&>section+figure[data-chart=side]]:border-t-0">
         {gathered(children)}
-      </div>
+        </Cell>
+      </Cells>
     </Band>
   );
 }

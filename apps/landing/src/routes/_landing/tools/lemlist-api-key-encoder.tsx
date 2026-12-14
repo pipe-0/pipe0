@@ -28,6 +28,7 @@ const faqs = [
 
 export const Route = createFileRoute("/_landing/tools/lemlist-api-key-encoder")(
   {
+    staticData: { close: false },
     head: () => ({
       ...seo({
         title,
@@ -53,21 +54,20 @@ function LemlistApiKeyEncoderPage() {
   return (
     <>
       <PageHero
-        plain
         title="Free Lemlist API key encoder."
         lede="Paste your Lemlist API key to get the base64-encoded value for HTTP Basic authentication. Encoded right in your browser — nothing leaves your device."
         actions={false}
       />
 
       {/* ===== Tool ===== */}
-      <Band plain>
+      <Band>
         <div className="px-6 py-10 sm:px-10 sm:py-12 lg:px-12">
           <LemlistEncoder />
         </div>
       </Band>
 
       {/* ===== Explainer ===== */}
-      <Band plain>
+      <Band>
         <SectionHead title="How Lemlist API authentication works" />
         <div className="px-6 py-10 sm:px-10 sm:py-12 lg:px-12">
           <div className="max-w-2xl space-y-4 text-[16px] leading-relaxed text-muted-foreground">
@@ -109,13 +109,13 @@ function LemlistApiKeyEncoderPage() {
         </div>
       </Band>
 
-      <Band plain>
+      <Band>
         <div className={pad}>
           <ProductAd variant="sky" />
         </div>
       </Band>
 
-      <Band plain>
+      <Band>
         <SectionHead title="Frequently asked questions." />
         <Questions items={faqs} />
       </Band>

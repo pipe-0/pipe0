@@ -366,7 +366,8 @@ Close:
 
 The renders come back a little deeper than the clouds and not equally
 light, so each gets one point of a tone curve (`TONE`, its middle tone to
-0.84) that brings the three to the clouds' lightness. The machine and the
+0.9) that brings the three to the clouds' lightness, and a step past it:
+Florian asked for them paler still (2026-12-14; they were at 0.84 before). The machine and the
 pipe fill the frame's height, so the renders are padded with white first
 (to 2640 by 1980, the render at 120, 94) and cropped from that. The
 backdrop reads 254.
@@ -376,7 +377,30 @@ for n in research systems infrastructure; do
   ffmpeg -i $n.png -vf "pad=2640:1980:120:94:color=white" $n-pad.png
 done
 export KNEE="0.965/0.965 0.992/1"
-TONE="0.805/0.84" sh scenes_encode.sh research-pale       research-pad.png       2360:1770:119:103 1000 750 0.996 0.996 0.996
-TONE="0.716/0.84" sh scenes_encode.sh systems-pale        systems-pad.png        2560:1920:49:55   1000 750 0.996 0.996 0.996
-TONE="0.707/0.84" sh scenes_encode.sh infrastructure-pale infrastructure-pad.png 2560:1920:70:52   1000 750 0.996 0.996 0.996
+TONE="0.805/0.9" sh scenes_encode.sh research-pale       research-pad.png       2360:1770:119:103 1000 750 0.996 0.996 0.996
+TONE="0.716/0.9" sh scenes_encode.sh systems-pale        systems-pad.png        2560:1920:49:55   1000 750 0.996 0.996 0.996
+TONE="0.707/0.9" sh scenes_encode.sh infrastructure-pale infrastructure-pad.png 2560:1920:70:52   1000 750 0.996 0.996 0.996
+```
+
+## The ball
+
+`ball-pale.webp`: the agent in the three drawings of the homepage's and
+/mcp's point of view (`landing-kinds.tsx`, `Marble`). It was a coral
+marble drawn in SVG until Florian asked for one in the same pale plastic
+(2026-12-14).
+
+Sume, `nano-banana-pro`, `aspect_ratio: "1:1"`, `resolution: "2K"`, and no
+reference image: with a level picture as the reference the render came
+back as that whole scene in stone. One render, used as it came. The
+render is kept as `scenes/pale/ball.webp`.
+
+> A premium 3D illustration of one single ball and nothing else: a perfectly round, smooth, hard, glossy solid plastic sphere, like a premium vinyl designer toy, cast in one pale lavender plastic (#cbc5f7) as if it had just come out of the mould. Perfectly even surface, one soft bright white studio highlight on its upper left, a slightly deeper lavender only on its lower right where it lies in its own shade. One colour only, monochrome: no other colours, no pattern, no seam, no face, no eyes. The ball fills about half of the frame and sits exactly in the middle. Seen straight from the front. Pure seamless white background (#ffffff), no floor, no cast shadow, no reflection under it. Bright soft studio lighting, crisp detail. No text, no letters, no numbers, no logos.
+
+Cut off its ground with `film_cut` (the box around the ball), cropped to
+the ball's own box and scaled to 192px:
+
+```sh
+cut ball.png ballcut.png 330 300 1400 1460
+ffmpeg -i ballcut.png -vf "crop=1232:1302:74:88,scale=192:192:flags=lanczos" ball192.png
+cwebp -q 90 -alpha_q 95 ball192.png -o public/media/website/illustrations/ball-pale.webp
 ```

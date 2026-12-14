@@ -1,14 +1,12 @@
 import { caption } from "@/components/features/compare/blueprint";
-import type { PaperBar } from "@/components/charts/paper-bars";
 import { barSkin } from "@/components/grid";
 import { cn } from "@/lib/utils";
 
 /**
  * Columns: the chart of a page on paper (grid.tsx, "Paper").
  *
- * The same bars as the blueprint chart (paper-bars.tsx) and from the same
- * data, with everything taken away that is not a measurement. There is no
- * paper, no grid and no hatching: a few columns stand on one hairline, each
+ * Nothing in it that is not a measurement. There is no paper, no grid and
+ * no hatching: a few columns stand on one hairline, each
  * with its number above it and its name under it. pipe0's is indigo, the
  * others one quiet grey (`barSkin`), so the better one is found without
  * reading. A column that is a range is solid up to where the range starts
@@ -20,9 +18,22 @@ import { cn } from "@/lib/utils";
  * however many each has; `slots` is the room to divide, by default one for
  * each column, so no chart ends in an empty place.
  *
- * It does not play, like the blueprint chart: a bar that is simply there
- * is a measurement.
+ * It does not play: a bar that is simply there is a measurement.
  */
+
+/** One column. */
+export type PaperBar = {
+  /** pipe0's bar shows the mark in its place; the chart's sentence has the
+   *  name. */
+  label: string;
+  /** What is written at the bar's end. */
+  value: string;
+  /** Its length, as a share of the scale: 0 to 1. */
+  size: number;
+  /** Where the range ends, for a bar that is one. */
+  upTo?: number;
+  ours?: boolean;
+};
 
 /** How high a full column is (--plot), and the room over it for its
  *  number. */
@@ -82,7 +93,7 @@ export function Columns({
                     ? barSkin.win
                     : bar.upTo
                       ? range(bar.size / bar.upTo)
-                      : barSkin.flat),
+                      : barSkin.lose),
                   borderBottom: 0,
                 }}
               />

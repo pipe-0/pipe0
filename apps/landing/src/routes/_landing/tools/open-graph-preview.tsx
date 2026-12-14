@@ -50,6 +50,7 @@ const faqs = [
 ];
 
 export const Route = createFileRoute("/_landing/tools/open-graph-preview")({
+  staticData: { close: false },
   // ?url= opens the page on that link, for sharing a check with someone.
   validateSearch: (search: Record<string, unknown>): { url?: string } =>
     typeof search.url === "string" ? { url: search.url } : {},
@@ -90,25 +91,24 @@ function OpenGraphPreviewPage() {
   return (
     <>
       <PageHero
-        plain
         title="Free Open Graph preview."
         lede="Paste a link. You see its card in X, LinkedIn, WhatsApp, Slack and four more apps at once, and where one of them cuts the picture or the title."
         actions={false}
       />
 
-      <Band plain>
+      <Band>
         <div className="px-4 pb-16 sm:px-10 lg:px-12">
           <LinkPreview initialUrl={url} />
         </div>
       </Band>
 
-      <Band plain>
+      <Band>
         <div className={pad}>
           <ProductAd variant="sky" />
         </div>
       </Band>
 
-      <Band plain>
+      <Band>
         <SectionHead title="Frequently asked questions." />
         <Questions items={faqs} />
       </Band>

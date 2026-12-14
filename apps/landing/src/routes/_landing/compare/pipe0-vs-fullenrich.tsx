@@ -22,9 +22,9 @@ import {
   type VersusRow,
 } from "@/components/features/compare/versus";
 import { Friends } from "@/components/features/compare/versus-friends";
-import { Band, SectionHead } from "@/components/grid";
+import { Band, Cells, SectionHead } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
-import { CloseBand, PageHero } from "@/components/landing-shell";
+import { PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
 import { Term, termUrl } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
@@ -150,6 +150,12 @@ const faqs: Faq[] = [
 ];
 
 export const Route = createFileRoute("/_landing/compare/pipe0-vs-fullenrich")({
+  staticData: {
+    close: {
+      title: "Waterfalls, and the rest of the job.",
+      lede: "The first 20 credits are on us. No credit card required.",
+    },
+  },
   head: () => ({
     ...seo({ title, documentTitle: title, description, path }),
     scripts: [
@@ -195,14 +201,13 @@ function FullEnrichPage() {
       <Band>
         <SectionHead
           align="start"
-          boxed
           title="Three limitations and how we addressed them."
         />
         {/* Set like an article: each limitation is a passage on the left
             half and a figure on the right half, on blueprint paper. Every
             passage says what FullEnrich does and then what pipe0 does, each
             under its mark. */}
-        <div className="border-t border-[var(--rule)]">
+        <Cells>
           <Limitation
             n={1}
             them="FullEnrich"
@@ -260,14 +265,13 @@ function FullEnrichPage() {
               industry-leading.
             </Said>
           </Limitation>
-        </div>
+        </Cells>
       </Band>
 
       {/* ===== Comparing waterfalls and price ===== */}
       <Band>
         <SectionHead
           align="start"
-          boxed
           title="Comparing waterfalls and price."
         />
         <Versus
@@ -292,11 +296,6 @@ function FullEnrichPage() {
         <SectionHead title="Common questions." />
         <Questions items={faqs} />
       </Band>
-
-      <CloseBand
-        title="Waterfalls, and the rest of the job."
-        lede="The first 20 credits are on us. No credit card required."
-      />
 
       <Sources items={sources} checked="November 2026" />
     </>

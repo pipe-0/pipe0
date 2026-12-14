@@ -58,6 +58,7 @@ const scopes = [
 
 export const Route = createFileRoute("/_landing/integrations/google-workspace")(
   {
+    staticData: { close: false },
     loader: () => getCatalogDocPaths(),
     head: () => ({
       ...seo({

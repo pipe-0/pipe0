@@ -504,7 +504,6 @@ export function ClayAlternatives() {
                             <span className="normal-nums">{bill(quote)}</span>
                           }
                           ours={quote.tool === "pipe0"}
-                          flat
                         />
                       )}
                     </span>

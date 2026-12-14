@@ -246,7 +246,7 @@ export function LandingData({
       className={
         card
           ? undefined
-          : "px-6 pb-20 pt-2 sm:bg-background sm:px-10 sm:pb-36 sm:pt-8"
+          : "px-6 sm:px-10"
       }
     >
       <OurPaint>

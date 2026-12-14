@@ -22,6 +22,7 @@ import {
   prog,
   spring,
   useFilmFrame,
+  useSceneScale,
 } from "@/components/landing/film-kit";
 import { tag, type Colour } from "@/components/landing/landing-well";
 
@@ -62,8 +63,9 @@ import { tag, type Colour } from "@/components/landing/landing-well";
  * `.hero-scene`; every number below is in that space. Frames are 30 a
  * second. To look at one frame, open the page with ?film=<frame>.
  *
- * On a phone the film is too small to read, so it is one frame of it at a
- * size that can be read: the sheet, with its rows running off the screen.
+ * A phone does not get the film: it is too small to read there, and a film
+ * that is cut to fit jumps when the page loads. It gets `HeroStill`, at
+ * the foot of this file.
  *
  * Earlier films, all kept: hero-morph-v2.tsx (the helper and the clock),
  * hero-morph-v1.tsx and hero-film.tsx.
@@ -246,36 +248,8 @@ const PICK = REPLY + 4;
 /** The chat's window becomes the terminal's again. */
 const CLOSE = REPLY + ANSWER.length * 3 + 70;
 const DURATION = CLOSE + 48;
-/** The frame a reduced-motion visitor sees, and a phone: the sheet, full. */
+/** The frame a reduced-motion visitor sees: the sheet, full. */
 const STILL = FILLED + 4;
-
-/** Below this width the film is one frame, shown large (see `useCrop`). */
-const PHONE = 640;
-const PHONE_SCALE = 0.74;
-
-/* ---- Scale ---- */
-
-/** Keep the scene the size of its box: --hero-scale is its width over 1200
- *  (see .hero-scene-inner). On a phone the scene is not fitted but shown at
- *  a size that can be read, with the sheet's corner in the box's corner, so
- *  the sheet runs off to the right and off the foot. */
-function useCrop(host: RefObject<HTMLDivElement | null>) {
-  useEffect(() => {
-    const el = host.current;
-    if (!el) return;
-    const apply = () => {
-      const phone = window.innerWidth < PHONE;
-      const scale = phone ? PHONE_SCALE : el.clientWidth / 1200;
-      el.style.setProperty("--hero-scale", String(scale));
-      el.style.setProperty("--hero-left", phone ? `${16 - B.x * scale}px` : "0px");
-      el.style.setProperty("--hero-top", phone ? `${-B.y * scale}px` : "0px");
-    };
-    apply();
-    const ro = new ResizeObserver(apply);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [host]);
-}
 
 /* ---- Measuring ---- */
 
@@ -476,8 +450,8 @@ function Measure({
 
 export function HeroMorph() {
   const host = useRef<HTMLDivElement>(null);
-  const frame = useFilmFrame(host, DURATION, STILL, PHONE);
-  useCrop(host);
+  const frame = useFilmFrame(host, DURATION, STILL);
+  useSceneScale(host);
   const widths = useWidths(host);
 
   /* Where the film is: frames into the morph, the pull back, the close. */
@@ -1028,15 +1002,11 @@ export function HeroMorph() {
   return (
     <div
       ref={host}
-      className="hero-scene hero-scene-crop mx-auto w-full min-w-0 max-w-[var(--film-max,1200px)]"
+      className="hero-scene mx-auto w-full min-w-0 max-w-[var(--film-max,1200px)]"
       role="img"
       aria-label="In a terminal, an agent finds a list of people through pipe0. Asked to move it to a sheet, the terminal becomes one, far larger than the frame, and each person's work email and the reason to write now fill in. Asked who to write to first, the sheet shrinks into a chat with Claude, where the same table stands above the answer."
     >
-      <div
-        className="hero-scene-inner"
-        aria-hidden
-        style={{ left: "var(--hero-left, 0px)", top: "var(--hero-top, 0px)" }}
-      >
+      <div className="hero-scene-inner" aria-hidden>
         {/* Hidden copies, to measure how wide the sheet's type sets each
             word. */}
         {PEOPLE.slice(0, 3).map((p, i) => (
@@ -1600,6 +1570,80 @@ export function HeroMorph() {
             })}
           />
         )}
+      </div>
+    </div>
+  );
+}
+
+/* ---- The still ---- */
+
+/**
+ * What a phone shows in place of the film: one card, whole, with room
+ * around it. The ask in the terminal's dark bar, and under it the three
+ * people it found, each with their company and the reason to write now
+ * (no job titles: with them the line is cut short on most phones). The
+ * same people, portraits, words and colours as the film.
+ *
+ * It is plain markup that the server prints as it stands, so nothing is
+ * measured or moved after the page has loaded. (Until 2026-12-14 a phone
+ * got one frame of the film, enlarged and cut off by the sky's edges; it
+ * was set by script, so the page opened on another frame and jumped.)
+ * The sky behind it is the film's dawn (film-hero.tsx, `SkyHero`).
+ */
+export function HeroStill() {
+  return (
+    <div
+      role="img"
+      aria-label="An agent is asked to find growth leaders at Series B SaaS startups. Under the ask, three people it found through pipe0, each with what has just happened at their company."
+      className="overflow-hidden rounded-[16px] bg-white text-left shadow-[0_1px_2px_rgba(20,26,90,0.12),0_18px_40px_-18px_rgba(20,26,90,0.45)]"
+    >
+      <div aria-hidden>
+        <p
+          className="flex gap-2.5 px-4 py-3.5 text-[12.5px] leading-[1.5]"
+          style={{ background: DARK, color: N.ink, fontFamily: MONO }}
+        >
+          <span className="relative mt-[5px] h-2 w-[11px] shrink-0">
+            <Crab x={0} y={0} unit={1} />
+          </span>
+          <span style={{ color: N.dim }}>&gt;</span>
+          <span className="text-pretty">{ASK[0]}</span>
+        </p>
+        <ul>
+          {PEOPLE.slice(0, 3).map((p) => {
+            const [why, colour] = p.tags[0];
+            return (
+              <li
+                key={p.name}
+                className="flex items-center gap-3 border-t px-4 py-3.5"
+                style={{ borderColor: S.line }}
+              >
+                <span className="relative size-10 shrink-0">
+                  <Face index={p.face} x={0} y={0} size={40} radius={20} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span
+                    className="block truncate text-[15px] font-semibold leading-[1.3] tracking-[-0.01em]"
+                    style={{ color: S.ink }}
+                  >
+                    {p.name}
+                  </span>
+                  <span
+                    className="block truncate text-[12.5px] leading-[1.4]"
+                    style={{ color: S.muted }}
+                  >
+                    {p.company}
+                  </span>
+                </span>
+                <span
+                  className="shrink-0 whitespace-nowrap rounded-[7px] px-2.5 text-[12px] font-semibold leading-[24px]"
+                  style={tag(colour)}
+                >
+                  {why}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </div>
   );

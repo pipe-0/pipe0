@@ -1,49 +1,17 @@
 import type { ReactNode } from "react";
-import { Band, panel, skyGap, type } from "@/components/grid";
-import { Image } from "@/components/image";
+import { frame, panel, skyGap, type } from "@/components/grid";
 import { cn } from "@/lib/utils";
 
 /**
- * The top of a product page, after the homepage's: a short hero, the film on
- * the sky, and the row under it where the page's grid begins. Sizes and
- * reasons are written down in routes/_landing/index.tsx.
- */
-
-/** The claim, and the one thing to do about it. No rails and no rule: the
- *  film's own edges are where it ends. */
-export function FilmHero({
-  title,
-  children,
-}: {
-  title: ReactNode;
-  /** The action under it. */
-  children: ReactNode;
-}) {
-  return (
-    <Band className="sm:border-b-0" inner="sm:border-x-0" marks={false}>
-      <div className="flex flex-col items-center px-6 pb-[clamp(2rem,5svh,3.5rem)] pt-[clamp(2rem,5.5svh,4rem)] text-center sm:px-10 lg:px-12">
-        <h1 className="text-balance text-[9.4vw] font-medium leading-[1.06] tracking-[-0.045em] text-foreground sm:text-[clamp(40px,4.4vw,62px)]">
-          {title}
-        </h1>
-        {children}
-      </div>
-    </Band>
-  );
-}
-
-/**
- * The hero as one piece: the sky runs from the very top of the page, behind
- * the header, down to the foot of the film. The header and the claim stand
- * on it in white, and the film under them. The homepage's (2026-12-14);
- * `FilmHero` and `FilmSky` are the two-part top the other product pages
- * still have.
+ * The top of a page that opens on a film: the sky as one rounded card on
+ * the paper, and on it, in white, the claim, the way in and the film. The
+ * homepage's, and the product pages' (a route that uses it says so in its
+ * `staticData.sky`, which puts the header on the sky in white).
  *
- * It is a card on the paper, like the white ones below it: rounded on all
- * four corners, with a slim strip of paper above it (grid.tsx `skyGap`:
- * 8px, 12px from 2xl). From 2xl its width is the film panel's (`panel`),
- * 95% of the screen; below that the strip beside it is the 8px as well.
- * (Until 2026-12-14 it began at the top of the page with square
- * corners.)
+ * The card is rounded on all four corners, with a slim strip of paper
+ * above it (grid.tsx `skyGap`: 8px, 12px from 2xl). From 2xl its width is
+ * the film panel's (`panel`), 95% of the screen; below that the strip
+ * beside it is the 8px as well.
  *
  * The header is not inside it. It lies over its first 64px (header.tsx,
  * `onSky`, which sets it down by the same strip).
@@ -55,20 +23,34 @@ export function SkyHero({
   title,
   actions,
   children,
+  still,
 }: {
   title: ReactNode;
   /** The action under the claim. */
   actions: ReactNode;
-  /** The film. */
+  /** The film. From tablet width up only: on a phone it cannot be read. */
   children: ReactNode;
+  /** What a phone shows in its place: one picture that does not move.
+   *  With it the phone's sky is the film's dawn, the warm one, which is
+   *  kinder to a white card than the day's blue. Without it a phone has
+   *  the claim and the action alone. */
+  still?: ReactNode;
 }) {
   return (
     <section className={cn("relative", skyGap)}>
       <div data-sky className={cn(panel, "rounded-[20px] sm:rounded-[28px]")}>
         <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
           <div className="hero-sky hero-sky-tall absolute inset-0" />
-          <div className="hero-night" />
-          <div className="hero-dawn" />
+          {/* The film sets these two skies' strength from tablet width up
+              (--night, --dawn). On a phone it is decided here, in the
+              style sheet, so the sky is right before any script runs. */}
+          <div className="hero-night max-sm:opacity-0!" />
+          <div
+            className={cn(
+              "hero-dawn",
+              still ? "max-sm:opacity-100!" : "max-sm:opacity-0!",
+            )}
+          />
         </div>
         <div className="relative z-10 pt-16">
           <div className="flex flex-col items-center px-6 pb-[clamp(2rem,5svh,3.5rem)] pt-[clamp(2rem,5.5svh,4rem)] text-center sm:px-10 lg:px-12">
@@ -77,7 +59,8 @@ export function SkyHero({
             </h1>
             {actions}
           </div>
-          <div className="flex items-center pb-[clamp(2.5rem,6svh,5rem)] [--film-max:clamp(1200px,calc((100svh_-_35.5rem)_*_2.4),1400px)] sm:px-10 2xl:[--film-max:clamp(1200px,calc((100svh_-_35.75rem)_*_2.4),1400px)]">
+          {still && <div className="px-4 pb-12 sm:hidden">{still}</div>}
+          <div className="flex items-center pb-[clamp(2.5rem,6svh,5rem)] [--film-max:clamp(1200px,calc((100svh_-_35.5rem)_*_2.4),1400px)] max-sm:hidden sm:px-10 2xl:[--film-max:clamp(1200px,calc((100svh_-_35.75rem)_*_2.4),1400px)]">
             {children}
           </div>
         </div>
@@ -86,84 +69,55 @@ export function SkyHero({
   );
 }
 
-/** A still from the scene set, standing in the line of type the way the
- *  knife does on the homepage. */
-export function InlineScene({
-  name,
+/** One quiet line and a row of marks under the hero, straight on the
+ *  paper: who uses it, or where it works. The marks wrap into centred
+ *  rows. With `drift`, a phone shows them as one row that moves by on its
+ *  own and never ends (the row set twice, end to end; `marks-drift` in
+ *  globals.css): for a row too long to wrap on a narrow screen. A visitor
+ *  who has asked for less motion gets the wrapped rows there too. */
+export function MarkRow({
+  label,
+  children,
+  drift,
   className,
 }: {
-  name: string;
+  label: string;
+  /** The marks, each a list item. */
+  children: ReactNode;
+  drift?: boolean;
+  /** For the wrapped rows, where a page sets its marks on columns. */
   className?: string;
 }) {
   return (
-    <span
-      aria-hidden
-      className={cn(
-        "relative -my-[0.2em] inline-block h-[1.4em] w-[1.87em] align-[-0.3em]",
-        className,
-      )}
-    >
-      <Image
-        src={`/media/website/illustrations/scene-${name}.webp`}
-        alt=""
-        width={1000}
-        height={750}
-        sizes="240px"
-        priority
-        className="absolute inset-0 size-full max-w-none scale-[1.12] mix-blend-multiply"
-      />
-    </span>
-  );
-}
-
-/** The sky, and the film on it. Not on phones: a film's type is unreadable
- *  that small. */
-export function FilmSky({ children }: { children: ReactNode }) {
-  return (
-    <section className="relative max-sm:hidden">
-      <div className={panel}>
-        <div
-          className="hero-sky pointer-events-none absolute inset-0 z-0"
-          aria-hidden
-        />
-        <div className="relative z-10 flex items-center px-4 py-[clamp(2.5rem,6svh,5rem)] [--film-max:clamp(1200px,calc((100svh_-_35rem)_*_2.4),1400px)] sm:px-10">
-          {children}
+    <section className="pb-4 pt-10 sm:pb-8 sm:pt-14">
+      <p className={cn(type.small, "px-6 text-center")}>{label}</p>
+      <ul
+        aria-label={label}
+        className={cn(
+          frame,
+          "mt-6 flex flex-wrap items-center justify-center gap-x-9 gap-y-4 px-6 sm:mt-8 sm:gap-x-12",
+          drift && "max-sm:motion-safe:hidden",
+          className,
+        )}
+      >
+        {children}
+      </ul>
+      {drift && (
+        <div className="mt-6 hidden overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] max-sm:motion-safe:block">
+          <div className="flex w-max animate-[marks-drift_50s_linear_infinite]">
+            <ul aria-label={label} className={driftRow}>
+              {children}
+            </ul>
+            <ul aria-hidden className={driftRow}>
+              {children}
+            </ul>
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }
 
-/** A row of five cells under the film, and the words in front of them. The
- *  page's grid begins here, and fades in from white. */
-export function FilmRow({
-  label,
-  children,
-}: {
-  label: string;
-  /** Five cells. */
-  children: ReactNode;
-}) {
-  return (
-    <Band marks={false} inner="sm:pt-3">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -inset-x-px top-0 z-10 h-28 bg-gradient-to-b from-background to-transparent max-sm:hidden"
-      />
-      <div className="grid grid-cols-2 gap-px bg-[var(--rule)] sm:grid-cols-3 lg:grid-cols-[1.1fr_repeat(5,1fr)]">
-        <div className="flex items-center bg-background px-6 py-5 max-sm:col-span-2 sm:px-10 lg:px-8">
-          <span className={cn(type.small, "relative z-20 leading-snug")}>
-            {label}
-          </span>
-        </div>
-        {children}
-      </div>
-    </Band>
-  );
-}
-
-/** One of the five. Its content stands above the fade (`relative z-20`). */
-export const filmCell =
-  "flex h-24 items-center justify-center bg-background px-4 outline-none transition-colors last:max-sm:col-span-2 hover:bg-[var(--well)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary";
-export const filmCellText =
-  "relative z-20 flex items-center gap-2.5 whitespace-nowrap text-[18px] font-medium tracking-[-0.02em] text-foreground";
+/** One copy of the drifting row. Its trailing room is one gap, so the two
+ *  copies meet without a seam. */
+const driftRow = "flex shrink-0 items-center gap-x-12 pr-12";

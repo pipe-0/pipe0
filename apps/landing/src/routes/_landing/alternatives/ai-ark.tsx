@@ -32,7 +32,7 @@ import { Sources } from "@/components/features/compare/sources";
 import { HeroClip } from "@/components/features/compare/versus-friends";
 import { Band, SectionHead, textLink } from "@/components/grid";
 import type { Faq } from "@/components/landing/landing-faq";
-import { CloseBand, PageHero } from "@/components/landing-shell";
+import { PageHero } from "@/components/landing-shell";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/components/seo/json-ld";
 import { Term } from "@/components/term";
 import { absoluteUrl, seo } from "@/lib/seo";
@@ -192,6 +192,12 @@ const faqs: Faq[] = [
 ];
 
 export const Route = createFileRoute("/_landing/alternatives/ai-ark")({
+  staticData: {
+    close: {
+      title: "Ask your agent for a list.",
+      lede: "The first 20 credits are on us. No credit card required.",
+    },
+  },
   head: () => ({
     ...seo({ title, documentTitle: title, description, path }),
     scripts: [
@@ -434,11 +440,6 @@ function AiArkAlternatives() {
           </Link>
         </ReadOn>
       </Band>
-
-      <CloseBand
-        title="Ask your agent for a list."
-        lede="The first 20 credits are on us. No credit card required."
-      />
 
       <Sources items={sources} checked="December 2026" />
     </>

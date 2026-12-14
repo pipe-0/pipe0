@@ -45,6 +45,7 @@ const steps = [
 ];
 
 export const Route = createFileRoute("/_landing/integrations/slack")({
+  staticData: { close: false },
   head: () => ({
     ...seo({
       title: "pipe0 for Slack",

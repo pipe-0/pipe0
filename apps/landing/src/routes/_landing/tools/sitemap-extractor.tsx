@@ -62,6 +62,7 @@ const faqs = [
 ];
 
 export const Route = createFileRoute("/_landing/tools/sitemap-extractor")({
+  staticData: { close: false },
   // ?site= opens the page on that site, for sharing a look with someone.
   validateSearch: (search: Record<string, unknown>): { site?: string } =>
     typeof search.site === "string" ? { site: search.site } : {},
@@ -111,25 +112,24 @@ function SitemapExtractorPage() {
   return (
     <>
       <PageHero
-        plain
         title="Free sitemap extractor."
         lede="Enter a company's domain. You see how many pages it publishes, what they are, which competitors it writes about and what it changed last, and you can download every URL."
         actions={false}
       />
 
-      <Band plain>
+      <Band>
         <div className="px-4 pb-16 sm:px-10 lg:px-12">
           <SitemapAnalyzer initialSite={site} />
         </div>
       </Band>
 
-      <Band plain>
+      <Band>
         <div className={pad}>
           <ProductAd variant="sky" />
         </div>
       </Band>
 
-      <Band plain>
+      <Band>
         <SectionHead title="Frequently asked questions." />
         <Questions items={faqs} />
       </Band>

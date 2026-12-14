@@ -201,9 +201,9 @@ function pose(block: (typeof blocks)[number], phase: number) {
 /* Beside its dot on wide screens. On a phone the two side dots sit at the
    edges of the screen, so their names go above them and inward. */
 const labelSide = {
-  left: "max-sm:-ml-2 max-sm:-translate-y-[150%] sm:-ml-4 sm:-translate-x-full sm:-translate-y-1/2",
+  left: "max-sm:ml-1 max-sm:-translate-y-[150%] sm:-ml-4 sm:-translate-x-full sm:-translate-y-1/2",
   right:
-    "max-sm:ml-2 max-sm:-translate-x-full max-sm:-translate-y-[150%] sm:ml-4 sm:-translate-y-1/2",
+    "max-sm:-ml-1 max-sm:-translate-x-full max-sm:-translate-y-[150%] sm:ml-4 sm:-translate-y-1/2",
   top: "-mt-4 -translate-x-1/2 -translate-y-full",
 } as const;
 
@@ -348,7 +348,10 @@ export function LandingWell() {
       // Above and below, the clouds and the light go as far as they go:
       // a cloud cut by a straight line in the middle of the page reads as
       // a mistake (Florian, 2026-12-14).
-      className="relative h-[380px] overflow-x-clip sm:h-[480px] lg:h-[560px] 2xl:h-[640px]"
+      // A layer of its own (`isolate`): the clouds are ordered among
+      // themselves by depth, with numbers in the hundreds, and without it
+      // those would also put them in front of the section's words.
+      className="relative isolate h-[380px] overflow-x-clip sm:h-[480px] lg:h-[560px] 2xl:h-[640px]"
     >
       <WellSheet view={VIEW}>
         <defs>

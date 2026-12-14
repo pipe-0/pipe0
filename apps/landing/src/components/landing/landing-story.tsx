@@ -82,7 +82,9 @@ export function Scene({
       width={width}
       height={height}
       sizes="(min-width: 1024px) 420px, 80vw"
-      className={cn("h-auto mix-blend-multiply", className)}
+      // Until it has loaded there is nothing to see: no alt text set in
+      // the card in its place.
+      className={cn("h-auto text-transparent mix-blend-multiply", className)}
     />
   );
 }
