@@ -2,8 +2,12 @@ import { useEffect, useRef, useState, type ComponentProps, type RefObject } from
 import { imageUrl } from "@/components/image";
 import { cn } from "@/lib/utils";
 
-/** True once the element has come within a screen of the viewport. */
-function useNear(ref: RefObject<HTMLElement | null>) {
+/** True once the element has come within a screen of the viewport (or
+ *  within `margin` of it, as an IntersectionObserver takes it). */
+export function useNear(
+  ref: RefObject<HTMLElement | null>,
+  margin = "100% 0px",
+) {
   const [near, setNear] = useState(false);
   useEffect(() => {
     const el = ref.current;
@@ -14,11 +18,11 @@ function useNear(ref: RefObject<HTMLElement | null>) {
         setNear(true);
         io.disconnect();
       },
-      { rootMargin: "100% 0px" },
+      { rootMargin: margin },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [ref]);
+  }, [ref, margin]);
   return near;
 }
 

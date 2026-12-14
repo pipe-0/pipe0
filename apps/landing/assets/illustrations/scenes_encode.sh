@@ -21,6 +21,10 @@
 # TONE, if set, is one point of a curve applied before the knee, as
 # "in/out": it moves a render's middle tone so that a set of stills is
 # equally light (the pale level pictures, scenes_fal.md).
+#
+# PNG, if set, is a file to write the picture to as it is before the WebP
+# step, and nothing goes to public/: a still again at another size, as the
+# frame a video model starts from (scenes_fal.md, "Level clips").
 set -e
 NAME="$1"
 IN="$2"
@@ -43,5 +47,10 @@ colorlevels=rimax=$R:gimax=$G:bimax=$B,\
 ${TONE}curves=all='0/0 $KNEE 1/1',format=gbrp,\
 geq=r='r(X,Y)+(255-r(X,Y))*$M':g='g(X,Y)+(255-g(X,Y))*$M':b='b(X,Y)+(255-b(X,Y))*$M'" \
   "$TMP/$NAME.png"
+if [ -n "$PNG" ]; then
+  cp "$TMP/$NAME.png" "$PNG"
+  ls -l "$PNG"
+  exit
+fi
 cwebp -quiet -q 84 "$TMP/$NAME.png" -o "$OUT/scene-$NAME.webp"
 ls -l "$OUT/scene-$NAME.webp"

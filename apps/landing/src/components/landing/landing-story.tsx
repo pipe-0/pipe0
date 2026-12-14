@@ -1,5 +1,6 @@
 import { frameBox, paperCard, type } from "@/components/grid";
 import { Image } from "@/components/image";
+import { useNear } from "@/components/loop-video";
 import { cn } from "@/lib/utils";
 import { Plus } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -47,8 +48,17 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * the attention from the sentences, and the sentences are what explain the
  * product.
  *
- * Pictures are stills on purpose. A reader is reading here, and anything
- * that moves beside the words competes with them. Each is one simple
+ * Each picture runs once, as a short clip, and then stands still (Florian,
+ * 2026-12-14: "They should not run forever, since that's a bit annoying
+ * when people want to read"). The glass passes over the card, the belt
+ * turns out envelopes, the pipe drops its balls. In the row it is the open
+ * card's picture that runs, when the card opens; where the cards are
+ * stacked, each runs when the page reaches it. A clip starts and ends on
+ * the still, so the still is what stands before, after, and for a reader
+ * who has asked for less motion (see `Clip`). Until that day they were
+ * stills only, for the reason he gave.
+ *
+ * Each is one simple
  * object cast in one pale lavender plastic, the clouds' own, as if it had
  * just come out of the mould: no second colour, no face
  * (assets/illustrations/scenes_fal.md, "Pale level pictures"). Until
@@ -60,6 +70,109 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const media = "/media/website/illustrations";
 
+/** How long a picture has stood in view before its clip starts. */
+const START = 350;
+
+/* One clip at a time. Where the cards are stacked, two or all three of the
+   pictures can be on screen together, and three things moving at once is
+   what a reader is spared here. So the clips take turns, in the order they
+   asked: `ask` runs `go` at once if nothing is running, or when its turn
+   comes; `leave` gives the turn up, or the place in the line. */
+const turn = {
+  holder: null as HTMLVideoElement | null,
+  line: [] as { who: HTMLVideoElement; go: () => void }[],
+  ask(who: HTMLVideoElement, go: () => void) {
+    if (this.holder) return void this.line.push({ who, go });
+    this.holder = who;
+    go();
+  },
+  leave(who: HTMLVideoElement) {
+    this.line = this.line.filter((next) => next.who !== who);
+    if (this.holder !== who) return;
+    this.holder = null;
+    const next = this.line.shift();
+    if (next) this.ask(next.who, next.go);
+  },
+};
+
+/**
+ * A still's clip (`scene-<name>.mp4`, assets/illustrations/scenes_fal.md,
+ * "Level clips"): the same picture, moving for a few seconds. It lies over
+ * the still and is seen only while it runs. Its first and its last frame
+ * are the still, so it starts out of the still and comes to rest in it.
+ *
+ * It runs once: when most of the picture is on screen and `run` holds,
+ * and no other clip is running (`turn`). Taken off the screen before its
+ * end, it starts over the next time; once it has reached its end it does
+ * not run again. Not at all for a reader
+ * who has asked for less motion. The file is fetched when the picture
+ * comes within half a screen of the viewport, not with the page: on a
+ * phone the first picture is less than a screen below the fold.
+ */
+function Clip({ src, run }: { src: string; run: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const near = useNear(ref, "50% 0px");
+  const [inView, setInView] = useState(false);
+  const [running, setRunning] = useState(false);
+  const done = useRef(false);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.6 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || done.current || !run || !inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // React doesn't render the `muted` attribute, and iOS Safari refuses to
+    // play an unmuted video without a gesture: set it before play().
+    v.muted = true;
+    v.defaultMuted = true;
+    const wait = window.setTimeout(() => {
+      turn.ask(v, () => {
+        v.currentTime = 0;
+        // Refused (a phone saving power) or not loadable: the still stays.
+        v.play().catch(() => turn.leave(v));
+      });
+    }, START);
+    return () => {
+      window.clearTimeout(wait);
+      v.pause();
+      turn.leave(v);
+    };
+  }, [run, inView]);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      muted
+      playsInline
+      preload={near ? "auto" : "none"}
+      aria-hidden
+      // A video that ends is paused first, so one handler hides it in both
+      // cases.
+      onPlaying={() => setRunning(true)}
+      onPause={() => setRunning(false)}
+      onEnded={() => {
+        done.current = true;
+        turn.leave(ref.current!);
+      }}
+      className={cn(
+        "pointer-events-none absolute inset-0 size-full transition-opacity duration-200 motion-reduce:hidden",
+        running ? "opacity-100" : "opacity-0",
+      )}
+    />
+  );
+}
+
 /** A still from the scene set: lazy, and with no box around it. */
 export function Scene({
   name,
@@ -67,6 +180,8 @@ export function Scene({
   className,
   width = 1000,
   height = 750,
+  clip,
+  run = true,
 }: {
   name: string;
   alt: string;
@@ -74,8 +189,12 @@ export function Scene({
   /** The still's own size; all but the tall one are 1000 by 750. */
   width?: number;
   height?: number;
+  /** The still has a clip, and runs it once (`Clip`). */
+  clip?: boolean;
+  /** Whether the clip may run now: the open card's does. */
+  run?: boolean;
 }) {
-  return (
+  const still = (
     <Image
       src={`${media}/scene-${name}.webp`}
       alt={alt}
@@ -84,8 +203,20 @@ export function Scene({
       sizes="(min-width: 1024px) 420px, 80vw"
       // Until it has loaded there is nothing to see: no alt text set in
       // the card in its place.
-      className={cn("h-auto text-transparent mix-blend-multiply", className)}
+      className={cn(
+        "h-auto text-transparent mix-blend-multiply",
+        clip ? "w-full" : className,
+      )}
     />
+  );
+  if (!clip) return still;
+  return (
+    <span className={cn("block", className)}>
+      <span className="relative block">
+        {still}
+        <Clip src={`${media}/scene-${name}.mp4`} run={run} />
+      </span>
+    </span>
   );
 }
 
@@ -315,6 +446,7 @@ export function LandingLevels({ head }: { head: ReactNode }) {
                 <Scene
                   name={still(level.key)}
                   alt={level.alt}
+                  clip
                   className="-ml-[8%] w-[76%] max-w-[340px] sm:order-2 sm:ml-0 sm:w-full sm:max-w-none"
                 />
                 <Whole
@@ -387,6 +519,8 @@ export function LandingLevels({ head }: { head: ReactNode }) {
                     <Scene
                       name={still(level.key)}
                       alt={level.alt}
+                      clip
+                      run={on}
                       className="w-full pr-4"
                     />
                   </div>

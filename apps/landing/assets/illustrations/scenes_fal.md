@@ -16,6 +16,10 @@ Stills on purpose. A reader is reading next to them, and anything that
 moves beside the words competes with them. They are also 17 to 34 KB each,
 where a loop was 100 to 400 KB.
 
+The three pale level pictures are the exception since 2026-12-14: each also
+has a clip that runs once and comes to rest as the still ("Level clips",
+further down).
+
 The picked renders are kept at full size in `scenes/` next to this file
 (WebP, about 1 MB in all), so a still can be cropped or encoded again
 without rendering it again. A new render never comes back the same.
@@ -381,6 +385,137 @@ TONE="0.805/0.9" sh scenes_encode.sh research-pale       research-pad.png       
 TONE="0.716/0.9" sh scenes_encode.sh systems-pale        systems-pad.png        2560:1920:49:55   1000 750 0.996 0.996 0.996
 TONE="0.707/0.9" sh scenes_encode.sh infrastructure-pale infrastructure-pad.png 2560:1920:70:52   1000 750 0.996 0.996 0.996
 ```
+
+## Level clips (Sume)
+
+`scene-research-pale.mp4`, `scene-systems-pale.mp4` and
+`scene-infrastructure-pale.mp4`: the three pale level pictures, moving for
+five seconds. The glass passes over the card and comes back, the belt
+turns out envelopes, the pipe drops balls into its bucket. About 100 to
+130 KB each.
+
+Florian, 2026-12-14: "can we run sort of a short video of each
+illustration? [...] They should not run forever, since that's a bit
+annoying when people want to read. [...] And then what we currently have
+can be the freeze frame." So a clip runs once, and it starts and ends as
+the still. The page (`landing-story.tsx`, `Clip`) shows the still, lays the
+clip over it while it runs, and shows the still again.
+
+Needs `SUME_KEY`. The calls go through the video pipeline
+(`video-pipeline/scripts/film/animate.ts`), which reads the key from that
+repo's `.env`.
+
+### 1. The frame
+
+The model is given the still itself, larger: the same render, crop, tone
+and white, at 1440 by 1080. `scenes_encode.sh` writes it with `PNG` set
+(the renders padded as under "Pale level pictures"):
+
+```sh
+export KNEE="0.965/0.965 0.992/1"
+TONE="0.805/0.9" PNG=board/research.png       sh scenes_encode.sh research-pale       research-pad.png       2360:1770:119:103 1440 1080 0.996 0.996 0.996
+TONE="0.716/0.9" PNG=board/systems.png        sh scenes_encode.sh systems-pale        systems-pad.png        2560:1920:49:55   1440 1080 0.996 0.996 0.996
+TONE="0.707/0.9" PNG=board/infrastructure.png sh scenes_encode.sh infrastructure-pale infrastructure-pad.png 2560:1920:70:52   1440 1080 0.996 0.996 0.996
+```
+
+### 2. Motion: `kling-2.6` on Sume's video router
+
+`image_url` and `end_image_url` are both the frame, so the take comes back
+to where it started. `duration: 5`, `resolution: "1080p"`, no audio. A take
+is 1660 by 1244 at 24 frames a second, 122 frames, and costs about 15
+credits.
+
+```sh
+cd video-pipeline
+npx tsx scripts/film/animate.ts film/levels/clips/anim.json
+```
+
+`film/levels/clips/anim.json` holds the frames' paths, the directions
+below and every take that was made, picked or not; the takes lie beside
+it.
+
+The direction, per picture:
+
+- `research`:
+  > The magnifying glass slides slowly across the card toward the left side
+  > of the picture, staying flat and close above the card, until its round
+  > lens lies over the small round head-and-shoulders figure on the left
+  > half of the card. It rests there for a moment. Then it slides back to
+  > the right and stops exactly where it started, with its lens over the
+  > short bars. Through the lens the raised shapes of the card look
+  > slightly enlarged as the glass passes over them. The whole magnifying
+  > glass, lens and handle, stays inside the picture all the time. The card
+  > does not move.
+- `systems`:
+  > The little machine is running. Its conveyor belt moves steadily out of
+  > the opening toward the lower right, and the small envelopes ride along
+  > on it, always lying flat, evenly spaced, one behind the other, never
+  > overlapping. Each envelope that reaches the end of the belt tips over
+  > the roller, drops off and falls out of the bottom of the picture, while
+  > a new envelope comes out of the opening in the machine behind the
+  > others. The lever on the side of the machine rocks down and up again
+  > once. The machine's body, the funnel and the two round knobs stay where
+  > they are.
+- `infrastructure`:
+  > The valve wheel on the pipe turns slowly and steadily. Small balls drop
+  > out of the pipe's open outlet one after another: each ball falls
+  > straight down into the bucket and lands inside it with a tiny soft
+  > bounce. The pipe and the bucket stand perfectly still on the floor.
+
+Added to each:
+
+> Locked-off static camera: no zoom, no pan, no camera movement, no cuts.
+> The seamless pure white studio background stays pure white and empty,
+> with the same very soft contact shadow. Every object keeps its exact
+> shape, size, proportions and its one pale lavender glossy plastic
+> material and colour. Nothing new enters the picture and nothing changes
+> into something else. Premium 3D toy animation, smooth, calm and precise,
+> like a looping product animation. The last frame is exactly the first
+> frame again.
+
+Negative prompt: `camera movement, zoom, pan, shake, cut, blur, distortion,
+morphing, melting, colour change, new colours, new objects, extra parts,
+hands, people, characters, faces, eyes, text, letters, numbers, logos,
+smoke, sparks, liquid, water, dust`.
+
+Picking. Look at every frame of a take, not at a few: a fault lasts four
+or five of them.
+
+- `research` (take c of four). A first direction ("slides to the left
+  until its round lens is over the head-and-shoulders figure") sent the
+  glass to the right, off the card, in both takes, once with the handle
+  out of the frame. The direction above names the side of the picture. Of
+  its two takes the one from `kling-3` hardly moves the glass.
+- `systems` (take d of six). The envelopes are where takes fail: one
+  curls up and vanishes on the belt, one crumples in the machine's
+  opening, one lies on the floor as a ball of paper (`kling-3`), in one
+  the belt runs empty. In the take used every envelope stays flat and the
+  belt stays full. "Always lying flat, never overlapping" was added after
+  the first two.
+- `infrastructure` (take a of two). The other one drops two balls at once
+  and rolls one along the bucket's rim. In the take used a ball comes up
+  out of the bucket onto the rim in the last ten frames, because the still
+  has one there; at the size shown it reads as a bounce.
+
+### 3. Encode: `scenes_clip.sh`
+
+Fits a take to its still: scales it, brings its white and its tone back to
+the still's, and lets the take in and out over the first and the last
+eight frames, so the clip's first and last frame are the still. What moves
+toward the picture's edge dissolves before it: the envelopes leave over
+the floor.
+
+```sh
+sh scenes_clip.sh research-pale       film/levels/clips/research-c.mp4
+sh scenes_clip.sh systems-pale        film/levels/clips/systems-d.mp4
+sh scenes_clip.sh infrastructure-pale film/levels/clips/infrastructure-a.mp4
+```
+
+Checked afterwards: the first and the last frame against the still (a mean
+difference under 1 of 255, the encoder's own), the backdrop's luma (235 in
+every frame, which a browser draws as white), and in Chrome the clip's last
+frame against the still in the same place on the page (the card's white
+255 in both, the objects within 2 of 255).
 
 ## The ball
 
