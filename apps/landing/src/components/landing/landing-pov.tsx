@@ -2,7 +2,7 @@ import { Cell, Cells, paperPad, type } from "@/components/grid";
 import { figureRoom, Tile, tiles } from "@/components/landing/figure-tile";
 import {
   ContractKind,
-  ProxyKind,
+  RouterKind,
   TableKind,
 } from "@/components/landing/landing-kinds";
 import { cn } from "@/lib/utils";
@@ -13,23 +13,26 @@ import { cn } from "@/lib/utils";
  * pipe0's answer is one wide card under them, its words beside its
  * drawing. No tool is named. The drawings are landing-kinds.tsx.
  *
+ * "Router-based" was "proxy-based" until 2026-12-14. Florian: the tools
+ * meant here (Treg, Monid) call themselves a router for agents.
+ *
  * The homepage's and /mcp's, under each page's own head.
  */
 export function LandingPov() {
   return (
     <Cells className={tiles}>
       <Tile figure={<TableKind className={figureRoom} />} title="Table-based tools">
-            The work lives in remote tables, outside the
-            agent&apos;s context. The agent reads a table, changes it, and reads it
-            again to check. Simple questions turn into complex constructions that confuse agents.
-          </Tile>
-      <Tile figure={<ProxyKind className={figureRoom} />} title="Proxy-based tools">
-            A proxy forwards single calls. The agent reads every answer and
-            works out how it fits the next one. It invents the workflow from
-            scratch, every time.
-          </Tile>
+        The work lives in remote tables, outside the
+        agent&apos;s context. The agent reads a table, changes it, and reads it
+        again to check. Simple questions turn into complex constructions that confuse agents.
+      </Tile>
+      <Tile figure={<RouterKind className={figureRoom} />} title="Router-based tools">
+        Routers forward single calls and add a managed API key. This is fast
+        for one-step answers. Things fall apart once you build &amp; scale
+        multi-step workflows.
+      </Tile>
       <Cell className="lg:col-span-2 lg:grid lg:grid-cols-2">
-<div className={cn(paperPad, "flex flex-col justify-center")}>
+        <div className={cn(paperPad, "flex flex-col justify-center")}>
           <h3 className={cn(type.runIn, "max-w-[20em]")}>
             <span className="text-foreground">
               Why pipe0 is 9–30x faster.
@@ -41,12 +44,14 @@ export function LandingPov() {
             className={cn("mt-5 max-w-[46ch] space-y-4 text-pretty", type.body)}
           >
             <p>
-              pipe0 works off a definition, and the server guarantees the
-              shape of the data.
+              pipe0 works off a definition. The server guarantees the
+              shape of the rows and transforms them.
             </p>
             <p>
-              So the agent works with a slim contract and applies its
-              changes there. The platform applies the changes to the data, not the agent.
+              Instead of raw data, the agent sees a slim contract that fits into its context.
+            </p>
+            <p>
+              The result is an ultra-fast engine that feels natural to agents, humans, and programs.
             </p>
           </div>
         </div>

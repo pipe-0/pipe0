@@ -1,3 +1,4 @@
+import { takeTurns } from "@/components/features/compare/blueprint";
 import { frameBox, paperCard, type } from "@/components/grid";
 import { Image } from "@/components/image";
 import { useNear } from "@/components/loop-video";
@@ -13,8 +14,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * company runs on).
  *
  * Three white cards on the paper, side by side, and one of them is open.
- * The open card is wide: the level's name with what it is, as one sentence
- * in two tones, pipe0's line about it, and its picture, large. The other
+ * The open card is wide: one sentence in two tones that opens with the
+ * level's name ("Systems that turn working plays into...": Florian,
+ * 2026-12-14, "the entire point can start with the buzz word"; before, the
+ * name stood alone with a full stop after it), pipe0's line about it, and
+ * its picture, large. The other
  * two are narrow: the name and the picture. So the three names and the
  * three pictures are always there, and one level at a time is read.
  *
@@ -34,8 +38,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * level. That is the only place the page says "level one, two, three",
  * and it says it without a label above the name.
  *
- * pipe0's line stands at the foot of the open card behind pipe0's mark,
- * which says whose line it is.
+ * pipe0's line stands at the foot of the open card, short and bare. It
+ * stood behind pipe0's mark until 2026-12-14; Florian: "I actually don't
+ * like that we repeat the logo."
  *
  * Before 2026-12-14 this was a sheet of six cells, with pipe0's row as one
  * glossy indigo bar under the three. The words are the same; Florian liked
@@ -75,25 +80,8 @@ const START = 350;
 
 /* One clip at a time. Where the cards are stacked, two or all three of the
    pictures can be on screen together, and three things moving at once is
-   what a reader is spared here. So the clips take turns, in the order they
-   asked: `ask` runs `go` at once if nothing is running, or when its turn
-   comes; `leave` gives the turn up, or the place in the line. */
-const turn = {
-  holder: null as HTMLVideoElement | null,
-  line: [] as { who: HTMLVideoElement; go: () => void }[],
-  ask(who: HTMLVideoElement, go: () => void) {
-    if (this.holder) return void this.line.push({ who, go });
-    this.holder = who;
-    go();
-  },
-  leave(who: HTMLVideoElement) {
-    this.line = this.line.filter((next) => next.who !== who);
-    if (this.holder !== who) return;
-    this.holder = null;
-    const next = this.line.shift();
-    if (next) this.ask(next.who, next.go);
-  },
-};
+   what a reader is spared here. So the clips take turns (`takeTurns`). */
+const turn = takeTurns<HTMLVideoElement>();
 
 /**
  * A still's clip (`scene-<name>.mp4`, assets/illustrations/scenes_fal.md,
@@ -223,6 +211,7 @@ export function Scene({
 const levels: {
   key: string;
   name: string;
+  /** The rest of the sentence the name opens. */
   what: string;
   /** What pipe0 does about this level: the one line in its cell. */
   here: string;
@@ -231,24 +220,24 @@ const levels: {
     {
       key: "research",
       name: "Research",
-      what: "Questions you have about leads, markets, and accounts.",
+      what: "questions about leads, markets, and accounts.",
       /* Florian's figure, from his own testing (2026-11-13). */
-      here: "Get answers to research questions up to 17x faster than competing systems.",
+      here: "Get answers to research questions up to 17x faster.",
       alt: "A profile card under a magnifying glass",
     },
     {
       key: "systems",
       name: "Systems",
-      what: "Turn working plays into automations that reach people on autopilot.",
-      /* A non-breaking hyphen: "non-" must not end a line. */
-      here: "Technical and non\u2011technical users create any GTM play or automation with pipe0.",
+      what: "that turn working plays into automations that reach people on autopilot.",
+      here: "Create any GTM play manually or with AI in minutes.",
       alt: "A small machine turning out a row of envelopes",
     },
     {
       key: "infrastructure",
       name: "Infrastructure",
-      what: "Workflows, signal engines, CRM enrichment, lead routing, and sync.",
-      here: "Run in the cloud with 2M-row tables, or from your local agent: signals, webhooks, and a full stateless API.",
+      what: "built on workflows, signal engines, CRM enrichment, lead routing, and sync.",
+      /* Non-breaking hyphens: "no-" and "code-" must not end a line. */
+      here: "Primitives to run any no\u2011code and code\u2011based GTM infrastructure.",
       alt: "A pipe with a valve that drops balls into a bin",
     },
   ];
@@ -319,22 +308,6 @@ function Rung({ level }: { level: number }) {
   );
 }
 
-/** pipe0's mark, as it stands in the header: bare, with nothing behind
- *  it. (It stood on an indigo tile until 2026-12-14; Florian: no blue
- *  around the logo.) */
-function Mark() {
-  return (
-    <img
-      aria-hidden
-      src="/logo-small-light.svg"
-      alt=""
-      width={50}
-      height={50}
-      className="-mt-0.5 h-8 w-auto shrink-0"
-    />
-  );
-}
-
 function Name({ level, i }: { level: (typeof levels)[number]; i: number }) {
   return (
     <span className="inline-flex items-baseline gap-[0.4em] text-foreground">
@@ -358,15 +331,16 @@ function Whole({
   return (
     <div className={cn("flex flex-col", className)}>
       <h3 className={cn("max-w-[26ch]", type.runIn)}>
-        <Name level={level} i={i} />. {level.what}
+        <Name level={level} i={i} /> {level.what}
       </h3>
-      <p className="mt-auto flex max-w-[30ch] items-start gap-3.5 pt-8">
-        <Mark />
-        <span
-          className={cn("text-pretty", type.subheading, "text-foreground")}
-        >
-          {level.here}
-        </span>
+      <p
+        className={cn(
+          "mt-auto max-w-[30ch] text-pretty pt-8",
+          type.subheading,
+          "text-foreground",
+        )}
+      >
+        {level.here}
       </p>
     </div>
   );

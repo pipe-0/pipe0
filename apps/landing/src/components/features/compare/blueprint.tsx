@@ -118,6 +118,50 @@ export const caption = "sr-only";
 const READING = "-25% 0px -25% 0px";
 
 /**
+ * Not all at once. Things that would start in the same moment, such as
+ * drawings side by side that reach the middle of the screen together, take
+ * turns in the order they asked: `ask` runs `go` at once if nobody has the
+ * turn, or when the turn comes; `leave` gives the turn up, or the place in
+ * the line.
+ *
+ * A turn lasts until it is given up, so one thing moves at a time. With
+ * `hold` it lasts that many seconds and no longer: the things start a beat
+ * apart and then run together. With `media`, turns are taken only where it
+ * matches, and everywhere else each one goes when it asks.
+ */
+export function takeTurns<T>({
+  media,
+  hold,
+}: { media?: string; hold?: number } = {}) {
+  let holder: T | null = null;
+  let line: { who: T; go: VoidFunction }[] = [];
+  const ask = (who: T, go: VoidFunction) => {
+    if (media && !window.matchMedia(media).matches) return go();
+    if (holder === who || line.some((next) => next.who === who)) return;
+    if (holder !== null) return void line.push({ who, go });
+    holder = who;
+    go();
+    if (hold !== undefined) window.setTimeout(() => leave(who), hold * 1000);
+  };
+  const pass = () => {
+    if (holder !== null) return;
+    const next = line.shift();
+    if (next) ask(next.who, next.go);
+  };
+  const leave = (who: T) => {
+    line = line.filter((next) => next.who !== who);
+    if (holder !== who) return;
+    holder = null;
+    // Not at once: whoever leaves in the same moment (two drawings in one
+    // row, scrolled out of the middle together) is out of the line before
+    // the turn is passed on, and is not started on its way out.
+    queueMicrotask(pass);
+  };
+  return { ask, leave };
+}
+export type Turns<T> = ReturnType<typeof takeTurns<T>>;
+
+/**
  * A figure's run, from 0 to 1 over `seconds`. It starts when the figure
  * reaches the middle half of the screen, waits only while it is off the
  * screen, and never starts a second time: a figure plays once and then it
@@ -126,11 +170,17 @@ const READING = "-25% 0px -25% 0px";
  *
  * A figure that is not shown yet (one behind a tab) passes `ready` as
  * false, and its run starts when it is shown.
+ *
+ * Figures that share a `turn` (`takeTurns`) do not start in the same
+ * moment: one starts when it is in the middle of the screen and it is its
+ * turn. A figure that has been scrolled out of the middle runs on to its
+ * end, but nobody waits for it any more.
  */
 export function usePlayOnce(
   ref: RefObject<HTMLElement | null>,
   seconds: number,
   ready = true,
+  turn?: Turns<object>,
 ) {
   const progress = useMotionValue(0);
   const reduced = useReducedMotion();
@@ -143,6 +193,9 @@ export function usePlayOnce(
   const run = useRef<AnimationPlaybackControls | null>(null);
 
   useEffect(() => {
+    // The turn, or a place in the line for it, is held only in the middle
+    // of the screen.
+    if (reduced || !onScreen || !ready || !reached) turn?.leave(progress);
     if (reduced) {
       run.current?.stop();
       progress.set(1);
@@ -153,16 +206,31 @@ export function usePlayOnce(
       return;
     }
     if (progress.get() >= 1) return;
-    if (run.current) run.current.play();
-    else if (reached) {
+    if (run.current) {
+      run.current.play();
+      // Back in the middle with its run unfinished: the others wait again.
+      if (reached) turn?.ask(progress, () => {});
+      return;
+    }
+    if (!reached) return;
+    const start = () => {
       run.current = animate(progress, 1, {
         duration: seconds,
         ease: "linear",
+        onComplete: () => turn?.leave(progress),
       });
-    }
-  }, [reached, onScreen, ready, reduced, progress, seconds]);
+    };
+    if (turn) turn.ask(progress, start);
+    else start();
+  }, [reached, onScreen, ready, reduced, progress, seconds, turn]);
 
-  useEffect(() => () => run.current?.stop(), []);
+  useEffect(
+    () => () => {
+      run.current?.stop();
+      turn?.leave(progress);
+    },
+    [progress, turn],
+  );
 
   return progress;
 }

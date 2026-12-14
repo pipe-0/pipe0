@@ -5,13 +5,14 @@ import {
   clamp01,
   ease,
   span,
+  takeTurns,
   usePlayOnce,
 } from "@/components/features/compare/blueprint";
 import { cn } from "@/lib/utils";
 
 /**
  * The three drawings of the homepage's point of view: why an agent is slow
- * with a table-based tool, why it is slow with a proxy, and what pipe0 does
+ * with a table-based tool, why it is slow with a router, and what pipe0 does
  * instead.
  *
  * They say what the figures on /mcp say (features/mcp-page/figures.tsx),
@@ -23,7 +24,7 @@ import { cn } from "@/lib/utils";
  * going its way along a hairline as it does there.
  *
  * The way is the argument. To a table it is a fan: one trip for every row.
- * To a proxy it is a star: one errand for every tool, and what comes back
+ * To a router it is a star: one errand for every tool, and what comes back
  * fits nothing. With pipe0 it is one short straight line to the contract,
  * and the same table fills without the agent going there. That shape is
  * still on the card when the drawing has stopped, with the agent at home
@@ -33,7 +34,22 @@ import { cn } from "@/lib/utils";
  * only thing that shines. Each plays once, when it reaches the middle of
  * the screen, and then stands still (`usePlayOnce`); the two slow ones
  * take their time on purpose, and pipe0's is over in a third of it.
+ *
+ * Where the cards stand side by side the three reach the middle of the
+ * screen together. There they start a beat apart, in reading order, and
+ * then run at the same time (`turn`). Florian, 2026-12-14, of all three
+ * starting in one moment: "it's a lot happening at once for the user."
+ * And of one playing after the other had ended, which was tried the same
+ * day: "very, very sequential, and the user's probably done reading
+ * before any of them run [...] They can run at the same time". Stacked,
+ * on a phone, each plays when the page reaches it: "On mobile it's fine."
  */
+
+/** The beat between two drawings' starts, in seconds: the first marble is
+ *  at the far end of its first trip when the next one leaves home. */
+const BEAT = 0.7;
+/** From `lg`, where figure-tile.tsx puts two cards in a row. */
+const turn = takeTurns<object>({ media: "(min-width: 64rem)", hold: BEAT });
 
 type Pt = [x: number, y: number];
 type Drawn = { progress: MotionValue<number> };
@@ -219,7 +235,7 @@ function Stage({
   children: (progress: MotionValue<number>) => ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const progress = usePlayOnce(ref, seconds);
+  const progress = usePlayOnce(ref, seconds, true, turn);
   return (
     <figure ref={ref} className={className}>
       <figcaption className={caption}>{shows}</figcaption>
@@ -320,7 +336,7 @@ function Trips({ progress }: Drawn) {
   );
 }
 
-/* ---- Proxy-based tools --------------------------------------------------- */
+/* ---- Router-based tools (proxy-based until 2026-12-14) ------------------- */
 
 /* Four tools around the agent, each with an answer of its own shape. The
    agent fetches them one at a time, and they lie in its context side by
@@ -367,7 +383,7 @@ function Answer({ progress, i }: Drawn & { i: number }) {
   );
 }
 
-export function ProxyKind({ className }: { className?: string }) {
+export function RouterKind({ className }: { className?: string }) {
   return (
     <Stage
       w={480}
