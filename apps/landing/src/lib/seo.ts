@@ -6,7 +6,7 @@ const SITE_NAME = "pipe0";
  * its own only when it has a picture of its own: a post's cover, an author's
  * portrait.
  */
-export const SITE_CARD = "/media/website/social-card-2026-12.jpg";
+export const SITE_CARD = "/media/website/social-card-2026-12-14.jpg";
 
 /**
  * The site's title where a page has none of its own, as the home page: in a

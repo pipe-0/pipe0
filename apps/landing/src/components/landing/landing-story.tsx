@@ -100,15 +100,15 @@ const levels: {
     {
       key: "research",
       name: "Research",
-      what: "What a rep needs before a call or an email: who this is, what changed, why now.",
+      what: "Questions you have about leads, markets, and accounts.",
       /* Florian's figure, from his own testing (2026-11-13). */
-      here: "Answers any research question up to 17x faster than competing systems.",
+      here: "Get answers to research questions up to 17x faster than competing systems.",
       alt: "A profile card under a magnifying glass",
     },
     {
       key: "systems",
       name: "Systems",
-      what: "Plays that scale one person to work a whole market, like drafting a hundred emails a day.",
+      what: "Turn working plays into automations that reach people on autopilot.",
       /* A non-breaking hyphen: "non-" must not end a line. */
       here: "Technical and non\u2011technical users create any GTM play or automation with pipe0.",
       alt: "A small machine turning out a row of envelopes",
@@ -116,8 +116,8 @@ const levels: {
     {
       key: "infrastructure",
       name: "Infrastructure",
-      what: "What the whole company runs on: signal engines, CRM enrichment, lead routing.",
-      here: "Tables up to 2M records, signals, webhooks, and a stateless API to power production.",
+      what: "Workflows, signal engines, CRM enrichment, lead routing, and sync.",
+      here: "Run in the cloud with 2M-row tables, or from your local agent: signals, webhooks, and a full stateless API.",
       alt: "A pipe with a valve that drops balls into a bin",
     },
   ];
@@ -297,107 +297,107 @@ export function LandingLevels({ head }: { head: ReactNode }) {
 
   return (
     <div ref={track}>
-    <div ref={stage} className={stops}>
-    {head}
-    <div className={cn(frameBox, "mt-10 sm:mt-14")}>
-      {/* ---- Below xl: three cards, stacked, all open ---- */}
-      <ul className="grid gap-3 xl:hidden">
-        {levels.map((level, i) => (
-          // On a phone the picture is above the words; on a tablet it is
-          // beside them, as in the open card on a desktop.
-          <li
-            key={level.key}
-            className={cn(
-              paperCard,
-              "overflow-hidden px-6 pb-8 pt-6 sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:items-center sm:gap-4 sm:px-10 sm:py-8",
-            )}
-          >
-            <Scene
-              name={still(level.key)}
-              alt={level.alt}
-              className="-ml-[8%] w-[76%] max-w-[340px] sm:order-2 sm:ml-0 sm:w-full sm:max-w-none"
-            />
-            <Whole
-              level={level}
-              i={i}
-              className="mt-2 sm:order-1 sm:mt-0 sm:h-full sm:py-2"
-            />
-          </li>
-        ))}
-      </ul>
-
-      {/* ---- From xl: one row, one card open ---- */}
-      <div
-        className="hidden h-[460px] xl:flex [container-type:inline-size]"
-        style={{ gap: GAP }}
-      >
-        {levels.map((level, i) => {
-          const on = i === open;
-          return (
-            <section
-              key={level.key}
-              aria-label={level.name}
-              className={cn(
-                paperCard,
-                "relative min-w-0 basis-0 overflow-hidden transition-[flex-grow] duration-500 ease-[cubic-bezier(0.3,0.9,0.3,1)] motion-reduce:transition-none",
-              )}
-              style={{ flexGrow: on ? OPEN : 1 }}
-            >
-              {/* Closed: the name and the picture, and the whole card is
-                  the button that opens it. */}
-              <button
-                type="button"
-                aria-expanded={on}
-                aria-controls={`level-${level.key}`}
-                tabIndex={on ? -1 : 0}
-                onClick={() => show(i)}
+      <div ref={stage} className={stops}>
+        {head}
+        <div className={cn(frameBox, "mt-10 sm:mt-14")}>
+          {/* ---- Below xl: three cards, stacked, all open ---- */}
+          <ul className="grid gap-3 xl:hidden">
+            {levels.map((level, i) => (
+              // On a phone the picture is above the words; on a tablet it is
+              // beside them, as in the open card on a desktop.
+              <li
+                key={level.key}
                 className={cn(
-                  "group absolute inset-y-0 left-0 flex flex-col text-left outline-none transition-opacity duration-300 motion-reduce:transition-none",
-                  on ? "pointer-events-none opacity-0" : "cursor-pointer opacity-100 delay-150",
+                  paperCard,
+                  "overflow-hidden px-6 pb-8 pt-6 sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:items-center sm:gap-4 sm:px-10 sm:py-8",
                 )}
-                style={{ width: narrow }}
               >
-                <span className="flex w-full items-start justify-between gap-3 px-10 pt-10">
-                  <span className={type.runIn}>
-                    <Name level={level} i={i} />
-                  </span>
-                  {/* The questions' own plus, further down the page. */}
-                  <Plus
-                    aria-hidden
-                    strokeWidth={2}
-                    className="mt-2 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary group-focus-visible:text-primary"
-                  />
-                </span>
-                <span className="mt-auto block w-full px-3 pb-7">
-                  <Scene name={still(level.key)} alt="" className="w-full" />
-                </span>
-              </button>
-
-              {/* Open: the sentence, pipe0's line, and the picture. */}
-              <div
-                id={`level-${level.key}`}
-                inert={!on}
-                className={cn(
-                  "absolute inset-y-0 left-0 grid grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] items-center transition-opacity duration-300 motion-reduce:transition-none",
-                  on ? "opacity-100 delay-200" : "pointer-events-none opacity-0",
-                )}
-                style={{ width: wide }}
-              >
-                <Whole level={level} i={i} className="h-full py-10 pl-10" />
                 <Scene
                   name={still(level.key)}
                   alt={level.alt}
-                  className="w-full pr-4"
+                  className="-ml-[8%] w-[76%] max-w-[340px] sm:order-2 sm:ml-0 sm:w-full sm:max-w-none"
                 />
-              </div>
-            </section>
-          );
-        })}
+                <Whole
+                  level={level}
+                  i={i}
+                  className="mt-2 sm:order-1 sm:mt-0 sm:h-full sm:py-2"
+                />
+              </li>
+            ))}
+          </ul>
+
+          {/* ---- From xl: one row, one card open ---- */}
+          <div
+            className="hidden h-[460px] xl:flex [container-type:inline-size]"
+            style={{ gap: GAP }}
+          >
+            {levels.map((level, i) => {
+              const on = i === open;
+              return (
+                <section
+                  key={level.key}
+                  aria-label={level.name}
+                  className={cn(
+                    paperCard,
+                    "relative min-w-0 basis-0 overflow-hidden transition-[flex-grow] duration-500 ease-[cubic-bezier(0.3,0.9,0.3,1)] motion-reduce:transition-none",
+                  )}
+                  style={{ flexGrow: on ? OPEN : 1 }}
+                >
+                  {/* Closed: the name and the picture, and the whole card is
+                  the button that opens it. */}
+                  <button
+                    type="button"
+                    aria-expanded={on}
+                    aria-controls={`level-${level.key}`}
+                    tabIndex={on ? -1 : 0}
+                    onClick={() => show(i)}
+                    className={cn(
+                      "group absolute inset-y-0 left-0 flex flex-col text-left outline-none transition-opacity duration-300 motion-reduce:transition-none",
+                      on ? "pointer-events-none opacity-0" : "cursor-pointer opacity-100 delay-150",
+                    )}
+                    style={{ width: narrow }}
+                  >
+                    <span className="flex w-full items-start justify-between gap-3 px-10 pt-10">
+                      <span className={type.runIn}>
+                        <Name level={level} i={i} />
+                      </span>
+                      {/* The questions' own plus, further down the page. */}
+                      <Plus
+                        aria-hidden
+                        strokeWidth={2}
+                        className="mt-2 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary group-focus-visible:text-primary"
+                      />
+                    </span>
+                    <span className="mt-auto block w-full px-3 pb-7">
+                      <Scene name={still(level.key)} alt="" className="w-full" />
+                    </span>
+                  </button>
+
+                  {/* Open: the sentence, pipe0's line, and the picture. */}
+                  <div
+                    id={`level-${level.key}`}
+                    inert={!on}
+                    className={cn(
+                      "absolute inset-y-0 left-0 grid grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] items-center transition-opacity duration-300 motion-reduce:transition-none",
+                      on ? "opacity-100 delay-200" : "pointer-events-none opacity-0",
+                    )}
+                    style={{ width: wide }}
+                  >
+                    <Whole level={level} i={i} className="h-full py-10 pl-10" />
+                    <Scene
+                      name={still(level.key)}
+                      alt={level.alt}
+                      className="w-full pr-4"
+                    />
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        </div>
       </div>
-    </div>
-    </div>
-    {/* The room the page travels while the row stands. */}
-    <div aria-hidden className={travels} />
+      {/* The room the page travels while the row stands. */}
+      <div aria-hidden className={travels} />
     </div>
   );
 }

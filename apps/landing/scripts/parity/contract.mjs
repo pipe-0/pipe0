@@ -16,7 +16,7 @@ const EXTRA = [
   "/sitemap.xml",
   "/blog/rss.xml",
   "/ai-instructions.md",
-  "/media/website/social-card-2026-12.jpg",
+  "/media/website/social-card-2026-12-14.jpg",
 ];
 
 const decode = (s) =>

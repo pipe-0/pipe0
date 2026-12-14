@@ -1,4 +1,83 @@
-# The social card's picture (fal.ai)
+# The social card
+
+`public/media/website/social-card-*.jpg`, which every page shares as its
+Open Graph image. Drawn by `card.tsx` from one picture, `card/panel.webp`,
+which `card_panel.mjs` takes from the running site.
+
+It is the homepage's first screen, set for a card. On the left, on the
+site's paper: the logo, and the claim "Agentic GTM" in the headline's own
+type (two words on his word, the same day: "change the title from Agentic
+GTM to Scale Human Ideas to just Agentic GTM"). On the
+right: the sky as a rounded panel with a slim strip of paper around it,
+and on it the product, the hero film's sheet of people with an agent's
+question in its bar, running off the panel to the right and at the foot.
+
+Florian pointed at Notion's card on 2026-12-14 ("pretty good. Maybe use
+something similar to that?"): the name and a claim on a quiet ground
+beside a cropped look at the product. That split is what was taken from
+it. Their dock of agent icons was not: here the agent is the bar in the
+sheet. Every part is pipe0's own, and the right half is not a mock-up of
+the product but the film itself.
+
+This reverses the rule the card had since 2026-12-09 (no claim, no product
+on a share image, only a place and the name). It is his call. The claim is
+the start of the site's title, and the title a chat app prints beside the
+card finishes it.
+
+## 1. The panel: `card_panel.mjs`
+
+```sh
+pnpm dev                                   # the site on localhost:3000
+node assets/illustrations/card_panel.mjs   # writes card/panel.webp
+```
+
+It opens the homepage with the film held on a frame (`?film=<frame>`),
+lays a style sheet over it that leaves only the sky and the film and gives
+the sky the panel's size, and takes the picture at four times the layout
+size. The frame is looked for, not written down: the first one on which
+"Who should I write to first?" stands whole in the sheet's bar, plus
+three. Where the sheet lies in the panel and how large is set at the top
+of that file (`SHEET`): its top left corner in the sky, the people and
+their addresses whole, the reasons to write cut by the right edge.
+
+Run it again whenever the hero film or its sky changes, then draw the
+card again.
+
+## 2. The card: `card.tsx`
+
+```sh
+pnpm exec tsx assets/illustrations/card.tsx
+```
+
+Chrome lays out the paper, the panel, the logo (`public/logo-light.svg`)
+and the claim (Schibsted Grotesk from the site's own font file, the paper
+and ink colours read from `globals.css`), and ffmpeg writes the JPEG at
+twice the layout size with a fine grain over it.
+
+The claim stands a good way above the card's foot. X prints the page's
+title in a strip over the picture's bottom left; lower, the strip lies on
+the line. Check any change in the site's own tool,
+`/tools/open-graph-preview`, whose example is the site's own tags.
+
+A changed card gets a new file name: in `SITE_CARD` (`src/lib/seo.ts`),
+the three card lines of `public/_redirects` and
+`scripts/parity/contract.mjs`.
+
+## A draft of the same day: the pipe
+
+Earlier on 2026-12-14, asked for "a more inspired Open Graph image" with
+"full creative freedom", the card was a picture: a pale plastic pipe in
+the hero's dawn sky, night inside it, a small cloud drifting out, the
+wordmark above. It was never published. An alternate with a thought bubble
+made of a cloud and two balls was drawn too. Renders, prompts and both
+drawn cards are in `video-pipeline/film/card/2026-12-14/`.
+
+## Before it: the night (fal.ai), December 2026
+
+`card/night.webp` and `public/media/website/social-card-2026-12.jpg`: the
+card until 2026-12-14. Kept so that it can be put back by pointing
+`card.tsx` and `SITE_CARD` at it again; pages shared before the change
+still ask for its file.
 
 `card/night.webp`: the picture under the name on the social card
 (`public/media/website/social-card-*.jpg`, drawn by `card.tsx`, which every

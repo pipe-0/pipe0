@@ -4,12 +4,16 @@
  *
  *   pnpm exec tsx assets/illustrations/card.tsx
  *
- * A place, someone in it, and the name. The place is the night from the
- * hero film: the helper asleep, alone, first light on the horizon
- * (card/night.webp, made as card_fal.md says). The name is the logo's
- * wordmark, small, in the sky above the helper, in the picture's own
- * lavender. Nothing else is on it: whatever shows the card prints the page's
- * title and description beside it.
+ * It is the homepage's first screen, set for a card: on the left, on the
+ * site's paper, the logo and the claim; on the right the sky as a rounded
+ * panel, and on it the product, a sheet of people an agent is being asked
+ * about, running off the panel's edges. The split (name and claim beside a
+ * cropped look at the product) is how Notion's card is built, which
+ * Florian pointed at on 2026-12-14; every part in it is pipe0's own.
+ *
+ * The panel is not drawn here. It is a picture of the hero film on one
+ * frame, taken from the running site by card_panel.mjs (card/panel.webp),
+ * so the sheet and the sky on the card are the ones on the homepage.
  *
  * It is drawn at twice the size a card is laid out at (2400 by 1260), so it
  * is sharp on the screens it is mostly seen on.
@@ -34,121 +38,106 @@ const DENSITY = 2;
 
 const root = process.cwd();
 
-/* The render, and where things are in it, as fractions of its size. */
-const NIGHT = {
-  file: join(root, "assets/illustrations/card/night.webp"),
-  ratio: 2304 / 4128,
-  /** The helper's middle, and how wide it is from arm to arm. */
-  helper: 0.4989,
-  wide: 0.102,
-  /** The horizon, and the floor under the helper's feet. */
-  horizon: 0.7188,
-  feet: 0.7865,
+/* The site's own colours and type, read from where the site keeps them. */
+const sheet = readFileSync(join(root, "src/styles/globals.css"), "utf8");
+const token = (name: string) => {
+  const value = sheet.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1];
+  if (!value) throw new Error(`src/styles/globals.css has no ${name}`);
+  return value;
+};
+const FONT = join(
+  root,
+  "node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2",
+);
+
+/* The sky: a rounded panel with a slim strip of paper above, beside and
+   under it, as the hero has on the homepage (grid.tsx `skyGap`, `panel`).
+   card_panel.mjs takes its picture at this size. */
+const STRIP = 12;
+const PANEL = {
+  file: join(root, "assets/illustrations/card/panel.webp"),
+  width: 760,
+  height: HEIGHT - 2 * STRIP,
+  radius: 26,
 };
 
-/* How wide the helper is on the card, and how far down it stands.
+/* The column beside it: the logo at the top, the claim at the foot.
 
-   - Wide enough to be someone at the size a card is mostly seen: in a chat
-     it is a third as wide as here, in LinkedIn's small picture an eighth.
-   - No lower than this: X prints the page's title over the bottom sixth of
-     the picture, and the helper stands clear of it. */
-const HELPER = { width: 195, feet: 500 };
-
-const width = HELPER.width / NIGHT.wide;
-const height = width * NIGHT.ratio;
-const left = WIDTH / 2 - NIGHT.helper * width;
-const top = HELPER.feet - NIGHT.feet * height;
-const horizon = top + NIGHT.horizon * height;
-if (left > 0 || top > 0 || left + width < WIDTH || top + height < HEIGHT) {
-  throw new Error("The render does not cover the card at this size and place");
-}
-
-/* The name: the wordmark from the site's logo, without the mark.
-
-   The mark is a sticker, grey blocks on a white backing, and has no
-   one-colour form. Over a picture the sticker is a patch of white with its
-   own colours, and a one-colour mark made up for a card is not the brand's.
-   The wordmark is: it is one shape in one colour already.
-
-   - Colour: the lavender of the helper and the floor, lightened. White is
-     the loudest thing on a night sky; this is 7 to 1 on the sky and belongs
-     to the picture.
-   - Size: the 0 is 42px tall, the word 158px wide, an eighth of the card
-     and narrower than the helper under it.
-   - Place: on the card's middle axis, so it stays centred wherever a card is
-     cropped to a square, in the dark of the sky above the helper. */
-const letters = [
-  ...readFileSync(join(root, "public/logo-dark.svg"), "utf8").matchAll(
-    /<path d="([^"]+)"/g,
-  ),
-]
-  .map((match) => match[1])
-  /* Before them: the backing and the two blocks (eight shapes). */
-  .slice(8);
-if (letters.length !== 5) {
-  throw new Error("public/logo-dark.svg is not drawn the way this expects");
-}
-const NAME = {
-  colour: "#d9d3f6",
-  /** The height of the 0 on the card. */
-  height: 42,
-  /** How far down the card the middle of the letters' x-height is. */
-  y: 190,
-  /* Where the word is in the file, which is 1100 by 400: its left and right,
-     the top of the 0, the x-height's top, the baseline, the descenders. */
-  left: 474.2,
-  right: 1089,
-  top: 98,
-  xTop: 140.7,
-  base: 258.9,
-  bottom: 301.4,
-};
-const unit = NAME.height / (NAME.base - NAME.top);
-const name = {
-  width: (NAME.right - NAME.left) * unit,
-  height: (NAME.bottom - NAME.top) * unit,
-  /** From the word's top to the middle of its x-height. */
-  middle: ((NAME.xTop + NAME.base) / 2 - NAME.top) * unit,
+   - The logo is the site's, as it stands on a light page, at the size of
+     the header's.
+   - The claim is the first two words of the homepage's headline, in the
+     headline's own setting (Schibsted Grotesk, regular, tight), on one
+     line as wide as the column. Florian cut it to these two words on
+     2026-12-14; the whole line is the page's title, which the apps print
+     beside the card.
+   - The claim stops well above the card's foot. X prints the page's title
+     in a strip over the picture's bottom left, from about a sixth up, and
+     the line stays clear of it (seen in /tools/open-graph-preview). */
+const EDGE = 56;
+const LOGO = { height: 60 };
+const CLAIM = {
+  lines: ["Agentic GTM"],
+  size: 60,
+  /** From the card's foot to the baseline. */
+  foot: 146,
 };
 
 const html = `<!doctype html>
 <meta charset="utf-8">
 <style>
+  @font-face {
+    font-family: "Schibsted Grotesk";
+    src: url("file://${FONT}") format("woff2");
+    font-weight: 400 900;
+  }
   html, body { margin: 0; }
   body {
     position: relative;
     width: ${WIDTH}px;
     height: ${HEIGHT}px;
     overflow: hidden;
+    background: ${token("--paper")};
+    color: ${token("--foreground")};
+    font-family: "Schibsted Grotesk", sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  .night {
+  .panel {
     position: absolute;
-    inset: 0;
-    background: url("file://${NIGHT.file}") ${left}px ${top}px / ${width}px ${height}px no-repeat;
+    right: ${STRIP}px;
+    top: ${STRIP}px;
+    width: ${PANEL.width}px;
+    height: ${PANEL.height}px;
+    border-radius: ${PANEL.radius}px;
+    background: url("file://${PANEL.file}") 0 0 / 100% 100% no-repeat;
   }
-  /* The light has a place: brightest behind the helper, falling off towards
-     the corners into the sky's own dark blue. */
-  .falloff {
+  .logo {
     position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      75% 120% at 50% ${(horizon / HEIGHT) * 100}%,
-      rgba(20, 22, 90, 0) 45%,
-      rgba(20, 22, 90, 0.34) 100%
-    );
+    left: ${EDGE}px;
+    top: ${EDGE}px;
+    height: ${LOGO.height}px;
+    /* The file has room around the mark: its backing starts 40 units in
+       from the left and 34 down, of 400. Set the backing on the edge. */
+    margin: ${(-34 / 400) * LOGO.height}px 0 0 ${(-40 / 400) * LOGO.height}px;
   }
-  .name {
+  .claim {
     position: absolute;
-    left: ${(WIDTH - name.width) / 2}px;
-    top: ${NAME.y - name.middle}px;
-    width: ${name.width}px;
-    height: ${name.height}px;
-    fill: ${NAME.colour};
+    left: ${EDGE}px;
+    bottom: ${CLAIM.foot}px;
+    margin: 0;
+    font-size: ${CLAIM.size}px;
+    font-weight: 400;
+    /* The line's box is the type's own height, so the block ends on the
+       last baseline. */
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
   }
+  .claim span { display: block; }
+  .claim span:last-child { height: 0.76em; }
 </style>
-<div class="night"></div>
-<div class="falloff"></div>
-<svg class="name" xmlns="http://www.w3.org/2000/svg" viewBox="${NAME.left} ${NAME.top} ${NAME.right - NAME.left} ${NAME.bottom - NAME.top}">${letters.map((d) => `<path d="${d}"/>`).join("")}</svg>`;
+<div class="panel"></div>
+<img class="logo" src="file://${join(root, "public/logo-light.svg")}" alt="">
+<p class="claim">${CLAIM.lines.map((line) => `<span>${line}</span>`).join("")}</p>`;
 
 const tmp = mkdtempSync(join(tmpdir(), "card-"));
 writeFileSync(join(tmp, "card.html"), html);
@@ -158,17 +147,17 @@ execFileSync(
     "--headless=new",
     `--window-size=${WIDTH},${HEIGHT}`,
     "--hide-scrollbars",
+    "--allow-file-access-from-files",
     `--force-device-scale-factor=${DENSITY}`,
     `--screenshot=${join(tmp, "card.png")}`,
     `file://${join(tmp, "card.html")}`,
   ],
   { stdio: "ignore" },
 );
-/* A photograph-like picture, so JPEG: a tenth of the PNG's weight. Colour is
-   kept at full resolution, or the letters fringe on the blue. A fine grain
-   goes over everything first: a smooth dark sky breaks into bands when chat
-   apps squeeze it again, and grain keeps it whole. It also puts the letters
-   in the same air as the render. */
+/* JPEG: a tenth of the PNG's weight. Colour is kept at full resolution, or
+   the letters fringe. A fine grain goes over everything first: the smooth
+   night sky breaks into bands when chat apps squeeze it again, and grain
+   keeps it whole. */
 execFileSync(
   "ffmpeg",
   [
@@ -178,7 +167,7 @@ execFileSync(
     "-i",
     join(tmp, "card.png"),
     "-vf",
-    "noise=alls=4:allf=u",
+    "noise=alls=3:allf=u",
     "-pix_fmt",
     "yuvj444p",
     "-q:v",
