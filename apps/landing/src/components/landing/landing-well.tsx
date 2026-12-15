@@ -3,6 +3,7 @@ import {
   R_MOUTH,
   R_THROAT,
   TAU,
+  WellLayer,
   WellSheet,
   n,
   project,
@@ -235,6 +236,9 @@ const REST = 0.5;
 /** How far past the scene's top and foot a cloud may go, in pixels. */
 const SPILL = 160;
 
+/** The frame the scene's catching-up is set for, in milliseconds. */
+const FRAME = 1000 / 60;
+
 const cx = VIEW.x + VIEW.w / 2;
 const cy = VIEW.y + VIEW.h / 2;
 /** A place in the scene as a CSS position in its box. */
@@ -313,12 +317,21 @@ export function LandingWell() {
        steps come out as one movement. It runs only while it has somewhere
        to go. */
     let raf = 0;
-    const step = () => {
+    /** When the last frame was drawn; 0 while the scene is at rest. */
+    let last = 0;
+    const step = (now: number) => {
       const want = progress(el);
-      shown += (want - shown) * 0.14;
+      // The catching-up is set for a frame of a sixtieth of a second. An
+      // iPhone that is saving power draws thirty a second, and a busy
+      // phone fewer: there the scene catches up by as many frames' worth
+      // as have gone by, or it would trail the page twice as far.
+      const frames = last ? Math.max(1, (now - last) / FRAME) : 1;
+      last = now;
+      shown += (want - shown) * (1 - (1 - 0.14) ** frames);
       if (Math.abs(want - shown) < 0.0004) shown = want;
       draw(shown);
       raf = shown === want ? 0 : requestAnimationFrame(step);
+      if (!raf) last = 0;
     };
     const wake = () => {
       if (!raf) raf = requestAnimationFrame(step);
@@ -353,7 +366,38 @@ export function LandingWell() {
       // those would also put them in front of the section's words.
       className="relative isolate h-[380px] overflow-x-clip sm:h-[480px] lg:h-[560px] 2xl:h-[640px]"
     >
+      {/* What stands still is part of the sheet: each block's way in, as a
+          hairline, and where it starts, a small ring. */}
       <WellSheet view={VIEW}>
+        {blocks.map((block) => {
+          const edge = colours[block.colour][2];
+          return (
+            <g key={block.name}>
+              <path
+                d={block.d}
+                stroke={edge}
+                strokeOpacity="0.34"
+                strokeWidth="1"
+                vectorEffect="non-scaling-stroke"
+              />
+              <circle
+                cx={n(block.x)}
+                cy={n(block.y)}
+                r="3"
+                fill="var(--paper)"
+                stroke={edge}
+                strokeOpacity="0.7"
+                strokeWidth="1"
+                vectorEffect="non-scaling-stroke"
+              />
+            </g>
+          );
+        })}
+      </WellSheet>
+
+      {/* What moves has a layer of its own over the sheet (`WellLayer`):
+          the marbles and the dashes that trail them. */}
+      <WellLayer view={VIEW} scale="var(--well-scale, 1)">
         <defs>
           {(Object.keys(colours) as Colour[]).map((colour) => (
             <radialGradient
@@ -374,24 +418,6 @@ export function LandingWell() {
           const [, body, edge] = colours[block.colour];
           return (
             <g key={block.name}>
-              {/* The way in, as a hairline; where it starts, a small ring. */}
-              <path
-                d={block.d}
-                stroke={edge}
-                strokeOpacity="0.34"
-                strokeWidth="1"
-                vectorEffect="non-scaling-stroke"
-              />
-              <circle
-                cx={n(block.x)}
-                cy={n(block.y)}
-                r="3"
-                fill="var(--paper)"
-                stroke={edge}
-                strokeOpacity="0.7"
-                strokeWidth="1"
-                vectorEffect="non-scaling-stroke"
-              />
               {trail.map((dash, k) => (
                 <path
                   key={dash.length}
@@ -436,13 +462,15 @@ export function LandingWell() {
             </g>
           );
         })}
-      </WellSheet>
+      </WellLayer>
 
-      {/* The light, growing as things arrive. */}
+      {/* The light, growing as things arrive. On a layer of its own, like
+          everything here that changes with the scrolling: what shares the
+          sheet's pixels makes Safari draw the sheet again (`WellSheet`). */}
       <span
         ref={glow}
         aria-hidden
-        className="pointer-events-none absolute size-[300px] rounded-full bg-[radial-gradient(closest-side,rgba(59,73,224,0.5)_0%,rgba(95,106,232,0.2)_38%,rgba(143,160,255,0)_100%)]"
+        className="pointer-events-none absolute size-[300px] rounded-full will-change-transform bg-[radial-gradient(closest-side,rgba(59,73,224,0.5)_0%,rgba(95,106,232,0.2)_38%,rgba(143,160,255,0)_100%)]"
         style={{
           ...place(0, MOUTH_Y),
           opacity: 0.15,

@@ -1,4 +1,4 @@
-import { takeTurns } from "@/components/features/compare/blueprint";
+import { BEAT, takeTurns } from "@/components/features/compare/blueprint";
 import { frameBox, paperCard, type } from "@/components/grid";
 import { Image } from "@/components/image";
 import { useNear } from "@/components/loop-video";
@@ -78,10 +78,13 @@ const media = "/media/website/illustrations";
 /** How long a picture has stood in view before its clip starts. */
 const START = 350;
 
-/* One clip at a time. Where the cards are stacked, two or all three of the
-   pictures can be on screen together, and three things moving at once is
-   what a reader is spared here. So the clips take turns (`takeTurns`). */
-const turn = takeTurns<HTMLVideoElement>();
+/* Where the cards are stacked, two or all three of the pictures can be on
+   screen together. Their clips start a beat apart and not in one moment
+   (`takeTurns`). Until 2026-12-15 one waited for the other to end: on a
+   phone a reader scrolling at reading pace then had the second picture in
+   view for five seconds and its clip running for three of them, and a
+   reader on an iPhone 13 mini found the clips "didn't always run". */
+const turn = takeTurns<HTMLVideoElement>({ hold: BEAT });
 
 /**
  * A still's clip (`scene-<name>.mp4`, assets/illustrations/scenes_fal.md,
@@ -90,10 +93,12 @@ const turn = takeTurns<HTMLVideoElement>();
  * are the still, so it starts out of the still and comes to rest in it.
  *
  * It runs once: when most of the picture is on screen and `run` holds,
- * and no other clip is running (`turn`). Taken off the screen before its
- * end, it starts over the next time; once it has reached its end it does
- * not run again. Not at all for a reader
- * who has asked for less motion. The file is fetched when the picture
+ * a beat after any other clip that has just started (`turn`). Taken off
+ * the screen before its end, it starts over the next time; once it has
+ * reached its end it does not run again. Not at all for a reader who has
+ * asked for less motion, and not on an iPhone that is saving power, which
+ * refuses to play a video nobody tapped: there the still stays. The file
+ * is fetched when the picture
  * comes within half a screen of the viewport, not with the page: on a
  * phone the first picture is less than a screen below the fold.
  */

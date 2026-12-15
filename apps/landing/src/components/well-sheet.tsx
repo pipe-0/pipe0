@@ -92,10 +92,21 @@ export const [, MOUTH_Y] = project(R_MOUTH, 0);
 
 export type View = { x: number; y: number; w: number; h: number };
 
+/** Where the well fades out as it goes down: from and to, as fractions of
+ *  the view's height. */
+const SINK = [0.74, 0.86] as const;
+
 /**
  * The sheet's lines and, for the well, its light. An <svg> that covers its
  * box; anything passed as children is drawn over the lines, in the same
  * coordinates.
+ *
+ * Only things that stand still. A change anywhere in this drawing makes
+ * Safari draw all of it again, every line through both fades: with three
+ * marbles moving inside it, scrolling past the well ran at 45 ms a frame
+ * in WebKit at a phone's size, against 17 with the same marbles in a
+ * `WellLayer` (measured 2026-12-15, after a reader on an iPhone 13 mini
+ * found it "quite laggy"). Chrome never showed it.
  */
 export function WellSheet({
   view,
@@ -134,8 +145,8 @@ export function WellSheet({
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={`${id}-sink`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.74" stopColor="#fff" />
-          <stop offset="0.86" stopColor="#fff" stopOpacity="0" />
+          <stop offset={SINK[0]} stopColor="#fff" />
+          <stop offset={SINK[1]} stopColor="#fff" stopOpacity="0" />
         </linearGradient>
         <mask id={`${id}-edges`}>
           <rect {...box} fill={`url(#${id}-fade)`} />
@@ -196,6 +207,48 @@ export function WellSheet({
         </g>
         {children}
       </g>
+    </svg>
+  );
+}
+
+/**
+ * A layer over the well for what moves on it, in the sheet's coordinates:
+ * an <svg> of its own, so that a marble's step redraws the marble and not
+ * the sheet under it (see `WellSheet`).
+ *
+ * It fades out down the well exactly as the sheet does, but with a CSS
+ * mask on the element and not an SVG one around its contents, which Safari
+ * would work out again for every frame. A CSS gradient is measured in
+ * pixels, so the layer needs the scene's scale: `scale` is CSS for how
+ * many pixels one unit of the view is (the well's `--well-scale`).
+ */
+export function WellLayer({
+  view,
+  scale,
+  className,
+  children,
+}: {
+  view: View;
+  scale: string;
+  className?: string;
+  children?: React.ReactNode;
+}) {
+  // From the middle of the box, which is the middle of the view.
+  const at = (edge: number) =>
+    `calc(50% + ${scale} * ${n((edge - 0.5) * view.h)}px)`;
+  const fade = `linear-gradient(180deg, #000 ${at(SINK[0])}, transparent ${at(SINK[1])})`;
+  return (
+    <svg
+      aria-hidden
+      viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
+      preserveAspectRatio="xMidYMid slice"
+      // A layer of its own for the compositor, or its redrawing would
+      // still take the sheet's pixels with it.
+      className={cn("absolute inset-0 size-full will-change-transform", className)}
+      fill="none"
+      style={{ maskImage: fade, WebkitMaskImage: fade }}
+    >
+      {children}
     </svg>
   );
 }

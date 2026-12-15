@@ -160,6 +160,9 @@ export function takeTurns<T>({
   return { ask, leave };
 }
 export type Turns<T> = ReturnType<typeof takeTurns<T>>;
+/** The beat between two things that would have started in the same
+ *  moment, in seconds: a `hold` for `takeTurns`. */
+export const BEAT = 0.7;
 
 /**
  * A figure's run, from 0 to 1 over `seconds`. It starts when the figure
@@ -191,6 +194,8 @@ export function usePlayOnce(
   const reached = useInView(ref, { margin: READING });
   const onScreen = useInView(ref);
   const run = useRef<AnimationPlaybackControls | null>(null);
+  /** Whether the run has started, wherever the figure is now. */
+  const begun = useRef(false);
 
   useEffect(() => {
     // The turn, or a place in the line for it, is held only in the middle
@@ -202,24 +207,31 @@ export function usePlayOnce(
       return;
     }
     if (!onScreen || !ready) {
-      run.current?.pause();
+      // Stopped, not paused: Motion goes on calling a paused run on every
+      // frame, so one figure left half played kept a script running sixty
+      // times a second on the whole page until the reader went back to it
+      // (measured 2026-12-15). The run is linear, so a new one over what
+      // is left carries on from the same place.
+      run.current?.stop();
+      run.current = null;
       return;
     }
     if (progress.get() >= 1) return;
-    if (run.current) {
-      run.current.play();
+    const start = () => {
+      begun.current = true;
+      run.current = animate(progress, 1, {
+        duration: seconds * (1 - progress.get()),
+        ease: "linear",
+        onComplete: () => turn?.leave(progress),
+      });
+    };
+    if (begun.current) {
+      if (!run.current) start();
       // Back in the middle with its run unfinished: the others wait again.
       if (reached) turn?.ask(progress, () => {});
       return;
     }
     if (!reached) return;
-    const start = () => {
-      run.current = animate(progress, 1, {
-        duration: seconds,
-        ease: "linear",
-        onComplete: () => turn?.leave(progress),
-      });
-    };
     if (turn) turn.ask(progress, start);
     else start();
   }, [reached, onScreen, ready, reduced, progress, seconds, turn]);
@@ -227,6 +239,7 @@ export function usePlayOnce(
   useEffect(
     () => () => {
       run.current?.stop();
+      run.current = null;
       turn?.leave(progress);
     },
     [progress, turn],

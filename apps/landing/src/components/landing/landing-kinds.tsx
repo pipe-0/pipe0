@@ -3,6 +3,7 @@ import { useRef, type ReactNode } from "react";
 import {
   caption,
   clamp01,
+  BEAT,
   ease,
   span,
   takeTurns,
@@ -45,10 +46,9 @@ import { cn } from "@/lib/utils";
  * on a phone, each plays when the page reaches it: "On mobile it's fine."
  */
 
-/** The beat between two drawings' starts, in seconds: the first marble is
- *  at the far end of its first trip when the next one leaves home. */
-const BEAT = 0.7;
-/** From `lg`, where figure-tile.tsx puts two cards in a row. */
+/** From `lg`, where figure-tile.tsx puts two cards in a row. A beat apart:
+ *  the first marble is at the far end of its first trip when the next one
+ *  leaves home. */
 const turn = takeTurns<object>({ media: "(min-width: 64rem)", hold: BEAT });
 
 type Pt = [x: number, y: number];
