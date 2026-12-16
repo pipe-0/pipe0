@@ -1,5 +1,5 @@
 import { breadcrumbJsonLd, techArticleJsonLd } from "@/components/seo/json-ld";
-import type { CodeExample } from "@/lib/api-snippets.server";
+import type { CodeExample } from "@/lib/request-snippets";
 import type {
   PipeEntryData,
   SearchEntryData,

@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge";
+import { PlasticIcon } from "@/components/features/pipe-catalog/plastic-icon";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -13,15 +13,33 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { FieldRowData } from "@/lib/catalog-entry.server";
+import { typeWords } from "@/lib/field-kind";
 import { cn, copyToClipboard } from "@/lib/utils";
 import { Check, Copy } from "lucide-react";
-import { lazy, Suspense, useState } from "react";
+import { Fragment, lazy, type ReactNode, Suspense, useState } from "react";
 import { toast } from "sonner";
 
 const JsonExample = lazy(() => import("./json-example"));
 
-export function FieldRow({ field }: { field: FieldRowData }) {
-  const { name, type, description, jsonExample } = field;
+/**
+ * A field on one line: a picture of what it holds and the name to type. The
+ * picture stands for the type, which it says in words when pointed at. What
+ * the field is for shows when the name is hovered, so a list of fields stays
+ * a list of names. A name is never cut short: a long one breaks after an
+ * underscore.
+ */
+export function FieldRow({
+  field,
+  muted,
+  end,
+}: {
+  field: FieldRowData;
+  /** The field is not part of the request as it stands. */
+  muted?: boolean;
+  /** Sits at the far end of the line: the field's switch. */
+  end?: ReactNode;
+}) {
+  const { name, type, kind, description, example } = field;
 
   const [showSuccess, setShowSuccess] = useState(false);
   const handleCopyToClipboard = () => {
@@ -34,15 +52,41 @@ export function FieldRow({ field }: { field: FieldRowData }) {
   };
 
   return (
-    <div className="group flex items-center justify-between gap-3 -mx-2 py-1 px-2">
-      <div className="flex items-center gap-1 min-w-0">
+    <div className="group flex min-h-9 items-center gap-3 py-1.5">
+      <div className="relative flex min-w-0 flex-1 items-center gap-2">
         <Tooltip>
           <TooltipTrigger asChild>
-            <span className="text-sm truncate cursor-default">{name}</span>
+            <PlasticIcon
+              name={kind}
+              className={cn("transition-opacity", muted && "opacity-45")}
+            />
           </TooltipTrigger>
-          <TooltipContent>{description}</TooltipContent>
+          <TooltipContent>{typeWords(type, kind)}</TooltipContent>
         </Tooltip>
-        {jsonExample ? (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <code
+              className={cn(
+                "min-w-0 cursor-default font-mono text-[13px] leading-[1.35] transition-colors",
+                muted ? "text-muted-foreground" : "text-foreground",
+              )}
+            >
+              {name.split("_").map((part, index) => (
+                <Fragment key={index}>
+                  {index > 0 && (
+                    <>
+                      _<wbr />
+                    </>
+                  )}
+                  {part}
+                </Fragment>
+              ))}
+            </code>
+          </TooltipTrigger>
+          <TooltipContent className="max-w-xs">{description}</TooltipContent>
+        </Tooltip>
+        <span className="sr-only">, {typeWords(type, kind)}</span>
+        {type === "json" && example !== undefined ? (
           <Sheet>
             <SheetTrigger asChild>
               <Button
@@ -59,7 +103,7 @@ export function FieldRow({ field }: { field: FieldRowData }) {
               </SheetHeader>
               <div className="grow overflow-auto">
                 <Suspense>
-                  <JsonExample value={jsonExample} />
+                  <JsonExample value={example} />
                 </Suspense>
               </div>
             </SheetContent>
@@ -70,8 +114,9 @@ export function FieldRow({ field }: { field: FieldRowData }) {
           variant="ghost"
           size="sm"
           aria-label="Copy field name"
+          // Over the end of the line, so the name keeps the room.
           className={cn(
-            "size-5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity",
+            "absolute right-0 top-1/2 size-5 -translate-y-1/2 bg-background opacity-0 shadow-[-6px_0_6px_var(--color-background)] transition-opacity group-hover:opacity-100 focus-visible:opacity-100",
             showSuccess && "opacity-100",
           )}
         >
@@ -82,14 +127,7 @@ export function FieldRow({ field }: { field: FieldRowData }) {
           )}
         </Button>
       </div>
-      <div className="flex items-center gap-1.5 shrink-0">
-        <Badge
-          variant="secondary"
-          className="text-xs font-normal h-5 px-1.5 py-0 rounded-md text-muted-foreground w-14 text-center justify-center"
-        >
-          {type}
-        </Badge>
-      </div>
+      {end}
     </div>
   );
 }

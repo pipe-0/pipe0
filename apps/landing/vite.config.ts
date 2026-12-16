@@ -33,10 +33,6 @@ export default defineConfig(async ({ command }) => ({
           ],
         },
       },
-      // These generate docs at prerender and depend on Node.
-      importProtection: {
-        client: { specifiers: ["oas", "@readme/oas-to-snippet"] },
-      },
       // A crawl would follow the legal aliases and write their targets under
       // the alias paths, and it finds nothing the list leaves out.
       prerender: { enabled: true, crawlLinks: false },

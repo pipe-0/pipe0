@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { getRouteApi, Link } from "@tanstack/react-router";
 import { CatalogBanner } from "@/components/features/pipe-catalog/catalog-banner";
 import { ConditionalWrapper } from "@/components/conditional-wrapper";
 import {
@@ -33,11 +33,18 @@ import {
 import { appInfo } from "@/lib/const";
 import { PIPE_CATEGORY_COLORS } from "@/lib/pipes/category-colors";
 import { getPipeDocsURI } from "@/lib/pipes/get-pipe-docs-uri";
+import {
+  type CatalogSearch,
+  catalogStart,
+  useCatalogAddress,
+  useFiltersInAddress,
+} from "@/lib/catalog-filters";
 import { getPipeStartingPrice } from "@/lib/pipes/get-pipe-starting-price";
 import { getPipeProvidersInWaterfallOrder } from "@/lib/pipes/provider-order";
 import { cn, copyToClipboard, formatCredits } from "@/lib/utils";
 import {
   getDefaultOutputFields,
+  getPipeCategoryEntry,
   getPipeVersion,
   pipeCatalog,
   PipeCatalogEntry,
@@ -76,7 +83,12 @@ import {
   Building2,
   UserRound,
 } from "lucide-react";
-import { type ComponentType, type ReactNode, useMemo } from "react";
+import {
+  type ComponentType,
+  type ReactNode,
+  useMemo,
+  useState,
+} from "react";
 import "@pipe0/react/styles";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
@@ -702,8 +714,29 @@ function GroupedList({ cards }: { cards: ReadonlyArray<PipeCardData> }) {
   );
 }
 
+const route = getRouteApi("/docs/pipe-catalog/");
+
 export function PipeCatalogIndex() {
-  const ctx = usePipeCatalogTable();
+  const search = route.useSearch();
+  const { live, key } = useCatalogAddress(search);
+  return <Catalog key={key} live={live} search={search} />;
+}
+
+/** The catalog, with its filters in the address (lib/catalog-filters.ts). */
+function Catalog({ live, search }: { live: boolean; search: CatalogSearch }) {
+  const navigate = route.useNavigate();
+  const [start] = useState(() =>
+    live
+      ? catalogStart<PipeCategory>(
+          search,
+          (id) => !!getPipeCategoryEntry(id as PipeCategory),
+        )
+      : undefined,
+  );
+  const ctx = usePipeCatalogTable(start);
+  useFiltersInAddress(live, ctx, search, (next) => {
+    void navigate({ search: next, replace: true, resetScroll: false });
+  });
 
   return (
     <PipeCatalog

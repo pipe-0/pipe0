@@ -539,3 +539,55 @@ cut ball.png ballcut.png 330 300 1400 1460
 ffmpeg -i ballcut.png -vf "crop=1232:1302:74:88,scale=192:192:flags=lanczos" ball192.png
 cwebp -q 90 -alpha_q 95 ball192.png -o public/media/website/illustrations/ball-pale.webp
 ```
+
+## Docs icons
+
+The small pictures in the catalog pages' playground
+(`plastic-icon.tsx`, 2026-12-15): one for each kind of field (`text`,
+`number`, `boolean`, `object`, `list`, `email`, `phone`, `globe`,
+`person`, `currency`, `date`, `time`, `wait`) and one for each part of a
+request (`providers`, `input`, `output`, `widgets`, `config`). Florian
+asked for icons "in the same pale plastic color that the landing page
+uses". They are shown at 20px, so every object is chunky and has no fine
+detail.
+
+Sume, `nano-banana-pro`, `aspect_ratio: "1:1"`, `resolution: "2K"`, no
+reference image. Two renders, nine objects each, used as they came. The
+renders are kept as `scenes/pale/icons-a.webp` and `icons-b.webp`.
+
+Both prompts share the first and the last paragraph:
+
+> A premium 3D illustration: a tidy grid of nine small separate objects, three rows of three, evenly spaced with wide gaps, each object centred in its own cell and all about the same size. Every object is a simple, chunky, rounded toy-like icon with thick parts and no fine detail, so it stays readable when shown very small. All nine are cast in the same smooth, hard, glossy solid plastic, like a premium vinyl designer toy, in one pale lavender (#cbc5f7), as if they had just come out of the mould: one soft bright white studio highlight on the upper left of each, a slightly deeper lavender only where a part lies in its own shade. One colour only, monochrome: no other colours, no pattern, no faces, no eyes.
+>
+> (the nine objects, row by row)
+>
+> Seen straight from the front. Pure seamless white background (#ffffff), no floor, no cast shadows, no reflections, no frame, no grid lines, no labels. Bright soft studio lighting, crisp detail. No text, no letters, no numbers, no logos.
+
+Sheet A (`email`, `phone`, `globe` / `person`, `number`, `object` /
+`list`, `boolean`, `text`):
+
+> Top row, left to right: a closed envelope seen from the front; a classic telephone handset; a globe with a few thick raised latitude and longitude lines.
+> Middle row, left to right: a chess pawn; a chunky hash symbol made of four thick rounded bars crossing; a cube with rounded edges seen slightly from above.
+> Bottom row, left to right: a stack of three thick flat slabs with rounded corners; a pill-shaped toggle switch with a round knob at its right end; three thick horizontal rounded bars stacked with small gaps, the top one longest and the bottom one shortest, like lines of text.
+
+Sheet B (`currency`, `time`, `date` / `wait`, `providers`, `config` /
+`input`, `output`, `widgets`):
+
+> Top row, left to right: a thick coin with a raised rim and a plain face; a round clock with two thick hands and no numbers; a desk calendar block with two rings on top and a plain front.
+> Middle row, left to right: an hourglass; a database cylinder made of three thick stacked discs; a gear wheel with eight thick rounded teeth and a round hole in the middle.
+> Bottom row, left to right: an open shallow tray with a chunky arrow above it pointing down into the tray; an open shallow tray with a chunky arrow above it pointing up and away from the tray; four rounded square tiles arranged two by two with small gaps.
+
+Each cell (a third of the sheet) is cut off its ground with `film_cut`,
+cropped to the object's own box (`cropdetect` on the alpha), fitted into
+112px on a 128px square, lifted a little toward the pale ball's tone, and
+scaled to 96px:
+
+```sh
+cut a.png email.png 0 0 682 682          # x y w h of the cell
+ffmpeg -i email.png -vf "crop=460:346:110:168,scale=w=112:h=112:force_original_aspect_ratio=decrease:flags=lanczos,pad=128:128:(ow-iw)/2:(oh-ih)/2:color=0x00000000,curves=all='0/0 0.5/0.57 1/1',scale=96:96:flags=lanczos" email96.png
+cwebp -q 90 -alpha_q 95 email96.png -o public/media/docs/icons/email.webp
+```
+
+`providers` loses its lowest disc when its cell is cut alone: cut the
+whole sheet once (`cut b.png all.png 0 0 2048 2048`) and crop the cell
+out of that.

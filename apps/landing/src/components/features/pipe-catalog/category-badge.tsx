@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { getPipeCategoryMeta } from "@/lib/pipes/category-colors";
 import type { PipeCategory } from "@pipe0/base";
@@ -33,13 +32,7 @@ export function CategoryBadge({
   const Icon = CATEGORY_ICONS[category];
 
   return (
-    <Badge
-      variant="outline"
-      className={cn(
-        "gap-1.5 rounded-[6px] border-[var(--rule-strong)] px-2 py-0.5 text-[12.5px] font-normal text-muted-foreground",
-        className,
-      )}
-    >
+    <span className={cn("inline-flex items-center gap-1.5", className)}>
       {Icon ? (
         <Icon
           className="size-3.5 shrink-0"
@@ -55,6 +48,6 @@ export function CategoryBadge({
         />
       )}
       {label}
-    </Badge>
+    </span>
   );
 }

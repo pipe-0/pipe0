@@ -10,6 +10,8 @@ export function docsHead(page: DocsPageData | undefined) {
       title: page.snippet.title,
       description: page.snippet.description,
       path: page.url,
+      // Every docs page is also served as text, for agents.
+      alternates: { "text/markdown": `${page.url}.mdx` },
     }),
     scripts: page.jsonLd.map(jsonLd),
   };

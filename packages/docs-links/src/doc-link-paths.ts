@@ -40,6 +40,7 @@ export const docsLinkPaths = {
   pipe: `/docs/pipes/request-payload#pipes`,
   testMode: `/docs/concepts#sandbox-and-production`,
   pipesQuickstart: `/docs/pipes`,
+  stackPipes: `/docs/pipes#stack-pipes`,
   pipelineRequest: `/docs/pipes/request-payload`,
   pipelineResponse: `/docs/pipes/response-object`,
   pipeCatalog: `/docs/pipe-catalog`,

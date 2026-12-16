@@ -1,3 +1,4 @@
+import { getRouteApi } from "@tanstack/react-router";
 import { CatalogBanner } from "@/components/features/pipe-catalog/catalog-banner";
 import { ConditionalWrapper } from "@/components/conditional-wrapper";
 import {
@@ -17,6 +18,12 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  type CatalogSearch,
+  catalogStart,
+  useCatalogAddress,
+  useFiltersInAddress,
+} from "@/lib/catalog-filters";
 import { appInfo } from "@/lib/const";
 import { getSearchDocsURI } from "@/lib/search/get-search-docs-uri";
 import {
@@ -29,6 +36,7 @@ import {
 import {
   getDefaultSearchOutputFields,
   getLoweestSearchCreditAmount,
+  getSearchCategoryEntry,
   searchCatalog,
   SearchCatalogEntry,
   SearchCatalogTableData,
@@ -58,7 +66,12 @@ import {
   Building2,
   UserRound,
 } from "lucide-react";
-import { type ComponentType, type ReactNode, useMemo } from "react";
+import {
+  type ComponentType,
+  type ReactNode,
+  useMemo,
+  useState,
+} from "react";
 import "@pipe0/react/styles";
 
 function getSearchUnit(entry: SearchCatalogTableData): string {
@@ -446,8 +459,29 @@ function GroupedList({ cards }: { cards: ReadonlyArray<SearchCardData> }) {
   );
 }
 
+const route = getRouteApi("/docs/search-catalog/");
+
 export function SearchCatalogIndex() {
-  const ctx = useSearchCatalogTable();
+  const search = route.useSearch();
+  const { live, key } = useCatalogAddress(search);
+  return <Catalog key={key} live={live} search={search} />;
+}
+
+/** The catalog, with its filters in the address (lib/catalog-filters.ts). */
+function Catalog({ live, search }: { live: boolean; search: CatalogSearch }) {
+  const navigate = route.useNavigate();
+  const [start] = useState(() =>
+    live
+      ? catalogStart<SearchCategory>(
+          search,
+          (id) => !!getSearchCategoryEntry(id as SearchCategory),
+        )
+      : undefined,
+  );
+  const ctx = useSearchCatalogTable(start);
+  useFiltersInAddress(live, ctx, search, (next) => {
+    void navigate({ search: next, replace: true, resetScroll: false });
+  });
 
   return (
     <SearchCatalog

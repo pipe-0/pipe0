@@ -10,7 +10,7 @@ export async function llmsFullTxt() {
   const deprecated = catalogPages.filter((page) => page.deprecation);
 
   return new Response(
-    [...docs, ...[...current, ...deprecated].map((page) => page.markdown)].join(
+    [...docs, ...[...current, ...deprecated].map((page) => page.reference)].join(
       "\n\n",
     ),
   );

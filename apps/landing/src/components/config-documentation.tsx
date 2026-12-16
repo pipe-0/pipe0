@@ -23,6 +23,7 @@ import {
   generateFieldExampleSnippet,
   optionsDefSummary,
 } from "@/lib/docs/build-populated-example";
+import { autocompleteRequest, constraintInfo } from "@/lib/docs/config-options";
 import { copyToClipboard } from "@/lib/utils";
 import type { ConfigVocabulary } from "@/lib/catalog-entry.server";
 import type {
@@ -247,68 +248,6 @@ function GroupIcon({
   }
 }
 
-function getConstraintInfo(field: GeneratedInputMeta): string[] {
-  const constraints: string[] = [];
-
-  if (isNumericField(field)) {
-    const unit = field.type === "range_input" ? field.unit || "" : "";
-
-    if (field.min !== undefined && field.max !== undefined) {
-      constraints.push(`${field.min}-${field.max}${unit ? ` ${unit}` : ""}`);
-    } else if (field.min !== undefined) {
-      constraints.push(`min: ${field.min}${unit ? ` ${unit}` : ""}`);
-    } else if (field.max !== undefined) {
-      constraints.push(`max: ${field.max}${unit ? ` ${unit}` : ""}`);
-    }
-  }
-
-  if (field.type === "min_max_int_input") {
-    if (field.min !== undefined && field.max !== undefined) {
-      constraints.push(`${field.min}-${field.max}`);
-    }
-  }
-
-  if (
-    field.type === "include_exclude_input" ||
-    field.type === "include_exclude_select_input"
-  ) {
-    if (field.maxItems) {
-      constraints.push(`max: ${field.maxItems} items`);
-    }
-  }
-
-  if (
-    field.type === "multi_create_input" ||
-    field.type === "ordered_multi_create_input" ||
-    field.type === "tagged_ordered_multi_create_input"
-  ) {
-    if ("minItems" in field && field.minItems) {
-      constraints.push(`min: ${field.minItems} items`);
-    }
-    if ("maxItems" in field && field.maxItems) {
-      constraints.push(`max: ${field.maxItems} items`);
-    }
-  }
-
-  if (field.type === "fields_select_input") {
-    if ("minItems" in field && field.minItems) {
-      constraints.push(`min: ${field.minItems} fields`);
-    }
-  }
-
-  if (field.type === "loose_object_input") {
-    if ("maxKeys" in field && field.maxKeys) {
-      constraints.push(`max: ${field.maxKeys} keys`);
-    }
-  }
-
-  if (field.type === "multi_select_input") {
-    constraints.push("multiple");
-  }
-
-  return constraints;
-}
-
 function NumericConfig({
   field,
 }: {
@@ -398,7 +337,7 @@ function ConfigSectionWrapper({ children }: PropsWithChildren) {
  * multi-select — which used to sit in the accordion header.
  */
 function ConstraintsConfig({ field }: { field: GeneratedInputMeta }) {
-  const constraints = getConstraintInfo(field);
+  const constraints = constraintInfo(field);
   if (constraints.length === 0) return null;
   return (
     <ConfigSectionWrapper>
@@ -537,13 +476,7 @@ function AutocompleteRequest({
   query: string;
   constrained: boolean;
 }) {
-  const body = JSON.stringify({ source: sourceKey, query, limit: 20 });
-  const code = [
-    "curl https://autocomplete.pipe0.com/v1/complete \\",
-    '  -H "Authorization: Bearer $PIPE0_PUBLIC_KEY" \\',
-    '  -H "Content-Type: application/json" \\',
-    `  -d '${body}'`,
-  ].join("\n");
+  const code = autocompleteRequest(sourceKey, query);
 
   return (
     <div>
@@ -701,9 +634,10 @@ function FieldAccordionItem({ field }: { field: GeneratedInputMeta }) {
         The group card sits at `bg-card/40`, so a translucent muted tint on the
         trigger lands within a couple of percent of it and reads as flat. Full
         `bg-muted` plus a border gives the row an edge against the card in both
-        themes.
+        themes. An open row keeps that tone: its arrow and its content say it
+        is open, and a darker bar made a list of open rows read as stripes.
       */}
-      <AccordionTrigger className="px-3 py-2 rounded-md border border-border bg-muted hover:bg-foreground/10 data-[state=open]:bg-foreground/10">
+      <AccordionTrigger className="px-3 py-2 rounded-md border border-border bg-muted hover:bg-foreground/5">
         <div className="flex items-center justify-between w-full gap-2 min-w-0">
           <div className="flex items-center gap-2 min-w-0">
             <FieldIcon
@@ -863,7 +797,7 @@ function GroupBlock({
         type="multiple"
         value={openItems}
         onValueChange={setUserOpenItems}
-        className="px-3"
+        className="px-3 py-2"
       >
         {group.fields.map((field) => (
           <FieldAccordionItem key={field.path} field={field} />

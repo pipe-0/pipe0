@@ -16,7 +16,7 @@ export async function chatIndex() {
     url: page.url,
     title: page.title,
     description: page.description,
-    content: page.markdown,
+    content: page.reference,
   }));
   return Response.json([...docs, ...catalog]);
 }
