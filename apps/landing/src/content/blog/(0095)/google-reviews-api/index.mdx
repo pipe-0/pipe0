@@ -1,0 +1,286 @@
+---
+title: "Google Reviews API: How to Get More Than 5 Reviews (2026)"
+date: 2026-12-16
+category: Sales data
+cover: /media/blog/covers/google-reviews-api-2026-12.jpg
+excerpt: "Google's own API returns five reviews per place. Here are four
+  APIs that return every review of any business, with prices."
+tags:
+    - Google reviews
+    - local businesses
+    - API
+faq:
+    - q: "Can I show Google reviews on my website?"
+      a: "Yes. For your own business, the Business Profile API or a review
+        widget returns all of them. Reviews from the Places API must be shown
+        with the author's name and a link to the review on Google Maps."
+    - q: "What does the Google reviews API cost?"
+      a: "A Place Details request with reviews costs $25 per 1,000 requests,
+        and the first 1,000 a month are free. Google lists no price for the
+        Business Profile API."
+sourcesChecked: 2026-12-16
+sources:
+    - title: "Place Details"
+      url: https://developers.google.com/maps/documentation/places/web-service/place-details
+      group: Google
+    - title: "Place resource, the reviews field"
+      url: https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places
+      group: Google
+    - title: "Google Maps Platform price list"
+      url: https://developers.google.com/maps/billing-and-pricing/pricing
+      group: Google
+    - title: "Places API policies"
+      url: https://developers.google.com/maps/documentation/places/web-service/policies
+      group: Google
+    - title: "Business Profile API, list reviews"
+      url: https://developers.google.com/my-business/reference/rest/v4/accounts.locations.reviews/list
+      group: Google
+    - title: "Business Profile API policies"
+      url: https://developers.google.com/my-business/content/policies
+      group: Google
+    - title: "Place reviews"
+      url: https://pipe0.com/docs/pipe-catalog/place:reviews:dataforseo/1
+      group: pipe0
+    - title: "pipe0 pricing"
+      url: https://pipe0.com/pricing
+      group: pipe0
+    - title: "Google Reviews API"
+      url: https://docs.dataforseo.com/v3/business_data/google/reviews/task_post/
+      group: DataForSEO
+    - title: "Google Reviews API pricing"
+      url: https://dataforseo.com/pricing/business-data/google-reviews-api
+      group: DataForSEO
+    - title: "Google Maps Reviews API"
+      url: https://outscraper.com/google-maps-reviews-api/
+      group: Outscraper
+    - title: "Outscraper pricing"
+      url: https://outscraper.com/pricing/
+      group: Outscraper
+    - title: "Google Maps Reviews API"
+      url: https://serpapi.com/google-maps-reviews-api
+      group: SerpApi
+    - title: "SerpApi pricing"
+      url: https://serpapi.com/pricing
+      group: SerpApi
+    - title: "Google Maps Reviews Scraper"
+      url: https://apify.com/compass/google-maps-reviews-scraper
+      group: Apify
+    - title: "Google Maps reviews scraper"
+      url: https://brightdata.com/products/web-scraper/google-maps/reviews
+      group: Bright Data
+    - title: "Featurable docs"
+      url: https://featurable.com/docs/
+      group: Featurable
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE. Every page read on 2026-12-16; the limits and prices quoted in
+the body were read a second time at the source the same day.
+
+READER: someone who needs the Google reviews of businesses as data: an
+agency watching clients' competitors, a team qualifying local businesses,
+a developer who hit the five-review limit. QUESTION: "google reviews api"
+(720/mo US, KD 15), "google business profile api" (480, KD 5). GAP: nobody says plainly that the open API stops at five and has no
+sort, that the other official API is for your own locations, and what the
+third parties cost per 1,000 reviews.
+
+Florian, 2026-12-16: write it, no comparison on benchmark data we don't
+have. No provider is compared on quality here. The one test is a pipe0
+lookup.
+
+Florian, 2026-12-16, second round: the part on the official APIs "a lot
+shorter" (readers already know the official API is not enough). Cut from
+the body, still true and noted below: what a Places request with reviews
+costs and the display rules (both in the FAQ), how to apply for the Business
+Profile API, the v1alpha Reviews API. Cards cut to two short paragraphs,
+pipe0 named as "a data enrichment tool" with no audience.
+
+GOOGLE, PLACES API (NEW):
+- reviews[]: "List of reviews about this place, sorted by relevance. A
+  maximum of 5 reviews can be returned." No sort or page parameter on Place
+  Details (only languageCode, regionCode, sessionToken).
+- reviews and reviewSummary bill as Place Details Enterprise + Atmosphere:
+  $25.00 per 1,000 requests to 100,000 a month, 1,000 free a month.
+- Policies: "You must always credit the author when displaying photos or
+  reviews." Users must be able to open the review on Google Maps through
+  googleMapsUri. No storing: "copy and save business names, addresses, or
+  user reviews" is forbidden.
+- Google's own Place Details example: "userRatingCount": 2594 next to five
+  reviews.
+- Legacy Place Details had reviews_sort (most_relevant, newest), also five
+  at most. "As of October 2026, Places API (Legacy) can no longer be enabled
+  for new Google Cloud projects."
+
+GOOGLE, BUSINESS PROFILE API:
+- accounts.locations.reviews.list: "The maximum pageSize is 50"; orderBy
+  rating, rating desc, updateTime desc (default). Reply with updateReply.
+- "You can only use the Business Profile APIs to create, manage, and report
+  on business listings that you either own or are authorized to manage on
+  behalf of the business owner".
+- Applicants must "Manage a Google Business Profile that is verified and
+  active for 60+ days" and have a website. "Requests are reviewed within 14
+  days." "GBP APIs aren't open to the public."
+- Stored content "temporarily for no more than 30 calendar days".
+- Business Profile Reviews API (businessprofilereviews.googleapis.com,
+  v1alpha) announced 2026-12-08: same page size and sort, adds a review
+  summary. "Don't use alpha features in production integrations."
+- No page states a price for the Business Profile APIs.
+
+THIRD PARTIES:
+- pipe0 place:reviews:dataforseo@1: input place_id; sort_by relevant,
+  newest, lowest_rating, highest_rating, applied before the limit; keywords
+  filter applied after the fetch; 0.1 credits per 10 reviews fetched; a
+  place without reviews is free. $49 plan = 3.06 cents a credit, so 1,000
+  reviews = 10 credits = 31 cents. Fields: rating, review_text,
+  original_review_text, original_language, posted_at, reviewer_name,
+  owner_reply_text, owner_replied_at, image_urls. place_id comes from
+  places:dataforseo@1 or place:match:dataforseo@1 (name + city, 1 credit).
+- DataForSEO Google Reviews: input keyword, cid or place_id; depth default
+  10, "maximum value: 4490"; sort_by newest, highest_rating, lowest_rating,
+  relevant. Standard queue "Up to 45 minutes" $0.00075 per 10 reviews,
+  priority queue "Up to 1 minute" $0.0015 per 10. No live mode: task_post,
+  then task_get. $50 minimum top-up.
+- Outscraper: query takes a name, URL, place_id or CID, up to 1,000 queries
+  a request; reviewsLimit default 100, 0 = unlimited; sort most_relevant,
+  newest, highest_rating, lowest_rating; cutoff (oldest timestamp),
+  cutoffRating, reviewsQuery. First 500 reviews free, $3 per 1,000 to
+  100,000, then $1. A place without reviews is billed as one review.
+- SerpApi: input data_id or place_id; num "ranges from 1 to 60", default
+  10; sort qualityScore, newestFirst, ratingHigh, ratingLow. "Searches with
+  query return at most 5 reviews, without pagination." Starter $25 for
+  1,000 searches, Developer $75 for 5,000; free 250 searches a month.
+  1,000 reviews of one place = 17 searches = 43 cents on Starter.
+- Apify compass/google-maps-reviews-scraper: per 1,000 reviews Free $0.60,
+  Starter $0.45, Scale $0.40, Business $0.30; reviewsStartDate; sort
+  newest, mostRelevant, highestRanking, lowestRanking. Changelog 2026-10-29:
+  "Reviews stopped after the first 5 per place. This is fixed, with
+  temporary limitations". Left out of the prose.
+- Bright Data: "$1.5/1K record", 5,000 records a month free.
+- Featurable: "The Featurable API does not allow programmatic access to any
+  Google APIs." A widget for your own profile.
+
+OUR LOOKUPS, pipe0, 2026-12-16 (10.45 + 3.6 credits that day in total):
+- Run nb628antlgkzrv43nbqw1ofr: place:match on "Franklin Barbecue", Austin:
+  place_id ChIJM8w7rqS1RIYRhEz2-KuoqzE, rating 4.7, 7,396 reviews. Ten
+  newest reviews: 2026-12-12 to 12-16. ("Katz's Delicatessen", New York: no
+  listing by that name. "Pike Place Chowder", Seattle: two listings, no
+  guess. Both free.)
+- Run tuhwulp6p4gnhx52gyzubw1g: 200 newest reviews of Franklin Barbecue,
+  200 returned, newest 2026-12-16, oldest 2026-09-04, 160 five-star, 23
+  four, 6 three, 2 two, 9 one; 139 with text; 14 not written in English; 2
+  credits.
+- Run f1s91dq3bfbzi3slbna64s76: ten newest reviews each for three Austin
+  dentists (the example rows), 0.3 credits.
+
+[NEEDS: Florian] Two lookups with limit 1,000 did not return 1,000:
+- Run znxcwudjq06plyrs4mniz02y: sort newest, limit 1,000: failed after more
+  than 90 s, "The provider had an internal error while processing the
+  request", 0 credits.
+- Run tqx4du58aohedrm4v0h4hn48: sort lowest_rating, limit 1,000: 355
+  reviews returned (74 one-star, 53 two, 76 three, 76 four, 76 five), 3.6
+  credits.
+So the post doesn't say "up to 1,000 reviews per place", though the catalog
+does. It says what came back when we asked for 200.
+*/}
+
+In this post, we walk you through how to get the Google reviews of a
+business through an API.
+
+Google's own API returns five reviews per place. We look at four APIs that
+return more, for any business: pipe0, DataForSEO, Outscraper and SerpApi.
+We cover what you send, what comes back and what it costs. So keep reading.
+
+## Google's own API [#official]
+
+Google's
+[Places API](https://developers.google.com/maps/documentation/places/web-service/place-details)
+returns up to five reviews per place. Google picks the five, and you can't
+sort them or ask for more.
+
+To get every review of any business, you have to go to a third-party API.
+
+## How third-party APIs get the reviews of any business [#third-party]
+
+Every review of a business is public on Google Maps. A group of data
+providers reads the reviews from there and returns them as data, sorted by
+date or by rating. Each provider sets its own terms for what you may do
+with the reviews.
+
+We asked pipe0 for the 200 newest reviews of Franklin Barbecue, a
+restaurant in Austin. All 200 came back. 139 of them came with text, and
+the other 61 were a star rating alone.
+
+## Four APIs that return the reviews of any business [#apis]
+
+<Tool name="pipe0" href="https://pipe0.com" art="list">
+pipe0 is a [data enrichment](/blog/what-is-data-enrichment) tool with a
+lookup for Google reviews. You or your agent can send a place ID, Google's
+identifier for a business, and get its reviews back with rating, text, date
+and the owner's reply. You choose the order and how many reviews to fetch.
+A second lookup finds the place ID from a name and a city. The reviews come
+from DataForSEO.
+
+1,000 reviews cost about 30¢. A business without reviews costs nothing.
+</Tool>
+
+<Tool name="DataForSEO" href="https://dataforseo.com" art="webhook">
+DataForSEO is a data provider for SEO and marketing software. Its Google
+Reviews API takes a place ID or a business name with a location, and
+returns up to 4,490 reviews, sorted by relevance, date or rating.
+
+You post a task and collect the result when it is done: within a minute on
+the priority queue, within 45 minutes on the standard one. 1,000 reviews
+cost 15¢ on the priority queue and 7.5¢ on the standard queue. The smallest
+top-up is $50.
+</Tool>
+
+<Tool name="Outscraper" href="https://outscraper.com" art="web">
+Outscraper is a scraping service for Google Maps. Its reviews API takes a
+business name, a Google Maps link or a place ID. You set the sort order and
+the number of reviews per business, or ask for all of them. A cutoff date
+returns only the reviews written since your last check.
+
+The first 500 reviews are free. After that, 1,000 reviews cost $3, with no
+subscription.
+</Tool>
+
+<Tool name="SerpApi" href="https://serpapi.com" art="batch">
+SerpApi is an API for search engine results. Its Google Maps Reviews API
+takes a place ID and returns up to 60 reviews a page, sorted by relevance,
+date or rating.
+
+A page of reviews is one search, and plans start at $25 a month for 1,000
+searches. 1,000 reviews of one business cost about 43¢ on that plan.
+</Tool>
+
+### Notable tools beyond this list [#left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| Apify | A scraper marketplace. Its Google Maps reviews scraper costs 60¢ per 1,000 reviews or less. |
+| Bright Data | A web data company. Its Google Maps reviews scraper costs $1.50 per 1,000 reviews. |
+| Featurable | A widget that shows your own business's reviews on your website. |
+
+</ToolTable>
+
+## Get Google reviews in pipe0 [#pipe0]
+
+<Ways
+  pipe="place:reviews:dataforseo@1"
+  config='{"sort_by": "newest", "limit": 10}'
+  ask="Get the newest Google reviews for these businesses."
+>
+
+| Business `company_name` | Place ID `place_id` | Newest review |
+| --- | --- | --- |
+| Franklin Barbecue | ChIJM8w7rqS1RIYRhEz2-KuoqzE | A must-go BBQ place in Austin. |
+| Enamel Dentistry South Lamar | ChIJVcoxv9O0RIYRTsLEDzdAOg4 | Great service. Very warm staff. |
+| Bell Dental Studio | ChIJU1HdlTK1RIYRbUs9rkfSqo8 | Dr. Bell was fantastic and efficient. … |
+
+</Ways>

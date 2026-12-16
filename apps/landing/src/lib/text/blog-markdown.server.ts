@@ -99,6 +99,7 @@ export function explainersAsMarkdown(text: string) {
         (_, attributes: string, table: string) =>
           waysAsMarkdown({
             pipe: attribute(attributes, "pipe") ?? "",
+            search: attribute(attributes, "search"),
             config: attribute(attributes, "config")?.replace(/&#x22;/g, '"'),
             environment: attribute(attributes, "environment"),
             ask: attribute(attributes, "ask") ?? "",

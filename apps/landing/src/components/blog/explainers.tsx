@@ -957,15 +957,22 @@ function Played({
  *
  * `pipe` takes several ids, separated by commas; `config` is the settings
  * of a single pipe, as JSON; `environment` is production unless given.
+ *
+ * A search in place of a pipe: `<Ways search="jobs:crustdata@1" config='…'>`
+ * around a table of what the search found. No column has a field's name,
+ * because the reader brings no rows: the sheet fills a row at a time.
  */
 export function Ways({
   pipe,
+  search,
   config,
   environment,
   ask,
   children,
 }: {
-  pipe: string;
+  pipe?: string;
+  /** A search's id, in place of `pipe`. */
+  search?: string;
   config?: string;
   environment?: string;
   /** What the reader asks the agent, as they would type it. */
@@ -982,23 +989,31 @@ export function Ways({
   const sent = table.columns.flatMap((column, c) => (column.field ? [c] : []));
   const code = waysCode({
     pipe,
+    search,
     config,
     environment,
     fields: sent.map((c) => table.columns[c].field!),
     rows: table.rows.map((row) => sent.map((c) => row[c])),
   });
-  const names = (columns: WaysTable["columns"]) =>
-    columns.map((column) => column.label).join(" and ");
+  // "Business, Website and Rating": commas before the last "and".
+  const names = (columns: WaysTable["columns"]) => {
+    const labels = columns.map((column) => column.label);
+    return [labels.slice(0, -1).join(", "), ...labels.slice(-1)]
+      .filter(Boolean)
+      .join(" and ");
+  };
   const brought = names(table.columns.filter((column) => column.field));
   const added = names(table.columns.filter((column) => !column.field));
-  const [first] = pipe.split(",");
+  const [first] = (search ?? pipe ?? "").split(",");
 
   const ways = [
     {
       name: "Sheet",
       icon: <Tiles />,
       link: { href: "/docs/sheets", name: "Sheets docs" },
-      shows: `A pipe0 sheet with a column ${brought}. pipe0 adds the column ${added} and fills it in for every row.`,
+      shows: search
+        ? `A pipe0 sheet with the columns ${added}. The search fills it in, one row for every result.`
+        : `A pipe0 sheet with a column ${brought}. pipe0 adds the column ${added} and fills it in for every row.`,
       seconds: waysSeconds.sheet(table.rows.length),
       view: (progress: MotionValue<number>) => (
         <SheetView table={table} mark={markOf} progress={progress} />
@@ -1008,7 +1023,9 @@ export function Ways({
       name: "MCP",
       icon: <Plug />,
       link: { href: "/mcp", name: "MCP server" },
-      shows: `A conversation with an AI agent that has pipe0's MCP server. Asked "${ask}", it answers with a table: ${brought}, and ${added} beside it.`,
+      shows: search
+        ? `A conversation with an AI agent that has pipe0's MCP server. Asked "${ask}", it answers with a table: ${added}.`
+        : `A conversation with an AI agent that has pipe0's MCP server. Asked "${ask}", it answers with a table: ${brought}, and ${added} beside it.`,
       seconds: waysSeconds.agent(table.rows.length),
       view: (progress: MotionValue<number>) => (
         <AgentView
@@ -1025,10 +1042,12 @@ export function Ways({
       name: "API",
       icon: <Terminal />,
       link: {
-        href: `/docs/pipe-catalog/${first.trim().replace("@", "/")}`,
+        href: `/docs/${search ? "search" : "pipe"}-catalog/${first.trim().replace("@", "/")}`,
         name: "API reference",
       },
-      shows: "The same lookup as one request to the pipe0 API.",
+      shows: search
+        ? "The same search as one request to the pipe0 API."
+        : "The same lookup as one request to the pipe0 API.",
       seconds: 0,
       view: () => <CodeView code={code} />,
     },

@@ -1,0 +1,377 @@
+---
+title: "Google Places API Pricing (2026): What 10,000 Places Cost"
+date: 2026-12-16
+category: Sales data
+cover: /media/blog/covers/google-places-api-pricing-2026-12.jpg
+excerpt: "What the Google Places API costs in 2026: prices per request, free
+  usage, the bill for 10,000 businesses, and APIs that sell listings by the
+  row."
+tags:
+    - local businesses
+    - Google Maps
+    - API
+faq:
+    - q: "Is the Google Places API free?"
+      a: "Partly. Text Search and Place Details requests that return only
+        place IDs are free. Every other price tier has free requests each
+        month: 10,000 for Essentials, 5,000 for Pro and 1,000 for
+        Enterprise, counted per method. The $200 monthly credit ended on
+        March 1, 2025."
+    - q: "How much does a Place Details request cost?"
+      a: "Per 1,000 requests: $5 for the address and coordinates, $17 with the
+        name and business status, $20 with phone number, website, rating or
+        opening hours, and $25 with reviews."
+sourcesChecked: 2026-12-16
+sources:
+    - title: "Google Maps Platform price list"
+      url: https://developers.google.com/maps/billing-and-pricing/pricing
+      group: Google
+    - title: "Billing overview, free usage and subscriptions"
+      url: https://developers.google.com/maps/billing-and-pricing/overview
+      group: Google
+    - title: "Place data fields and their price tiers"
+      url: https://developers.google.com/maps/documentation/places/web-service/data-fields
+      group: Google
+    - title: "Text Search"
+      url: https://developers.google.com/maps/documentation/places/web-service/text-search
+      group: Google
+    - title: "Nearby Search"
+      url: https://developers.google.com/maps/documentation/places/web-service/nearby-search
+      group: Google
+    - title: "Google Maps Platform Terms of Service"
+      url: https://cloud.google.com/maps-platform/terms
+      group: Google
+    - title: "Service Specific Terms"
+      url: https://cloud.google.com/maps-platform/terms/maps-service-terms
+      group: Google
+    - title: "Local business search"
+      url: https://pipe0.com/docs/search-catalog/places:dataforseo/1
+      group: pipe0
+    - title: "pipe0 pricing"
+      url: https://pipe0.com/pricing
+      group: pipe0
+    - title: "Our DataForSEO review"
+      url: https://pipe0.com/reviews/dataforseo
+      group: pipe0
+    - title: "Business Listings API pricing"
+      url: https://dataforseo.com/pricing/business-data/business-listings-api
+      group: DataForSEO
+    - title: "Business Listings search"
+      url: https://docs.dataforseo.com/v3/business_data/business_listings/search/live/
+      group: DataForSEO
+    - title: "Outscraper pricing"
+      url: https://outscraper.com/pricing/
+      group: Outscraper
+    - title: "Google Maps Scraper"
+      url: https://outscraper.com/google-maps-scraper/
+      group: Outscraper
+    - title: "Google Maps Scraper"
+      url: https://apify.com/compass/crawler-google-places
+      group: Apify
+    - title: "Google Maps Scraper pricing"
+      url: https://apify.com/compass/crawler-google-places/pricing
+      group: Apify
+    - title: "Google Maps scraper API"
+      url: https://brightdata.com/products/web-scraper/google-maps
+      group: Bright Data
+    - title: "Google Maps API"
+      url: https://serpapi.com/google-maps-api
+      group: SerpApi
+    - title: "SerpApi pricing"
+      url: https://serpapi.com/pricing
+      group: SerpApi
+    - title: "Foursquare pricing"
+      url: https://foursquare.com/pricing/
+      group: Foursquare
+    - title: "Place Search"
+      url: https://docs.foursquare.com/fsq-developers-places/reference/place-search
+      group: Foursquare
+    - title: "Places API pricing"
+      url: https://business.yelp.com/data/resources/pricing/
+      group: Yelp
+    - title: "Places guide"
+      url: https://docs.overturemaps.org/guides/places/
+      group: Overture Maps
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE. Every page read on 2026-12-16; the Google price list, free usage,
+result caps and terms were read a second time at the source the same day.
+
+READER: someone who has to know what the Places API will cost, many of them
+because they want a list of local businesses. QUESTION: "google places api
+pricing" (880/mo US), "google places api cost" (880), "google maps api
+pricing" (1,600). GAP: the price list is per request and per field tier, so
+nobody says what a place costs; and the two things that stop a list (60
+results a query, no storing) are not on the pricing page.
+
+Florian, 2026-12-16, second round: the part on the official API "a lot
+shorter". The price list is what this post's reader searched for, so one
+price table and the bill for 10,000 stay. Cut from the body, still true and
+noted below: the three methods as a list, the field table (now a column of
+the price table), volume discounts, subscriptions, the end of the $200
+credit (in the FAQ), coordinates for 30 days, the "listings or directory
+service" clause. Cards cut to two short paragraphs, pipe0 named as "a data
+enrichment tool" with no audience.
+
+Florian, 2026-12-16: write it, no comparison on benchmark data we don't
+have. This post compares list prices and documented limits only. The one
+test in it is ours and already published (DataForSEO review).
+
+GOOGLE, per 1,000 requests, first tier (to 100,000 a month), then 100,001 to
+500,000 / 500,001 to 1M / 1M to 5M / 5M+:
+- Text Search Pro $32.00 / 25.60 / 19.20 / 9.60 / 2.40. Enterprise $35.00 /
+  28.00 / 21.00 / 10.50 / 2.63. Enterprise + Atmosphere $40.00 / 32.00 /
+  24.00 / 12.00 / 3.40. Essentials (IDs Only) free, unlimited.
+- Nearby Search Pro $32, Enterprise $35, Enterprise + Atmosphere $40. No
+  IDs-only SKU.
+- Place Details: Essentials (IDs Only) free; Essentials $5.00; Pro $17.00;
+  Enterprise $20.00; Enterprise + Atmosphere $25.00. Photos $7.00.
+- Autocomplete Requests $2.83 (10,000 free).
+- Free usage per SKU per month: Essentials 10,000, Pro 5,000, Enterprise
+  1,000. "As of March 1, 2025 ... Free usage caps replace monthly $200
+  credit."
+- Subscriptions: Starter $100 (50,000 calls, Dynamic Maps and Geocoding
+  only), Essentials $275 (100,000 calls, 20 SKUs, Place Details Essentials
+  among them), Pro $1,200 (250,000 calls, 37 SKUs, adds Text Search Pro,
+  Nearby Search Pro, Place Details Pro). "Enterprise SKUs are not part of
+  the 20 Essentials or 37 Pro subscription plan SKUs and are billed under
+  standard pay-as-you-go rules."
+- Fields: displayName, businessStatus are Pro on all three methods.
+  formattedAddress, location: Essentials on Place Details, Pro on the two
+  searches. nationalPhoneNumber, websiteUri, rating, userRatingCount,
+  regularOpeningHours: Enterprise. reviews: Enterprise + Atmosphere. A mixed
+  field mask is "billed at the highest SKU rate among the fields requested".
+- Billable event: a successful request, not a place.
+- Caps: Text Search pageSize "between 1 and 20", "a maximum of 60 results
+  across all pages". Nearby Search maxResultCount 1 to 20, no page token.
+- Terms 3.2.3(a): no "(iii) copy and save business names, addresses, or user
+  reviews". 3.2.3(b) no caching except as the service terms allow.
+  3.2.3(d)(iii): no use "in a listings or directory service or to create or
+  augment an advertising product". Service terms: place_id may be cached;
+  latitude and longitude from the Places API for 30 consecutive days.
+
+ARITHMETIC, list price, before free usage:
+- 10,000 places through Text Search with phone and website: 500 requests x
+  $35 / 1,000 = $17.50 ($1.75 per 1,000 places when every page is full).
+  500 requests are inside the 1,000 free Enterprise requests.
+- 10,000 places through Place Details Enterprise: 10,000 x $20 / 1,000 =
+  $200. 200 / 17.5 = 11.4.
+- 3,959 places / 60 per query = 66 queries at least.
+
+OUR TEST (reviews/dataforseo, runs 2026-10-09 to 10-14): New York City
+barbershops, 3,959 rows in 15 s. Dallas-Fort Worth HVAC contractors, 2,147
+available, first 1,000 in 3 s, 96% with a phone number, 75% with a website.
+
+PROVIDERS:
+- pipe0 places:dataforseo@1: 0.02 credits per business returned, up to
+  1,000 a page. $49 plan = 1,600 credits = 3.06 cents a credit, so 1,000
+  businesses = 20 credits = 61 cents. Filters: categories, one city with a
+  radius of 1 to 100 km, ZIP codes, minimum rating, minimum review count,
+  claimed, has website, exclude closed.
+- DataForSEO Business Listings: "$0.012, plus $0.00036 for each returned
+  item", up to 1,000 items a request, $0.372 for a full one. $50 minimum
+  top-up.
+- Outscraper: first 500 businesses free, $3 per 1,000 to 100,000, then $1.
+  "Tiers reset every 30 days", no subscription.
+- Apify compass/crawler-google-places: scraped place per 1,000: Free $4.00
+  (up to 1,250 places), Starter $3.00 ($19 a month), Scale $2.00 ($199),
+  Business $1.50 ($999). Add-on "Filter applied" $1.00 per 1,000. "bypasses
+  the limitation of Google Maps of displaying (and scraping) no more than
+  120 places per area".
+- Bright Data: "$1.5/1K record".
+- SerpApi: Starter $25 for 1,000 searches, 20 results a page.
+- Foursquare: Pro endpoints $15 per 1,000 calls from 501 to 100,000; a
+  Place Search call returns "up to 50".
+- Yelp: Base $229 a month; content cached "for a maximum of 24 hours".
+- Overture: "~88 million total" places; phones and websites, no rating.
+
+EXAMPLE ROWS: pipe0 run a8erm31um1gagjrgyk30zjsp, 2026-12-16, dentists
+within 10 km of Austin with 200 reviews or more, 5 rows, 0.1 credits.
+
+PAGES AND BILLING: the Text Search docs say the next page is fetched "in a
+subsequent request", and the billable event is a successful request. No
+sentence in the docs says word for word that each page is billed; the
+worked bill follows from those two (500 requests for 10,000 places).
+
+BILLS FOR 10,000 BUSINESSES (cards): pipe0 200 credits = $6.12; DataForSEO
+10 requests x 1.2 cents + 10,000 x 0.036 cents = $3.72; Outscraper 9,500 x
+$3 / 1,000 = $28.50; Apify Starter 10 x $3 = $30 (the free plan stops at
+1,250 places). Google Place Details after free usage: 9,000 x $20 / 1,000
+= $180.
+
+BLIND READ 2026-12-16, left for Florian: pipe0's listings come from
+DataForSEO and cost more than DataForSEO direct ($6 against $3.72), which
+the cards show without comment; no sentence says whether scraped Google
+Maps data may be stored (only "Each provider sets its own terms").
+*/}
+
+In this post, we walk you through what the Google Places API costs.
+
+We go through the price list and the free usage, and work out the bill for
+10,000 businesses with a phone number and a website. At list price, that
+bill is $17.50 or $200, depending on the method you use.
+
+Then we look at two limits that matter more than the price when you build a
+list of businesses, and at four APIs that sell business listings by the
+row: pipe0, DataForSEO, Outscraper and Apify. So keep reading.
+
+## How Google bills the Places API [#billing]
+
+Google charges per request, not per place. The price of a request depends
+on the fields you ask for, and a request is billed at the highest tier
+among its fields. These are the prices per 1,000 requests:
+
+| Tier | Fields | A search | Place Details | Free requests a month |
+| --- | --- | --- | --- | --- |
+| Essentials | Address, coordinates | Not offered | $5 | 10,000 |
+| Pro | Name, business status | $32 | $17 | 5,000 |
+| Enterprise | Phone number, website, rating, opening hours | $35 | $20 | 1,000 |
+| Enterprise + Atmosphere | Reviews | $40 | $25 | 1,000 |
+
+A search is a Text Search or a Nearby Search request and returns up to 20
+places. A Place Details request returns one place. The free requests count
+per method and reset each month.
+
+## What 10,000 businesses cost [#bill]
+
+Take 10,000 businesses with a phone number and a website. Both fields are
+in the Enterprise tier.
+
+With Text Search, if every request returns 20 new places, 10,000 businesses
+are 500 requests. That is $17.50 at list price, and nothing while the 1,000
+free requests of the month last.
+
+With Place Details, 10,000 businesses are 10,000 requests. That is $200 at
+list price, or $180 after the free requests.
+
+## Two limits that matter more than the price [#limits]
+
+Text Search returns at most 60 places for one query, and Nearby Search 20.
+A large city has far more than 60 dentists, restaurants or barbershops, and
+the places past the limit don't come back for that query.
+
+We asked DataForSEO, a provider with its own database of map listings, for
+every barbershop in New York City. It returned 3,959 in 15 seconds.
+
+<Figure
+  name="Bars"
+  title="Businesses one search can return"
+  id="result-cap-figure"
+  data={{
+    unit: "",
+    rows: [
+      { label: "A listings database", value: 3959, tone: "tool" },
+      { label: "Text Search", value: 60 },
+      { label: "Nearby Search", value: 20 },
+    ],
+  }}
+  shows="Three bars on one scale, the businesses one search can return:
+    the 3,959 New York City barbershops from DataForSEO's listings
+    database, 60 from Google's Text Search, 20 from Google's Nearby
+    Search."
+>
+
+Through Text Search, a list of 3,959 barbershops takes at least 66 queries,
+and only if no two queries return the same shop. In practice, you cut the
+city into small areas, send a query for each, and remove the shops that
+come back twice.
+
+</Figure>
+
+The second limit is what you may do with the result. Google's
+[terms](https://cloud.google.com/maps-platform/terms) forbid a customer to
+"copy and save business names, addresses, or user reviews". A list of
+businesses in a CRM or a spreadsheet is such a copy. You may keep the place
+ID, so every later look at a business is a new Place Details request.
+
+## Four APIs that sell business listings by the row [#apis]
+
+Next to the official API, there is a group of data providers that sell
+business listings by the row. They don't use the Places API. They read the
+public pages of Google Maps, some into a database they keep, some at the
+moment you ask.
+
+You pay for each business returned, and one request can return hundreds of
+them. Each provider sets its own terms for what you may do with the data.
+
+<Tool name="pipe0" href="https://pipe0.com" art="database">
+pipe0 is a [data enrichment](/blog/what-is-data-enrichment) tool with a
+search for local businesses. You or your agent can pick a category, such as
+barbershop or HVAC contractor, and a city with a radius or a list of ZIP
+codes. You can narrow the list by rating, number of reviews and whether the
+business has a website. One request returns up to 1,000 businesses with
+name, website, phone number, address and rating. The listings come from
+DataForSEO.
+
+10,000 businesses cost about $6.
+</Tool>
+
+<Tool name="DataForSEO" href="https://dataforseo.com" art="batch">
+DataForSEO is a data provider for SEO and marketing software. Its Business
+Listings API searches a database of Google Maps listings by category,
+location and attributes such as rating. One request returns up to 1,000
+businesses with name, address, phone number, website and rating.
+
+We asked it for HVAC contractors around Dallas. Of the first 1,000, 96% had
+a phone number and 75% a website. Our
+[DataForSEO review](/reviews/dataforseo) has the results for four cities.
+10,000 businesses cost $3.72, and the smallest top-up is $50.
+</Tool>
+
+<Tool name="Outscraper" href="https://outscraper.com" art="list">
+Outscraper is a scraping service for Google Maps. You send it search terms
+such as "dentists, Austin", and it reads the results from the Google Maps
+site when you ask. Each business comes back with name, phone number,
+website, address and rating.
+
+The first 500 businesses are free, and 10,000 businesses cost $28.50. There
+is no subscription.
+</Tool>
+
+<Tool name="Apify" href="https://apify.com" art="web">
+Apify is a marketplace of ready-made scrapers, called Actors. Its Google
+Maps Scraper takes search terms and an area. It splits the area into
+smaller ones to get past the roughly 120 places that Google Maps shows for
+one search. Phone number and website are part of every place.
+
+On the $19 plan, 10,000 places cost $30. Every filter you apply adds $1 per
+1,000 places.
+</Tool>
+
+### Notable tools beyond this list [#left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| Bright Data | A web data company. Its Google Maps scraper costs $1.50 per 1,000 businesses. |
+| SerpApi | A search API. Its Google Maps API returns 20 places a search, from $25 a month. |
+| Foursquare | Foursquare's own places data. Up to 50 places a call, at $15 per 1,000 calls. |
+| Yelp | Yelp's own Places API, from $229 a month. Results may be kept for 24 hours. |
+| Overture Maps | A free, open dataset of about 88 million places, with phones and websites but no ratings. |
+
+</ToolTable>
+
+## Get local businesses in pipe0 [#pipe0]
+
+<Ways
+  search="places:dataforseo@1"
+  config='{"limit": 100, "filters": {"categories": ["dentist"],
+    "locations": ["Austin, Texas, United States|30.26715,-97.74306"],
+    "radius_in_km": 10, "min_review_count": 200}}'
+  ask="Find dentists in Austin with at least 200 reviews."
+>
+
+| Business | Website | Phone number | Rating |
+| --- | --- | --- | --- |
+| Westlake Hills Dental Arts | westlakehillsdentalarts.com | +15123280155 | 5.0 |
+| Austin Emergency Dental | emergencydentalaustin.com | +17377474646 | 4.9 |
+| Enamel Dentistry South Lamar | enameldentistry.com | +15125885231 | 4.8 |
+| Bell Dental Studio | belldentalstudio.com | +15123277750 | 4.9 |
+
+</Ways>

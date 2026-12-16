@@ -1,0 +1,332 @@
+---
+title: "3 Best Job Postings APIs in 2026 (Sources and Prices)"
+date: 2026-12-16
+category: Sales data
+cover: /media/blog/covers/job-postings-api-2026-12.jpg
+excerpt: "The job APIs of LinkedIn, Indeed and Google don't return other
+  companies' jobs. Here is where job data comes from, and three APIs that
+  return it."
+tags:
+    - job postings
+    - sales signals
+    - API
+faq:
+    - q: "Is there a free job postings API?"
+      a: "The careers pages that Greenhouse, Lever and Ashby host for a
+        company can be read through an API without a key, one company at a
+        time. TheirStack gives 350 postings a month for free."
+    - q: "What does a job postings API cost?"
+      a: "Most providers bill per posting returned. Among the three APIs in
+        this post, 1,000 postings cost from about $6 to about $20, depending
+        on the provider and the plan. Scrapers and bulk datasets cost less
+        per posting."
+sourcesChecked: 2026-12-16
+sources:
+    - title: "Job Posting API overview"
+      url: https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview
+      group: LinkedIn
+    - title: "API guides"
+      url: https://docs.indeed.com/api-guides/
+      group: Indeed
+    - title: "Cloud Talent Solution, job search basics"
+      url: https://docs.cloud.google.com/talent-solution/job-search/docs/basics
+      group: Google
+    - title: "Job posting structured data"
+      url: https://developers.google.com/search/docs/appearance/structured-data/job-posting
+      group: Google
+    - title: "Greenhouse Job Board API"
+      url: https://docs.greenhouse.io/job-board.html
+      group: Job board software
+    - title: "Lever Postings API"
+      url: https://github.com/lever/postings-api
+      group: Job board software
+    - title: "Ashby public job posting API"
+      url: https://developers.ashbyhq.com/docs/public-job-posting-api
+      group: Job board software
+    - title: "Job postings search"
+      url: https://pipe0.com/docs/search-catalog/jobs:crustdata/1
+      group: pipe0
+    - title: "pipe0 pricing"
+      url: https://pipe0.com/pricing
+      group: pipe0
+    - title: "Job data sources and coverage"
+      url: https://theirstack.com/en/docs/data/job/sources
+      group: TheirStack
+    - title: "Credits"
+      url: https://theirstack.com/en/docs/pricing/credits
+      group: TheirStack
+    - title: "Plans"
+      url: https://theirstack.com/en/docs/pricing/plans
+      group: TheirStack
+    - title: "Jobs data API"
+      url: https://coresignal.com/solutions/jobs-data-api/
+      group: Coresignal
+    - title: "Coresignal pricing"
+      url: https://coresignal.com/pricing/
+      group: Coresignal
+    - title: "Job listing API"
+      url: https://crustdata.com/apis/job-listing
+      group: Crustdata
+    - title: "Google Jobs API"
+      url: https://serpapi.com/google-jobs-api
+      group: SerpApi
+    - title: "SerpApi pricing"
+      url: https://serpapi.com/pricing
+      group: SerpApi
+    - title: "JSearch"
+      url: https://www.openwebninja.com/api/jsearch
+      group: OpenWeb Ninja
+    - title: "LinkedIn Jobs Scraper"
+      url: https://apify.com/curious_coder/linkedin-jobs-scraper
+      group: Apify
+    - title: "LinkedIn jobs dataset"
+      url: https://brightdata.com/products/datasets/linkedin/jobs
+      group: Bright Data
+    - title: "Adzuna API terms"
+      url: https://developer.adzuna.com/docs/terms_of_service
+      group: Adzuna
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE. Every page read on 2026-12-16; the facts quoted in the body were
+checked a second time against the saved copies of those pages.
+
+READER: a growth or RevOps person who wants job postings as a hiring
+signal, or a developer who needs listings across companies. QUESTION:
+"jobs api" (590/mo US), "indeed api" (590), "linkedin jobs api" (210),
+"linkedin job scraper" (210), "indeed scraper" (210), "google jobs api"
+(170). GAP: the official APIs all sound like the answer and none of them
+reads listings; nobody says where the third parties get their postings, or
+that one opening comes back as several postings.
+
+Florian, 2026-12-16: write it, no comparison on benchmark data we don't
+have. No provider is compared on coverage or freshness here: sources and
+prices only, from each vendor's own pages. The one test is a pipe0 search.
+
+Florian's hand edits, 2026-12-16 (he set draft to false the same day): he
+removed the Fantastic.jobs card, so the post has three cards and the title,
+excerpt, intro, heading and FAQ say three (its facts stay below); he removed
+the counts of our search from the body and kept the point in one sentence;
+he cut the pipe0 card to one paragraph, which also removed its price. The
+intro and the FAQ still say "from about $6": that is pipe0's price ($5.81).
+
+OFFICIAL:
+- LinkedIn Job Posting API: "We are currently not accepting new
+  partnerships for LinkedIn's Job Posting API." It "enables authorized
+  third parties such as clients, ATS systems, and job distributors" to post
+  jobs. Product catalog, Talent: Apply Connect, Apply with LinkedIn, Job
+  Posting ("Post jobs on LinkedIn with ATS or job distribution tool"),
+  Recruiter System Connect. Nothing reads listings.
+- Indeed API guides: Job Sync API ("Create and manage Indeed job
+  postings"), Job Update API, Disposition Sync API, Sponsored Jobs API,
+  Indeed Apply, Hiring Lab API (labor market data). No job search API in
+  the guides. The retirement date of the old Publisher API could not be
+  confirmed on Indeed's own pages, so the post doesn't mention it.
+- Google Cloud Talent Solution: "You send a list of jobs and companies to
+  CTS, which stores them and indexes them". JobPosting structured data and
+  the Indexing API are for sites that publish jobs.
+
+JOB BOARD SOFTWARE (ATS), public read endpoints, no key, one company:
+- Greenhouse: GET boards-api.greenhouse.io/v1/boards/{board_token}/jobs
+  (only the application POST needs auth).
+- Lever: GET api.lever.co/v0/postings/{site}.
+- Ashby: GET api.ashbyhq.com/posting-api/job-board/{name}.
+- Also Workable, SmartRecruiters, Recruitee (not named in the body).
+
+OUR SEARCH, pipe0 run ggo6hr898qw0jkj64wkg8vgi, 2026-12-16, 19 credits:
+jobs:crustdata@1, job title "Sales Development Representative", posted in
+the last 7 days, company headquartered in the USA, first page of 100 (3
+pages available). Counted by script from the stored run:
+- job_source: indeed 69, greenhouse 12, ashby 8, lever 5, smartrecruiters
+  2, workday 2, icims 1, rippling 1 (31 from job board software).
+- 68 distinct company domains. Most postings: tanium.com 8;
+  renaissance.com, getclera.com, ispn.net, avepoint.com, concentrix.com 4
+  each.
+- 79 distinct pairs of company and job title ("roles"); 92 with the city.
+- 10 pairs of company and job title came back from Indeed and from the
+  company's own careers page. Read row by row on 2026-12-16: nine jobs
+  match in title and city (tanium.com three: FED in Addison, "with Dutch"
+  in Munich, the plain title in Singapore; avepoint.com two: Chicago and
+  New York; sanabenefits.com, avnet.com, flexport.com, convera.com one
+  each). chime.com differs in city (San Francisco on Indeed, New York on
+  Greenhouse) and renaissance.com is unclear ("Remote" against "Remote
+  UK"), so the post says nine.
+- tanium.com: eight postings, three titles (the "with Dutch" title in
+  Munich twice, Paris and Reading).
+- posted 2026-12-10 to 2026-12-15. No posting in this page had LinkedIn as
+  its source; not said in the body.
+An earlier 5-row run: qszpq431eiio1nr6vsu9bmg6, 0.95 credits.
+
+PROVIDERS:
+- pipe0 jobs:crustdata@1: 0.19 credits per posting returned. $49 plan =
+  1,600 credits = 3.06 cents a credit, so 1,000 postings = 190 credits =
+  $5.81. Filters: job titles, job categories, workplace types, posted
+  within, description keywords, job locations, company domains, names,
+  industries, HQ countries, headcount, last funding round and its date.
+  Fields: title, URL, location, workplace type, employment type, posted
+  at, source, company name, domain, headcount, HQ.
+- TheirStack: "1 credit per job". "$12.67 on the $19 plan" per 1,000
+  credits (1,500 credits). Free plan: 350 credits a month. Sources: "over
+  381k different websites", "309k individual company career pages";
+  largest indeed.com 38.56%, linkedin.com 18.39%, myworkdayjobs.com 2.84%.
+  Webhooks (job.new) and MCP.
+- Coresignal: "Jobs data from company websites, professional networks,
+  ATS platforms, and major jobs data aggregators". "Job postings 1 credit
+  per full data record". Mini $49 a month, 2,500 credits ($19.60 per
+  1,000). 7-day trial with 2,000 credits. MCP.
+- Fantastic.jobs: "Polling 300,000+ career sites every hour", 76 ATS
+  platforms, "serving ATS and job board data". Starter-5k $45 a month, 5k
+  jobs ($9.00 per 1k); Starter-20k $95. Trial: 14 days, 500 jobs.
+- Crustdata: sources include professional_network, workday, greenhouse,
+  lever, icims, ashby. Price per credit not published.
+- SerpApi Google Jobs: 10 results a page; Starter $25 for 1,000 searches.
+- OpenWeb Ninja JSearch: reads Google for Jobs; $25 for 10,000 requests;
+  10 jobs a page.
+- Apify curious_coder/linkedin-jobs-scraper: from $1 per 1,000 results.
+- Bright Data LinkedIn jobs dataset: $0.0025 a record, $250 minimum.
+- Adzuna: an official API in 19 countries. Terms: "sales prospecting or
+  lead generation, requires our written agreement".
+- PredictLeads left out of the table: priced per company, not per posting.
+
+NOT VERIFIED, so not in the post: LinkUp, Glassdoor, ZipRecruiter (pages
+blocked), Sumble's sources, Mantiks.
+*/}
+
+In this post, we walk you through how to get job postings through an API.
+
+LinkedIn, Indeed and Google all have job APIs. None of them returns the job
+listings of other companies. We explain what each official API does and
+where job postings data comes from instead.
+
+Then we look at three APIs that return job postings across companies:
+pipe0, TheirStack and Coresignal. We cover their sources and their prices,
+which run from about $6 to $20 for 1,000 postings. So keep reading.
+
+## The official job APIs don't return other companies' jobs [#official]
+
+The three names people look up first each have a job API:
+
+- LinkedIn has a
+  [Job Posting API](https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview).
+  Recruiting software uses it to publish a customer's jobs on LinkedIn.
+  LinkedIn is not accepting new partners for it.
+- Indeed has a [set of APIs](https://docs.indeed.com/api-guides/) for
+  recruiting software and advertisers. They create, update and sponsor job
+  postings on Indeed.
+- Google has Cloud Talent Solution, a search engine for a job site. It
+  searches the jobs you upload to it.
+
+To get job listings of other companies, you have to go to a third-party tool.
+
+## Where job postings data comes from [#sources]
+
+A company publishes a job in two kinds of places: on job sites such as
+LinkedIn and Indeed, and on its own careers page.
+
+Most careers pages run on recruiting software, called an applicant
+tracking system (ATS): Greenhouse, Lever, Ashby, Workday and others.
+Several of them have a public API for one company's careers page.
+[Greenhouse](https://docs.greenhouse.io/job-board.html),
+[Lever](https://github.com/lever/postings-api) and
+[Ashby](https://developers.ashbyhq.com/docs/public-job-posting-api) each
+return a company's open jobs as JSON, without an API key.
+
+That works when you know the company. It doesn't tell you which companies
+are hiring for a role.
+
+For that question, a group of data providers collects postings from job
+sites and from hundreds of thousands of careers pages, and files them into
+one database you can search by title, date, location and company.
+
+<Figure
+  name="Index"
+  title="One database, many sources"
+  id="sources-figure"
+  seconds={6}
+  shows="Job postings lie scattered across many pages: job sites and
+    companies' own careers pages. They are filed into one index. A question,
+    such as a job title and a date, picks out the postings that match."
+>
+
+A posting can be found only after the provider has read the page it is on.
+How often a provider reads its sources decides how fresh its results are.
+
+</Figure>
+
+### Jobs can be posted multiple times [#duplicates]
+
+Because the postings come from several places, one opening can come back
+more than once.
+
+If you use job postings as a [sales signal](/blog/sales-signals), count
+the companies behind the postings.
+
+## Three APIs that return job postings across companies [#apis]
+
+<Tool name="pipe0" href="https://pipe0.com" art="database">
+pipe0 is a [data enrichment](/blog/what-is-data-enrichment) tool with a
+search for job postings. You or your agent can filter by job title, words
+in the description, location and posting date. You can also filter by the
+company behind the job: its industry, headcount, country and last funding
+round. Each posting comes back with its title, link, location and date, and
+with the company's name and domain. The postings come from Crustdata.
+</Tool>
+
+<Tool name="TheirStack" href="https://theirstack.com" art="webhook">
+TheirStack is a database of job postings and of the technologies companies
+use. It collects postings from job sites and, by its own count, from the
+careers pages of about 309,000 companies. Its two largest sources are
+Indeed and LinkedIn. You search through an API, or TheirStack sends each
+new posting that matches your search to your server (a webhook).
+
+A posting costs one credit, and the company behind it comes with it. 350
+postings a month are free. On the $19 plan, 1,000 postings cost about $13.
+</Tool>
+
+<Tool name="Coresignal" href="https://coresignal.com" art="batch">
+Coresignal is a B2B data provider with datasets on companies, employees and
+job postings. Its Jobs API covers company websites, job sites and job
+boards hosted by recruiting software. You search by title, company,
+location and other fields.
+
+Each posting you retrieve costs one credit. The smallest plan is $49 a
+month for 2,500 credits, which is about $20 for 1,000 postings.
+</Tool>
+
+### Notable tools beyond this list [#left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| Crustdata | A B2B data provider and the source of pipe0's job search. Its credit price isn't published. |
+| SerpApi | A search API. Its Google Jobs API returns 10 jobs a search, from $25 a month. |
+| OpenWeb Ninja | Its JSearch API reads Google for Jobs, at $25 a month for 10,000 requests. |
+| Apify | A marketplace of ready-made scrapers. Its LinkedIn job scrapers start at $1 per 1,000 jobs. |
+| Bright Data | A web data company. Its LinkedIn jobs dataset costs $2.50 per 1,000 postings, from $250. |
+| Adzuna | A job search site with an official API. Sales prospecting needs a written agreement. |
+
+</ToolTable>
+
+## Get job postings in pipe0 [#pipe0]
+
+<Ways
+  search="jobs:crustdata@1"
+  config='{"limit": 100, "filters": {"job_titles": {"include":
+    ["Sales Development Representative"]}, "posted_within": "l7d",
+    "company_hq_countries": {"include": ["USA"]}}}'
+  ask="Find US companies that posted a sales development job this week."
+>
+
+| Company | Location | Posted | Source |
+| --- | --- | --- | --- |
+| greptile.com | San Francisco | 2026-12-14 | Ashby |
+| chime.com | San Francisco, CA | 2026-12-11 | Indeed |
+| upkeep.com | Los Angeles / Hybrid | 2026-12-11 | Greenhouse |
+| iru.com | Miami | 2026-12-11 | Lever |
+
+</Ways>

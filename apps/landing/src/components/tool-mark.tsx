@@ -158,6 +158,17 @@ export const logos: Record<string, string> = {
   Grok: "/media/website/logos/agent-cursor.svg",
   Claude: "/media/website/logos/agent-claude.svg",
   Codex: "/media/website/logos/agent-openai.svg",
+  // Places, reviews, job postings and profile APIs (posts of 2026-12-16).
+  Outscraper: "/media/reviews/logos/outscraper.png",
+  Foursquare: "/media/reviews/logos/foursquare.png",
+  Yelp: "/media/reviews/logos/yelp.png",
+  "Overture Maps": "/media/reviews/logos/overture-maps.png",
+  Featurable: "/media/reviews/logos/featurable.png",
+  "Fantastic.jobs": "/media/reviews/logos/fantastic-jobs.png",
+  "OpenWeb Ninja": "/media/reviews/logos/openwebninja.png",
+  Adzuna: "/media/reviews/logos/adzuna.png",
+  "Enrich Layer": "/media/reviews/logos/enrich-layer.png",
+  NinjaPear: "/media/reviews/logos/ninjapear.svg",
 };
 
 /** The tool a piece of text opens with: "pipe0 sheets" is pipe0's. */

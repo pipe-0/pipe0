@@ -9,8 +9,11 @@ type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
 export type WaysRequest = {
   /** The pipes to run: one id, or several separated by commas. */
-  pipe: string;
-  /** Settings of the pipe, as JSON. Only with one pipe. */
+  pipe?: string;
+  /** A search to run in place of pipes: its id. The rows are then what the
+   *  search finds, and none of them is sent. */
+  search?: string;
+  /** Settings of the pipe or the search, as JSON. Only with one pipe. */
   config?: string;
   environment?: string;
   /** The names of the input fields, as the API takes them. */
@@ -21,12 +24,20 @@ export type WaysRequest = {
 
 /** A request's body, as the API takes it. */
 function body({
-  pipe,
+  pipe = "",
+  search,
   config,
   environment = "production",
   fields,
   rows,
 }: WaysRequest): { [key: string]: Json } {
+  if (search)
+    return {
+      search: {
+        search_id: search,
+        ...(config ? { config: JSON.parse(config) as Json } : {}),
+      },
+    };
   const ids = pipe.split(",").map((id) => id.trim());
   const pipes = ids.map((pipe_id): Json =>
     config && ids.length === 1
@@ -136,6 +147,8 @@ export type WaysCode = { name: string; lang: string; code: string };
 /** The request in the three languages the posts show, the SDK first. */
 export function waysCode(request: WaysRequest): WaysCode[] {
   const sent = body(request);
+  const call = request.search ? "pipe0.searches.search" : "pipe0.pipes.pipe";
+  const url = `https://api.pipe0.com/v1/${request.search ? "search" : "pipes"}/run/sync`;
   return [
     {
       name: "pipe0 SDK",
@@ -144,7 +157,7 @@ export function waysCode(request: WaysRequest): WaysCode[] {
 
 const pipe0 = new Pipe0({ apiKey: process.env.PIPE0_API_KEY });
 
-const result = await pipe0.pipes.pipe({
+const result = await ${call}({
 ${entries(sent, dialects.typescript, 2)}
 });
 console.log(result);`,
@@ -155,7 +168,7 @@ console.log(result);`,
       code: `import requests
 
 response = requests.post(
-    "https://api.pipe0.com/v1/pipes/run/sync",
+    "${url}",
     headers={"Authorization": f"Bearer {API_KEY}"},
     json={
 ${entries(sent, dialects.python, 8)}
@@ -166,7 +179,7 @@ print(response.json())`,
     {
       name: "cURL",
       lang: "bash",
-      code: `curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \\
+      code: `curl -X POST "${url}" \\
   -H "Authorization: Bearer $API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '${write(sent, dialects.json, 0)}'`,
@@ -197,7 +210,7 @@ export function waysAsMarkdown({
   table,
   ask,
   ...request
-}: Pick<WaysRequest, "pipe" | "config" | "environment"> & {
+}: Pick<WaysRequest, "pipe" | "search" | "config" | "environment"> & {
   table: string;
   ask: string;
 }) {
@@ -217,7 +230,9 @@ export function waysAsMarkdown({
     .join(" and ");
   const line = (values: string[]) => `| ${values.join(" | ")} |`;
   return [
-    `**In a sheet.** Bring the rows into a [pipe0 sheet](/docs/sheets) and add the column ${added}. pipe0 fills it in for every row:`,
+    request.search
+      ? "**In a sheet.** Run the search in a [pipe0 sheet](/docs/sheets). It adds a row for every result:"
+      : `**In a sheet.** Bring the rows into a [pipe0 sheet](/docs/sheets) and add the column ${added}. pipe0 fills it in for every row:`,
     [
       line(columns.map(({ label, field }) => (field ? `${label} \`${field}\`` : label))),
       line(columns.map(() => "---")),

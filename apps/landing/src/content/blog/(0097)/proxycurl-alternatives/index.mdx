@@ -1,0 +1,354 @@
+---
+title: "4 Best Proxycurl Alternatives in 2026 (After the Shutdown)"
+date: 2026-12-16
+category: Sales data
+cover: /media/blog/covers/proxycurl-alternatives-2026-12.jpg
+excerpt: "Proxycurl shut down in July 2025 after LinkedIn sued. Here is what
+  happened, how LinkedIn profile APIs get their data today, and four that
+  replace it."
+tags:
+    - LinkedIn
+    - person enrichment
+    - API
+faq:
+    - q: "Is there a drop-in replacement for the Proxycurl API?"
+      a: "Enrich Layer is the closest. Its guide for former Proxycurl users
+        says that existing API keys still work, that credits carry over and
+        that most endpoints are compatible. The base URL and some paths
+        change."
+    - q: "Is NinjaPear a replacement for Proxycurl?"
+      a: "No. NinjaPear is the new product of the team behind Proxycurl, about
+        companies and their employees. Its founder writes that it is not a
+        direct replacement and does not scrape LinkedIn. It takes a work
+        email, or a name and an employer, not a LinkedIn profile URL."
+sourcesChecked: 2026-12-16
+sources:
+    - title: "Proxycurl Shuts Down. Thank you."
+      url: https://nubela.co/blog/goodbye-proxycurl/
+      group: Proxycurl
+    - title: "What is Proxycurl API now, by its founder"
+      url: https://nubela.co/blog/what-is-proxycurl-api-now-in-2026-im-the-founder/
+      group: Proxycurl
+    - title: "LinkedIn takes legal action to defend member privacy"
+      url: https://news.linkedin.com/2025/linkedin-takes-legal-action-to-defend-member-privacy
+      group: LinkedIn
+    - title: "LinkedIn wins legal battle to protect member data"
+      url: https://news.linkedin.com/2025/LinkedInWinsLegalBattleToProtectMemberData
+      group: LinkedIn
+    - title: "Getting access to LinkedIn APIs"
+      url: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+      group: LinkedIn
+    - title: "Profile API"
+      url: https://learn.microsoft.com/en-us/linkedin/shared/integrations/people/profile-api
+      group: LinkedIn
+    - title: "User Agreement"
+      url: https://www.linkedin.com/legal/user-agreement
+      group: LinkedIn
+    - title: "LinkedIn Corporation v. Nubela Pte. Ltd., docket"
+      url: https://www.courtlistener.com/docket/69575588/linkedin-corporation-v-nubela-pte-ltd/
+      group: Court records
+    - title: "LinkedIn Corporation v. ProAPIs Inc., docket"
+      url: https://www.courtlistener.com/docket/71527603/linkedin-corporation-v-proapis-inc/
+      group: Court records
+    - title: "Person profile lookup"
+      url: https://pipe0.com/docs/pipe-catalog/person:profile:waterfall/2
+      group: pipe0
+    - title: "pipe0 pricing"
+      url: https://pipe0.com/pricing
+      group: pipe0
+    - title: "I'm a former Proxycurl user, what should I know?"
+      url: https://enrichlayer.com/docs/knowledge-base/getting-started/former-proxycurl-user
+      group: Enrich Layer
+    - title: "Transition guide"
+      url: https://enrichlayer.com/docs/guides/transition-guide
+      group: Enrich Layer
+    - title: "Cache behavior and credits"
+      url: https://enrichlayer.com/docs/guides/cache-behavior
+      group: Enrich Layer
+    - title: "Person pricing"
+      url: https://www.peopledatalabs.com/pricing/person
+      group: People Data Labs
+    - title: "Person Enrichment API"
+      url: https://docs.peopledatalabs.com/docs/person-enrichment-api
+      group: People Data Labs
+    - title: "API pricing"
+      url: https://docs.crustdata.com/general/pricing
+      group: Crustdata
+    - title: "Data updates"
+      url: https://docs.crustdata.com/general/data-updates
+      group: Crustdata
+    - title: "Our Crustdata review"
+      url: https://pipe0.com/reviews/crustdata
+      group: Crustdata
+    - title: "Coresignal pricing"
+      url: https://coresignal.com/pricing/
+      group: Coresignal
+    - title: "People enrichment"
+      url: https://docs.apollo.io/reference/people-enrichment
+      group: Apollo
+    - title: "LinkedIn Profile Scraper"
+      url: https://apify.com/harvestapi/linkedin-profile-scraper
+      group: Apify
+    - title: "LinkedIn scraper API"
+      url: https://brightdata.com/products/web-scraper/linkedin
+      group: Bright Data
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE. Every page read on 2026-12-16; the facts quoted in the body were
+checked a second time against the saved copies of those pages.
+
+READER: a developer or RevOps person whose code called Proxycurl, or who
+finds its name in old tutorials and needs "LinkedIn URL in, profile out".
+QUESTION: "proxycurl" (1,600/mo US, KD 12), "proxycurl alternatives",
+"linkedin scraper api" (140), "linkedin profile scraper" (170). GAP: what
+happened in plain words, which replacement keeps the old request format,
+and the one thing to ask any replacement (stored copy or live read).
+
+Florian, 2026-12-16: "Proxico went out of business, and we don't have the
+benchmarking data for that yet. Yeah, maybe do that... for the blog posts
+where you want to do a comparison on benchmarking data we don't have yet,
+like don't do it." So: no coverage, freshness or accuracy comparison. No
+provider is ranked on data here. A benchmark (same 100 profile URLs through
+each provider, fields filled, age of the current job) would make the post
+much stronger; proposed, not run.
+
+Stays distinct from /blog/linkedin-mcp (agents) and links to it once.
+Prospeo is the third provider in pipe0's profile waterfall and is not
+named (never recommended).
+
+PROXYCURL:
+- Run by Nubela Pte. Ltd., Singapore. Person Profile Endpoint: LinkedIn
+  URL in, JSON out, 1 credit per successful request; archived pricing page:
+  plans from $49 a month.
+- LinkedIn Corporation v. Nubela Pte. Ltd., 3:25-cv-00828, N.D. Cal.,
+  filed Jan. 24, 2025, last filing July 25, 2025.
+- LinkedIn's VP of Legal, the day of the filing: "the unauthorized creation
+  of hundreds of thousands of fake accounts and scraping of millions of
+  LinkedIn member profiles".
+- Shutdown post, 04 July 2025: "Today, we are shutting Proxycurl down."
+  "Regardless of the merits of LinkedIn's lawsuit, there is no winning in
+  fighting this."
+- LinkedIn's VP of Legal, July 2025: "This resolution requires Proxycurl to
+  permanently delete all LinkedIn data obtained through unauthorized means
+  and stop accessing LinkedIn unlawfully. The Court has entered these
+  requirements as a permanent injunction, which Proxycurl is obligated to
+  send to its customers."
+- Founder's 2026 post: "Is NinjaPear API a direct replacement? No. Does
+  NinjaPear scrape LinkedIn? No."
+
+LINKEDIN:
+- "Open Permissions are the only permissions that are available to all
+  developers without special approval." Profile API: "restricted to those
+  developers approved by LinkedIn"; r_liteprofile "name and photo for the
+  authenticated user".
+- User Agreement: no "software, devices, scripts, robots or any other means
+  or processes ... to scrape or copy the Services, including profiles".
+- LinkedIn Corporation v. ProAPIs Inc., 5:25-cv-08393, N.D. Cal., filed
+  Oct. 2, 2025, "JUDGMENT ON CONSENT" Sept. 16, 2026.
+
+REPLACEMENTS:
+- pipe0 person:profile:waterfall@2: input profile_url. Providers in order:
+  Crustdata (2 credits), Amplemarket (1), a third (1); billed on success.
+  $49 plan = 3.06 cents a credit, so 3 to 6 cents a profile.
+  Florian changed the card to "2¢ to 4¢" by hand on 2026-12-16; his figure
+  stands, its basis is not confirmed. @pipe0/base 1.0.51 read the same day:
+  Crustdata 2.5 credits (2 at the high-volume price), Amplemarket 1 (0.5),
+  the third 1 (0.5). He also wrote "Crustdata returns a recent copy and
+  Amplemarket returns a live fetch", and cut the field list, the fallback
+  sentence, the sheet and MCP paragraph, Enrich Layer's migration details
+  and the advice that closed "A provider can go away". Fields: name,
+  headline, about, location, employment history with dates and company
+  domains, education, skills, languages, connections.
+  Example run vazylwovhck1k380149ytdzk, 2026-12-16: three profile URLs,
+  three found, 6 credits.
+- Enrich Layer: "Your existing API keys still work", "Most endpoints are
+  wire-compatible", "Your existing credits will carry over". Base URL
+  nubela.co/proxycurl/api becomes enrichlayer.com/api/v2; the person
+  endpoint is GET /api/v2/profile?profile_url=. "a successful request costs
+  1 base credit"; use_cache=if-recent "adds 1 credit" and is the default on
+  new accounts. "serves data from a combination of live lookups and cached
+  results". Pay as you go: $10 for 100 credits ($0.10), $100 for 3,788
+  ($0.0264). Subscriptions from $588 a year for 35,000 credits. MCP server.
+- People Data Labs: Person Enrichment matches against "nearly three
+  billion individual profiles"; inputs include a LinkedIn URL. API data
+  updates monthly. "1 credit per successful request", "Unsuccessful
+  requests are not billed". Free: 100 credits a month, contact data
+  hidden. Pro "Starting at $98/mo", "as few as 350 credits/mo" (28 cents).
+- Crustdata: /person/enrich from 1 credit a record;
+  /person/professional_network/enrich/live "7 per profile", "Fresh profile
+  retrieval when cached enrich is not enough". "refreshes every indexed
+  person and company profile at least once every 30 days". Price per
+  credit not published. MCP server.
+- Coresignal: employee record 20 credits (full) or 10 (core); Mini $49 a
+  month for 2,500 credits.
+- Apollo: people enrichment takes linkedin_url; "1 credit for
+  demographics/email".
+- Apify harvestapi/linkedin-profile-scraper: "$4 per 1000 detailed
+  profiles", "No cookies or account required".
+- Bright Data: "$1.5/1K record", "Only publicly available data."
+
+- The old endpoint, nubela.co/proxycurl/api/v2/linkedin, answered HTTP 410
+  to our own request on 2026-12-16.
+
+NOT VERIFIED, so not in the post: "iScraper" as ProAPIs' product name;
+Apollo's plan prices. hiQ v. LinkedIn is left out: older and well covered.
+*/}
+
+In this post, we walk you through the APIs that can replace Proxycurl.
+
+Proxycurl took a LinkedIn profile URL and returned the profile as data. It
+shut down in July 2025, after LinkedIn sued the company behind it. We
+explain what happened, and what it means for the APIs that do the same job
+today.
+
+Then we look at four of them: pipe0, Enrich Layer, People Data Labs and
+Crustdata. Enrich Layer is the closest to a drop-in replacement: it says
+that Proxycurl API keys still work there. For each one, we cover how it
+gets a profile and what a profile costs. So keep reading.
+
+## What happened to Proxycurl [#shutdown]
+
+Proxycurl was an API from Nubela, a company in Singapore. You sent it the
+URL of a LinkedIn profile, and it returned the person's name, headline,
+work history and education as JSON.
+
+In January 2025, LinkedIn
+[sued Nubela](https://news.linkedin.com/2025/linkedin-takes-legal-action-to-defend-member-privacy)
+in a federal court in California. LinkedIn said Proxycurl had created
+hundreds of thousands of fake accounts and scraped millions of member
+profiles.
+
+On July 4, 2025, Proxycurl
+[announced its shutdown](https://nubela.co/blog/goodbye-proxycurl/).
+"Regardless of the merits of LinkedIn's lawsuit, there is no winning in
+fighting this," the company wrote. The case ended later that month.
+LinkedIn
+[said](https://news.linkedin.com/2025/LinkedInWinsLegalBattleToProtectMemberData)
+the outcome requires Proxycurl to delete all LinkedIn data it had obtained
+without authorization, and that the court entered this as a permanent
+injunction.
+
+The team behind Proxycurl now runs NinjaPear, a data product about
+companies and their employees. Its founder writes that NinjaPear is not a
+direct replacement for Proxycurl and does not scrape LinkedIn.
+
+## LinkedIn's own API returns only your own profile [#official]
+
+LinkedIn has an
+[official API](https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access)
+that requires partner approval. If you're in sales or marketing, it is
+unlikely that you'll be approved to access LinkedIn user profiles natively.
+
+## A stored copy or a live read [#how]
+
+Due to the lack of an official API, many users turn to a third-party
+provider.
+
+These providers return either a stored copy of a LinkedIn profile or a live
+fetch result.
+
+A stored copy comes from the provider's database. The lookup is fast and
+cheap. The profile shows the person as of the provider's last update:
+People Data Labs updates its data once a month, and Crustdata refreshes
+each profile at least every 30 days.
+
+A live lookup reads the profile from the web when you ask. The profile is
+current. The lookup takes longer and costs more: at Crustdata, seven times
+as much as a stored one.
+
+A stored copy is enough to know where someone has worked, but a job change
+from last week may not be in it yet.
+
+## A provider can go away [#risk]
+
+LinkedIn's User Agreement forbids scraping profiles, and LinkedIn goes to
+court over it. Proxycurl was not the last case. In October 2025, LinkedIn
+[sued ProAPIs](https://www.courtlistener.com/docket/71527603/linkedin-corporation-v-proapis-inc/),
+another seller of profile data. That case ended in September 2026 with a
+judgment both sides agreed to.
+
+## Four APIs that return a LinkedIn profile [#apis]
+
+<Tool name="pipe0" href="https://pipe0.com" art="chain">
+pipe0 is a [data enrichment](/blog/what-is-data-enrichment) and
+[orchestration](/blog/gtm-orchestration-data-models) tool for sales teams.
+Its profile lookup takes a LinkedIn profile URL and
+[asks several data providers in order](/blog/what-is-waterfall-enrichment),
+starting with Crustdata and Amplemarket. Crustdata returns a recent copy,
+and Amplemarket returns a live fetch.
+
+A profile costs 2¢ to 4¢, depending on the provider that finds it. A
+profile that isn't found costs nothing.
+</Tool>
+
+<Tool name="Enrich Layer" href="https://enrichlayer.com" art="list">
+Enrich Layer is a people and company data API, and the closest to a
+drop-in replacement for Proxycurl.
+
+A lookup returns a stored copy if Enrich Layer has one, and reads the
+profile live if not. A profile costs one credit. New accounts are set to
+accept only a copy less than 29 days old, and that costs two credits. A
+credit costs 10¢ in the smallest pack and under 3¢ in the $100 pack, so a
+profile costs about 3¢ to 20¢.
+</Tool>
+
+<Tool name="People Data Labs" href="https://www.peopledatalabs.com" art="database">
+People Data Labs is a database of people and companies, built from public
+and proprietary sources and updated once a month. Its Person Enrichment API
+takes a LinkedIn URL, an email or a name with a company, and returns the
+matching record: jobs, education, skills and location. Every lookup is
+answered from that database.
+
+A match costs one credit. A lookup without a match is free, and the free
+plan gives 100 matches a month without contact data. Paid plans start at
+$98 a month for 350 credits, which is 28¢ a profile.
+</Tool>
+
+<Tool name="Crustdata" href="https://crustdata.com" art="live">
+Crustdata is a B2B data provider for people and company data. Its person
+enrichment takes a LinkedIn profile URL and returns the profile from its
+own database, which it refreshes at least every 30 days. A second endpoint
+reads the profile live when the stored copy isn't fresh enough.
+
+A stored profile costs one credit and a live one seven. The live endpoint
+is not part of every plan, and Crustdata doesn't publish the price of a
+credit. Our [Crustdata review](/reviews/crustdata) covers its data in
+detail.
+</Tool>
+
+### Notable tools beyond this list [#left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| Coresignal | A B2B data provider. A full profile costs about 39¢ on its $49 plan. |
+| Apollo | A sales platform. Its enrichment API takes a LinkedIn URL, at one credit a match. |
+| Apify | A scraper marketplace. HarvestAPI's LinkedIn profile scraper reads profiles live, at $4 per 1,000. |
+| Bright Data | A web data company. Its LinkedIn scraper costs $1.50 per 1,000 profiles. |
+| NinjaPear | The Proxycurl team's new product. It takes a work email, or a name and an employer. |
+
+</ToolTable>
+
+If you want an AI agent to work with LinkedIn data, our post on
+[LinkedIn MCP servers](/blog/linkedin-mcp) covers that route.
+
+## Get LinkedIn profiles in pipe0 [#pipe0]
+
+<Ways
+  pipe="person:profile:waterfall@2"
+  ask="Get the LinkedIn profiles of these people."
+>
+
+| LinkedIn profile `profile_url` | Job title | Company |
+| --- | --- | --- |
+| https://www.linkedin.com/in/satyanadella | Chairman and CEO | microsoft.com |
+| https://www.linkedin.com/in/melanieperkins | CEO & Co-founder | canva.com |
+| https://www.linkedin.com/in/dharmesh | Founder and CTO | hubspot.com |
+
+</Ways>

@@ -256,7 +256,8 @@ const stage = "flex items-center px-5 py-10 sm:min-h-[21rem] sm:px-12 sm:py-14";
 const sheet = "relative mx-auto w-full min-w-0 max-w-[42rem]";
 
 /** The rows in a sheet: the column pipe0 adds opens beside the ones the
- *  reader brought, and the helper fills it in. */
+ *  reader brought, and the helper fills it in. A search brings no rows of
+ *  the reader's: its columns stand from the start and fill a row at a time. */
 export function SheetView({
   table,
   mark,
@@ -282,7 +283,9 @@ export function SheetView({
           <Table
             table={table}
             mark={mark}
-            open={open}
+            open={
+              table.columns.some((column) => column.field) ? open : undefined
+            }
             run={{ progress, seconds }}
             foundAt={(r) => FIRST + r * STEP + HOP + LOOK * 0.5}
           />
