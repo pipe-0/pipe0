@@ -168,7 +168,7 @@ Where the California Consumer Privacy Act or a comparable US state privacy law a
 
 13.2. **How deletion works in Sheets.** Every change to a sheet is recorded as an effect in an append-only history, and a destructive change seals the previous version of the sheet so that it can be restored. Deleting a row therefore removes it from the current version of the sheet, but does not by itself erase it from the sealed earlier versions. Where you need a record erased rather than removed from the current version — to satisfy an erasure request under Article 17 GDPR, for example — contact privacy@pipe0.com and pipe0 erases it from all sheet versions. Copies in backups are not edited; they expire on the backup cycle described in section 13.5.
 
-13.3. **API runs.** Every pipe and search run is stored as a run record, whether you start it synchronously or asynchronously. A run record includes the records you submitted, the results produced, and a per-provider log of the inputs sent and outcomes returned. Run records remain retrievable by their run ID and are deleted automatically once 21 days have passed since creation, at the latest within 24 hours after that.
+13.3. **API runs.** Every pipe and search run is stored as a run record, whether you start it synchronously or asynchronously. A run record includes the records you submitted, the results produced, and a per-provider log of the inputs sent and outcomes returned. Run records remain retrievable by their run ID for a reasonable period and are then deleted automatically.
 
 13.4. **End of the Agreement.** At your choice, pipe0 deletes or returns all Customer Personal Data at the end of the provision of the Service and deletes existing copies, unless Union or Member State law requires it to store the data. Absent a contrary instruction from you, pipe0 deletes Customer Personal Data within 30 days of termination of your account. Export what you need before you terminate; sheet export works at any size the sheet supports.
 
@@ -268,7 +268,7 @@ Quitzowstrasse 118
 
 **Frequency of the processing.** Continuous, on your instruction: per API call, per sheet run, and on any schedule you configure.
 
-**Retention.** Run records, synchronous and asynchronous alike: 21 days from creation, then deleted within 24 hours. Sheet data, for the lifetime of the sheet, subject to section 13. Agent conversations and execution logs, for the lifetime of your account unless you ask privacy@pipe0.com to delete them earlier. Connection credentials, until you delete the connection or your account.
+**Retention.** Run records, synchronous and asynchronous alike: a reasonable period, then deleted. Sheet data, for the lifetime of the sheet, subject to section 13. Agent conversations and execution logs, for the lifetime of your account unless you ask privacy@pipe0.com to delete them earlier. Connection credentials, until you delete the connection or your account.
 
 **Transfers to sub-processors.** As described in section 9 and Annexes III and IV, for the duration and purpose set out above.
 

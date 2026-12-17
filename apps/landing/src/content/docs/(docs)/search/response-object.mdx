@@ -81,7 +81,7 @@ Both run endpoints accept the same payload; see <AppLink linkType="async">sync v
 ### id
 
 The task `id`. You can use this id to look up your processing result during and after processing
-with `GET /v1/search/check/{run_id}`. Finished tasks are deleted 21 days after they were created.
+with `GET /v1/search/check/{run_id}`. Finished tasks are kept for at least 48 hours and may be deleted after that.
 
 ### status
 
