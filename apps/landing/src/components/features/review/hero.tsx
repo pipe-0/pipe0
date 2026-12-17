@@ -121,7 +121,11 @@ export function ReviewHero({
             <time dateTime={revised.toISOString()}>{formatDate(revised)}</time>
           </span>
         </p>
-        <SummarizeActions url={url} className="mt-2 justify-center" />
+        <SummarizeActions
+          url={url}
+          markdown
+          className="mt-2 justify-center"
+        />
       </div>
     </Band>
   );

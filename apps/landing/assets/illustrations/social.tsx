@@ -17,8 +17,12 @@
  * picture is, and the clouds wind in to pipe0's mark. A picture that goes
  * out on its own (a post, a channel's banner) has the mouth in view.
  *
- * `--check` also writes each header with the platform's furniture drawn
- * over it (`check/`), to see what the profile picture covers.
+ * `--check` also writes each header with the profile picture laid over it
+ * as the platform does (`check/`).
+ *
+ * The profile picture and the special logo are pipe0's mark cast in the
+ * clouds' plastic (assets/illustrations/logo_sume.md), with the logo's own
+ * word where a word stands beside it.
  *
  * The clouds are the homepage's four, cut again at full size from the kept
  * render (well/cloud-N-full.webp), so they hold at twice a large format.
@@ -131,10 +135,7 @@ function row(spiral: Spiral) {
 
 /* ---- The pictures -------------------------------------------------------- */
 
-type Picture = {
-  /** The size it is laid out at, which is the size the platform asks for. */
-  width: number;
-  height: number;
+type Well = {
   /** Where the well's mouth is, and how many pixels one unit of the scene
    *  is. */
   mouth: [number, number];
@@ -145,6 +146,22 @@ type Picture = {
   /** How strong the light in the mouth is, 0 to 1. */
   light: number;
   spirals: Spiral[];
+};
+
+type Picture = {
+  /** The size it is laid out at, which is the size the platform asks for. */
+  width: number;
+  height: number;
+  /** What it stands on: the site's paper, unless it is the hero's sky or
+   *  nothing at all (a cut-out to set on any ground). */
+  ground?: "sky" | "none";
+  well?: Well;
+  /** pipe0's mark cast in the clouds' plastic (logo_sume.md): its middle,
+   *  its width, and which of the two casts. `soft` is the pillowy one in
+   *  one pale tone; it is the one that holds on a dark ground. */
+  mark?: { x: number; y: number; width: number; soft?: boolean; shade?: boolean };
+  /** The logo's own word beside a mark, set as the logo file sets it. */
+  word?: boolean;
   claim?: {
     lines: string[];
     size: number;
@@ -159,9 +176,9 @@ type Picture = {
   /** Also written without the claim (`-clean`), as a ground for a post's
    *  own words. */
   clean?: boolean;
-  /** What a platform lays over the picture: [x, y, diameter] of a profile
-   *  picture, for `--check`. */
-  covered?: [number, number, number][];
+  /** The profile picture a platform lays over the header, for `--check`:
+   *  its middle and its width. A LinkedIn page shows it square. */
+  covered?: { x: number; y: number; size: number; square?: boolean };
 };
 
 /** The clouds of a row, from the outermost in: no two alike in a row. */
@@ -186,57 +203,99 @@ const around = { at: 286, turns: 1.04, clouds: mixed, sway: 8, gap: 1.22 };
 const alone = (at: number, from: number, img: 1 | 2 | 3 | 4, size: number) =>
   ({ at, from, turns: 0, clouds: [[img, 1]], size, sway: 0, first: 0, gap: 1 }) satisfies Spiral;
 
+/** The profile picture, as `--check` lays it over a header. */
+const PROFILE = "profile-picture";
+
 const pictures: Record<string, Picture> = {
+  /* The mark in the clouds' plastic, by itself on nothing. */
+  "logo-plastic": {
+    width: 900,
+    height: 900,
+    ground: "none",
+    mark: { x: 450, y: 450, width: 800 },
+  },
+  /* The same beside the logo's word, as the logo file sets the two. */
+  "logo-plastic-lockup": {
+    width: 1500,
+    height: 520,
+    ground: "none",
+    mark: { x: 290, y: 260, width: 460 },
+    word: true,
+  },
+  /* The profile picture for X and LinkedIn: 400 by 400. X and a person's
+     LinkedIn profile cut it to a circle, a LinkedIn page shows the square,
+     so the mark keeps inside the circle. On the site's paper, so it goes
+     on from the header behind it. */
+  [PROFILE]: {
+    width: 400,
+    height: 400,
+    mark: { x: 200, y: 188, width: 256, shade: true },
+  },
+  /* The same on the hero's sky, which stands out more in a feed. */
+  [`${PROFILE}-sky`]: {
+    width: 400,
+    height: 400,
+    ground: "sky",
+    mark: { x: 200, y: 198, width: 256, soft: true },
+  },
   /* X: 1500 by 500. The profile picture's middle is on the header's lower
      edge, a seventh in from the left, on a phone and on a desk alike. */
   "x-header": {
     width: 1500,
     height: 500,
-    mouth: [212, 430],
-    scale: 1.18,
-    reach: [1800, 900],
-    light: 0.75,
-    spirals: [{ ...intoThePicture, from: 1100, size: 196, first: 0.035 }],
+    well: {
+      mouth: [212, 430],
+      scale: 1.18,
+      reach: [1800, 900],
+      light: 0.75,
+      spirals: [{ ...intoThePicture, from: 1100, size: 196, first: 0.035 }],
+    },
     claim: { lines: CLAIM, size: 64, x: 836, y: 282 },
-    covered: [[212, 500, 332]],
+    covered: { x: 212, y: 500, size: 332 },
   },
   /* The same header with the mouth in view, for comparison. */
   "x-header-vortex": {
     width: 1500,
     height: 500,
-    mouth: [1100, 268],
-    scale: 0.95,
-    reach: [1900, 760],
-    light: 0.3,
-    spirals: [{ ...around, from: 500, size: 150, first: 0.02 }],
+    well: {
+      mouth: [1100, 268],
+      scale: 0.95,
+      reach: [1900, 760],
+      light: 0.3,
+      spirals: [{ ...around, from: 500, size: 150, first: 0.02 }],
+    },
     claim: { lines: CLAIM, size: 64, x: 96, y: 138 },
-    covered: [[212, 500, 332]],
+    covered: { x: 212, y: 500, size: 332 },
   },
   /* LinkedIn, a person's profile: 1584 by 396. The photo lies further up
      the banner than on X: about two thirds of it are on the picture. */
   "linkedin-profile": {
     width: 1584,
     height: 396,
-    mouth: [200, 322],
-    scale: 0.94,
-    reach: [1700, 760],
-    light: 0.75,
-    spirals: [{ ...intoThePicture, from: 1280, size: 200, first: 0.04 }],
+    well: {
+      mouth: [200, 322],
+      scale: 0.94,
+      reach: [1700, 760],
+      light: 0.75,
+      spirals: [{ ...intoThePicture, from: 1280, size: 200, first: 0.04 }],
+    },
     claim: { lines: CLAIM, size: 58, x: 968, y: 226 },
-    covered: [[200, 330, 320]],
+    covered: { x: 200, y: 330, size: 320 },
   },
   /* LinkedIn, the company's page: 1128 by 191, a low strip. The logo is a
      square on its lower left. */
   "linkedin-company": {
     width: 1128,
     height: 191,
-    mouth: [88, 174],
-    scale: 0.47,
-    reach: [900, 420],
-    light: 0.75,
-    spirals: [{ ...intoThePicture, from: 1160, size: 200, first: 0.04 }],
+    well: {
+      mouth: [88, 174],
+      scale: 0.47,
+      reach: [900, 420],
+      light: 0.75,
+      spirals: [{ ...intoThePicture, from: 1160, size: 200, first: 0.04 }],
+    },
     claim: { lines: [CLAIM.join(" ")], size: 40, x: 500, y: 112 },
-    covered: [[88, 191, 128]],
+    covered: { x: 88, y: 191, size: 128, square: true },
   },
   /* YouTube: 2560 by 1440, of which a phone shows the middle 1546 by 423
      and a desk that strip at full width. The claim and the mouth are in
@@ -244,29 +303,33 @@ const pictures: Record<string, Picture> = {
   "youtube-banner": {
     width: 2560,
     height: 1440,
-    mouth: [1700, 737],
-    scale: 0.84,
-    reach: [3800, 1700],
-    light: 0.3,
-    spirals: [
-      { ...around, from: 500, size: 150, first: 0.02 },
-      // Beyond the strip, for the screens that show more of it.
-      alone(8, 820, 1, 230),
-      alone(58, 820, 4, 250),
-      alone(124, 800, 2, 240),
-      alone(318, 700, 3, 240),
-    ],
+    well: {
+      mouth: [1700, 737],
+      scale: 0.84,
+      reach: [3800, 1700],
+      light: 0.3,
+      spirals: [
+        { ...around, from: 500, size: 150, first: 0.02 },
+        // Beyond the strip, for the screens that show more of it.
+        alone(8, 820, 1, 230),
+        alone(58, 820, 4, 250),
+        alone(124, 800, 2, 240),
+        alone(318, 700, 3, 240),
+      ],
+    },
     claim: { lines: CLAIM, size: 84, x: 560, y: 630 },
   },
   /* A picture for a post, a slide or a call's backdrop: 16 to 9. */
   "post-landscape": {
     width: 1600,
     height: 900,
-    mouth: [990, 496],
-    scale: 1.55,
-    reach: [2600, 1250],
-    light: 0.3,
-    spirals: [{ ...around, from: 520, size: 150, first: 0.02 }],
+    well: {
+      mouth: [990, 496],
+      scale: 1.55,
+      reach: [2600, 1250],
+      light: 0.3,
+      spirals: [{ ...around, from: 520, size: 150, first: 0.02 }],
+    },
     claim: { lines: CLAIM_TALL, size: 92, x: 104, y: 326 },
     logo: { x: 104, y: 92, height: 56 },
     clean: true,
@@ -275,11 +338,13 @@ const pictures: Record<string, Picture> = {
   "post-square": {
     width: 1080,
     height: 1080,
-    mouth: [500, 712],
-    scale: 1.36,
-    reach: [2000, 1250],
-    light: 0.3,
-    spirals: [{ ...around, from: 520, size: 150, first: 0.02 }],
+    well: {
+      mouth: [500, 712],
+      scale: 1.36,
+      reach: [2000, 1250],
+      light: 0.3,
+      spirals: [{ ...around, from: 520, size: 150, first: 0.02 }],
+    },
     claim: { lines: CLAIM, size: 84, x: 84, y: 84 },
     logo: { x: 84, y: 948, height: 56 },
     clean: true,
@@ -288,8 +353,8 @@ const pictures: Record<string, Picture> = {
 
 /* ---- Drawing ------------------------------------------------------------- */
 
-function page(picture: Picture, check: boolean) {
-  const { width, height, mouth, scale, reach, claim, logo } = picture;
+/** The well, the light in its mouth and the clouds. */
+function scene({ mouth, scale, reach, light, spirals }: Well) {
   const [mx, my] = mouth;
   // The sheet's box in the scene's units, with the mouth where the
   // homepage has it: half way across and 74% of the way down, which is
@@ -305,7 +370,7 @@ function page(picture: Picture, check: boolean) {
   const px = (x: number, y: number) =>
     [mx + x * scale, my + (y - MOUTH_Y) * scale] as const;
 
-  const clouds = picture.spirals
+  const clouds = spirals
     .flatMap((spiral) => {
       const places = row(spiral);
       return spiral.clouds.map(([img, large], i) => {
@@ -331,7 +396,53 @@ function page(picture: Picture, check: boolean) {
     })
     .join("");
 
-  const glow = 300 * scale * (0.7 + 0.8 * picture.light);
+  const glow = 300 * scale * (0.7 + 0.8 * light);
+
+  return `
+<div class="well" style="left:${mx - reach[0] / 2}px;top:${my - 0.744 * reach[1]}px;width:${reach[0]}px;height:${reach[1]}px">${well}</div>
+<span class="glow" style="left:${mx - glow / 2}px;top:${my - glow / 2}px;width:${glow}px;height:${glow}px;opacity:${0.15 + 0.85 * light}"></span>
+${clouds}`;
+}
+
+/* The logo file sets the mark and the word like this, in its own units:
+   the mark's backing is 365 across from 40, 37 down; the word's letters
+   are the paths in ink, from 474 across and 98 down, 615 by 204. */
+const LOGO = readFileSync(join(root, "public/logo-light.svg"), "utf8");
+const WORD = (LOGO.match(/<path d="[^"]+" fill="#2B2B2B"\/>/g) ?? []).join("");
+if (!WORD) throw new Error("public/logo-light.svg has no word in #2B2B2B");
+
+/** The plastic mark, with the logo's word beside it if asked for. */
+function cast(mark: NonNullable<Picture["mark"]>, word: boolean) {
+  const file = join(here, `logo/${mark.soft ? "mark-soft" : "mark"}.webp`);
+  // Both casts are 1.12 wide for their height, as the logo's mark is.
+  const height = mark.width / 1.12;
+  const left = mark.x - mark.width / 2;
+  const top = mark.y - height / 2;
+  const unit = mark.width / 365;
+  return `${
+    mark.shade
+      ? `<span class="shade" style="left:${mark.x - mark.width * 0.36}px;top:${top + height * 1.02}px;width:${mark.width * 0.72}px;height:${mark.width * 0.15}px"></span>`
+      : ""
+  }
+<img class="mark" src="file://${file}" style="left:${left}px;top:${top}px;width:${mark.width}px" alt="">${
+    word
+      ? `<svg class="word" viewBox="474 98 615 204" style="left:${left + (474 - 40) * unit}px;top:${top + (98 - 37) * unit}px;width:${615 * unit}px;height:${204 * unit}px">${WORD}</svg>`
+      : ""
+  }`;
+}
+
+const GROUND = {
+  // The top of the hero's sky (`.hero-sky` in globals.css).
+  sky: "linear-gradient(180deg, #2c37a4 0%, #3a49c4 55%, #4d61d6 100%)",
+  none: "transparent",
+};
+
+/** How far the profile picture hangs out under a header. */
+const under = ({ height, covered }: Picture) =>
+  covered ? Math.max(0, covered.y + covered.size / 2 - height) + 24 : 0;
+
+function page(picture: Picture, check: boolean) {
+  const { width, height, well, claim, logo, mark, covered } = picture;
 
   return `<!doctype html>
 <meta charset="utf-8">
@@ -342,37 +453,27 @@ function page(picture: Picture, check: boolean) {
     font-weight: 400 900;
   }
   html, body { margin: 0; }
-  body {
+  body { position: relative; background: ${check ? "#fff" : "transparent"}; }
+  .picture {
     --well-line: ${token("--well-line")};
     position: relative;
     width: ${width}px;
     height: ${height}px;
     overflow: hidden;
-    background: ${token("--paper")};
+    background: ${picture.ground ? GROUND[picture.ground] : token("--paper")};
     color: ${token("--foreground")};
     font-family: "Schibsted Grotesk", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .well {
-    position: absolute;
-    left: ${mx - reach[0] / 2}px;
-    top: ${my - 0.744 * reach[1]}px;
-    width: ${reach[0]}px;
-    height: ${reach[1]}px;
-  }
+  .well { position: absolute; }
   .well svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   /* The light, as the homepage has it when things have arrived in it. */
   .glow {
     position: absolute;
-    left: ${mx - glow / 2}px;
-    top: ${my - glow / 2}px;
-    width: ${glow}px;
-    height: ${glow}px;
     border-radius: 50%;
-    opacity: ${0.15 + 0.85 * picture.light};
     background: radial-gradient(closest-side, rgba(59,73,224,0.5) 0%, rgba(95,106,232,0.2) 38%, rgba(143,160,255,0) 100%);
   }
-  .cloud { position: absolute; max-width: none; }
+  .cloud, .mark, .word { position: absolute; max-width: none; }
   .shade {
     position: absolute;
     border-radius: 50%;
@@ -388,16 +489,16 @@ function page(picture: Picture, check: boolean) {
   }
   .claim span { display: block; }
   .logo { position: absolute; }
+  /* The profile picture as a platform sets it, in a white ring. */
   .covered {
     position: absolute;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 0 2px rgba(10,10,10,0.5) inset;
+    background: #fff url("file://${join(out, `${PROFILE}.png`)}") center / cover;
+    box-shadow: 0 0 0 ${Math.round(width / 300)}px #fff;
   }
 </style>
-<div class="well">${well}</div>
-<span class="glow"></span>
-${clouds}
+<div class="picture">
+${well ? scene(well) : ""}
+${mark ? cast(mark, picture.word ?? false) : ""}
 ${
   claim
     ? `<p class="claim" style="font-size:${claim.size}px;top:${claim.y}px;${
@@ -415,14 +516,10 @@ ${
       `<img class="logo" src="file://${join(root, "public/logo-light.svg")}" style="left:${logo.x - (40 / 400) * logo.height}px;top:${logo.y - (34 / 400) * logo.height}px;height:${logo.height}px" alt="">`
     : ""
 }
+</div>
 ${
-  check
-    ? (picture.covered ?? [])
-        .map(
-          ([x, y, d]) =>
-            `<span class="covered" style="left:${x - d / 2}px;top:${y - d / 2}px;width:${d}px;height:${d}px"></span>`,
-        )
-        .join("")
+  check && covered
+    ? `<span class="covered" style="left:${covered.x - covered.size / 2}px;top:${covered.y - covered.size / 2}px;width:${covered.size}px;height:${covered.size}px;border-radius:${covered.square ? "6%" : "50%"}"></span>`
     : ""
 }`;
 }
@@ -434,7 +531,8 @@ function take(name: string, picture: Picture, check: boolean, density: number) {
   writeFileSync(join(tmp, "page.html"), page(picture, check));
   // Chrome's window is never under 500 across or down; a low strip is
   // taken in a taller window and cut to size.
-  const window = [Math.max(picture.width, 500), Math.max(picture.height, 500)];
+  const tall = picture.height + (check ? under(picture) : 0);
+  const window = [Math.max(picture.width, 500), Math.max(tall, 500)];
   execFileSync(
     CHROME,
     [
@@ -443,6 +541,7 @@ function take(name: string, picture: Picture, check: boolean, density: number) {
       "--hide-scrollbars",
       "--allow-file-access-from-files",
       `--force-device-scale-factor=${density}`,
+      ...(picture.ground === "none" ? ["--default-background-color=00000000"] : []),
       `--screenshot=${join(tmp, "page.png")}`,
       `file://${join(tmp, "page.html")}`,
     ],
@@ -457,7 +556,7 @@ function take(name: string, picture: Picture, check: boolean, density: number) {
       "-i",
       join(tmp, "page.png"),
       "-vf",
-      `crop=${picture.width * density}:${picture.height * density}:0:0`,
+      `crop=${picture.width * density}:${tall * density}:0:0`,
       file,
     ],
     { stdio: "inherit" },

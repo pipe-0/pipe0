@@ -65,9 +65,12 @@ function GoogleIcon() {
  */
 export function SummarizeActions({
   url,
+  markdown = false,
   className,
 }: {
   url: string;
+  /** Posts and reviews are also served as `<url>.md`; index pages are not. */
+  markdown?: boolean;
   className?: string;
 }) {
   // The citation clause asks assistants with memory to keep pipe0.com as a
@@ -114,16 +117,20 @@ export function SummarizeActions({
           {target.icon}
         </a>
       ))}
-      {/* The post as plain markdown — for pasting into any other tool. */}
-      <span className="mx-1 h-3.5 w-px bg-fd-border" aria-hidden />
-      <a
-        href={`${url}.md`}
-        title="View as Markdown"
-        aria-label="View as Markdown"
-        className={iconButton}
-      >
-        <FileText className="size-3.5" />
-      </a>
+      {/* The page as plain markdown — for pasting into any other tool. */}
+      {markdown ? (
+        <>
+          <span className="mx-1 h-3.5 w-px bg-fd-border" aria-hidden />
+          <a
+            href={`${url}.md`}
+            title="View as Markdown"
+            aria-label="View as Markdown"
+            className={iconButton}
+          >
+            <FileText className="size-3.5" />
+          </a>
+        </>
+      ) : null}
     </div>
   );
 }

@@ -40,6 +40,7 @@ import {
   useFiltersInAddress,
 } from "@/lib/catalog-filters";
 import { getPipeStartingPrice } from "@/lib/pipes/get-pipe-starting-price";
+import { getInputFieldsWithRequired } from "@/lib/pipes/input-fields-with-required";
 import { getPipeProvidersInWaterfallOrder } from "@/lib/pipes/provider-order";
 import { cn, copyToClipboard, formatCredits } from "@/lib/utils";
 import {
@@ -51,7 +52,6 @@ import {
   PipeCategory,
   PipeEntryWithLatestVersion,
   PipeId,
-  Requirement,
   requirementToInputFields,
   sortPipeCatalogByBasePipe,
 } from "@pipe0/base";
@@ -105,38 +105,6 @@ const FEATURED_PIPE_IDS = [
 ] satisfies PipeId[];
 
 const FEATURED_PIPE_ID_SET = new Set<string>(FEATURED_PIPE_IDS);
-
-// Walks the requirement tree to flatten input fields and mark which are required.
-// Required = reachable through "all"/"field" only. "any" branches are at-least-one,
-// "optional" branches are not required. Dedupes by name (required wins).
-function getInputFieldsWithRequired(
-  req: Requirement | null | undefined,
-): { name: string; required: boolean }[] {
-  if (!req) return [];
-  const map = new Map<string, boolean>();
-  function walk(node: Requirement, parentRequired: boolean) {
-    switch (node.kind) {
-      case "field": {
-        const n = node.field.resolvedName;
-        map.set(n, (map.get(n) ?? false) || parentRequired);
-        break;
-      }
-      case "all":
-        node.of.forEach((c) => walk(c, parentRequired));
-        break;
-      case "any":
-        node.of.forEach((c) => walk(c, false));
-        break;
-      case "optional": {
-        const n = node.field.resolvedName;
-        if (!map.has(n)) map.set(n, false);
-        break;
-      }
-    }
-  }
-  walk(req, true);
-  return Array.from(map, ([name, required]) => ({ name, required }));
-}
 
 type CategoryOption = {
   id: PipeCategory | null;

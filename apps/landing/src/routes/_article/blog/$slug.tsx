@@ -196,7 +196,11 @@ function Article({
               )}
             </div>
 
-            <SummarizeActions url={shareUrl} className="mt-3 justify-center" />
+            <SummarizeActions
+              url={shareUrl}
+              markdown
+              className="mt-3 justify-center"
+            />
           </header>
 
           {page.data.coverFilm && page.data.cover ? (

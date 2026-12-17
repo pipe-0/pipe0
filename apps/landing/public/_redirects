@@ -43,20 +43,157 @@
 /docs/search/search-catalog /docs/search-catalog 308
 
 # Docs restructure (2026-07): flattened pipes/search folders, examples promoted
-# to a top-level section.
+# to a top-level section. That section has no index page, so its old roots open
+# the first example of their kind.
 /docs/pipes/advanced/pipes-concepts          /docs/pipes/concepts         308
 /docs/pipes/advanced/pipes-inputs            /docs/pipes/inputs           308
 /docs/pipes/advanced/pipes-request-payload   /docs/pipes/request-payload  308
 /docs/pipes/advanced/pipes-response-object   /docs/pipes/response-object  308
-/docs/pipes/examples                         /docs/examples               308
-/docs/search/examples                        /docs/examples               308
+/docs/pipes/examples                         /docs/examples/basic-script-typescript 308
+/docs/search/examples                        /docs/examples/basic-search-typescript 308
 /docs/search/advanced/pagination             /docs/search/pagination      308
 /docs/search/advanced/search-request-payload /docs/search/request-payload 308
 /docs/search/advanced/search-response-object /docs/search/response-object 308
 
+# The same pages as markdown. A request that prefers markdown is matched against
+# these too, so it follows the move instead of getting an error.
+/docs/pipes/advanced/pipes-concepts.mdx          /docs/pipes/concepts.mdx         308
+/docs/pipes/advanced/pipes-inputs.mdx            /docs/pipes/inputs.mdx           308
+/docs/pipes/advanced/pipes-request-payload.mdx   /docs/pipes/request-payload.mdx  308
+/docs/pipes/advanced/pipes-response-object.mdx   /docs/pipes/response-object.mdx  308
+/docs/search/advanced/pagination.mdx             /docs/search/pagination.mdx      308
+/docs/search/advanced/search-request-payload.mdx /docs/search/request-payload.mdx 308
+/docs/search/advanced/search-response-object.mdx /docs/search/response-object.mdx 308
+
+# The API reference had one flat page per endpoint before it moved under
+# /docs/api. Google still asks for these.
+/docs/v1_pipes_run            /docs/api/pipes/run       308
+/docs/v1_pipes_run_sync       /docs/api/pipes/run-sync  308
+/docs/v1_pipes_check_run_id   /docs/api/pipes/check     308
+/docs/v1_search_run           /docs/api/search/run      308
+/docs/v1_search_run_sync      /docs/api/search/run-sync 308
+/docs/v1_search_check_run_id  /docs/api/search/check    308
+
+# The 2025 docs explained the request model on a page called Pipeline.
+/resources/documentation/pipeline /docs/concepts 308
+
 # Pipe renames (catalog 0.5.x): sheet:row:* became row:*:sheet.
 /docs/pipe-catalog/sheet%3Arow%3Aappend       /docs/pipe-catalog/row:append:sheet       308
 /docs/pipe-catalog/sheet%3Arow%3Aexpandappend /docs/pipe-catalog/row:expandappend:sheet 308
+
+# Catalog entries that were renamed or retired after the catalogs moved here.
+# Their pages were public, so each old address points at the entry that took
+# over, or at the catalog when nothing did. The markdown twin gets a line of its
+# own, which is also what an agent asking for markdown is matched against. A
+# splat per entry would shadow the versions that are still live.
+
+# CRM match pipes took plural names (2026-10).
+/docs/pipe-catalog/account%3Amatch%3Asalesforce/1                                /docs/pipe-catalog/accounts:match:salesforce/1 308
+/docs/pipe-catalog/account%3Amatch%3Asalesforce/1.mdx                            /docs/pipe-catalog/accounts:match:salesforce/1.mdx 308
+/docs/pipe-catalog/company%3Amatch%3Aattio/1                                     /docs/pipe-catalog/companies:match:attio/1 308
+/docs/pipe-catalog/company%3Amatch%3Aattio/1.mdx                                 /docs/pipe-catalog/companies:match:attio/1.mdx 308
+/docs/pipe-catalog/company%3Amatch%3Ahubspot/1                                   /docs/pipe-catalog/companies:match:hubspot/1 308
+/docs/pipe-catalog/company%3Amatch%3Ahubspot/1.mdx                               /docs/pipe-catalog/companies:match:hubspot/1.mdx 308
+/docs/pipe-catalog/deal%3Amatch%3Aattio/1                                        /docs/pipe-catalog/deals:match:attio/1 308
+/docs/pipe-catalog/deal%3Amatch%3Aattio/1.mdx                                    /docs/pipe-catalog/deals:match:attio/1.mdx 308
+/docs/pipe-catalog/deal%3Amatch%3Ahubspot/1                                      /docs/pipe-catalog/deals:match:hubspot/1 308
+/docs/pipe-catalog/deal%3Amatch%3Ahubspot/1.mdx                                  /docs/pipe-catalog/deals:match:hubspot/1.mdx 308
+/docs/pipe-catalog/opportunity%3Amatch%3Asalesforce/1                            /docs/pipe-catalog/opportunities:match:salesforce/1 308
+/docs/pipe-catalog/opportunity%3Amatch%3Asalesforce/1.mdx                        /docs/pipe-catalog/opportunities:match:salesforce/1.mdx 308
+
+# Renamed.
+/docs/pipe-catalog/json%3Aextract/1                                              /docs/pipe-catalog/json:extract:multi/1 308
+/docs/pipe-catalog/json%3Aextract/1.mdx                                          /docs/pipe-catalog/json:extract:multi/1.mdx 308
+/docs/pipe-catalog/people%3Aemail%3Avalidate%3Amillionverifier/1                 /docs/pipe-catalog/person:email:validate:millionverifier/1 308
+/docs/pipe-catalog/people%3Aemail%3Avalidate%3Amillionverifier/1.mdx             /docs/pipe-catalog/person:email:validate:millionverifier/1.mdx 308
+/docs/pipe-catalog/people%3Aname%3Ajoin/1                                        /docs/pipe-catalog/person:name:join/1 308
+/docs/pipe-catalog/people%3Aname%3Ajoin/1.mdx                                    /docs/pipe-catalog/person:name:join/1.mdx 308
+/docs/pipe-catalog/people%3Aposts%3Acrustdata/1                                  /docs/pipe-catalog/person:posts:content:crustdata/1 308
+/docs/pipe-catalog/people%3Aposts%3Acrustdata/1.mdx                              /docs/pipe-catalog/person:posts:content:crustdata/1.mdx 308
+/docs/pipe-catalog/person%3Aposts%3Acrustdata/1                                  /docs/pipe-catalog/person:posts:content:crustdata/1 308
+/docs/pipe-catalog/person%3Aposts%3Acrustdata/1.mdx                              /docs/pipe-catalog/person:posts:content:crustdata/1.mdx 308
+/docs/pipe-catalog/people%3Aprofileurl%3Aname/1                                  /docs/pipe-catalog/person:profileurl:name/1 308
+/docs/pipe-catalog/people%3Aprofileurl%3Aname/1.mdx                              /docs/pipe-catalog/person:profileurl:name/1.mdx 308
+/docs/pipe-catalog/people%3Aprofessionalprofileurl%3Aname/1                      /docs/pipe-catalog/person:profileurl:name/1 308
+/docs/pipe-catalog/people%3Aprofessionalprofileurl%3Aname/1.mdx                  /docs/pipe-catalog/person:profileurl:name/1.mdx 308
+/docs/pipe-catalog/sheet%3Arow%3Aappend%3Asheet/1                                /docs/pipe-catalog/row:append:sheet/1 308
+/docs/pipe-catalog/sheet%3Arow%3Aappend%3Asheet/1.mdx                            /docs/pipe-catalog/row:append:sheet/1.mdx 308
+/docs/search-catalog/posts%3Acontent%3Acrustdata/1                               /docs/search-catalog/posts:crustdata/1 308
+/docs/search-catalog/posts%3Acontent%3Acrustdata/1.mdx                           /docs/search-catalog/posts:crustdata/1.mdx 308
+
+# Retired with a replacement.
+/docs/pipe-catalog/company%3Afunding%3Aleadmagic/2                               /docs/pipe-catalog/company:funding:waterfall/1 308
+/docs/pipe-catalog/company%3Afunding%3Aleadmagic/2.mdx                           /docs/pipe-catalog/company:funding:waterfall/1.mdx 308
+/docs/pipe-catalog/company%3Alookalikes%3Acompanyenrich/1                        /docs/pipe-catalog/company:lookalikes:companyenrich/2 308
+/docs/pipe-catalog/company%3Alookalikes%3Acompanyenrich/1.mdx                    /docs/pipe-catalog/company:lookalikes:companyenrich/2.mdx 308
+/docs/pipe-catalog/company%3Atechstack%3Abuiltwith/1                             /docs/pipe-catalog/company:techstack:builtwith/2 308
+/docs/pipe-catalog/company%3Atechstack%3Abuiltwith/1.mdx                         /docs/pipe-catalog/company:techstack:builtwith/2.mdx 308
+/docs/pipe-catalog/people%3Aemail%3Avalidate%3Azerobounce/1                      /docs/pipe-catalog/email:validate:zerobounce/1 308
+/docs/pipe-catalog/people%3Aemail%3Avalidate%3Azerobounce/1.mdx                  /docs/pipe-catalog/email:validate:zerobounce/1.mdx 308
+/docs/pipe-catalog/people%3Avalidate%3Aemail%3Azerobounce/1                      /docs/pipe-catalog/email:validate:zerobounce/1 308
+/docs/pipe-catalog/people%3Avalidate%3Aemail%3Azerobounce/1.mdx                  /docs/pipe-catalog/email:validate:zerobounce/1.mdx 308
+/docs/pipe-catalog/people%3Aidentity%3Aamplemarket/1                             /docs/pipe-catalog/person:identity:email:waterfall/2 308
+/docs/pipe-catalog/people%3Aidentity%3Aamplemarket/1.mdx                         /docs/pipe-catalog/person:identity:email:waterfall/2.mdx 308
+/docs/pipe-catalog/person%3Aidentity%3Aamplemarket/1                             /docs/pipe-catalog/person:identity:email:waterfall/2 308
+/docs/pipe-catalog/person%3Aidentity%3Aamplemarket/1.mdx                         /docs/pipe-catalog/person:identity:email:waterfall/2.mdx 308
+/docs/pipe-catalog/people%3Aidentity%3Aemail%3Awaterfall/1                       /docs/pipe-catalog/person:identity:email:waterfall/2 308
+/docs/pipe-catalog/people%3Aidentity%3Aemail%3Awaterfall/1.mdx                   /docs/pipe-catalog/person:identity:email:waterfall/2.mdx 308
+/docs/pipe-catalog/person%3Aidentity%3Aemail%3Awaterfall/1                       /docs/pipe-catalog/person:identity:email:waterfall/2 308
+/docs/pipe-catalog/person%3Aidentity%3Aemail%3Awaterfall/1.mdx                   /docs/pipe-catalog/person:identity:email:waterfall/2.mdx 308
+/docs/pipe-catalog/people%3Amatch%3Aamplemarket/1                                /docs/pipe-catalog/person:profile:waterfall/2 308
+/docs/pipe-catalog/people%3Amatch%3Aamplemarket/1.mdx                            /docs/pipe-catalog/person:profile:waterfall/2.mdx 308
+/docs/pipe-catalog/person%3Amatch%3Aamplemarket/1                                /docs/pipe-catalog/person:profile:waterfall/2 308
+/docs/pipe-catalog/person%3Amatch%3Aamplemarket/1.mdx                            /docs/pipe-catalog/person:profile:waterfall/2.mdx 308
+/docs/pipe-catalog/person%3Aprofile%3Awaterfall/1                                /docs/pipe-catalog/person:profile:waterfall/2 308
+/docs/pipe-catalog/person%3Aprofile%3Awaterfall/1.mdx                            /docs/pipe-catalog/person:profile:waterfall/2.mdx 308
+/docs/pipe-catalog/people%3Amatch%3Arole%3Awaterfall/1                           /docs/pipe-catalog/role:waterfall/1 308
+/docs/pipe-catalog/people%3Amatch%3Arole%3Awaterfall/1.mdx                       /docs/pipe-catalog/role:waterfall/1.mdx 308
+/docs/pipe-catalog/person%3Amatch%3Arole%3Awaterfall/1                           /docs/pipe-catalog/role:waterfall/1 308
+/docs/pipe-catalog/person%3Amatch%3Arole%3Awaterfall/1.mdx                       /docs/pipe-catalog/role:waterfall/1.mdx 308
+/docs/pipe-catalog/people%3Amobilenumber%3Aprofessionalprofile%3Awaterfall/1     /docs/pipe-catalog/person:mobile:profileurl:waterfall/1 308
+/docs/pipe-catalog/people%3Amobilenumber%3Aprofessionalprofile%3Awaterfall/1.mdx /docs/pipe-catalog/person:mobile:profileurl:waterfall/1.mdx 308
+/docs/pipe-catalog/people%3Amobilenumber%3Aworkemail%3Awaterfall/1               /docs/pipe-catalog/person:mobile:workemail:waterfall/1 308
+/docs/pipe-catalog/people%3Amobilenumber%3Aworkemail%3Awaterfall/1.mdx           /docs/pipe-catalog/person:mobile:workemail:waterfall/1.mdx 308
+/docs/pipe-catalog/people%3Aphone%3Aworkemail%3Awaterfall/1                      /docs/pipe-catalog/person:mobile:workemail:waterfall/1 308
+/docs/pipe-catalog/people%3Aphone%3Aworkemail%3Awaterfall/1.mdx                  /docs/pipe-catalog/person:mobile:workemail:waterfall/1.mdx 308
+/docs/pipe-catalog/reactors%3Apost%3Aaviato/1                                    /docs/pipe-catalog/reactors:post:crustdata/1 308
+/docs/pipe-catalog/reactors%3Apost%3Aaviato/1.mdx                                /docs/pipe-catalog/reactors:post:crustdata/1.mdx 308
+/docs/pipe-catalog/website%3Aextract%3Afirecrawl/1                               /docs/pipe-catalog/website:extract:parallel/1 308
+/docs/pipe-catalog/website%3Aextract%3Afirecrawl/1.mdx                           /docs/pipe-catalog/website:extract:parallel/1.mdx 308
+/docs/pipe-catalog/website%3Ascrape%3Afirecrawl/1                                /docs/pipe-catalog/website:markdown:parallel/1 308
+/docs/pipe-catalog/website%3Ascrape%3Afirecrawl/1.mdx                            /docs/pipe-catalog/website:markdown:parallel/1.mdx 308
+/docs/search-catalog/companies%3Aprofiles%3Aamplemarket/1                        /docs/search-catalog/companies:profiles:amplemarket/2 308
+/docs/search-catalog/companies%3Aprofiles%3Aamplemarket/1.mdx                    /docs/search-catalog/companies:profiles:amplemarket/2.mdx 308
+/docs/search-catalog/reactors%3Apost%3Aaviato/1                                  /docs/search-catalog/reactors:post:crustdata/1 308
+/docs/search-catalog/reactors%3Apost%3Aaviato/1.mdx                              /docs/search-catalog/reactors:post:crustdata/1.mdx 308
+
+# Retired without one.
+/docs/pipe-catalog/company%3Amatch%3Alogodev/1                                   /docs/pipe-catalog 308
+/docs/pipe-catalog/company%3Amatch%3Alogodev/1.mdx                               /docs/pipe-catalog.mdx 308
+/docs/pipe-catalog/company%3Amatch%3Alogodev/2                                   /docs/pipe-catalog 308
+/docs/pipe-catalog/company%3Amatch%3Alogodev/2.mdx                               /docs/pipe-catalog.mdx 308
+/docs/pipe-catalog/people%3Aprofile%3Aworkemail%3Acrustdata/1                    /docs/pipe-catalog 308
+/docs/pipe-catalog/people%3Aprofile%3Aworkemail%3Acrustdata/1.mdx                /docs/pipe-catalog.mdx 308
+/docs/pipe-catalog/person%3Aprofile%3Aworkemail%3Acrustdata/1                    /docs/pipe-catalog 308
+/docs/pipe-catalog/person%3Aprofile%3Aworkemail%3Acrustdata/1.mdx                /docs/pipe-catalog.mdx 308
+/docs/pipe-catalog/website%3Amaplinks%3Afirecrawl/1                              /docs/pipe-catalog 308
+/docs/pipe-catalog/website%3Amaplinks%3Afirecrawl/1.mdx                          /docs/pipe-catalog.mdx 308
+/docs/pipe-catalog/website%3Ascrapelist%3Afirecrawl/1                            /docs/pipe-catalog 308
+/docs/pipe-catalog/website%3Ascrapelist%3Afirecrawl/1.mdx                        /docs/pipe-catalog.mdx 308
+/docs/search-catalog/companies%3Aprofiles%3Aexa/1                                /docs/search-catalog 308
+/docs/search-catalog/companies%3Aprofiles%3Aexa/1.mdx                            /docs/search-catalog.mdx 308
+/docs/search-catalog/companies%3Aprofiles%3Aicypeas/1                            /docs/search-catalog 308
+/docs/search-catalog/companies%3Aprofiles%3Aicypeas/1.mdx                        /docs/search-catalog.mdx 308
+/docs/search-catalog/people%3Aemployees%3Aleadmagic/1                            /docs/search-catalog 308
+/docs/search-catalog/people%3Aemployees%3Aleadmagic/1.mdx                        /docs/search-catalog.mdx 308
+/docs/search-catalog/people%3Aprofiles%3Aclado/1                                 /docs/search-catalog 308
+/docs/search-catalog/people%3Aprofiles%3Aclado/1.mdx                             /docs/search-catalog.mdx 308
+/docs/search-catalog/people%3Aprofiles%3Aclado/2                                 /docs/search-catalog 308
+/docs/search-catalog/people%3Aprofiles%3Aclado/2.mdx                             /docs/search-catalog.mdx 308
+/docs/search-catalog/people%3Aprofiles%3Aexa/1                                   /docs/search-catalog 308
+/docs/search-catalog/people%3Aprofiles%3Aexa/1.mdx                               /docs/search-catalog.mdx 308
+/docs/search-catalog/people%3Aprofiles%3Aicypeas/1                               /docs/search-catalog 308
+/docs/search-catalog/people%3Aprofiles%3Aicypeas/1.mdx                           /docs/search-catalog.mdx 308
 
 # The markdown twins were served from these paths before.
 /llms.mdx/docs /docs.mdx 308

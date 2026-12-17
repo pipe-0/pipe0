@@ -46,20 +46,47 @@ function listedPosts(): BlogPost[] {
   return import.meta.env.DEV ? [...posts].sort(newestFirst) : sortedPosts();
 }
 
-/** Related reading — editors' picks far outweigh topical overlap; newest wins ties. */
+const SLUG_FILLER = new Set(["the", "and", "for", "with", "how", "what", "from", "your", "use", "using", "are", "not", "into"]);
+
+/** What a post is about, for matching: its tags and the words of its slug. */
+function postTerms(post: BlogPost): string[] {
+  const tags = (post.data.tags ?? []).map((tag) => `#${tag.toLowerCase()}`);
+  const words = post.slug
+    .split("-")
+    .filter((word) => word.length > 2 && !SLUG_FILLER.has(word));
+  return [...new Set([...tags, ...words])];
+}
+
+/**
+ * Related reading — the posts that share the most with this one, where a term
+ * few posts carry ("linkedin", "zerobounce") counts for more than one most
+ * carry ("data enrichment"). Section and editors' pick only break ties, then
+ * the post written closest in time. Ranking picks first put the same two posts
+ * under every post, and the rest were linked from nowhere.
+ */
 function relatedPosts(current: BlogPost, count: number): BlogPost[] {
-  const others = sortedPosts().filter((post) => post.url !== current.url);
-  const currentTags = new Set(
-    (current.data.tags ?? []).map((tag) => tag.toLowerCase()),
-  );
+  const published = sortedPosts();
+  const carriers = new Map<string, number>();
+  for (const post of published) {
+    for (const term of postTerms(post)) {
+      carriers.set(term, (carriers.get(term) ?? 0) + 1);
+    }
+  }
+  const mine = new Set(postTerms(current));
   const score = (post: BlogPost) =>
-    (post.data.highlight ? 4 : 0) +
-    ((post.data.tags ?? []).some((tag) => currentTags.has(tag.toLowerCase()))
-      ? 2
-      : 0) +
-    (post.data.category === current.data.category ? 1 : 0);
-  // Stable sort — posts stay newest-first within the same score.
-  return others.sort((a, b) => score(b) - score(a)).slice(0, count);
+    postTerms(post)
+      .filter((term) => mine.has(term))
+      .reduce((sum, term) => sum + 1 / (carriers.get(term) ?? 1), 0) +
+    (post.data.category === current.data.category ? 0.01 : 0) +
+    (post.data.highlight ? 0.001 : 0);
+  const time = (post: BlogPost) => new Date(post.data.date ?? 0).getTime();
+  const distance = (post: BlogPost) => Math.abs(time(post) - time(current));
+  return published
+    .filter((post) => post.url !== current.url)
+    .map((post) => ({ post, score: score(post) }))
+    .sort((a, b) => b.score - a.score || distance(a.post) - distance(b.post))
+    .slice(0, count)
+    .map(({ post }) => post);
 }
 
 function toFeedPost(post: BlogPost, ratio: number): FeedPost {

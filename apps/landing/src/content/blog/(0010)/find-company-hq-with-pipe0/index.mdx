@@ -17,7 +17,7 @@ For this, we use [pipe0](https://pipe0.com).
 
 Pipe0 is a framework for data enrichment. To enrich data with pipe0 you use enrichment pipes.
 There are several pipes available to generate a company headquarters address via API. For this blog post, we're 
-using the pipe [CompanyGetHQAddressGoogleMaps@1](https://www.pipe0.com/docs/pipe-catalog/company-get-hq-address-google-maps/version-1).
+using the pipe [CompanyGetHQAddressGoogleMaps@1](/docs/pipe-catalog).
 
 This pipe relies on fetching location data from Google Maps and summarizing this data with the help of an LLM.
 
@@ -47,7 +47,7 @@ const result = await fetch("https://api.pipe0.com/v1/pipes/run", {
 const response = await result.json();
 
 // [NOT SHOWN] Poll the "/check" endpoint until the task status is "completed"
-// Learn more: https://www.pipe0.com/docs/pipeline#async-processing
+// Learn more: https://pipe0.com/docs/concepts#sync-vs-async
 
 // Print description
 console.log(response.records[id].fields["hqAddress"].value);

@@ -2,6 +2,14 @@
 User-agent: *
 Allow: /
 
+# Google — every post, review and docs page also exists as markdown (.md,
+# .mdx) for agents. Google fetched those copies and left the pages themselves
+# unvisited, so it is kept to the pages. Googlebot reads only this group.
+User-agent: Googlebot
+Disallow: /*.md$
+Disallow: /*.mdx$
+Allow: /
+
 # AI search and answer engines — fetch pages to answer a user's question or
 # to cite them. Welcome everywhere, API reference included.
 User-agent: OAI-SearchBot

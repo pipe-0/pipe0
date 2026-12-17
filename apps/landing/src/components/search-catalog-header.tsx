@@ -7,6 +7,7 @@ import { SearchFormPreview } from "@/components/features/docs/search-form-previe
 import { EntryHeader } from "@/components/features/pipe-catalog/entry-header";
 import { OutputFields } from "@/components/features/pipe-catalog/field-list";
 import { ProviderTable } from "@/components/features/pipe-catalog/provider-table";
+import { RelatedEntries } from "@/components/features/pipe-catalog/related-entries";
 import { RequestSettings } from "@/components/features/pipe-catalog/request-settings";
 import { Playground } from "@/components/features/pipe-catalog/playground";
 import {
@@ -162,6 +163,8 @@ export function SearchCatalogHeader({
           </ReferenceItem>
         )}
       </Reference>
+
+      <RelatedEntries label="Related searches" entries={entry.related} />
     </div>
   );
 }

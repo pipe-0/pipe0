@@ -21,15 +21,20 @@ export type FeedPost = {
 
 const BATCH = 9;
 
-/** The card grid — a batch at a time, with a Load-more button below. */
+/**
+ * The card grid — a batch at a time, with a Load-more button below. Every
+ * card is in the markup from the start and the later ones are only hidden:
+ * a crawler does not press the button, and a post it cannot reach by a link
+ * stays out of the index.
+ */
 export function PostFeed({ posts }: { posts: FeedPost[] }) {
   const [visible, setVisible] = useState(BATCH);
 
   return (
     <>
       <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {posts.slice(0, visible).map((post) => (
-          <PostCard key={post.url} post={post} />
+        {posts.map((post, index) => (
+          <PostCard key={post.url} post={post} hidden={index >= visible} />
         ))}
       </div>
       {visible < posts.length && (
@@ -50,9 +55,12 @@ export function PostFeed({ posts }: { posts: FeedPost[] }) {
   );
 }
 
-function PostCard({ post }: { post: FeedPost }) {
+function PostCard({ post, hidden }: { post: FeedPost; hidden: boolean }) {
   return (
-    <Link to={post.url} className="group flex flex-col">
+    <Link
+      to={post.url}
+      className={cn("group flex flex-col", hidden && "hidden")}
+    >
       <Image
         src={post.cover}
         alt=""

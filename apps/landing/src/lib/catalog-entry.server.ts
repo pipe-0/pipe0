@@ -16,6 +16,7 @@ import {
   getWaterfallProviderOrder,
   sortByWaterfallOrder,
 } from "@/lib/pipes/provider-order";
+import { relatedPipes, relatedSearches } from "@/lib/catalog-related.server";
 import { fieldExample } from "@/lib/field-examples.server";
 import { validateSnippet } from "@/lib/pipes/validate-snippet";
 import { videoCatalog as pipeVideos } from "@/lib/pipes/video-catalog";
@@ -452,6 +453,7 @@ export function pipeEntryData(pipeId: PipeId) {
     inputs,
     outputs,
     video: pipeVideos[pipeId as keyof typeof pipeVideos] as string | undefined,
+    related: relatedPipes(pipeId),
     formConfig,
     configFieldCount: formConfig?.flatMap((section) =>
       section.groups.flatMap((group) => group.fields),
@@ -586,6 +588,7 @@ export function searchEntryData(searchId: SearchId) {
     video: searchVideos[searchId as keyof typeof searchVideos] as
       | string
       | undefined,
+    related: relatedSearches(searchId),
     formConfig,
     // The curated snippet payload is the code example body and the source of
     // example values in the config reference.

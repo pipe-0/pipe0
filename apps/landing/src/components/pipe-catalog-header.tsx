@@ -11,6 +11,7 @@ import {
   OutputFields,
 } from "@/components/features/pipe-catalog/field-list";
 import { ProviderTable } from "@/components/features/pipe-catalog/provider-table";
+import { RelatedEntries } from "@/components/features/pipe-catalog/related-entries";
 import { RequestSettings } from "@/components/features/pipe-catalog/request-settings";
 import { Playground } from "@/components/features/pipe-catalog/playground";
 import {
@@ -174,6 +175,8 @@ export function PipeCatalogHeader({
           </ReferenceItem>
         )}
       </Reference>
+
+      <RelatedEntries label="Related pipes" entries={entry.related} />
     </div>
   );
 }
