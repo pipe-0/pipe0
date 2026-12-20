@@ -1,6 +1,6 @@
 ---
 title: Limits and scale
-description: A sheet holds up to 2 million rows. How virtualized rendering, batched background runs, and cold storage keep large sheets responsive.
+description: Rows per sheet by plan, up to 2 million on custom annual plans. How virtualized rendering, batched background runs, and cold storage keep large sheets responsive.
 date: 2026-07-22
 icon: Gauge
 ---
@@ -11,10 +11,12 @@ Sheets are built for lists that outgrow a spreadsheet. This page states the limi
 
 | Limit | Value |
 |---|---|
-| Rows per sheet | 2,000,000 |
-| Rows a single search run can add | 1,000,000 |
+| Rows per sheet | By plan, from 5,000 to 500,000 ([compare plans](/pricing)); 2,000,000 on custom annual plans |
+| Rows a single search run can add | 1,000,000, up to the sheet's row limit |
 | Unique-row stop threshold for a search run | 100,000 |
 | Snapshot rows per report component | 500 |
+
+A sheet at its row limit keeps every row and keeps running: enrichment, schedules, edits and removals work as before. Adding rows is refused, with an error that names the limit, until rows are removed or the plan is raised. A stream feeding a full sheet stops and keeps its newest events, and your organization's admins get an email.
 
 ## What large sheets cost
 

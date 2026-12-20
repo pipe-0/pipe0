@@ -44,10 +44,6 @@ export function LandingPov() {
             className={cn("mt-5 max-w-[46ch] space-y-4 text-pretty", type.body)}
           >
             <p>
-              pipe0 works off a definition. The server guarantees the
-              shape of the rows and transforms them.
-            </p>
-            <p>
               Instead of raw data, the agent sees a slim contract that fits into its context.
             </p>
             <p>

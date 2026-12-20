@@ -25,7 +25,7 @@ The reverse also holds: jobs that don't need state at all run stateless, and a s
 
 You can fully replace your Clay tables with pipe0 sheets. The differences between pipe0 and Clay are factual, not philosophical:
 
-- A sheet holds up to 2 million rows.
+- A sheet holds up to 500,000 rows, and 2 million on custom annual plans.
 - Point-in-time recovery is built in: undo, restore points, and time travel over an append-only history.
 - The whole engine is available over a public API and over MCP, so AI agents like Claude Code and ChatGPT can operate your sheets.
 - Runs, reports, and refreshes can be put on a cron schedule.

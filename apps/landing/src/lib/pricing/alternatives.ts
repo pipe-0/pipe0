@@ -1,5 +1,9 @@
 import { estimate, fmt } from "./clay";
-import { PAY_AS_YOU_GO, plans } from "./pipe0";
+import {
+  PAID_PLANS,
+  PAY_AS_YOU_GO_CENTS_PER_CREDIT,
+  PLAN_FEATURES,
+} from "@pipe0/base";
 
 /**
  * What one list costs on Clay and on five tools sold as alternatives to it:
@@ -101,12 +105,18 @@ function clay(job: Job): Quote {
 function pipe0(job: Job): Quote {
   // A plan's slots go to the mobile number first: it saves a credit, the
   // email a quarter of one.
+  const plans = PAID_PLANS.map((plan) => ({
+    price: plan.priceUsd,
+    credits: plan.credits,
+    slots: PLAN_FEATURES[plan.slug].highVolumeCapacity,
+  }));
   const options = [{ price: 0, credits: 0, slots: 0 }, ...plans].map((plan) => {
     const mobile = plan.slots >= 1 ? 2 : 3;
     const email = plan.slots >= (job.mobile ? 2 : 1) ? 0.25 : 0.5;
     const needed = credits(job, email, mobile);
     const extra = Math.max(0, needed - plan.credits);
-    return { plan, needed, extra, total: plan.price + extra * PAY_AS_YOU_GO };
+    const total = plan.price + (extra * PAY_AS_YOU_GO_CENTS_PER_CREDIT) / 100;
+    return { plan, needed, extra, total };
   });
   const best = options.reduce((a, b) => (b.total < a.total ? b : a));
   return {
