@@ -7,14 +7,14 @@ settings:
 catalogs:
   default:
     '@pipe0/base':
-      specifier: 1.0.52
-      version: 1.0.52
+      specifier: 1.0.53
+      version: 1.0.53
     '@pipe0/client':
-      specifier: 1.0.51
-      version: 1.0.51
-    '@pipe0/react':
       specifier: 1.0.52
       version: 1.0.52
+    '@pipe0/react':
+      specifier: 1.0.53
+      version: 1.0.53
     eslint:
       specifier: ^9.30.1
       version: 9.32.0
@@ -76,16 +76,16 @@ importers:
         version: 5.2.2(react-hook-form@7.71.1(react@19.2.7))
       '@pipe0/base':
         specifier: 'catalog:'
-        version: 1.0.52(zod@4.1.12)
+        version: 1.0.53(zod@4.1.12)
       '@pipe0/client':
         specifier: 'catalog:'
-        version: 1.0.51
+        version: 1.0.52
       '@pipe0/doc-links':
         specifier: workspace:*
         version: link:../../packages/docs-links
       '@pipe0/react':
         specifier: 'catalog:'
-        version: 1.0.52(@base-ui/react@1.6.0(@date-fns/tz@1.4.1)(@types/react@19.2.14)(date-fns@4.1.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@floating-ui/dom@1.7.6)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(zod@4.1.12)
+        version: 1.0.53(@base-ui/react@1.6.0(@date-fns/tz@1.4.1)(@types/react@19.2.14)(date-fns@4.1.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@floating-ui/dom@1.7.6)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(zod@4.1.12)
       '@radix-ui/react-accordion':
         specifier: ^1.2.3
         version: 1.2.3(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -2568,8 +2568,8 @@ packages:
   '@pipe0/base@0.0.12':
     resolution: {integrity: sha512-MC+6UIy3GrzKOIdpJd1oH6Hih9xbZ9//W8S8hYTyDadUkehkXTvOL6Tac2L2rVgz6ArNev2IphAQGle7zgYCyA==}
 
-  '@pipe0/base@1.0.52':
-    resolution: {integrity: sha512-H6xZN0za8P0fbhGAByOK0z/NDRrvmBpJhpPYPLPnIEvGwzsOkAd99XS8ODfkiPz7vh47qStqODidjdp4b0NRGw==}
+  '@pipe0/base@1.0.53':
+    resolution: {integrity: sha512-l6K1NmknnHpGgX9saL004lJe3HKcZM9D7v9VGlPOWdBgL36VGlWHj/qHYIHUadte+RywzX9PO18MbSfbi7rQeg==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       zod: ^4.0.0
@@ -2580,8 +2580,8 @@ packages:
   '@pipe0/client@1.0.35':
     resolution: {integrity: sha512-3EckGLga9itmbSZ33q+Pf8dFRDOje9BplSB+Ig8JlUU31c+5qOl1DZJsaqKTZYnSuf36tuv3KHA6Rf2DZVb8Iw==}
 
-  '@pipe0/client@1.0.51':
-    resolution: {integrity: sha512-CCQC6/xtnV/ddlkP75hkaAU7n19H4dvbwn2WKHGwvhrCxQeSE132Drp06zI1XzWXLYXR6sa9x2i0ub5Kzucs9g==}
+  '@pipe0/client@1.0.52':
+    resolution: {integrity: sha512-QgEcaaPbTqWDs1vKs2yvGZWKlXboFxheYnrSvLjQu3pbrvNidcP3yY3o2EsHCcBJFDa+C2o6glVLpvPTm5QY3g==}
     engines: {node: '>=22.0.0'}
 
   '@pipe0/react@0.0.12':
@@ -2610,8 +2610,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@pipe0/react@1.0.52':
-    resolution: {integrity: sha512-dDZ9KXS78YWlHtStQaSNpcwLp2xV1Mzm6smLFXfm8yVOt6cW1jswufsbGZSys3Ic5vxGvdOqgzI4pw4K0KCSkg==}
+  '@pipe0/react@1.0.53':
+    resolution: {integrity: sha512-yDCvFxI/hLx/15cqFHpgvINme2En4BCPUEWHsFvMlkjXABk+y1fj9s0/46fH4gszN+PsQd2glwcU0X/dyJWtNA==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@base-ui/react': ^1.3.0
@@ -12098,10 +12098,10 @@ snapshots:
       xxhash-wasm: 1.1.0
       zod: 4.1.12
 
-  '@pipe0/base@1.0.52(zod@4.1.12)':
+  '@pipe0/base@1.0.53(zod@4.1.12)':
     dependencies:
       '@asteasolutions/zod-to-openapi': 9.1.0(zod@4.1.12)
-      '@pipe0/client': 1.0.51
+      '@pipe0/client': 1.0.52
       ajv: 8.17.1
       date-fns: 4.1.0
       immer: 10.2.0
@@ -12122,7 +12122,7 @@ snapshots:
     dependencies:
       openapi-fetch: 0.15.0
 
-  '@pipe0/client@1.0.51':
+  '@pipe0/client@1.0.52':
     dependencies:
       openapi-fetch: 0.15.0
 
@@ -12160,7 +12160,7 @@ snapshots:
       - '@date-fns/tz'
       - date-fns
 
-  '@pipe0/react@1.0.52(@base-ui/react@1.6.0(@date-fns/tz@1.4.1)(@types/react@19.2.14)(date-fns@4.1.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@floating-ui/dom@1.7.6)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(zod@4.1.12)':
+  '@pipe0/react@1.0.53(@base-ui/react@1.6.0(@date-fns/tz@1.4.1)(@types/react@19.2.14)(date-fns@4.1.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@floating-ui/dom@1.7.6)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(zod@4.1.12)':
     dependencies:
       '@base-ui/react': 1.6.0(@date-fns/tz@1.4.1)(@types/react@19.2.14)(date-fns@4.1.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@dnd-kit/core': 6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -12170,7 +12170,7 @@ snapshots:
       '@hookform/resolvers': 5.2.2(react-hook-form@7.71.1(react@19.2.7))
       '@hugeicons/core-free-icons': 4.3.5
       '@hugeicons/react': 1.1.10(react@19.2.7)
-      '@pipe0/base': 1.0.52(zod@4.1.12)
+      '@pipe0/base': 1.0.53(zod@4.1.12)
       '@radix-ui/react-slot': 1.3.0(@types/react@19.2.14)(react@19.2.7)
       '@tanstack/match-sorter-utils': 8.19.4
       '@tanstack/react-table': 9.2.4(react-dom@19.2.7(react@19.2.7))(react@19.2.7)

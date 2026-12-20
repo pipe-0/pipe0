@@ -46,10 +46,6 @@ By default, responses contain enriched data only. Enable <AppLink linkType="widg
           "reason": null,
           "status": "completed",
           "widgets": {},
-          "claimed_by": {
-            "ref": "input",
-            "config_hash": null
-          },
           "resolved_by": {
             "ref": "input",
             "input_hash": null,
@@ -64,10 +60,6 @@ By default, responses contain enriched data only. Enable <AppLink linkType="widg
           "reason": null,
           "status": "completed",
           "widgets": {},
-          "claimed_by": {
-            "ref": "input",
-            "config_hash": null
-          },
           "resolved_by": {
             "ref": "input",
             "input_hash": null,
@@ -82,10 +74,6 @@ By default, responses contain enriched data only. Enable <AppLink linkType="widg
           "reason": null,
           "status": "completed",
           "widgets": {},
-          "claimed_by": {
-            "ref": "person:workemail:waterfall@1",
-            "config_hash": "x0b5a4ef"
-          },
           "resolved_by": {
             "ref": "person:workemail:waterfall@1",
             "input_hash": "k2m9q1zd",
@@ -263,15 +251,6 @@ Of type `null | {code: string; summary: string; message: string}`. Non-null when
 (`PipeConditionUnmet`), or a missing required input (`RequirementUnmet`).
 
 
-#### record.field.claimed_by
-
-Each field is assigned to an entity that is responsible for resolving it. Resolvers can be input data or pipes.
-A pipe "claims" each field it is responsible for. A pipe claiming a field does not mean it will
-resolve it:
-if your input object already contains a valid value, the field is claimed by a pipe but resolved by `input`.
-
-Use this field to render fields as columns ordered by pipe.
-
 #### record.field.resolved_by
 
 Tells you where the field's current state came from. `resolved_by.ref` is one of:
@@ -281,7 +260,7 @@ Tells you where the field's current state came from. `resolved_by.ref` is one of
 - `"system"`: pipe0 set the state, for example when it queues a field for reprocessing or marks it `failed`.
 - `null`: nothing has resolved the field yet.
 
-Together with `claimed_by`, this gives you full provenance: a field claimed by a pipe but resolved by `input` means your input already contained a valid value and the pipe did not run for it.
+Which pipe produces a field is in `field_definitions[name].added_by`. A field added by a pipe but resolved by `input` means your input already contained a valid value and the pipe did not run for it.
 
 #### record.field.format
 
