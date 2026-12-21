@@ -51,26 +51,31 @@ import { cn } from "@/lib/utils";
  *  leaves home. */
 const turn = takeTurns<object>({ media: "(min-width: 64rem)", hold: BEAT });
 
-type Pt = [x: number, y: number];
-type Drawn = { progress: MotionValue<number> };
+/* The kit below (the colours, the ways, `Marble`, `Tile`, `Stage`) is also
+   what the product pages' drawings are made of (features/signals-page,
+   crm-page and workflows-page), so every drawing on a white card is of one
+   piece with these three. */
 
-const INK = "#1c2333";
+export type Pt = [x: number, y: number];
+export type Drawn = { progress: MotionValue<number> };
+
+export const INK = "#1c2333";
 /** A tile: something that is there, in the page's paper on a white card. */
-const TILE = "var(--paper)";
+export const TILE = "var(--paper)";
 /** Something a tool has touched, and the others' lines. */
-const TOUCHED = "var(--rule-strong)";
-const LINE = "var(--mark-text-large)";
-const INDIGO = "var(--primary)";
+export const TOUCHED = "var(--rule-strong)";
+export const LINE = "var(--mark-text-large)";
+export const INDIGO = "var(--primary)";
 
 /** When the marble sets out, and when it is back or has arrived. */
-const FROM = 0.05;
-const TO = 0.95;
+export const FROM = 0.05;
+export const TO = 0.95;
 
 /* ---- Ways ---------------------------------------------------------------- */
 
 /** A way from `a` to `b` that leaves level and arrives level, like a cable
  *  from one socket to another. */
-function sway(a: Pt, b: Pt) {
+export function sway(a: Pt, b: Pt) {
   const mid = (a[0] + b[0]) / 2;
   const c1: Pt = [mid, a[1]];
   const c2: Pt = [mid, b[1]];
@@ -86,7 +91,7 @@ function sway(a: Pt, b: Pt) {
     },
   };
 }
-type Way = ReturnType<typeof sway>;
+export type Way = ReturnType<typeof sway>;
 
 /* A trip: out, a moment there, and home again. */
 const OUT = 0.4;
@@ -103,14 +108,14 @@ const reach = (u: number) =>
   u < OUT ? ease(u / OUT) : u < BACK ? 1 : 1 - ease((u - BACK) / (1 - BACK));
 /** When trip `i` of `count` gets there, and when it is home, as points of
  *  the run. */
-const there = (i: number, count: number) =>
+export const there = (i: number, count: number) =>
   FROM + ((i + OUT) / count) * (TO - FROM);
-const home = (i: number, count: number) =>
+export const home = (i: number, count: number) =>
   FROM + ((i + 1) / count) * (TO - FROM);
 
 /** The marble on its rounds: out along one way after another and home.
  *  How far it is from `seat`, where every way begins. */
-function useRounds(progress: MotionValue<number>, ways: Way[], seat: Pt) {
+export function useRounds(progress: MotionValue<number>, ways: Way[], seat: Pt) {
   const where = (p: number) => {
     const { index, u } = trip(p, ways.length);
     return ways[index].at(reach(u));
@@ -122,7 +127,7 @@ function useRounds(progress: MotionValue<number>, ways: Way[], seat: Pt) {
 }
 
 /** A way, drawn as the marble first goes along it. It stays. */
-function Trace({
+export function Trace({
   progress,
   way,
   i,
@@ -139,7 +144,7 @@ function Trace({
  *  picture's units, not fixed on screen: a path that keeps its weight
  *  (non-scaling-stroke) has its dashes measured on screen too, and then a
  *  line drawn "to the end" stops a tenth short of it on a desktop. */
-function Drawing({
+export function Drawing({
   d,
   drawn,
   stroke,
@@ -169,7 +174,7 @@ function Drawing({
  *  `seat`, which is in the markup, and `x` and `y` are how far it has gone
  *  from there: the server prints no motion values, and a ball placed only
  *  by them lies in the picture's corner until the page's script has run. */
-function Marble({
+export function Marble({
   seat,
   x,
   y,
@@ -194,7 +199,7 @@ function Marble({
   );
 }
 
-function Tile({
+export function Tile({
   x,
   y,
   w,
@@ -216,7 +221,7 @@ function Tile({
  *  own type, and what it shows for readers who do not see it. The picture
  *  has no margin of its own: its left edge is the left edge of the card's
  *  text, at every width, and the card gives it its room (`className`). */
-function Stage({
+export function Stage({
   w,
   h,
   seconds,
@@ -229,8 +234,18 @@ function Stage({
   h: number;
   seconds: number;
   shows: string;
-  /** Each word and where its top left corner is, in the picture's units. */
-  words: [text: string, x: number, y: number][];
+  /** Each word and where its top left corner is, in the picture's units.
+   *  A word that is said only for a part of the run names that part: when
+   *  it comes and when it goes, as points of the run. A word that `ends`
+   *  at x is set from its right edge, so it stays on a narrow card, where
+   *  the words keep their size and the picture does not. */
+  words: [
+    text: string,
+    x: number,
+    y: number,
+    said?: [number, number] | null,
+    ends?: boolean,
+  ][];
   className?: string;
   children: (progress: MotionValue<number>) => ReactNode;
 }) {
@@ -247,17 +262,55 @@ function Stage({
         >
           {children(progress)}
         </svg>
-        {words.map(([text, x, y]) => (
-          <span
+        {words.map(([text, x, y, said, ends]) => (
+          <Word
             key={text}
-            className="absolute whitespace-nowrap text-[13px] font-medium leading-none text-muted-foreground"
-            style={{ left: `${(x / w) * 100}%`, top: `${(y / h) * 100}%` }}
+            progress={progress}
+            said={said ?? undefined}
+            left={ends ? undefined : `${(x / w) * 100}%`}
+            right={ends ? `${100 - (x / w) * 100}%` : undefined}
+            top={`${(y / h) * 100}%`}
           >
             {text}
-          </span>
+          </Word>
         ))}
       </div>
     </figure>
+  );
+}
+
+/** A word on a drawing. One that is `said` for a part of the run is in
+ *  ink while it is there: it is what the drawing says at that moment. */
+function Word({
+  progress,
+  said,
+  left,
+  right,
+  top,
+  children,
+}: Drawn & {
+  said?: [number, number];
+  left?: string;
+  right?: string;
+  top: string;
+  children: string;
+}) {
+  const opacity = useTransform(progress, (p) =>
+    said
+      ? ease(span(p, said[0], said[0] + 0.03)) *
+        (1 - ease(span(p, said[1], said[1] + 0.03)))
+      : 1,
+  );
+  return (
+    <motion.span
+      className={cn(
+        "absolute whitespace-nowrap text-[13px] font-medium leading-none",
+        said ? "text-foreground" : "text-muted-foreground",
+      )}
+      style={{ left, right, top, opacity }}
+    >
+      {children}
+    </motion.span>
   );
 }
 

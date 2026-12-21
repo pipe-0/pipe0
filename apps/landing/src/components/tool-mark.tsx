@@ -20,6 +20,7 @@ export const logos: Record<string, string> = {
   Deepline: "/media/website/logos/replaced-deepline.png",
   Apollo: "/media/reviews/logos/apollo.png",
   "Ocean.io": "/media/reviews/logos/ocean.png",
+  CompanyEnrich: "/media/reviews/logos/companyenrich.png",
   ZoomInfo: "/media/reviews/logos/zoominfo.png",
   Freckle: "/media/reviews/logos/freckle.png",
   Cargo: "/media/reviews/logos/cargo.png",

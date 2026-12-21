@@ -127,6 +127,21 @@ async function entries(): Promise<Entry[]> {
       priority: 0.9,
     },
     {
+      url: url("/sales-signals"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: url("/crm-enrichment"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: url("/gtm-workflows"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: url("/pricing"),
       changeFrequency: "monthly",
       priority: 0.8,

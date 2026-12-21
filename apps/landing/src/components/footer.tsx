@@ -73,6 +73,9 @@ const footerColumns = (
         { label: "GTM Teams", href: "/" },
         { label: "GTM data for agents", href: "/mcp" },
         { label: "Enrichment & search API", href: "/enrichment-api" },
+        { label: "Sales signals", href: "/sales-signals" },
+        { label: "CRM enrichment", href: "/crm-enrichment" },
+        { label: "GTM workflows", href: "/gtm-workflows" },
         { label: "pipe0 Sheets", href: "/docs/sheets" },
         { label: "Slack integration", href: "/integrations/slack" },
         {

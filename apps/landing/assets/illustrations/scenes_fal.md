@@ -591,3 +591,49 @@ cwebp -q 90 -alpha_q 95 email96.png -o public/media/docs/icons/email.webp
 `providers` loses its lowest disc when its cell is cut alone: cut the
 whole sheet once (`cut b.png all.png 0 0 2048 2048`) and crop the cell
 out of that.
+
+## Menu and signal icons
+
+The pictures in the header's Products menu and on the product pages
+(`plastic-icon.tsx`, 2026-12-21): one for each product (`sheet`, `agent`,
+`api`, `signal`, `records`, `workflow`) and one for each ready-made signal
+on /sales-signals. Same recipe as the docs icons above: Sume,
+`nano-banana-pro`, `1:1`, `2K`, no reference image, the same first and
+last paragraph. Three renders, nine objects each, kept as
+`scenes/pale/icons-menu.webp`, `icons-signals-a.webp` and
+`icons-signals-b.webp`. They are shown at 28 to 40px, so each is encoded
+at 160px.
+
+Menu sheet (`sheet`, `agent`, `api` / unused, `records`, unused /
+`signal`, unused, unused):
+
+> Top row, left to right: a thick rounded square slab seen slightly from above, its top divided into a three by three grid of raised rounded square cells, like a small spreadsheet; a chunky rounded speech bubble with a small tail at the lower left and one raised four-pointed sparkle star in its middle; a pair of thick, chunky curly braces standing side by side like sculpted typography, with a wide gap between them.
+> Middle row, left to right: a small chunky lighthouse with a round base, a short tapering tower and a rounded lamp room on top; a small open card index box seen from the front and slightly above, holding three thick upright index cards, each with a rounded tab; three rounded cubes in a row, joined to each other by short thick rods, like a chain of building blocks.
+> Bottom row, left to right: a chunky bell with a round clapper; two thick curved arrows chasing each other in a circle, like a refresh symbol; a thick horseshoe magnet standing on its two ends.
+
+The three cubes in a row were too wide to read at 40px; `workflow` is the
+three discs from signal sheet B.
+
+Signal sheet A (`job`, `title`, `move` / `funding`, `acquisition`, `news`
+/ `headcount`, `hiring`, `meeting`):
+
+> Top row, left to right: a chunky briefcase with a thick rounded handle; a thick round medal hanging from a short folded ribbon; a thick map pin, a teardrop shape with a round hole in it, standing on its point.
+> Middle row, left to right: a short stack of three thick coins; two thick chain links hooked into each other; a thick folded newspaper with a few raised blank blocks on its front.
+> Bottom row, left to right: three thick rounded bars of rising height standing side by side, like a small bar chart; a chunky megaphone; a thick calendar leaf with two rings at its top and one raised rounded square on its face.
+
+Signal sheet B (`reply`, `inbox`, `webhook` / `mention`, `feed`, `search`
+/ `workflow`, unused, unused):
+
+> Top row, left to right: a chunky closed envelope; a thick open tray with one thick sheet lying in it, like an inbox; a thick, smooth hook with a round eye at its top, like a large fishing hook without a barb.
+> Middle row, left to right: a chunky rounded speech bubble with three raised round dots in its middle; a ball with two thick curved arcs fanning out from it to the upper right, like a broadcast symbol; a chunky magnifying glass with a thick handle.
+> Bottom row, left to right: three thick round discs arranged in a compact triangle, one on the left and two on the right one above the other, joined by short thick rods, about as tall as it is wide; a chunky satellite dish on a short stand; a thick round target of two rings with a chunky dart stuck in its middle.
+
+Cut as the docs icons are, from the whole sheet, each fitted into 176px
+on a 200px square and scaled to 160px. `film_cut` keeps one piece of an
+object made of separate pieces: of `headcount` it keeps one bar, of `feed`
+only the ball. Those two cells are cut by their ground instead, the white
+that is connected to the cell's edge:
+
+```sh
+ffmpeg -i sheet.png -filter_complex "[0]crop=683:683:X:Y,format=rgb24,split[rgb][m];[m]format=gray,geq=lum='if(gt(lum(X,Y),247),255,0)',floodfill=x=0:y=0:s0=255:d0=128,geq=lum='if(eq(lum(X,Y),128),0,255)',erosion,gblur=sigma=0.8[a];[rgb][a]alphamerge" -frames:v 1 cell.png
+```

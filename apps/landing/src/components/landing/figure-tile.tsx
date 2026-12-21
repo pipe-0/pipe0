@@ -14,16 +14,25 @@ export function Tile({
   figure,
   title,
   children,
+  before,
 }: {
   figure: ReactNode;
   title: string;
   children: ReactNode;
+  /** The way things were, beside pipe0's card: its drawing pale and
+   *  without colour, its title in the grey of its words, so the card that
+   *  stays in colour reads as the answer at a glance. */
+  before?: boolean;
 }) {
   return (
     <Cell>
-      {figure}
+      <div className={cn(before && "opacity-55 grayscale")}>{figure}</div>
       <div className={paperPad}>
-        <h3 className={type.heading}>{title}</h3>
+        <h3
+          className={cn(type.heading, before && "text-muted-foreground")}
+        >
+          {title}
+        </h3>
         <p className={cn("mt-3 max-w-[52ch] text-pretty", type.body)}>
           {children}
         </p>

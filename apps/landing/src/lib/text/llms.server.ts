@@ -39,6 +39,15 @@ export async function llmsTxt() {
     "- [Enrichment & search API](https://pipe0.com/enrichment-api): One call across 50+ providers and 1B+ profiles, built to sit inside your own product",
   );
   lines.push(
+    "- [Sales signals](https://pipe0.com/sales-signals): Ready-made signals for lists of people and companies (job changes, funding rounds, news, booked meetings, replies), and any other signal built from a schedule, a search, and a yes or no question",
+  );
+  lines.push(
+    "- [CRM enrichment](https://pipe0.com/crm-enrichment): Keep HubSpot, Salesforce, or Attio current from 50+ data providers and your own data, with writes that look for the record first and change only the fields you name",
+  );
+  lines.push(
+    "- [GTM workflows](https://pipe0.com/gtm-workflows): Workflows an agent builds from 150+ steps, checked before they run, and run from an agent, from code, or in a sheet",
+  );
+  lines.push(
     "- [Pricing](https://pipe0.com/pricing): Usage-based credits, free tier, no credit card required",
   );
   lines.push(

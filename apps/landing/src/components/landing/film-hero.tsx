@@ -118,6 +118,34 @@ export function MarkRow({
   );
 }
 
+/** One mark of a `MarkRow` for something that publishes only an icon: the
+ *  icon and its name beside it. `tile` is the colour an icon stands on
+ *  where it has no ground of its own. */
+export function NamedMark({
+  src,
+  name,
+  tile,
+}: {
+  src: string;
+  name: string;
+  tile?: string | null;
+}) {
+  return (
+    <li className="flex items-center gap-2.5 whitespace-nowrap text-[18px] font-medium tracking-[-0.02em] text-foreground">
+      <img
+        src={src}
+        alt=""
+        width={22}
+        height={22}
+        loading="lazy"
+        className="size-[22px] rounded-[5px] object-contain"
+        style={{ backgroundColor: tile ?? undefined }}
+      />
+      {name}
+    </li>
+  );
+}
+
 /** One copy of the drifting row. Its trailing room is one gap, so the two
  *  copies meet without a seam. */
 const driftRow = "flex shrink-0 items-center gap-x-12 pr-12";

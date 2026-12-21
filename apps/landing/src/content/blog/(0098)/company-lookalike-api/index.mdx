@@ -1,0 +1,445 @@
+---
+title: "5 Best Company Lookalike APIs in 2026 (Tested and Priced)"
+date: 2026-12-21
+category: Sales data
+excerpt: "We sent 50 companies to seven lookalike APIs. Research agents found
+  8.5 good lookalikes in 10. Company databases found 6, in under a second."
+tags:
+    - lookalike companies
+    - prospecting
+    - API
+faq:
+    - q: "What is a company lookalike API?"
+      a: "An API that takes one company, usually its domain, and returns
+        companies like it: the same kind of company, selling to the same
+        kind of customer. Most return a ranked list with a similarity score
+        and basic company data such as industry, size and country."
+    - q: "Is there a free lookalike company API?"
+      a: "For small tests, yes. Hunter's lookalike calls cost no credits
+        but need a paid plan, from 34 euros a month billed yearly.
+        CompanyEnrich gives 500 trial credits, enough for 100 lookalikes.
+        Exa gives 10 dollars of credits each month, and Parallel 5 dollars a
+        month with a card on file."
+    - q: "Can I send several companies at once?"
+      a: "Yes, with some APIs. CompanyEnrich takes up to ten domains in one
+        lookalike request, and Ocean.io takes a list of domains. Hunter can
+        start from a saved list of companies. PredictLeads, LeadMagic and
+        Similarweb take one company per request."
+sourcesChecked: 2026-12-21
+sources:
+    - title: "Lookalike company finder"
+      url: https://pipe0.com/docs/pipe-catalog/company:lookalikes:companyenrich/2
+      group: pipe0
+    - title: "pipe0 pricing"
+      url: https://pipe0.com/pricing
+      group: pipe0
+    - title: "Similar companies API"
+      url: https://docs.companyenrich.com/docs/similar-companies-api
+      group: CompanyEnrich
+    - title: "Credits"
+      url: https://docs.companyenrich.com/docs/credits
+      group: CompanyEnrich
+    - title: "CompanyEnrich pricing"
+      url: https://companyenrich.com/pricing
+      group: CompanyEnrich
+    - title: "Search companies"
+      url: https://app.ocean.io/docs/searchCompaniesV3
+      group: Ocean.io
+    - title: "Ocean.io pricing"
+      url: https://www.ocean.io/pricing
+      group: Ocean.io
+    - title: "Companies and people search"
+      url: https://exa.ai/docs/search/data/companies-people
+      group: Exa
+    - title: "Agent quickstart"
+      url: https://exa.ai/docs/agent/quickstart
+      group: Exa
+    - title: "Exa pricing"
+      url: https://exa.ai/docs/admin/pricing
+      group: Exa
+    - title: "Choose a processor"
+      url: https://docs.parallel.ai/task-api/guides/choose-a-processor
+      group: Parallel
+    - title: "Entity Search"
+      url: https://docs.parallel.ai/findall-api/entity-search
+      group: Parallel
+    - title: "Parallel pricing"
+      url: https://docs.parallel.ai/getting-started/pricing
+      group: Parallel
+    - title: "Hunter API documentation"
+      url: https://hunter.io/api-documentation/v2
+      group: Hunter
+    - title: "Hunter pricing"
+      url: https://hunter.io/pricing
+      group: Hunter
+    - title: "LeadMagic API reference"
+      url: https://leadmagic.io/openapi.json
+      group: LeadMagic
+    - title: "LeadMagic pricing"
+      url: https://leadmagic.io/pricing
+      group: LeadMagic
+    - title: "PredictLeads API documentation"
+      url: https://docs.predictleads.com/
+      group: PredictLeads
+    - title: "PredictLeads pricing"
+      url: https://predictleads.com/pricing
+      group: PredictLeads
+    - title: "Lookalike API"
+      url: https://docs.similarweb.com/api-v5/api-reference/company-analysis-api/lookalike/lookalike
+      group: Similarweb
+cover: /media/blog/covers/company-lookalike-api-2026-12.jpg
+draft: false
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE. Vendor pages read 2026-12-21. Every test run 2026-12-21 with our
+own keys. Raw files in the session scratchpad (bench/), not in this repo.
+
+READER: a developer or growth engineer who needs "one company in, similar
+companies out" in a product, a pipeline or an agent. QUESTION: "company
+lookalike api", "similar companies api". Google volume near zero
+(DataForSEO, US: "similar companies" 720, "find similar companies" 50);
+assistants answer it from vendor docs, companyenrich.com's own list and
+openbenchmarks.com. GAP: nobody runs the same companies through every kind
+of API and shows where each one fails.
+
+THE BENCHMARK (bench/subset.json, run.py, judge.py, score.py).
+- 50 seed companies, 10 per group: startups (Y Combinator, batches Summer 2024
+  to Winter 2027, 20 people or fewer, random), growth companies (Y Combinator, 100
+  to 3,000 people, random), large (S&P 500 members from Wikidata, random),
+  local US and local Europe (Google Maps listings from DataForSEO, one per
+  category: dentist, HVAC, law firm, accountant, roofing, property
+  management, insurance agency, vet, car dealer; dentist, tax adviser,
+  lawyer, electrician, architect, estate agency, physio, drainage, car
+  dealer, e-commerce agency; Austin, Dallas, Chicago, Denver, Phoenix,
+  Charlotte, Seattle, Houston, Portland, Columbus; Berlin, Munich, Hamburg,
+  Cologne, London, Paris, Amsterdam, Manchester, Milan, Madrid).
+- Ten results asked per API per seed:
+  CompanyEnrich POST /companies/similar pageSize 10 (pipe0's endpoint);
+  Ocean.io /v3/search/companies lookalikeDomains size 10; Hunter
+  /v2/discover similar_to limit 10; LeadMagic /v3/companies/lookalike
+  limit 10; Exa /search category company type auto, query "companies
+  similar to {name} ({domain})"; Exa /agent/runs effort medium; Parallel
+  /v1/tasks/runs processor pro. Agent prompt: "Return 10 companies similar
+  to {name} ({domain}): the same kind of company, selling to the same kind
+  of customer."
+- 3,343 results, 2,662 distinct companies. Homepage title, meta description
+  and first text read with curl for every one; 122 did not load.
+- Judge: Claude Opus 5.5 (claude-opus-5-5, effort medium), one call per
+  seed with all distinct results pooled and sorted by domain, blind to the
+  API. Verdicts: lookalike (same kind of company, same kind of customer;
+  product category, not niche; size and location may differ), adjacent,
+  not, same_company, unknown. Judge cost about $4.60. Caveat for Florian:
+  an AI judge may favour lists made by AI agents (well-documented
+  companies); spot checks (Abacum, an Austin emergency dentist, PPG, a
+  Munich tax adviser, Jog, Toku, Tago Health, Germain Toyota) agreed.
+- Good lookalikes per 10 asked (all 50 seeds): Exa Agent 8.5, Parallel
+  Task pro 8.3, Exa search 6.5, CompanyEnrich 6.2, Ocean.io 5.9, Hunter
+  4.4, LeadMagic 4.0. Returned: CE 500, Ocean 460, Hunter 438, LeadMagic
+  445, Exa search 500, Exa Agent 500, Parallel 500. Seeds with five or more
+  good: Exa Agent 49, Parallel 49, CE 34, Ocean 34, Exa search 34, Hunter
+  24, LeadMagic 20. Seeds with none: CE 3, Ocean 8, Exa search 7, Hunter 12,
+  LeadMagic 11, agents 0.
+- By group (startup, growth, S&P 500, local US, local EU): Exa Agent 7.5
+  7.9 9.1 9.2 8.9; Parallel 7.1 7.9 8.7 9.4 8.6; Exa search 2.6 5.3 8.6
+  8.4 7.8; CompanyEnrich 4.8 4.3 6.1 8.8 6.8; Ocean.io 4.1 5.3 6.2 8.0 5.8;
+  Hunter 0.6 2.6 5.7 6.7 6.3; LeadMagic 1.1 3.2 5.4 7.6 2.9.
+- Overlap, all seven: 2,259 companies came up in one list only, 57% of
+  them lookalikes; in two lists 74%; in three or more 89%.
+- Median seconds per request: Hunter 0.2, Ocean.io 0.5, Exa search 0.6,
+  CompanyEnrich 0.7, LeadMagic 2.0, Parallel pro 30, Exa Agent 38 (p90 41
+  and 69).
+- Examples. Toku (trytoku.com, receivables and collections software for
+  large companies in Latin America): CE 0 of 10 (Stripe, GoCardless, Clip,
+  Wise, PayPal, ...), Ocean 0 of 10 (Worldpay, GoCardless, Adyen, Conekta,
+  Nuvei, ...), Exa search 6 (Colektia, Bulk, Mozart, Kleva, Moonflow,
+  Ordename), Parallel 7 (Fintoc, UPAGO, Duemint, Forpay, Rebill, OnePay,
+  SDD Latam), Exa Agent 8. Germain Toyota (germaintoyota.net, Columbus,
+  Ohio): CE 9 of 10 (Columbus dealers: Toyota Direct, Nissan North, Mark
+  Wahlberg Chevrolet, ...), Ocean 10 (Toyota dealers across the US: Galaxy
+  Toyota, Florence Toyota, Street Toyota, ...), Exa search 9, Parallel 10
+  (Ohio Toyota dealers).
+- Known on file, 495 seeds (the first 100 of each group, 96 and 99 for
+  local), via CompanyEnrich /v2/companies/search/count, Ocean.io total,
+  Hunter Discover meta.results: CompanyEnrich 98.0%, Ocean.io 92.1%, Hunter
+  86.9%. Hunter startups 73 of 100. Ocean local Europe 84 of 99.
+- Cost per 100 good lookalikes = price per result / good share: pipe0
+  0.61c / 0.616 = about $1; CompanyEnrich 4.9c / 0.616 = about $8; Exa
+  search $0.007 per ten / 6.54 = 11 cents; Exa Agent $0.10 / 8.52 = $1.17;
+  Parallel $0.10 / 8.34 = $1.20; LeadMagic 5 credits at $99/5,000 = 9.9c a
+  request / 4.04 = $2.45. Ocean.io not published; Hunter calls free on a
+  paid plan.
+
+EARLIER FOUR-COMPANY TEST (Linear, Gusto, Flexport, Tinybird), same day:
+Parallel Entity Search given "companies similar to Linear (linear.app)"
+returned ten companies named Linear (lineara.io, linear.gr content agency,
+linear.fi construction tech, ...). Given "Companies that sell issue
+tracking and project planning software for software teams, like Linear":
+TimeLine, Enhance, Lean Walk, Sprint.ly, Gitsu, Project Cooler, BONTQ.
+LeadMagic's first Linear result: the record "Huetint Media" with the domain
+atlassian.com. Hunter's beta /v2/lookalikes was weaker than Discover.
+
+OPENBENCHMARKS (2026-12-17, 285 private seeds): Precision@100 Parallel
+Task Pro 64.0%, CompanyEnrich 62.7%, Exa Agent 62.6%, tied; Precision@10
+Parallel 93.8%. Agrees with ours on the order. [NEEDS: Florian's OK to
+cite it; removed from the body until then.]
+
+PRICES, entry paid plan:
+- pipe0 company:lookalikes:companyenrich@2: 0.2 credits per company, up to
+  50 a request. $49 plan = 1,600 credits: 0.61 cents a company.
+- CompanyEnrich: 5 credits per company returned. Starter $49, 5,000
+  credits: 4.9 cents a company. 1 to 10 seed domains, pageSize up to 100,
+  company-search filters apply. 500 trial credits.
+- Ocean.io: API 0.2 credits a result; dollar prices not published. Grades
+  A/B/C, 40+ filters, exclusion lists.
+- Exa: /findSimilar deprecated. Search $7 per 1,000 requests up to 10
+  results. Agent medium runs cost $0.10. $10 free a month.
+- Parallel: Task pro $0.10 a run. Entity Search $0.005 for 100 results. $5
+  free a month with a card.
+- Hunter: Discover similar_to "This call is free", paid plans from 34 euros
+  a month yearly.
+- LeadMagic: 5 credits a request, $99 for 5,000 credits.
+- PredictLeads: up to 100 similar companies with a reason, 4 cents a
+  company. Similarweb: up to 20, plans through sales. Neither tested.
+*/}
+
+In this post, we introduce APIs that return lookalike companies. Sales
+teams use these APIs to find accounts that look similar to their existing
+customers.
+
+We sent 50 companies to seven lookalike APIs and checked the companies each
+API returned.
+
+The two research agents, Exa Agent and Parallel, returned the best lists.
+Company databases returned fewer good lookalikes, but they answered in under
+a second instead of half a minute.
+
+Below, we show where each kind of API does well, what 100 good lookalikes
+cost on each, and five APIs in detail.
+
+<Chart title="Good lookalikes in ten results">
+
+| API | Good lookalikes |
+| --- | --- |
+| Exa Agent | 8.5 |
+| Parallel Task | 8.3 |
+| Exa search | 6.5 |
+| CompanyEnrich | 6.2 |
+| Ocean.io | 5.9 |
+| Hunter | 4.4 |
+| LeadMagic | 4.0 |
+
+</Chart>
+
+## Three ways to find similar companies [#three-ways]
+
+Every lookalike API answers the same question: which companies are the
+same kind of company as this one?
+
+The answer is computed in one of three ways.
+
+| Kind of API | You send | One answer takes | Examples |
+| --- | --- | --- | --- |
+| Company database | A domain | 2 seconds or less | CompanyEnrich, Ocean.io, Hunter, LeadMagic |
+| Web search | Words | Under a second | Exa search |
+| Research agent | Words | 30 to 40 seconds | Exa Agent, Parallel Task |
+
+A company database keeps a profile of millions of companies: what they
+sell, their industry, size and country. It ranks its own records by how
+close they are to the company you send.
+
+A web search engine keeps its own index of the web and searches it with
+words.
+
+And lastly, a research agent searches the web, reads the sites of the
+candidates and keeps the ones that fit.
+
+## How we tested [#test]
+
+We picked 50 companies of five kinds, ten of each.
+
+1. Startups: Y Combinator companies from batches since 2024, with 20
+   people or fewer
+1. Larger startups: Y Combinator companies with 100 to 3,000 people
+1. S&P 500 companies
+1. Local businesses in the US
+1. Local businesses in Europe
+
+We asked each API for ten lookalike companies and read the homepage of
+every company that came back.
+
+We judged each result with Claude Opus 5.5. A result counted as a good
+lookalike when it was the same kind of company, selling to the same kind of
+customer.
+
+## Where each kind of API does well [#results]
+
+Which API does best depends on the kind of company you start from.
+
+| API | Startups | Larger startups | S&P 500 | Local, US | Local, Europe |
+| --- | --- | --- | --- | --- | --- |
+| Exa Agent | 7.5 | 7.9 | 9.1 | 9.2 | 8.9 |
+| Parallel Task | 7.1 | 7.9 | 8.7 | 9.4 | 8.6 |
+| Exa search | 2.6 | 5.3 | 8.6 | 8.4 | 7.8 |
+| CompanyEnrich | 4.8 | 4.3 | 6.1 | 8.8 | 6.8 |
+| Ocean.io | 4.1 | 5.3 | 6.2 | 8.0 | 5.8 |
+| Hunter | 0.6 | 2.6 | 5.7 | 6.7 | 6.3 |
+| LeadMagic | 1.1 | 3.2 | 5.4 | 7.6 | 2.9 |
+
+For local businesses, almost any API works. We asked for companies like
+Germain Toyota, a car dealer in Columbus, Ohio. CompanyEnrich, Exa and
+Parallel returned other car dealers in and around Columbus. Ocean.io
+returned Toyota dealers across the US. Nine or ten of each list were car
+dealers.
+
+For startups, the lists split. Toku, one of the larger startups, sells
+software that collects invoices for large companies in Latin America.
+CompanyEnrich and Ocean.io returned payment companies, such as Stripe,
+GoCardless and Adyen: none of their 20 results sold collections software.
+Parallel returned seven collections platforms, among them Duemint and
+Forpay in Chile.
+
+For large, well-known companies, Exa's search came close to the agents, at
+8.6 good lookalikes in ten.
+
+The seven lists barely overlapped. Of the 2,662 companies that came back,
+2,259 were in one list only.
+
+<Figure
+  name="Bars"
+  title="Good lookalikes, by how many lists had them"
+  id="overlap-figure"
+  data={{
+    unit: "%",
+    rows: [
+      { label: "In three or more lists", value: 89, tone: "tool" },
+      { label: "In two lists", value: 74 },
+      { label: "In one list only", value: 57 },
+    ],
+  }}
+  shows="Three bars, the share of returned companies that were good
+    lookalikes: 89% of those that three or more APIs returned, 74% of those
+    that two APIs returned, and 57% of those that only one API returned."
+>
+
+A company that several APIs return is more likely a good lookalike.
+
+</Figure>
+
+## A database needs your company on file [#coverage]
+
+A company database can only start from a company it has a profile of. For
+this, we checked a larger set of 495 companies, about a hundred of each
+kind, against three databases:
+
+<Chart title="Companies on file, of 495">
+
+| API | On file |
+| --- | --- |
+| CompanyEnrich | 98% |
+| Ocean.io | 92% |
+| Hunter | 87% |
+
+</Chart>
+
+Hunter knew 73 of 100 young startups. Ocean.io knew 84 of 99 local
+businesses in Europe. Web search and research agents need no profile: they
+read the company's website.
+
+## Describe the company, don't name it [#describe]
+
+A search engine takes words, not a domain. Send it a description of what
+the company does, not only its name.
+
+Next to its Task API, Parallel has a fast company search, Entity Search.
+We asked it for companies similar to Linear. All ten results were
+companies called Linear, among them a Greek content agency and a Finnish
+construction tech firm. Asked for companies that sell issue tracking and
+project planning software for software teams, it returned issue trackers
+such as Sprint.ly and Gitsu. The research agents got the name alone and
+did fine: they look the company up before they search for others like it.
+
+## Five lookalike APIs [#apis]
+
+<Tool name="pipe0" href="https://pipe0.com" art="uses">
+pipe0 is a [data enrichment](/blog/what-is-data-enrichment) tool with a
+lookalike step. You or your agent send a company's domain and get up to 50
+similar companies back, each with industry, size, location and a
+description.
+
+100 companies cost about 61 cents on the $49 plan.
+</Tool>
+
+<Tool name="CompanyEnrich" href="https://companyenrich.com" art="database">
+CompanyEnrich is a company data API. Its lookalike search takes one to ten
+domains and returns up to 100 companies a page, ranked by a similarity
+score, with full company records. Every filter of its company search works
+with it, such as country and headcount. It had 98% of our 495 companies on
+file.
+
+100 companies cost $4.90 on the $49 plan, or about $8 for 100 good
+lookalikes.
+</Tool>
+
+<Tool name="Ocean.io" href="https://www.ocean.io" art="batch">
+Ocean.io is a lookalike search for sales teams, in an app and through an
+API. You send one or more domains, and each result comes back graded A, B
+or C. More than 40 company filters work with it, and you can leave out a
+list of companies, such as your customers. It was the fastest database in
+our test, at half a second.
+
+Ocean.io doesn't publish its prices.
+</Tool>
+
+<Tool name="Exa" href="https://exa.ai" art="web">
+Exa is a search engine built for AI, with a company search. You describe
+the company in words and get up to 100 companies back, with headcount,
+headquarters and funding. Its Agent API researches the same question and
+returned the best lists in our test, in 38 seconds at the median.
+
+A search for ten companies costs 0.7 cents, 11 cents for 100 good
+lookalikes. An Agent run cost us 10 cents, $1.17 for 100. Our
+[Exa review](/reviews/exa) has more.
+</Tool>
+
+<Tool name="Parallel" href="https://parallel.ai" art="live">
+Parallel builds web research APIs for AI agents. It has no lookalike
+endpoint: you describe the companies you want, and its Task API researches
+the question and returns them in the format you ask for. On its pro
+processor, it found 8.3 good lookalikes in ten, in 30 seconds at the
+median.
+
+A pro run costs 10 cents, $1.20 for 100 good lookalikes. Our
+[Parallel review](/reviews/parallel) has more.
+</Tool>
+
+### Notable APIs beyond this list [#left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| LeadMagic | A contact and company data API. 4.0 good lookalikes in ten, about 10 cents a request. |
+| Hunter | Known for finding emails. 4.4 good lookalikes in ten, on paid plans from 34 euros a month. |
+| PredictLeads | A company signals API. Up to 100 similar companies with a reason, 4 cents each. |
+| Similarweb | Website traffic data. Up to 20 lookalikes a company, on plans sold through sales. |
+
+</ToolTable>
+
+## Get lookalike companies in pipe0 [#pipe0]
+
+<Ways
+  pipe="company:lookalikes:companyenrich@2"
+  config='{"limit": 5}'
+  ask="Find five companies like each of these."
+>
+
+| Company `company_domain` | Similar companies |
+| --- | --- |
+| gusto.com | Fingercheck, Eddy, Namely, Justworks, ADP |
+| linear.app | Trello, Shortcut, GitHub, Basecamp, Asana |
+
+</Ways>

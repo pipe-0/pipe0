@@ -14,8 +14,8 @@ import {
   useSyncExternalStore,
 } from "react";
 
+import { PlasticIcon } from "@/components/features/pipe-catalog/plastic-icon";
 import { buttonSkin, skyInset } from "@/components/grid";
-import { Image } from "@/components/image";
 import { LinkLogoSmall } from "@/components/logo";
 import {
   Sheet,
@@ -25,7 +25,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { appInfo } from "@/lib/const";
-import { products } from "@/lib/products";
+import { productGroups, products } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
 /* The API lives in the Products menu; a second top-level entry for it read
@@ -132,8 +132,6 @@ function ProductsMenu({
   inverse?: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  /* Which product's drawing the menu shows; follows hover and focus. */
-  const [shown, setShown] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
 
   /* Document-level, not on the wrapper: clicking a button does not focus it
@@ -190,8 +188,10 @@ function ProductsMenu({
         />
       </button>
 
-      {/* A small mega-menu: the hovered product's still on the left, the
-          products on the right. At the top of a page it is anchored to the
+      {/* A small mega-menu: the products in labelled groups, a column a
+          group, each product with its picture. The groups share the rows,
+          so a product stands level with the one beside it however long its
+          line runs. At the top of a page the menu is anchored to the
           trigger's left edge so it never runs off the page. Under the
           floating bar it spans the bar; its top padding reaches up over
           the bar's own padding, so the pointer never leaves the menu on
@@ -201,7 +201,7 @@ function ProductsMenu({
           "absolute top-full z-50 transition-[opacity,transform] duration-200 ease-out",
           floating
             ? "-inset-x-px -mt-[9px] pt-[18px]"
-            : "left-0 w-[560px] -translate-x-3 pt-3",
+            : "left-0 w-[600px] -translate-x-3 pt-3 lg:w-[760px]",
           open
             ? "translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-1 opacity-0",
@@ -209,58 +209,51 @@ function ProductsMenu({
       >
         <div
           className={cn(
-            "grid grid-cols-[200px_minmax(0,1fr)] overflow-hidden rounded-[14px] border bg-background font-normal",
+            "grid gap-x-1.5 rounded-[14px] border bg-background p-1.5 font-normal",
             floating
               ? cn("border-transparent", lifted)
               : "border-[var(--rule-strong)] shadow-[0_1px_2px_rgba(14,17,23,0.06),0_18px_44px_rgba(28,35,80,0.14)]",
           )}
+          style={{
+            gridTemplateColumns: `repeat(${productGroups.length}, minmax(0, 1fr))`,
+            gridTemplateRows: `repeat(${1 + Math.max(...productGroups.map((group) => group.items.length))}, auto)`,
+          }}
         >
-          <div
-            aria-hidden
-            className="relative border-r border-[var(--rule)] bg-background"
-          >
-            {products.map((product, i) => (
-              <Image
-                key={product.href}
-                src={product.illustration}
-                alt=""
-                width={1000}
-                height={750}
-                sizes="200px"
-                className={cn(
-                  "absolute inset-0 m-auto h-auto w-[92%] mix-blend-multiply transition-opacity duration-300",
-                  i === shown ? "opacity-100" : "opacity-0",
-                )}
-              />
-            ))}
-          </div>
-          <div className="p-1.5">
-            {products.map((product, i) => (
-              <Link
-                key={product.href}
-                to={product.href}
-                onClick={() => setOpen(false)}
-                onMouseEnter={() => setShown(i)}
-                onFocus={() => setShown(i)}
-                className="group/item flex items-start justify-between gap-4 rounded-[8px] px-4 py-3.5 transition-colors hover:bg-[var(--well)] focus-visible:bg-[var(--well)] focus-visible:outline-none"
-              >
-                <span>
-                  <span className="block text-[16px] font-medium text-foreground">
-                    {product.name}
-                  </span>
-                  <span className="mt-1 block text-[14px] leading-relaxed text-muted-foreground">
-                    {product.description}
-                  </span>
-                </span>
-                <span
-                  aria-hidden
-                  className="pt-0.5 text-muted-foreground opacity-0 transition-[opacity,transform] duration-200 group-hover/item:translate-x-0.5 group-hover/item:opacity-100"
+          {productGroups.map((group) => (
+            <div
+              key={group.label}
+              role="group"
+              aria-label={group.label}
+              className="row-span-full grid grid-rows-subgrid"
+            >
+              <p className="px-3.5 pb-1.5 pt-3 text-[13px] font-medium text-muted-foreground">
+                {group.label}
+              </p>
+              {group.items.map((product) => (
+                <Link
+                  key={product.href}
+                  to={product.href}
+                  onClick={() => setOpen(false)}
+                  className="flex items-start gap-3.5 rounded-[8px] px-3.5 py-3 transition-colors hover:bg-[var(--well)] focus-visible:bg-[var(--well)] focus-visible:outline-none"
                 >
-                  &rarr;
-                </span>
-              </Link>
-            ))}
-          </div>
+                  <PlasticIcon
+                    name={product.icon}
+                    width={40}
+                    height={40}
+                    className="size-10"
+                  />
+                  <span className="min-w-0">
+                    <span className="block text-balance text-[16px] font-medium text-foreground">
+                      {product.name}
+                    </span>
+                    <span className="mt-0.5 block text-[14px] leading-relaxed text-muted-foreground">
+                      {product.description}
+                    </span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -358,10 +351,10 @@ export function Header() {
               <ProductsMenu
                 floating={floating}
                 inverse={onSky}
-                active={
-                  !!matchRoute({ to: "/enrichment-api" }) ||
-                  !!matchRoute({ to: "/mcp" })
-                }
+                active={products.some(
+                  (product) =>
+                    product.href !== "/" && !!matchRoute({ to: product.href }),
+                )}
               />
               {navigationItems.map((item) => (
                 <Link
@@ -430,8 +423,8 @@ export function Header() {
                   <span className="sr-only">Open mobile menu</span>
                 </button>
               </SheetTrigger>
-              {/* Mobile menu: the products as illustrated cards (the same
-                  stills as the desktop Products menu), the plain
+              {/* Mobile menu: the products in the desktop menu's groups,
+                  each a row with its picture and its name; the plain
                   pages as ruled rows, and the two actions pinned to the
                   bottom where a thumb reaches them. */}
               <SheetContent
@@ -444,40 +437,40 @@ export function Header() {
                 </SheetHeader>
 
                 <div className="flex-1 overflow-y-auto px-4 pb-6 pt-5">
-                  <p className="px-1 text-[14px] text-muted-foreground">
-                    Products
-                  </p>
-                  <div className="mt-3 space-y-2.5">
-                    {products.map((product) => (
-                      <Link
-                        key={product.href}
-                        to={product.href}
-                        onClick={() => setIsOpen(false)}
-                        className="flex items-stretch overflow-hidden rounded-[12px] border border-[var(--rule)] transition-colors active:bg-[var(--well)]"
-                      >
-                        <span className="relative flex w-[88px] shrink-0 items-center justify-center border-r border-[var(--rule)] bg-background">
-                          <Image
-                            src={product.illustration}
-                            alt=""
-                            width={1000}
-                            height={750}
-                            sizes="88px"
-                            className="h-auto w-[80px] mix-blend-multiply"
-                          />
-                        </span>
-                        <span className="min-w-0 px-3.5 py-3">
-                          <span className="block text-[16px] font-medium text-foreground">
-                            {product.name}
-                          </span>
-                          <span className="mt-0.5 block text-[14px] leading-snug text-muted-foreground">
-                            {product.description}
-                          </span>
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
+                  {productGroups.map((group) => (
+                    <div
+                      key={group.label}
+                      role="group"
+                      aria-label={group.label}
+                      className="mb-5"
+                    >
+                      <p className="px-1 text-[14px] text-muted-foreground">
+                        {group.label}
+                      </p>
+                      <div className="mt-2.5 space-y-2">
+                        {group.items.map((product) => (
+                          <Link
+                            key={product.href}
+                            to={product.href}
+                            onClick={() => setIsOpen(false)}
+                            className="flex items-center gap-3 rounded-[12px] border border-[var(--rule)] px-3 py-2.5 transition-colors active:bg-[var(--well)]"
+                          >
+                            <PlasticIcon
+                              name={product.icon}
+                              width={36}
+                              height={36}
+                              className="size-9"
+                            />
+                            <span className="min-w-0 text-[16px] font-medium leading-snug text-foreground">
+                              {product.name}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
 
-                  <ul className="mt-6 border-t border-[var(--rule)]">
+                  <ul className="mt-1 border-t border-[var(--rule)]">
                     {navigationItems.map((item) => (
                       <li key={item.to} className="border-b border-[var(--rule)]">
                         <Link

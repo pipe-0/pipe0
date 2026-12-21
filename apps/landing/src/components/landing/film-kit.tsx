@@ -10,7 +10,8 @@ import { colours, type Colour } from "@/components/landing/landing-well";
  * What the landing films share: the clock, the easings, the typist's
  * rhythm, the helper, the portraits and the provider tiles. A film is
  * authored in a fixed 1200x500 space at 30 frames a second and scaled by
- * `.hero-scene`. Used by hero-morph.tsx (homepage) and agent-film.tsx (/mcp).
+ * `.hero-scene`. Used by hero-morph.tsx (homepage), agent-film.tsx (/mcp),
+ * api-film.tsx and the product pages' films.
  */
 
 export const FPS = 30;
@@ -132,18 +133,187 @@ export function useFilmFrame(
   return frame;
 }
 
-/** Keep --hero-scale equal to renderedWidth / 1200 (see .hero-scene-inner). */
-export function useSceneScale(host: RefObject<HTMLDivElement | null>) {
+/** Set the hour of the sky a film stands on: how much of the night and of
+ *  the dawn shows over the day (--night, --dawn on the nearest [data-sky];
+ *  the skies are in globals.css). By contrast: night behind a white sheet,
+ *  day behind a dark window. */
+export function useSkyHour(
+  host: RefObject<HTMLDivElement | null>,
+  night: number,
+  dawn: number,
+) {
+  useEffect(() => {
+    const sky = host.current?.closest<HTMLElement>("[data-sky]");
+    if (!sky) return;
+    sky.style.setProperty("--night", night.toFixed(3));
+    sky.style.setProperty("--dawn", dawn.toFixed(3));
+  }, [host, night, dawn]);
+}
+
+/** Keep --hero-scale equal to renderedWidth / `width` (see
+ *  .hero-scene-inner): 1200 for a film, a figure's own width for one
+ *  drawn in fixed units. */
+export function useSceneScale(
+  host: RefObject<HTMLDivElement | null>,
+  width = 1200,
+) {
   useEffect(() => {
     const el = host.current;
     if (!el) return;
     const apply = () =>
-      el.style.setProperty("--hero-scale", String(el.clientWidth / 1200));
+      el.style.setProperty("--hero-scale", String(el.clientWidth / width));
     apply();
     const ro = new ResizeObserver(apply);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [host]);
+  }, [host, width]);
+}
+
+/* ---- A change, shown where it happens ---- */
+
+/** Roughly how wide a line of the films' sans is, for marks laid over
+ *  it: Schibsted runs about half an em a letter. */
+export const textWidth = (text: string, size: number) => text.length * size * 0.5;
+
+/**
+ * A hand-drawn wavy strike through a value that is out of date, drawn from
+ * left to right as `drawn` goes from 0 to 1. Its middle is at `y`.
+ */
+export function Squiggle({
+  x,
+  y,
+  w,
+  drawn,
+  colour = "#3b49e0",
+  weight = 2.2,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  drawn: number;
+  colour?: string;
+  weight?: number;
+}) {
+  if (drawn <= 0) return null;
+  const n = Math.max(3, Math.round(w / 10));
+  const step = (w + 8) / n;
+  let d = "M0 6";
+  for (let i = 0; i < n; i++) {
+    const rise = (i % 2 ? 1 : -1) * (5 + noise(i * 5 + w) * 2.5);
+    d += ` q${(step / 2).toFixed(2)} ${rise.toFixed(2)} ${step.toFixed(2)} 0`;
+  }
+  return (
+    <svg
+      viewBox={`-2 -4 ${w + 12} 20`}
+      style={abs({
+        left: x - 6,
+        top: y - 10,
+        width: w + 12,
+        height: 20,
+        overflow: "visible",
+      })}
+    >
+      <path
+        d={d}
+        fill="none"
+        stroke={colour}
+        strokeWidth={weight}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        pathLength={1}
+        strokeDasharray={1}
+        strokeDashoffset={1 - clamp01(drawn)}
+      />
+    </svg>
+  );
+}
+
+/** A value's grey once it is out of date. */
+export const FADED = "#9aa1b3";
+
+/** A line of a film's sheet, its middle at `y`. */
+export const line = (
+  x: number,
+  y: number,
+  size: number,
+  extra?: CSSProperties,
+): CSSProperties =>
+  abs({
+    left: x,
+    top: y - size * 0.7,
+    lineHeight: `${size * 1.4}px`,
+    fontSize: size,
+    whiteSpace: "nowrap",
+    ...extra,
+  });
+
+/**
+ * One value replaced by another, in place: the old one is struck through
+ * with a squiggle in `mark`, slides off to the left, and the new one comes
+ * in from the right in `ink` (indigo: pipe0 wrote it). Without `strike` the
+ * old one only slides away. `pace` above 1 is quicker. `was` is the old
+ * value's colour: faded where it is already out of date at rest.
+ */
+export function Swap({
+  frame,
+  at,
+  x,
+  y,
+  size,
+  from,
+  to,
+  strike,
+  pace = 1,
+  mark = "#3b49e0",
+  ink = "#3b49e0",
+  was = FADED,
+}: {
+  frame: number;
+  at: number;
+  x: number;
+  y: number;
+  size: number;
+  from: string;
+  to: string;
+  strike?: boolean;
+  pace?: number;
+  mark?: string;
+  ink?: string;
+  was?: string;
+}) {
+  const t = (frame - at) * pace;
+  const drawn = strike ? clamp01(t / 12) : 0;
+  const gone = prog(t, strike ? 16 : 0, 9);
+  const come = prog(t, strike ? 20 : 4, 11);
+  return (
+    <>
+      {gone < 1 && (
+        <span style={line(x - gone * 14, y, size, { color: was, opacity: 1 - gone })}>
+          {from}
+        </span>
+      )}
+      {gone < 1 && (
+        <Squiggle
+          x={x - gone * 14}
+          y={y}
+          w={textWidth(from, size)}
+          drawn={drawn}
+          colour={mark}
+        />
+      )}
+      {come > 0 && (
+        <span
+          style={line(x + (1 - come) * 16, y, size, {
+            color: ink,
+            fontWeight: 500,
+            opacity: come,
+          })}
+        >
+          {to}
+        </span>
+      )}
+    </>
+  );
 }
 
 /* ---- Colours ---- */
@@ -158,6 +328,14 @@ export const S = {
 };
 /** The helper's lavender, which is also the cursor's. */
 export const LAVENDER = "#cbc5f7";
+/** The dark a terminal, an editor and a sheet's prompt bar are made of. */
+export const DARK =
+  "radial-gradient(130% 120% at 18% 0%, #1c2148 0%, #11142e 46%, #0c0e22 100%)";
+/** What pipe0 has written, where a film tells it from what was there. */
+export const OURS = "#3b49e0";
+/** The shadow under a window that stands on the sky. */
+export const LIFT =
+  "0 0 0 1px rgba(20,26,90,0.1), 0 36px 80px rgba(18,24,74,0.34), 0 6px 18px rgba(18,24,74,0.14)";
 
 /* ---- Pieces ---- */
 

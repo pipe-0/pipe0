@@ -19,10 +19,13 @@ import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as LandingIndexRouteImport } from './routes/_landing/index'
 import { Route as LandingAiInstructionsRouteImport } from './routes/_landing/ai-instructions'
+import { Route as LandingCrmEnrichmentRouteImport } from './routes/_landing/crm-enrichment'
 import { Route as LandingEnrichmentApiRouteImport } from './routes/_landing/enrichment-api'
+import { Route as LandingGtmWorkflowsRouteImport } from './routes/_landing/gtm-workflows'
 import { Route as LandingMcpRouteImport } from './routes/_landing/mcp'
 import { Route as LandingPricingRouteImport } from './routes/_landing/pricing'
 import { Route as LandingPrivacyRequestRouteImport } from './routes/_landing/privacy-request'
+import { Route as LandingSalesSignalsRouteImport } from './routes/_landing/sales-signals'
 import { Route as LandingSupportRouteImport } from './routes/_landing/support'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiChatIndexDotjsonRouteImport } from './routes/api/chat-index[.]json'
@@ -138,9 +141,19 @@ const LandingAiInstructionsRoute = LandingAiInstructionsRouteImport.update({
   path: '/ai-instructions',
   getParentRoute: () => LandingRoute,
 } as any)
+const LandingCrmEnrichmentRoute = LandingCrmEnrichmentRouteImport.update({
+  id: '/crm-enrichment',
+  path: '/crm-enrichment',
+  getParentRoute: () => LandingRoute,
+} as any)
 const LandingEnrichmentApiRoute = LandingEnrichmentApiRouteImport.update({
   id: '/enrichment-api',
   path: '/enrichment-api',
+  getParentRoute: () => LandingRoute,
+} as any)
+const LandingGtmWorkflowsRoute = LandingGtmWorkflowsRouteImport.update({
+  id: '/gtm-workflows',
+  path: '/gtm-workflows',
   getParentRoute: () => LandingRoute,
 } as any)
 const LandingMcpRoute = LandingMcpRouteImport.update({
@@ -156,6 +169,11 @@ const LandingPricingRoute = LandingPricingRouteImport.update({
 const LandingPrivacyRequestRoute = LandingPrivacyRequestRouteImport.update({
   id: '/privacy-request',
   path: '/privacy-request',
+  getParentRoute: () => LandingRoute,
+} as any)
+const LandingSalesSignalsRoute = LandingSalesSignalsRouteImport.update({
+  id: '/sales-signals',
+  path: '/sales-signals',
   getParentRoute: () => LandingRoute,
 } as any)
 const LandingSupportRoute = LandingSupportRouteImport.update({
@@ -540,10 +558,13 @@ export interface FileRoutesByFullPath {
   '/llms.txt': typeof LlmsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ai-instructions': typeof LandingAiInstructionsRoute
+  '/crm-enrichment': typeof LandingCrmEnrichmentRoute
   '/enrichment-api': typeof LandingEnrichmentApiRoute
+  '/gtm-workflows': typeof LandingGtmWorkflowsRoute
   '/mcp': typeof LandingMcpRoute
   '/pricing': typeof LandingPricingRoute
   '/privacy-request': typeof LandingPrivacyRequestRoute
+  '/sales-signals': typeof LandingSalesSignalsRoute
   '/support': typeof LandingSupportRoute
   '/api/chat': typeof ApiChatRoute
   '/api/chat-index.json': typeof ApiChatIndexDotjsonRoute
@@ -619,10 +640,13 @@ export interface FileRoutesByTo {
   '/llms.txt': typeof LlmsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ai-instructions': typeof LandingAiInstructionsRoute
+  '/crm-enrichment': typeof LandingCrmEnrichmentRoute
   '/enrichment-api': typeof LandingEnrichmentApiRoute
+  '/gtm-workflows': typeof LandingGtmWorkflowsRoute
   '/mcp': typeof LandingMcpRoute
   '/pricing': typeof LandingPricingRoute
   '/privacy-request': typeof LandingPrivacyRequestRoute
+  '/sales-signals': typeof LandingSalesSignalsRoute
   '/support': typeof LandingSupportRoute
   '/api/chat': typeof ApiChatRoute
   '/api/chat-index.json': typeof ApiChatIndexDotjsonRoute
@@ -701,10 +725,13 @@ export interface FileRoutesById {
   '/llms.txt': typeof LlmsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_landing/ai-instructions': typeof LandingAiInstructionsRoute
+  '/_landing/crm-enrichment': typeof LandingCrmEnrichmentRoute
   '/_landing/enrichment-api': typeof LandingEnrichmentApiRoute
+  '/_landing/gtm-workflows': typeof LandingGtmWorkflowsRoute
   '/_landing/mcp': typeof LandingMcpRoute
   '/_landing/pricing': typeof LandingPricingRoute
   '/_landing/privacy-request': typeof LandingPrivacyRequestRoute
+  '/_landing/sales-signals': typeof LandingSalesSignalsRoute
   '/_landing/support': typeof LandingSupportRoute
   '/api/chat': typeof ApiChatRoute
   '/api/chat-index.json': typeof ApiChatIndexDotjsonRoute
@@ -784,10 +811,13 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/sitemap.xml'
     | '/ai-instructions'
+    | '/crm-enrichment'
     | '/enrichment-api'
+    | '/gtm-workflows'
     | '/mcp'
     | '/pricing'
     | '/privacy-request'
+    | '/sales-signals'
     | '/support'
     | '/api/chat'
     | '/api/chat-index.json'
@@ -863,10 +893,13 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/sitemap.xml'
     | '/ai-instructions'
+    | '/crm-enrichment'
     | '/enrichment-api'
+    | '/gtm-workflows'
     | '/mcp'
     | '/pricing'
     | '/privacy-request'
+    | '/sales-signals'
     | '/support'
     | '/api/chat'
     | '/api/chat-index.json'
@@ -944,10 +977,13 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/sitemap.xml'
     | '/_landing/ai-instructions'
+    | '/_landing/crm-enrichment'
     | '/_landing/enrichment-api'
+    | '/_landing/gtm-workflows'
     | '/_landing/mcp'
     | '/_landing/pricing'
     | '/_landing/privacy-request'
+    | '/_landing/sales-signals'
     | '/_landing/support'
     | '/api/chat'
     | '/api/chat-index.json'
@@ -1108,11 +1144,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LandingAiInstructionsRouteImport
       parentRoute: typeof LandingRoute
     }
+    '/_landing/crm-enrichment': {
+      id: '/_landing/crm-enrichment'
+      path: '/crm-enrichment'
+      fullPath: '/crm-enrichment'
+      preLoaderRoute: typeof LandingCrmEnrichmentRouteImport
+      parentRoute: typeof LandingRoute
+    }
     '/_landing/enrichment-api': {
       id: '/_landing/enrichment-api'
       path: '/enrichment-api'
       fullPath: '/enrichment-api'
       preLoaderRoute: typeof LandingEnrichmentApiRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/gtm-workflows': {
+      id: '/_landing/gtm-workflows'
+      path: '/gtm-workflows'
+      fullPath: '/gtm-workflows'
+      preLoaderRoute: typeof LandingGtmWorkflowsRouteImport
       parentRoute: typeof LandingRoute
     }
     '/_landing/mcp': {
@@ -1134,6 +1184,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy-request'
       fullPath: '/privacy-request'
       preLoaderRoute: typeof LandingPrivacyRequestRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/sales-signals': {
+      id: '/_landing/sales-signals'
+      path: '/sales-signals'
+      fullPath: '/sales-signals'
+      preLoaderRoute: typeof LandingSalesSignalsRouteImport
       parentRoute: typeof LandingRoute
     }
     '/_landing/support': {
@@ -1634,10 +1691,13 @@ const ArticleRouteWithChildren =
 
 interface LandingRouteChildren {
   LandingAiInstructionsRoute: typeof LandingAiInstructionsRoute
+  LandingCrmEnrichmentRoute: typeof LandingCrmEnrichmentRoute
   LandingEnrichmentApiRoute: typeof LandingEnrichmentApiRoute
+  LandingGtmWorkflowsRoute: typeof LandingGtmWorkflowsRoute
   LandingMcpRoute: typeof LandingMcpRoute
   LandingPricingRoute: typeof LandingPricingRoute
   LandingPrivacyRequestRoute: typeof LandingPrivacyRequestRoute
+  LandingSalesSignalsRoute: typeof LandingSalesSignalsRoute
   LandingSupportRoute: typeof LandingSupportRoute
   LandingIndexRoute: typeof LandingIndexRoute
   LandingAlternativesAiArkRoute: typeof LandingAlternativesAiArkRoute
@@ -1678,10 +1738,13 @@ interface LandingRouteChildren {
 
 const LandingRouteChildren: LandingRouteChildren = {
   LandingAiInstructionsRoute: LandingAiInstructionsRoute,
+  LandingCrmEnrichmentRoute: LandingCrmEnrichmentRoute,
   LandingEnrichmentApiRoute: LandingEnrichmentApiRoute,
+  LandingGtmWorkflowsRoute: LandingGtmWorkflowsRoute,
   LandingMcpRoute: LandingMcpRoute,
   LandingPricingRoute: LandingPricingRoute,
   LandingPrivacyRequestRoute: LandingPrivacyRequestRoute,
+  LandingSalesSignalsRoute: LandingSalesSignalsRoute,
   LandingSupportRoute: LandingSupportRoute,
   LandingIndexRoute: LandingIndexRoute,
   LandingAlternativesAiArkRoute: LandingAlternativesAiArkRoute,
