@@ -67,6 +67,7 @@ import {
 } from "@/components/features/mcp-page/figures";
 import { History } from "./tech-history-figures";
 import { Agreement, Upkeep } from "./contact-finder-figures";
+import { Scrape } from "./scrape-figures";
 import { Roundtrip } from "./crm-figures";
 import { Keyword } from "./news-figures";
 import {
@@ -148,6 +149,9 @@ export const figures = {
   TwoAddresses,
   // Drawn for the post on LinkedIn data for agents.
   Upkeep,
+  // Drawn for the LinkedIn data reviews and post: a page read into a
+  // record, the employer's domain left open unless a second source joins.
+  Scrape,
   // Drawn for the post on enriching HubSpot.
   Roundtrip,
   // Drawn for the post on company news APIs.

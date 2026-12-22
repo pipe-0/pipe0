@@ -1,0 +1,343 @@
+---
+title: "HarvestAPI review (2026): 100 of 100 LinkedIn profiles in 1.8 seconds, for half a cent"
+description: "HarvestAPI is a LinkedIn data API. It reads a public profile,
+  company page or feed when you ask and returns it as JSON. In our test it
+  found all 100 profiles, in a median of 1.8 seconds, for half a cent each.
+  Its profiles carry no employer domains, and the company behind it names
+  no one."
+tool:
+  name: HarvestAPI
+  url: https://harvestapi.io
+  logo: /media/reviews/logos/harvestapi.png
+  category: Agent data tools
+verdict: "The cheapest and fastest LinkedIn page reads we tested. You get
+  what the public page shows, without employer domains, from a Hong Kong
+  company that names no one."
+relationship: supplier
+disclosure: "pipe0 buys LinkedIn data from HarvestAPI for its cheapest
+  LinkedIn lookups. The scores come from our own tests, not from that
+  relationship."
+sourcesChecked: 2026-12-21
+sources:
+  - title: HarvestAPI pricing
+    url: https://harvestapi.io/#pricing
+  - title: HarvestAPI docs
+    url: https://docs.harvestapi.io
+  - title: HarvestAPI docs, concurrency
+    url: https://docs.harvestapi.io/guides/concurrency.md
+  - title: HarvestAPI docs, your own LinkedIn accounts
+    url: https://docs.harvestapi.io/guides/custom-accounts.md
+  - title: HarvestAPI terms of service
+    url: https://harvestapi.io/info/terms-of-service
+  - title: HarvestAPI privacy policy
+    url: https://harvestapi.io/info/privacy-policy
+  - title: HarvestAPI on Apify
+    url: https://apify.com/harvestapi
+  - title: LinkedIn User Agreement
+    url: https://www.linkedin.com/legal/user-agreement
+scores:
+  easeOfUse:
+    score: 4
+    why: "One request with a LinkedIn URL, one answer. A full queue answers
+      HTTP 200 with the error inside."
+  dataQuality:
+    score: 4
+    why: "Found 100 of 100 profiles and 87 of 87 company pages. Profiles
+      carry no employer domains."
+  pricingValue:
+    score: 4.8
+    why: "Half a cent a profile on the $80 package. Misses are billed, and
+      credits expire after a year."
+  agentAccess:
+    score: 3
+    why: "A plain API with docs in Markdown. No MCP server of its own."
+bestFor:
+  - "You need LinkedIn profiles, company pages or posts at the lowest price"
+  - "Your agent waits on the answer, and seconds matter"
+  - "The public page is enough, and you don't need the employer's domain"
+skipIf:
+  - "Your next step needs the employer's domain, such as a work email lookup"
+  - "Your vendors must sign a data processing agreement"
+  - "You need a named company and people behind your data supplier"
+pricing:
+  asOf: 2026-12-21
+  source: https://harvestapi.io/#pricing
+  startingAt: 20
+  startingAtNote: "Starter package, prepaid. The $80 Basic package lowers
+    every price by 19%."
+  startingAtPeriod: one-time
+  freePlan: true
+authors:
+  - name: Florian
+    title: Founder
+date: 2026-12-21
+faq:
+  - q: "What is HarvestAPI?"
+    a: "HarvestAPI is an API for LinkedIn data. You send the URL of a
+      profile, a company page or a feed, and it reads the public page when
+      you ask and returns it as JSON. It also searches people, companies,
+      jobs, posts and ads."
+  - q: "How much does HarvestAPI cost?"
+    a: "You prepay a package, from $20. A full profile costs $0.0064 on the
+      Starter package and $0.0051 on the $80 Basic package. A company page
+      or a page of posts costs $0.004, or $0.0032 on Basic. Credits expire
+      after a year. In our test, lookups that found nothing were billed."
+  - q: "Does HarvestAPI need my LinkedIn account?"
+    a: "No. It reads public pages without your cookies. You can pass your own
+      LinkedIn cookie for some lookups, and HarvestAPI warns that LinkedIn
+      may restrict that account."
+  - q: "Does HarvestAPI return company domains?"
+    a: "Not on a person's profile. Each job names the employer and its
+      LinkedIn page, not its website. A company page lookup returns the
+      website the company lists on LinkedIn."
+  - q: "Who is behind HarvestAPI?"
+    a: "Aventra Technologies Limited, a company registered in Hong Kong. Its
+      site, docs, GitHub and Apify pages name no founder or team member."
+---
+
+{/*
+FACT BASE (2026-12-21)
+
+Tests (closed repo session 15e613d2, 2026-12-21; HarvestAPI Basic package):
+- Sample: 100 LinkedIn profiles from HarvestAPI's own people search, ten
+  job titles in ten countries (e.g. Head of Sales in Germany, Marketing
+  Manager in the United States), then the employers' company pages from
+  those profiles (87 with a LinkedIn company URL). Every URL was live, so
+  the find rates are an upper bound for lists with old or renamed URLs.
+- Profiles: 100 of 100 found. p50 1.75 s, p90 3.5 s, max 6.0 s.
+- Person posts (first page): 93 of 100 had posts, median 18 posts. p50 1.66
+  s, p90 3.6 s.
+- Company pages: 87 of 87 found. p50 1.04 s, p90 4.1 s.
+- Company posts: 45 of 50 had posts (every second company). p50 2.8 s, p90
+  4.5 s.
+- 19 of 100 profiles listed more than one current job.
+- Earlier probes the same day (free key): a profile that doesn't exist, a
+  malformed URL and an empty feed were all billed at the call's price. A
+  full queue (more calls than the package's concurrency plus its queue)
+  answers HTTP 200 with "status": 429 in the body; those calls were not
+  billed. Queued calls waited up to 26.5 s. An empty balance answers HTTP
+  402. Reposts carry repostedBy and the original post's share URN.
+- Person profiles name each employer and its LinkedIn company URL; no
+  website or domain (also Mindcase). Company pages carry the listed website.
+- Mindcase on the same sample: see reviews/mindcase (fact base there).
+
+Company (all read 2026-12-21):
+- Terms (updated 2026-10-28): "Aventra Technologies Limited", "a company
+  incorporated in the Hong Kong Special Administrative Region", Business
+  Registration Number 80324385, Flat 5, 4/F, Won Hing Building, 74-78
+  Stanley Street, Central, Hong Kong. No governing-law clause. Liability
+  capped at "the greater of one hundred U.S. dollars ($100) or the amounts
+  paid by you for the use of the Services in the six (6) months".
+  "information that is publicly available on the web".
+- Privacy policy (2025-06-14): "As a data processor for public web data",
+  "API logs are retained for 30 days". No DPA, SOC 2 or GDPR statement
+  anywhere on the site.
+- No person named on the site, docs, GitHub org or Apify page (contact
+  address only). Incorporation date not confirmed (HK registry not reached).
+- First public traces: docs repo 2025-02-05, npm package 2025-02-23, first
+  Apify actor 2025-04-23. All Apify actors are titled "(No Cookies)". Docs:
+  user-supplied LinkedIn cookies are accepted, "LinkedIn may restrict your
+  account."
+- No MCP server in docs/llms.txt (2026-12-21).
+
+Pricing (harvestapi.io/#pricing, 2026-12-21): "Pay-As-You-Go pricing. No
+Subscriptions." Packages expire after a year. Free $1 credit (1 at once).
+Starter $20 (5 at once): full profile $0.0064, company $0.004, posts page
+$0.004. Basic $80, 19% off (10): $0.0051, $0.0032, $0.0032. Pro $280, 42%
+off (20): $0.0037, $0.0023, $0.0023. Business $780, 50% off (40): $0.0032,
+$0.002, $0.002. Misses: not stated; billed in our probes.
+
+LinkedIn: User Agreement forbids scraping; LinkedIn v. Nubela (Proxycurl),
+filed Jan 2025, shutdown July 2025 (see /blog/proxycurl-alternatives).
+*/}
+
+<Section title="How HarvestAPI works.">
+
+<Passage
+  title="What is HarvestAPI?"
+  figure="Scrape"
+  seconds={6}
+  shows="A LinkedIn profile page on the left: a photo, a name, a headline and three jobs, each with its company's square. A line reads it from top to bottom, and a record on the right fills as the line passes: name, headline, job title, employer. The last field, the employer's domain, is not on the page and stays empty."
+>
+
+HarvestAPI is an API for LinkedIn data. You send the URL of a profile, a
+company page or a feed. HarvestAPI reads the public page when you ask and
+returns it as JSON. It also searches people, companies, jobs, posts and
+ads.
+
+Because it reads the page live, **you get the page as it is today**. You
+also get only what the page shows. A profile names each employer and its
+LinkedIn page, but not the employer's website. The employer's domain, the
+key most next steps need, isn't there.
+
+</Passage>
+
+<Note title="Who is behind HarvestAPI?">
+
+HarvestAPI is run by Aventra Technologies Limited, a company registered in
+Central, Hong Kong. Its site, docs, GitHub and Apify pages name no founder
+or team member.
+
+Its first public tools appeared in early 2025, as LinkedIn scrapers on the
+Apify marketplace. The API came after.
+
+</Note>
+
+<Note title="HarvestAPI for developers and agents">
+
+A lookup is one request with a LinkedIn URL, and the answer comes back in
+the same call. The docs are written in Markdown, which an agent can read.
+There is no MCP server.
+
+The package you buy sets how many calls run at once: 10 on the $80
+package. When the queue is full, HarvestAPI still answers HTTP 200 and puts
+the error in the body. Check the body, not only the status code.
+
+</Note>
+
+</Section>
+
+<Section title="Data quality.">
+
+<Passage
+  title="Coverage"
+  figure="Share"
+  dated="Tested in December 2026."
+  data={{ parts: [{ label: "Profiles found", hit: 100, of: 100 }, { label: "Company pages found", hit: 87, of: 87 }] }}
+  shows="Two blocks of cells. In the first, all 100 are filled: HarvestAPI found 100 of 100 LinkedIn profiles. In the second, all 87 are filled: it found 87 of 87 company pages."
+>
+
+We looked up 100 people across ten job titles in ten countries, such as
+heads of sales in Germany and marketing managers in the United States.
+**HarvestAPI found all 100 profiles.** It then found all 87 of their
+employers' company pages.
+
+Every URL in this test was live. A list from a CRM holds old and renamed
+profile URLs, and fewer of those will be found.
+
+</Passage>
+
+<Passage
+  title="Posts"
+  figure="Share"
+  dated="Tested in December 2026."
+  data={{ parts: [{ label: "People with posts", hit: 93, of: 100 }, { label: "Companies with posts", hit: 45, of: 50 }] }}
+  shows="Two blocks of cells. In the first, 93 of 100 are filled: HarvestAPI returned posts for 93 of the 100 people. In the second, 45 of 50: it returned posts for 45 of 50 companies."
+>
+
+We asked for the latest posts of the same 100 people. **HarvestAPI
+returned posts for 93 of them**, 18 posts each at the median. The other
+seven had posted nothing.
+
+For 45 of 50 companies it returned a full page of posts. A repost is
+marked as one and points to the original post.
+
+</Passage>
+
+<Passage
+  title="Which job is the main one?"
+  figure="Share"
+  dated="Tested in December 2026."
+  data={{ parts: [{ label: "More than one current job", hit: 19, of: 100 }] }}
+  shows="A block of a hundred cells. 19 are filled: 19 of the 100 profiles listed more than one current job."
+>
+
+A profile lists every job the person marks as current. **19 of our 100
+people listed more than one.** A founder who also advises a startup, or a
+manager with a side business.
+
+HarvestAPI returns them all and doesn't say which one is the main job. If
+your next step needs one employer, you have to pick it yourself.
+
+</Passage>
+
+<Passage
+  title="Speed"
+  figure="Bars"
+  dated="Tested in December 2026."
+  data={{ unit: " s", rows: [{ label: "HarvestAPI, profile", value: 1.8, tone: "tool" }, { label: "Mindcase, profile", value: 6.6 }, { label: "HarvestAPI, company page", value: 1, tone: "tool" }, { label: "Mindcase, company page", value: 15.6 }] }}
+  shows="Four bars on one scale, the median time per lookup on the same 100 people and their employers. HarvestAPI: 1.8 seconds for a profile and 1.0 for a company page. Mindcase: 6.6 seconds for a profile and 15.6 for a company page."
+>
+
+HarvestAPI answered a profile lookup in **a median of 1.8 seconds**, and a
+company page in 1.0. Nine in ten profiles came back within 3.5 seconds.
+
+We sent the same lookups to Mindcase, which reads the same pages. It
+found the same profiles, but took 6.6 seconds for a profile and 15.6 for a
+company page.
+
+</Passage>
+
+</Section>
+
+<Section title="Compliance.">
+
+| What we checked | What we found in December 2026 |
+| --- | --- |
+| Company | Aventra Technologies Limited, registered in Hong Kong |
+| People | None named on the site, docs, GitHub or Apify |
+| Governing law | None stated in the terms |
+| Liability | $100, or what you paid in the last six months, whichever is more |
+| SOC 2, ISO 27001 | None published |
+| Data processing agreement | None published |
+| Logs | API logs are kept for 30 days |
+| LinkedIn's terms | LinkedIn's User Agreement forbids scraping. HarvestAPI reads public pages without logging in. |
+
+<Passage
+  title="What happens when LinkedIn pushes back?"
+  figure="Upkeep"
+  seconds={7}
+  shows="Two lanes of records. A scraper's lane cracks when the page changes and stays empty until another scraper routes around it. A managed provider's lane keeps flowing."
+>
+
+Every LinkedIn scraper works against LinkedIn's wishes. When LinkedIn
+changes its pages or blocks a route, answers stop until the scraper finds
+a way around.
+
+LinkedIn also goes to court. In 2025 it sued Proxycurl, a LinkedIn
+profile API, which [shut down](/blog/proxycurl-alternatives) six months
+later.
+
+A scraper is cheap because it does one thing. **The risk that it stops is
+part of the price.**
+
+</Passage>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free credit | $1 |
+| Packages | Prepaid: $20, $80, $280 or $780. The bigger the package, the lower every price and the more calls at once. |
+| A full profile | $0.0064 on the $20 package, $0.0051 on $80 |
+| A company page | $0.004 on $20, $0.0032 on $80 |
+| A page of posts | $0.004 on $20, $0.0032 on $80 |
+| Misses | Billed. A profile that doesn't exist and an empty feed cost the same as a hit. |
+| Expiry | Credits expire after a year |
+
+</Section>
+
+<Section title="Alternatives.">
+
+<Note title="HarvestAPI and pipe0">
+
+pipe0 runs HarvestAPI first in its public profile, company page and posts
+lookups. A public profile costs 0.3 credits, and a lookup that finds
+nothing is free. Behind HarvestAPI, Amplemarket answers profiles and
+company pages when HarvestAPI can't.
+
+When you need the employer's domain, pipe0's full profile lookup starts
+with Crustdata instead.
+
+</Note>
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0](/blog/linkedin-data-api) | You want HarvestAPI's prices without its risk: a second provider behind it, and misses that cost nothing. |
+| [Mindcase](/reviews/mindcase) | You want misses free and credits that never expire, and speed matters less. |
+| [Crustdata](/reviews/crustdata) | You need employer domains, headcount and company data joined to the profile. |
+| [Fiber AI](/reviews/fiber) | You want live LinkedIn reads with employer domains, from a company with named founders. |
+
+</Section>

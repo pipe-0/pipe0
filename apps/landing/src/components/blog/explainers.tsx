@@ -21,6 +21,7 @@ import {
   waysSeconds,
   type WaysTable,
 } from "@/components/blog/ways";
+import { readTable, textOf } from "@/components/blog/table-cells";
 import { waysCode } from "@/components/blog/ways-request";
 import { Terminal, Tiles } from "@/components/features/compare/ahead";
 import {
@@ -69,6 +70,9 @@ import { cn } from "@/lib/utils";
  * - `<Ways>`: one lookup in pipe0's three places, behind three tabs: in a
  *   sheet, from an agent, and as a request. The table is the example's
  *   rows, and the sheet, the conversation and the code are made from it.
+ * - `<Where>` (blog/where.tsx): where the companies behind some tools sit,
+ *   their marks pinned on a dotted world map, with a row per tool under
+ *   it. `at` places each tool by name, latitude then longitude.
  *
  * Figures come by name from the list the reviews use
  * (features/review/article.tsx) and play once when the reader reaches them.
@@ -559,36 +563,6 @@ export function Tool({
 
 /* ---- Parts written around a markdown table --------------------------------- */
 
-type Cells = { head: ReactNode[]; rows: ReactNode[][] };
-
-const elementsOf = (node: ReactNode) =>
-  Children.toArray(node).filter(isValidElement) as ReactElement<{
-    children?: ReactNode;
-  }>[];
-
-/** The cells of the markdown table a part is written around. */
-function readTable(children: ReactNode): Cells {
-  const table = elementsOf(children)[0];
-  if (!table)
-    throw new Error("A part of a post expects a markdown table inside it.");
-  const [thead, tbody] = elementsOf(table.props.children);
-  const cells = (row: (typeof thead)[]) =>
-    row.map((tr) => elementsOf(tr.props.children).map((c) => c.props.children));
-  return {
-    head: cells(elementsOf(thead.props.children))[0],
-    rows: tbody ? cells(elementsOf(tbody.props.children)) : [],
-  };
-}
-
-/** A cell's words, whatever it is marked up with. */
-function textOf(node: ReactNode): string {
-  if (typeof node === "string" || typeof node === "number") return `${node}`;
-  if (Array.isArray(node)) return node.map(textOf).join("");
-  if (isValidElement<{ children?: ReactNode }>(node))
-    return textOf(node.props.children);
-  return "";
-}
-
 /* Links in a table are the names of tools: ink, underlined on hover. */
 const named =
   "inline-flex items-center gap-2.5 text-[16px] font-medium text-foreground [&_a]:underline [&_a]:decoration-transparent [&_a]:underline-offset-4 [&_a]:transition-colors hover:[&_a]:decoration-[var(--rule-strong)]";
@@ -640,6 +614,54 @@ const stands = { yes: "yes", partly: "partly", no: "no" } as const;
 type Stand = keyof typeof stands;
 const isStand = (text: string): text is Stand => text in stands;
 
+/** A cell of the matrix: an answer ("Yes"), an answer and a note after a
+ *  comma ("Yes, about 8¢"), or a value alone ("0.4¢", "Billed"). */
+function readCell(text: string): { stand?: Stand; note?: string } {
+  const said = text.trim();
+  const answer = said.match(/^(yes|partly|no)(?:,\s*(.+))?$/i);
+  if (answer)
+    return { stand: answer[1].toLowerCase() as Stand, note: answer[2] };
+  return said ? { note: said } : {};
+}
+
+/** How much a price weighs on a bar when a cell says it in a word. */
+const levels: Record<string, number> = { cheap: 30, expensive: 100 };
+
+/** A price that is the whole of a cell, in cents: "0.4¢" or "$1.50", or a
+ *  word for one ("Cheap", "Expensive"), as a weight on the row's bars. */
+function centsOf(text: string) {
+  const said = text.trim();
+  const level = levels[said.toLowerCase()];
+  if (level) return level;
+  const cents = said.match(/^(\d+(?:\.\d+)?)¢$/);
+  if (cents) return Number(cents[1]);
+  const dollars = said.match(/^\$(\d+(?:\.\d+)?)$/);
+  return dollars ? Number(dollars[1]) * 100 : undefined;
+}
+
+/** A price beside the others in its row: a short bar on its track, as long
+ *  as the price against the row's highest. pipe0's bar is indigo. */
+function Meter({ share, ours }: { share: number; ours: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "mt-2 block h-[7px] w-full max-w-[7.5rem] overflow-hidden rounded-[3px] border border-[var(--rule)]",
+        ours ? "bg-white" : "bg-[var(--well)]",
+      )}
+    >
+      <span
+        className="block h-full rounded-[2px]"
+        style={{
+          width: `${Math.max(share * 100, 6)}%`,
+          ...(ours ? barSkin.win : barSkin.lose),
+          border: "none",
+        }}
+      />
+    </span>
+  );
+}
+
 /** Runs of the same word in a row, as spans: a kind and how many tools. */
 function runs(cells: string[]) {
   const out: { name: string; from: number; span: number }[] = [];
@@ -658,7 +680,14 @@ function runs(cells: string[]) {
  * - the head row names the tools, ours first;
  * - a row called "Kind" sorts them into kinds, which are set over the tools;
  * - a row with only its first cell filled is a label over the rows after it;
- * - every other cell says Yes, Partly or No.
+ * - every other cell says Yes, Partly or No, or holds a value: a price, a
+ *   word. An answer can carry a short note after a comma ("Yes, about 8¢").
+ *   "Cheap" and "Expensive" are prices said in a word, and get bars too.
+ *
+ * With values in it and four tools or fewer, the tools stand across the
+ * top with their marks, each with a column of room, and every price that is
+ * the whole of its cell gets a bar against the others in its row. Otherwise
+ * the tools' names stand upright over narrow columns, so many tools fit.
  *
  * The table is as wide as the article. Below that width it scrolls sideways
  * under the questions, which stay where they are.
@@ -673,13 +702,27 @@ export function Matrix({ children }: { children: ReactNode }) {
   const gap = (i: number) => (opens.has(i) && i > 0 ? "pl-5" : undefined);
   const ours = (i: number) => (i === 0 ? "bg-[var(--well)]" : undefined);
   const label = "sticky left-0 z-10 bg-white pl-5 pr-4 text-left sm:pl-7";
+  const answered = rows
+    .filter((row) => row !== kindRow)
+    .flatMap(([, ...cells]) => cells.map((cell) => readCell(textOf(cell))));
+  /* Values among the answers: up to four tools get room to say them. More
+     keep their upright names, which is what lets them fit. */
+  const valued = tools.length <= 4 && answered.some((cell) => cell.note);
+  const answers = answered.some((cell) => cell.stand);
   /* Room at the right edge, as a cell, so the hairlines run to the card. */
   const edge = "w-3 sm:w-5";
 
   return (
     <figure className={cn("not-prose my-12 overflow-hidden", box)}>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[760px] border-separate border-spacing-0 sm:min-w-[820px]">
+        <table
+          className={cn(
+            "w-full border-separate border-spacing-0",
+            valued
+              ? "min-w-[680px] table-fixed"
+              : "min-w-[760px] sm:min-w-[820px]",
+          )}
+        >
           <thead>
             {groups.length > 0 && (
               <tr>
@@ -708,24 +751,42 @@ export function Matrix({ children }: { children: ReactNode }) {
             )}
             <tr>
               <td className={label} />
-              {tools.map((tool, i) => (
-                <th
-                  key={tool}
-                  scope="col"
-                  className={cn(
-                    "w-[52px] px-0 pb-4 pt-5 align-bottom font-normal",
-                    gap(i),
-                    ours(i),
-                  )}
-                >
-                  <span className="flex flex-col items-center gap-2.5">
-                    <span className="rotate-180 whitespace-nowrap text-[14px] font-medium text-foreground [writing-mode:vertical-rl]">
+              {tools.map((tool, i) =>
+                valued ? (
+                  <th
+                    key={tool}
+                    scope="col"
+                    style={{ width: `${Math.min(17, 70 / tools.length)}%` }}
+                    className={cn(
+                      "px-4 pb-4 pt-6 text-left align-bottom font-normal",
+                      gap(i),
+                      ours(i),
+                    )}
+                  >
+                    <span className="flex items-center gap-2.5 text-[15px] font-medium text-foreground">
+                      <Mark tool={tool} size={20} />
                       {tool}
                     </span>
-                    <Mark tool={tool} size={20} />
-                  </span>
-                </th>
-              ))}
+                  </th>
+                ) : (
+                  <th
+                    key={tool}
+                    scope="col"
+                    className={cn(
+                      "w-[52px] px-0 pb-4 pt-5 align-bottom font-normal",
+                      gap(i),
+                      ours(i),
+                    )}
+                  >
+                    <span className="flex flex-col items-center gap-2.5">
+                      <span className="rotate-180 whitespace-nowrap text-[14px] font-medium text-foreground [writing-mode:vertical-rl]">
+                        {tool}
+                      </span>
+                      <Mark tool={tool} size={20} />
+                    </span>
+                  </th>
+                ),
+              )}
               <td className={edge} />
             </tr>
           </thead>
@@ -760,7 +821,8 @@ export function Matrix({ children }: { children: ReactNode }) {
                   >
                     {name}
                   </th>
-                  {cells.map((cell, i) => {
+                  {valued && <ValueCells cells={cells} gap={gap} ours={ours} />}
+                  {!valued && cells.map((cell, i) => {
                     const said = textOf(cell).trim().toLowerCase();
                     return (
                       <td
@@ -788,23 +850,73 @@ export function Matrix({ children }: { children: ReactNode }) {
           </tbody>
         </table>
       </div>
-      <p
-        className={cn(
-          "!m-0 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--rule)] px-5 py-5 sm:px-7",
-          type.small,
-        )}
-      >
-        {(["yes", "partly", "no"] as const).map((state) => (
-          <span key={state} className="flex items-center gap-2">
-            <span aria-hidden className="flex w-5 justify-center">
-              <Tick state={state} small />
+      {answers && (
+        <p
+          className={cn(
+            "!m-0 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--rule)] px-5 py-5 sm:px-7",
+            type.small,
+          )}
+        >
+          {(["yes", "partly", "no"] as const).map((state) => (
+            <span key={state} className="flex items-center gap-2">
+              <span aria-hidden className="flex w-5 justify-center">
+                <Tick state={state} small />
+              </span>
+              {{ yes: "Yes", partly: "In part", no: "No" }[state]}
             </span>
-            {{ yes: "Yes", partly: "In part", no: "No" }[state]}
-          </span>
-        ))}
-      </p>
+          ))}
+        </p>
+      )}
     </figure>
   );
+}
+
+/** A row of a matrix with values: each cell's answer and note, left to
+ *  right, and a bar under every price when the row holds more than one. */
+function ValueCells({
+  cells,
+  gap,
+  ours,
+}: {
+  cells: ReactNode[];
+  gap: (i: number) => string | undefined;
+  ours: (i: number) => string | undefined;
+}) {
+  const read = cells.map((cell) => readCell(textOf(cell)));
+  const prices = read.map((cell) =>
+    cell.stand ? undefined : centsOf(cell.note ?? ""),
+  );
+  const priced = prices.filter((price) => price !== undefined);
+  const top = priced.length > 1 ? Math.max(...priced) : 0;
+  return read.map((cell, i) => (
+    <td
+      key={i}
+      className={cn(
+        "border-t border-[var(--rule)] px-4 py-3.5 align-middle",
+        gap(i),
+        ours(i),
+      )}
+    >
+      <span className="flex min-h-6 items-center gap-2">
+        {cell.stand && <Tick state={cell.stand} ours={i === 0} small />}
+        {cell.note && (
+          <span
+            className={cn(
+              "text-[15px] leading-snug tabular-nums",
+              cell.stand || prices[i] !== undefined
+                ? "text-foreground"
+                : "text-muted-foreground",
+            )}
+          >
+            {cell.note}
+          </span>
+        )}
+      </span>
+      {top > 0 && prices[i] !== undefined && (
+        <Meter share={prices[i] / top} ours={i === 0} />
+      )}
+    </td>
+  ));
 }
 
 /* ---- A number per tool ------------------------------------------------------ */
@@ -1122,3 +1234,5 @@ export function Ways({
     </figure>
   );
 }
+
+export { Where } from "@/components/blog/where";

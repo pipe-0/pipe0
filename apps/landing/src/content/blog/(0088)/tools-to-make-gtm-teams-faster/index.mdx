@@ -42,24 +42,6 @@ sources:
     - title: "Instantly pricing"
       url: https://instantly.ai/pricing
       group: Instantly
-    - title: "Amplemarket pricing"
-      url: https://www.amplemarket.com/pricing
-      group: Amplemarket
-    - title: "Outreach pricing"
-      url: https://www.outreach.ai/pricing
-      group: Outreach
-    - title: "Introducing AI Sequencing"
-      url: https://www.nooks.ai/blog-posts/introducing-ai-sequencing-the-evolution-of-intelligent-outbound
-      group: Nooks
-    - title: "Salesforce integration technical doc"
-      url: https://support.nooks.ai/articles/8095382567-sfdc-integration-technical-doc
-      group: Nooks
-    - title: "Hightouch pricing"
-      url: https://hightouch.com/pricing
-      group: Hightouch
-    - title: "Hightouch PostgreSQL source"
-      url: https://docs.hightouch.com/sources/postgresql
-      group: Hightouch
     - title: "Floqer pricing"
       url: https://www.floqer.com/pricing
       group: Floqer
@@ -189,27 +171,9 @@ one new connection, not four.
 
 </Figure>
 
-<Tool name="pipe0" href="https://pipe0.com" art="uses">
-pipe0 is an orchestrator you work with through AI. You describe a play to
-your agent: "find heads of sales at fintechs in Berlin, get their work
-emails and add them to our lemlist campaign." The agent builds the search,
-the enrichments and the writes in a sheet you can see and change
-(visually).
-
-It writes to HubSpot, Salesforce and Attio, enrolls leads in lemlist,
-Instantly, Amplemarket and Nooks, and runs any play on a schedule. Its
-waterfalls ask several data providers in turn and bill only the one that
-answers. Plans start at $49 a month.
-</Tool>
-
-<Tool name="Clay" href="https://www.clay.com" art="templates">
-Clay is a table-based orchestrator. Each column is a step: a search, an
-enrichment, a prompt to an AI model or a write to another tool. It has the
-largest template library, the most integrations and a large community.
-
-Plans start at $185 a month; our post on [Clay pricing](/blog/clay-pricing)
-works out what a run costs.
-</Tool>
+pipe0, Claude and Clay are the orchestrators worth a look. Our post on
+[GTM automation tools](/blog/gtm-automation-tools) says what sets each one
+apart.
 
 ## A sequencer and a dialer [#sequencer]
 
@@ -229,26 +193,9 @@ Most sequencers also sell leads from their own database. That is rarely
 their strength. Finding the people, their email addresses and the reason to
 reach out is the orchestrator's job; the sequencer sends.
 
-Nooks is the most prominent sequencer with a dialer. It started as an AI
-dialer and added sequences in February 2026. Nooks reads its call lists
-from Salesforce or HubSpot and logs every call back. That keeps the CRM
-complete, and it also means the CRM has to be right before Nooks is
-useful.
-
 If you want to keep the dialer separate or have no need for it yet, Instantly
-and lemlist are nearly identical in features.
-
-<ToolTable>
-
-| Tool | What it is |
-| --- | --- |
-| [lemlist](https://www.lemlist.com) | A multichannel sequencer with its own lead database. From $69 a month. |
-| [Instantly](https://instantly.ai) | Cold email at scale, with unlimited mailboxes and warmup. From $47 a month. |
-| [Amplemarket](/reviews/amplemarket) | A sales platform with its own data, sequences and a dialer. From $600 a month. |
-| [Outreach](https://www.outreach.ai) | A sales engagement platform for reps, with sequences and a dialer. Priced by quote. |
-| [Nooks](https://www.nooks.ai) | An AI dialer with sequences, run from Salesforce or HubSpot. Priced by quote. |
-
-</ToolTable>
+and lemlist are nearly identical in features. If you want a sequencer with a
+dialer, Nooks is the best option.
 
 ## A sync from your product to your reps [#sync]
 
@@ -284,25 +231,7 @@ Data teams model and schedule the source data with tools like dbt and
 Dagster. They are built for engineers, and a sales team rarely needs to
 touch them.
 
-<Tool name="pipe0" id="pipe0-sync" href="https://pipe0.com" art="database">
-pipe0 reads from Postgres and Databricks and writes to HubSpot, Salesforce
-and Attio, or straight into a sequence. Tell your agent what to sync, such
-as "every trial user at a company over 200 people, with their usage, into
-HubSpot every morning", and it sets up the query, the schedule and the
-write.
-
-Because the same tool is the orchestrator, synced users can be enriched
-and enrolled in the same run.
-</Tool>
-
-<Tool name="Hightouch" href="https://hightouch.com" art="warehouse">
-Hightouch is a reverse ETL tool. It syncs data from a warehouse, or a
-database such as Postgres, into Salesforce, HubSpot and ad and marketing
-tools, and creates or updates records on a schedule.
-
-It moves data you already have, rather than finding new data. A free plan
-allows two active syncs; paid plans are priced by usage.
-</Tool>
+pipe0 and Hightouch are the two sync tools we recommend.
 
 ## A golden list of every sign-up [#golden-list]
 

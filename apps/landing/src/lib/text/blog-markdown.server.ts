@@ -40,7 +40,7 @@ export function explainersAsMarkdown(text: string) {
       // "## A heading [#its-id]"
       .replace(/^(#{2,4} .*?) \[#[\w-]+\]$/gm, "$1")
       .replace(
-        /<(Matrix|ToolTable|Chart)\b([^>]*)>([\s\S]*?)<\/\1>/g,
+        /<(Matrix|ToolTable|Chart|Where)\b([^>]*)>([\s\S]*?)<\/\1>/g,
         (_, __, attributes: string, table: string) => {
           // A chart's title says what its numbers count.
           const title = attribute(attributes, "title");

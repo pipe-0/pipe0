@@ -1,0 +1,326 @@
+---
+title: "Mindcase review (2026): 100 of 100 LinkedIn profiles, in 6.6 seconds each"
+description: "Mindcase is a web data API for AI agents, with LinkedIn among
+  120 platforms. It reads a public profile, company page or feed and
+  returns it as rows. In our test it found all 100 profiles, in a
+  median of 6.6 seconds. Misses are free and credits never expire.
+  Posts cost more than at HarvestAPI."
+tool:
+  name: Mindcase
+  url: https://mindcase.co
+  logo: /media/reviews/logos/mindcase.png
+  category: Agent data tools
+verdict: "Cheap LinkedIn page reads with free misses and credits that never
+  expire. It is several times slower than HarvestAPI, and its posts cost
+  more."
+relationship: neutral
+disclosure: "pipe0 doesn't buy data from Mindcase. We tested it as a
+  candidate for our LinkedIn lookups, and the scores come from that test."
+sourcesChecked: 2026-12-21
+sources:
+  - title: Mindcase pricing
+    url: https://mindcase.co/pricing
+  - title: Mindcase LinkedIn profiles API
+    url: https://mindcase.co/api/linkedin/profiles
+  - title: Mindcase LinkedIn posts API
+    url: https://mindcase.co/api/linkedin/posts
+  - title: Mindcase docs
+    url: https://docs.mindcase.co
+  - title: Mindcase docs, run an API
+    url: https://docs.mindcase.co/api-reference/run
+  - title: Mindcase terms
+    url: https://mindcase.co/terms
+  - title: Mindcase privacy policy
+    url: https://mindcase.co/privacy
+  - title: Mindcase data processing agreement
+    url: https://mindcase.co/dpa
+  - title: "Entrackr: Mindcase raises pre-seed funding led by AJVC"
+    url: https://entrackr.com/snippets/market-intelligence-startup-mindcase-raises-seed-funding-led-by-ajvc-11069641
+  - title: Mindcase at AJVC
+    url: https://www.ajuniorvc.com/portfolio-companies/mindcase
+scores:
+  easeOfUse:
+    score: 4
+    why: "One request style for every source. Wait for the rows, or poll a
+      job. Every answer says what it cost."
+  dataQuality:
+    score: 4
+    why: "Found 100 of 100 profiles and 87 of 87 company pages. Profiles
+      carry no employer domains."
+  pricingValue:
+    score: 4.2
+    why: "0.4 cents a profile, misses free, credits never expire. Ten posts
+      cost about 2 cents."
+  agentAccess:
+    score: 4.5
+    why: "An MCP server, a skill file for agents, and a cost on every
+      answer."
+bestFor:
+  - "You want to pay only for lookups that find something"
+  - "Your agent needs LinkedIn and other platforms behind one key"
+  - "Your vendors must sign a data processing agreement"
+skipIf:
+  - "Your agent waits on the answer, and seconds matter"
+  - "You need many posts per person at the lowest price"
+  - "Your next step needs the employer's domain, such as a work email lookup"
+pricing:
+  asOf: 2026-12-21
+  source: https://mindcase.co/pricing
+  startingAt: 20
+  startingAtNote: "prepaid wallet top-up. Credits never expire."
+  startingAtPeriod: one-time
+  freePlan: false
+authors:
+  - name: Florian
+    title: Founder
+date: 2026-12-21
+faq:
+  - q: "What is Mindcase?"
+    a: "Mindcase is a web data API for AI agents. One key reaches more than
+      250 endpoints on 120 platforms, LinkedIn among them. You send a
+      LinkedIn URL and get the profile, the company page or the latest posts
+      back as rows."
+  - q: "How much does Mindcase cost?"
+    a: "You top up a wallet, from $20. A LinkedIn profile or company page
+      costs $0.004. Posts cost $0.002 each, plus a $0.001 fee per run.
+      Lookups that find nothing are free, and credits never expire. Top-ups
+      from $100 add a 10% to 30% bonus."
+  - q: "Is Mindcase faster than HarvestAPI?"
+    a: "No. On the same 100 people, Mindcase took a median of 6.6 seconds
+      for a profile and HarvestAPI 1.8. For a company page, Mindcase took
+      15.6 seconds and HarvestAPI 1.0. Both found every profile."
+  - q: "Does Mindcase return company domains?"
+    a: "Not on a person's profile. Each job names the employer and its
+      LinkedIn page, not its website. A company page lookup returns the
+      website the company lists on LinkedIn."
+  - q: "Who is behind Mindcase?"
+    a: "Mindcase Technologies Private Limited, registered in Noida, India in
+      January 2024. It was founded by Kritish Puri and Saurabh Shubham and
+      raised a pre-seed round led by AJVC in February 2026."
+---
+
+{/*
+FACT BASE (2026-12-21)
+
+Tests (Mindcase API, 2026-12-21, own key, $2.29 spent):
+- Same sample as reviews/harvestapi: 100 LinkedIn profiles from HarvestAPI's
+  people search (ten job titles in ten countries), their 87 employers'
+  company pages, latest 10 posts for every second person (50) and every
+  second company (44). Four calls at a time, POST
+  /v1/data/linkedin/{profiles|companies|posts}/run?wait=true, timed from
+  request to answer. Script and results:
+  scratchpad mc100/run.py, results.jsonl (not in the repo).
+- Profiles: 100 of 100 found. p50 6.64 s, p90 6.93 s, max 9.9 s. $0.400.
+  Experience entries carry companyName, companyLinkedinUrl, companyId, no
+  website or domain (0 of 100).
+- Company pages: 87 of 87 found, website on 86. p50 15.63 s, p90 15.94 s,
+  max 21.8 s. $0.348.
+- Person posts (10 asked): 48 of 50 had posts, the same 48 as HarvestAPI;
+  median 10. p50 6.66 s, p90 9.66 s. $0.740.
+- Company posts (10 asked): 38 of 44 had posts. On the 25 companies both
+  APIs were asked, 24 had posts at each. p50 6.67 s, p90 9.78 s. $0.804.
+- Times cluster tightly (profiles 6.4 to 6.9 s), which looks like the wait
+  mode checking for the result on a fixed beat; we didn't test polling a
+  job ourselves.
+- Earlier probes (closed session 15e613d2, 2026-12-21, 9 calls): person
+  profile fields match HarvestAPI's almost one for one ("Present", "Jan
+  2021", companyLinkedinUrl), no employer website or domain. A repost comes
+  back as the reposter's feed item with the repost's date, and a note
+  ("X reposted this"); no post URN. Reactions as one total. A feed that
+  doesn't exist cost $0.001 (the flat fee). Company page: website,
+  headcount, HQ, founded year, and headcount by function and by location
+  (Stripe: Engineering 5,993, Sales 2,182...). HarvestAPI returned those
+  breakdowns empty for Stripe.
+- HarvestAPI on the same sample (Basic package): profiles 100/100, p50 1.75
+  s; company pages 87/87, p50 1.04 s; person posts 93/100 with posts, p50
+  1.66 s; company posts 45/50, p50 2.8 s.
+
+Company (read 2026-12-21):
+- Terms (2026-11-15) and footer: Mindcase Technologies Private Limited. No
+  address and no governing-law clause on any first-party page. Liability
+  capped at the amounts paid in the last twelve months.
+- Registry (instafinancials, tofler): CIN U62099UP2024PTC196563,
+  incorporated 30 January 2024, RoC Uttar Pradesh II, active; office WeWork
+  Berger Delhi One, Noida 201301 (older: Indirapuram, Ghaziabad).
+  Directors Saurabh Shubham and Kritish Puri. Inc42 gives HQ New Delhi,
+  Entrackr calls it Gurugram-based. The page says Noida, near New Delhi.
+- Founders (AJVC portfolio page): Puri, IIM Ahmedabad and DTU, tech and
+  product roles at Citibank and Atlassian. Shubham, IIT Roorkee and IIM
+  Ahmedabad, quant at HSBC. Both co-founders; no CEO/CTO split published.
+  No first-party photos (no about or team page), so the People figure
+  shows initials.
+- Funding: Rs 1.5 crore pre-seed led by AJVC, 3 Feb 2026 (Entrackr); Inc42
+  $165.72K. Team: Inc42 10 employees, LinkedIn 2-10.
+- Scale (product description, not a performance claim): "250+ Endpoints",
+  "120+ Platforms".
+- DPA (2026-01-01): Mindcase as processor, encryption in transit and at
+  rest, sub-processor flow-down. Privacy (2026-10-10): "Job Output is
+  automatically deleted after 7 days." No SOC 2, ISO or GDPR certificate.
+- Site says profiles need "No LinkedIn login".
+- MCP server at mcp.mindcase.co, skills.md for agents (docs llms.txt).
+
+Pricing (mindcase.co/pricing, /api/linkedin/*, 2026-12-21): profiles
+"$0.004 per profile", profile search "$0.05 per search page"; companies
+"$0.004 per company"; posts "$0.002 per post" + "$0.001 flat search fee".
+Wallet: $20 no bonus; $100 → $110; $250 → $300; $1,000 → $1,300. "Credits
+Never Expire." "A run that finds nothing, or fails on our side, is not
+charged."
+*/}
+
+<Section title="How Mindcase works.">
+
+<Passage
+  title="What is Mindcase?"
+  figure="Scrape"
+  seconds={6}
+  shows="A LinkedIn profile page on the left: a photo, a name, a headline and three jobs, each with its company's square. A line reads it from top to bottom, and a record on the right fills as the line passes: name, headline, job title, employer. The last field, the employer's domain, is not on the page and stays empty."
+>
+
+Mindcase is a web data API for AI agents. One key reaches more than 250
+endpoints on 120 platforms, such as LinkedIn, Google Maps, Instagram and
+Amazon. LinkedIn is one source among many.
+
+For LinkedIn you send the URL of a profile, a company page or a feed.
+Mindcase reads the public page and returns it as rows. Like every page
+reader, **it returns only what the page shows**. A profile names each
+employer and its LinkedIn page, but not the employer's website.
+
+</Passage>
+
+<Passage
+  title="Who is behind Mindcase?"
+  figure="People"
+  seconds={4}
+  data={{ people: [{ name: "Kritish Puri", role: "Co-founder" }, { name: "Saurabh Shubham", role: "Co-founder", linkedin: "https://in.linkedin.com/in/saurabh--shubham" }] }}
+  dated="Looked up on December 21, 2026."
+  shows="The initials of Mindcase's two founders, Kritish Puri and Saurabh Shubham."
+>
+
+Kritish Puri and Saurabh Shubham founded Mindcase in January 2024. Both
+studied at IIM Ahmedabad. Puri worked in tech and product at Citibank and
+Atlassian, Shubham as a quant at HSBC.
+
+The company is registered in Noida, near New Delhi. In February 2026 it
+raised **a pre-seed round of about $165,000**, led by the Indian fund AJVC.
+It has about ten people.
+
+</Passage>
+
+<Note title="Mindcase for developers and agents">
+
+Every source answers through the same request. You can wait for the rows
+in the same call, or start a job and collect it later. Every answer says
+what it cost.
+
+Mindcase has an MCP server and a skill file an agent can set itself up
+from.
+
+</Note>
+
+</Section>
+
+<Section title="Data quality.">
+
+<Passage
+  title="Coverage"
+  figure="Share"
+  dated="Tested in December 2026."
+  data={{ parts: [{ label: "Profiles found", hit: 100, of: 100 }, { label: "Company pages found", hit: 87, of: 87 }] }}
+  shows="Two blocks of cells. In the first, all 100 are filled: Mindcase found 100 of 100 LinkedIn profiles. In the second, all 87 are filled: it found 87 of 87 company pages."
+>
+
+We looked up 100 people across ten job titles in ten countries, such as
+heads of sales in Germany and marketing managers in the United States.
+**Mindcase found all 100 profiles.** It then found all 87 of their
+employers' company pages, 86 of them with the company's website.
+
+Every URL in this test was live. A list from a CRM holds old and renamed
+profile URLs, and fewer of those will be found.
+
+</Passage>
+
+<Passage
+  title="Posts"
+  figure="Share"
+  dated="Tested in December 2026."
+  data={{ parts: [{ label: "People with posts", hit: 48, of: 50 }, { label: "Companies with posts", hit: 38, of: 44 }] }}
+  shows="Two blocks of cells. In the first, 48 of 50 are filled: Mindcase returned posts for 48 of 50 people. In the second, 38 of 44: it returned posts for 38 of 44 companies."
+>
+
+We asked for the latest ten posts of 50 of the same people. **Mindcase
+returned posts for 48 of them.** The other two had posted nothing.
+HarvestAPI returned posts for the same 48.
+
+A repost comes back as an item of the person who reposted it, with the
+date of the repost. The original post's id isn't in it.
+
+</Passage>
+
+<Passage
+  title="Speed"
+  figure="Bars"
+  dated="Tested in December 2026."
+  data={{ unit: " s", rows: [{ label: "Mindcase, profile", value: 6.6, tone: "tool" }, { label: "HarvestAPI, profile", value: 1.8 }, { label: "Mindcase, company page", value: 15.6, tone: "tool" }, { label: "HarvestAPI, company page", value: 1 }] }}
+  shows="Four bars on one scale, the median time per lookup on the same 100 people and their employers. Mindcase: 6.6 seconds for a profile and 15.6 for a company page. HarvestAPI: 1.8 seconds for a profile and 1.0 for a company page."
+>
+
+Mindcase answered a profile lookup in **a median of 6.6 seconds**, and a
+company page in 15.6. HarvestAPI, which reads the same pages, took 1.8
+and 1.0 seconds for the same lookups.
+
+For a nightly job over a list, that doesn't matter. When a person or an
+agent waits on each answer, it does.
+
+</Passage>
+
+</Section>
+
+<Section title="Compliance.">
+
+| What we checked | What we found in December 2026 |
+| --- | --- |
+| Company | Mindcase Technologies Private Limited, registered in Noida, India, January 2024 |
+| People | Two named co-founders, about ten people |
+| Governing law | None stated in the terms |
+| Liability | What you paid in the last twelve months |
+| SOC 2, ISO 27001 | None published |
+| Data processing agreement | Published. Mindcase acts as processor. |
+| Retention | Results are deleted after seven days |
+| LinkedIn's terms | LinkedIn's User Agreement forbids scraping. Mindcase reads public pages without logging in. |
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Wallet | Prepaid, from $20. $100 adds 10%, $250 adds 20%, $1,000 adds 30%. |
+| A profile | $0.004 |
+| A company page | $0.004 |
+| Posts | $0.002 a post, plus $0.001 a run. Ten posts cost about 2 cents. |
+| Misses | Free, except the $0.001 run fee on posts |
+| Expiry | Credits never expire |
+
+<Note title="Cheaper per profile, dearer per post">
+
+Against HarvestAPI's $80 package, Mindcase is a little cheaper per profile
+and a little dearer per company page. It never charges for a miss.
+
+Posts are where the two part ways. HarvestAPI charges $0.0032 for a page of
+posts, however many are on it. Mindcase charges per post: ten cost about
+2 cents, and fifty about 10 cents.
+
+</Note>
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0](/blog/linkedin-data-api) | You want LinkedIn data from more than one provider, picked by the data you need, with misses that cost nothing. |
+| [HarvestAPI](/reviews/harvestapi) | Speed and the price of posts matter most. |
+| [Crustdata](/reviews/crustdata) | You need employer domains, headcount and company data joined to the profile. |
+| [Fiber AI](/reviews/fiber) | You want live LinkedIn reads with employer domains, from a company backed by Y Combinator. |
+
+</Section>

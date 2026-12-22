@@ -99,6 +99,7 @@ Principles, no `data`:
 | `Checks` | Three addresses through syntax, domain and mailbox checks: one valid, one invalid, one on a catch-all domain that nobody can confirm. |
 | `Agreement` | Five providers answer for one person: four return the same address and a bracket joins them, the fifth differs. The address is an invented example. |
 | `Upkeep` | Two lanes of records. A scraper's lane cracks when the page changes and stays empty until another scraper routes around it; a managed provider's lane keeps flowing. |
+| `Scrape` | A LinkedIn profile page read by a scan line into a record: name, headline, job title, employer. The employer's domain is not on the page and stays empty; with `data={{ joined: true }}` a stack of company records joins it in. |
 | `Roundtrip` | A new CRM contact goes to the providers and comes back with email and mobile filled, then goes on to a sequence. |
 | `Keyword` | A news search for "Clay" returns eight articles with the word in them. Looking up the company strikes out two about something else, keeping articles about it strikes out two that name it in passing, and three copies of one story stack into one. Two are left. |
 | `Hub` | A CRM, data providers, a warehouse and a sequencer stand apart. An orchestrator appears between them and is wired to each; records then move through it into the CRM and on to the sequencer. |

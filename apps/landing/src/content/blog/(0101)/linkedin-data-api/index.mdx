@@ -1,0 +1,336 @@
+---
+title: "4 Best LinkedIn Data APIs in 2026 (Tested and Priced)"
+date: 2026-12-21
+category: Sales data
+cover: /media/blog/covers/linkedin-data-api-2026-12.jpg
+excerpt: "pipe0, Crustdata, HarvestAPI and Mindcase return LinkedIn profiles,
+  company pages and posts. We compare prices, speed, employer domains and
+  who runs each one."
+description: "pipe0, Crustdata, HarvestAPI and Mindcase compared: LinkedIn
+  profiles from under 1 cent. Explore how to retrieve LinkedIn profiles,
+  jobs, and posts."
+tags:
+    - LinkedIn
+    - person enrichment
+    - company enrichment
+    - API
+draft: false
+faq:
+    - q: "Is there an official LinkedIn API for profile data?"
+      a: "LinkedIn has an official API, but reading other people's profiles
+        needs partner approval. Sales and marketing teams are rarely
+        approved, so most of them use a third-party API."
+    - q: "What is the cheapest LinkedIn profile API?"
+      a: "Among the APIs we tested, HarvestAPI and Mindcase charge about
+        half a cent for a public profile. pipe0 charges 0.3 credits, about
+        0.9 cents, and nothing when a profile isn't found."
+    - q: "Why doesn't a LinkedIn profile API return the company domain?"
+      a: "A LinkedIn profile names each employer and links its LinkedIn
+        page, but not its website. An API that only reads the page can't
+        return what the page doesn't show. Providers that join profiles to
+        their own company records, such as Crustdata, return the domain."
+sourcesChecked: 2026-12-21
+sources:
+    - title: "Getting access to LinkedIn APIs"
+      url: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+      group: LinkedIn
+    - title: "User Agreement"
+      url: https://www.linkedin.com/legal/user-agreement
+      group: LinkedIn
+    - title: "Public LinkedIn profile lookup"
+      url: https://pipe0.com/docs/pipe-catalog/person:profile:public:waterfall/1
+      group: pipe0
+    - title: "Person profile lookup"
+      url: https://pipe0.com/docs/pipe-catalog/person:profile:waterfall/2
+      group: pipe0
+    - title: "pipe0 pricing"
+      url: https://pipe0.com/pricing
+      group: pipe0
+    - title: "Crustdata review"
+      url: https://pipe0.com/reviews/crustdata
+      group: Crustdata
+    - title: "Crustdata about"
+      url: https://crustdata.com/about
+      group: Crustdata
+    - title: "HarvestAPI review"
+      url: https://pipe0.com/reviews/harvestapi
+      group: HarvestAPI
+    - title: "HarvestAPI pricing"
+      url: https://harvestapi.io/#pricing
+      group: HarvestAPI
+    - title: "HarvestAPI terms of service"
+      url: https://harvestapi.io/info/terms-of-service
+      group: HarvestAPI
+    - title: "Mindcase review"
+      url: https://pipe0.com/reviews/mindcase
+      group: Mindcase
+    - title: "Mindcase pricing"
+      url: https://mindcase.co/pricing
+      group: Mindcase
+    - title: "Mindcase LinkedIn profiles API"
+      url: https://mindcase.co/api/linkedin/profiles
+      group: Mindcase
+authors:
+    - name: Florian
+      title: Founder
+---
+
+{/*
+FACT BASE (2026-12-21)
+
+Tests:
+- Sample (closed session 15e613d2): 100 LinkedIn profiles from HarvestAPI's
+  people search across ten job titles in ten countries, and their 87
+  employers' company pages. Every URL was live.
+- HarvestAPI (Basic package): profiles 100/100, p50 1.75 s, p90 3.5 s;
+  company pages 87/87, p50 1.04 s; person posts 93/100 had posts, median 18
+  posts. Profiles carry employer name + LinkedIn company URL, no website or
+  domain. Details: reviews/harvestapi fact base.
+- Mindcase, same sample, four calls at a time, own key, $2.29 spent:
+  profiles 100/100, p50 6.6 s, p90 6.9 s; company pages 87/87, p50 15.6 s,
+  p90 15.9 s (website on 86); posts (10 asked) for every second person,
+  48/50, the same 48 HarvestAPI had; every second company 38/44, and on
+  the 25 companies both were asked, 24 each.
+  Details: reviews/mindcase fact base.
+- pipe0 person:profile:waterfall@2 (Crustdata first), 20 of the same 100
+  profiles (every fifth), run m5uv66bsavnmwn8865bwknk0, 50 credits: 20/20
+  profiles, primary_company_domain for 18 of 20, employer domains on 92 of
+  106 roles.
+- pipe0 person:profile:public:waterfall@1 on the three Ways rows, run
+  tp5jygux3d7xdhnyyn1s5yel: 3/3, 0.9 credits; each marks one current job
+  as the primary one (is_primary_current_employer).
+
+pipe0 prices (@pipe0/base 1.0.55, closed commit d8d2fa288; credit on the $49
+plan ≈ 3.06¢):
+- person:profile:public:waterfall@1: HarvestAPI 0.3 credits → Amplemarket 1
+  (0.5 at volume); misses free. ≈ 0.9¢.
+- company:profile:public:waterfall@1: HarvestAPI 0.2 → Amplemarket 1. ≈ 0.6¢.
+- person:posts:waterfall@1, company:posts:waterfall@1: HarvestAPI, 0.2
+  credits a row with posts (up to 25 posts, default 10); empty feeds free.
+- person:profile:waterfall@2: Crustdata 2.5 credits (2 at volume) first,
+  then Amplemarket and a third provider. ≈ 7.7¢ when Crustdata answers.
+- company:match:crustdata@2: 5 credits ≈ 15¢.
+
+Vendors (read 2026-12-21):
+- Crustdata: San Francisco (95 Third St), Y Combinator fall 2024; founders
+  Abhilash Chowdhary (CEO), Manmohit Grewal, Chris Pisarski; $6M seed Oct
+  2025 (YC, A Capital). Credit price not published; plans from $95/month.
+  Person enrich 1 credit stored (refreshed at least every 30 days), live 7.
+  Company enrich 2+ credits. Photos: crustdata.com/about (reviews/crustdata).
+- HarvestAPI: Aventra Technologies Limited, Hong Kong (terms, BRN 80324385,
+  Stanley Street, Central). No person named anywhere. First tools on Apify
+  April 2025, docs repo Feb 2025. Starter $20: profile $0.0064, company and
+  posts page $0.004; Basic $80: $0.0051 / $0.0032. Credits expire after a
+  year. Misses billed in our probes.
+- Mindcase: Mindcase Technologies Private Limited, CIN
+  U62099UP2024PTC196563, incorporated 30 Jan 2024, registered office Noida
+  (Uttar Pradesh); Inc42 says HQ New Delhi. Founders Kritish Puri and
+  Saurabh Shubham (directors, AJVC page). Pre-seed Rs 1.5 crore led by AJVC,
+  Feb 2026. Profile and company $0.004, posts $0.002 each + $0.001 a run.
+  Misses free, credits never expire. 250+ endpoints on 120+ platforms.
+- pipe0: PWLL UG (haftungsbeschränkt), Quitzowstraße 118, 10559 Berlin;
+  founded 2025 by Florian Martens (brain/positioning README).
+
+Coordinates (from addresses): pipe0 52.535, 13.348; Crustdata 37.786,
+-122.401; HarvestAPI 22.283, 114.156; Mindcase 28.567, 77.321.
+
+Notable tools: Fiber AI (reviews/fiber: YC S23, New York; profile, company
+or posts page 2 credits at $0.02-0.03 a credit, employer domains with
+detailed work experience; plans from $250/month). Apify (HarvestAPI's
+LinkedIn Profile Scraper, $4 per 1,000). Bright Data (LinkedIn scraper
+$1.50 per 1,000, per proxycurl-alternatives fact base). Enrich Layer
+(Proxycurl's successor in practice, 1 credit a profile, 3¢ to 20¢).
+*/}
+
+In this post, we walk you through the APIs that return LinkedIn data:
+people's profiles, company pages and posts.
+
+We compare four of them: pipe0, Crustdata, HarvestAPI and Mindcase. We
+looked up the same 100 people and their employers. We break down what
+each API returns, what it costs and how fast it answers. Lastly, we show
+who is behind each API, for your compliance needs.
+
+LinkedIn has an
+[official API](https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access)
+that requires partner approval. If you're in sales or marketing, it is
+unlikely that you'll be approved to access LinkedIn profiles natively. To
+get LinkedIn data, you have to go to a third-party API.
+
+## A copy of the page, or a joined record [#how]
+
+LinkedIn data APIs work in one of two ways. The simple ones read the public
+page when you ask and return it as JSON. HarvestAPI and Mindcase work this
+way. They are fast and cost under a cent, and they return exactly what the
+page shows.
+
+The other kind keeps its own records and joins them. Crustdata matches each
+job on a profile to a company it knows, so the profile comes back with the
+employer's domain, headcount and industry. This costs more, but the record
+is ready for the next step.
+
+## Four APIs for LinkedIn data [#apis]
+
+<Tool name="pipe0" href="https://pipe0.com" art="chain">
+pipe0 is a [data enrichment](/blog/what-is-data-enrichment) tool. For
+LinkedIn, it uses a different provider for each kind of data: HarvestAPI for
+public profiles, company pages and posts, and Crustdata for full profiles
+with employer domains. When the first provider finds nothing,
+[the next one is asked](/blog/what-is-waterfall-enrichment), and a lookup
+that finds nothing is free.
+
+A public profile costs 0.3 credits, about 0.9¢. A company page or a
+person's latest posts cost about 0.6¢. A full profile with employer
+domains costs about 8¢.
+</Tool>
+
+<Tool name="Crustdata" href="https://crustdata.com" art="live" credit="Photos: Crustdata" founders={[{ name: "Abhilash Chowdhary", role: "Co-founder, CEO", photo: "/media/reviews/people/crustdata-abhilash-chowdhary.webp", linkedin: "https://www.linkedin.com/in/abhilashchowdhary" }, { name: "Manmohit Grewal", role: "Co-founder", photo: "/media/reviews/people/crustdata-manmohit-grewal.webp", linkedin: "https://www.linkedin.com/in/manmohitgrewal" }, { name: "Chris Pisarski", role: "Co-founder", photo: "/media/reviews/people/crustdata-chris-pisarski.webp", linkedin: "https://www.linkedin.com/in/chris-pisarski" }]}>
+Crustdata is a B2B data provider for people and company data. It keeps its
+own copy of LinkedIn profiles, refreshed at least every 30 days, and joins
+each job to a company record. When pipe0 asked it for 20 of our 100 people,
+it returned the employer's domain for 18.
+
+A stored profile costs one credit, and a live read costs seven. Crustdata
+doesn't publish the price of a credit, and plans start at $95 a month.
+</Tool>
+
+<Tool name="HarvestAPI" href="https://harvestapi.io" art="web">
+HarvestAPI is an API for LinkedIn and nothing else. It reads a profile,
+company page or feed when you ask. In our test, it found all 100
+profiles, in a median of 1.8 seconds. Profiles carry no employer domains.
+
+You prepay a package from $20. A profile costs 0.6¢, and a company page or
+a page of posts costs 0.4¢. Bigger packages lower every price. Lookups that find
+nothing are billed, and credits expire after a year.
+</Tool>
+
+<Tool name="Mindcase" href="https://mindcase.co" art="list">
+Mindcase is a web data API for AI agents, with LinkedIn among 120
+platforms. Its LinkedIn profiles mirror HarvestAPI's almost field for
+field, and carry no employer domains either. In our test, it also found
+all 100 profiles, in a median of 6.6 seconds.
+
+A profile or company page costs 0.4¢, and posts cost 0.2¢ each. Lookups that
+find nothing are free, and credits never expire.
+</Tool>
+
+## People data [#people]
+
+<Matrix>
+
+| What you need | pipe0 | Crustdata | HarvestAPI | Mindcase |
+| --- | --- | --- | --- | --- |
+| A profile | Cheap | Expensive | Cheap | Cheap |
+| Employer domains | Yes | Yes | No | No |
+| Latest posts | Cheap | Expensive | Cheap | Cheap |
+| Free when not found | Yes | Yes | No | Yes |
+
+</Matrix>
+
+For posts, the way you pay matters more than the price. Mindcase charges
+per post, so ten cost about 2¢ and fifty about 10¢. HarvestAPI and pipe0
+charge for a person's feed, however many posts are on it.
+
+## Company data [#companies]
+
+<Matrix>
+
+| What you need | pipe0 | Crustdata | HarvestAPI | Mindcase |
+| --- | --- | --- | --- | --- |
+| A company page | Cheap | Expensive | Cheap | Cheap |
+| Website and headcount | Yes | Yes | Yes | Yes |
+| Funding and growth | Yes | Yes | No | No |
+
+</Matrix>
+
+A company page is the easy case. It lists the company's website, so every
+API here returns a domain, a headcount and a headquarters for about half a
+cent. HarvestAPI found all 87 company pages in our test.
+
+What a page copy can't give you is what LinkedIn doesn't show: funding,
+growth over time, revenue. That takes a provider that tracks companies,
+such as Crustdata. A company's posts cost the same as a person's.
+
+## Speed [#speed]
+
+<Figure
+  name="Bars"
+  title="Median seconds per lookup"
+  id="speed"
+  data={{
+    unit: " s",
+    rows: [
+      { label: "HarvestAPI, profile", value: 1.8, tone: "tool" },
+      { label: "Mindcase, profile", value: 6.6 },
+      { label: "HarvestAPI, company page", value: 1, tone: "tool" },
+      { label: "Mindcase, company page", value: 15.6 },
+    ],
+  }}
+  shows="Four bars on one scale, the median time per lookup in our test.
+    HarvestAPI: 1.8 seconds for a profile and 1.0 for a company page.
+    Mindcase: 6.6 seconds for a profile and 15.6 for a company page."
+>
+HarvestAPI and Mindcase read the same pages and found the same people.
+Mindcase took almost four times as long for a profile, and fifteen times
+as long for a company page.
+</Figure>
+
+When a person waits on the answer, or an agent looks up one profile after
+another, those seconds add up. For a nightly job over a list, they don't
+matter.
+
+## Who is behind each API [#where]
+
+LinkedIn's User Agreement forbids scraping, and LinkedIn goes to court
+over it. In 2025, it sued Proxycurl, a profile API, which
+[shut down](/blog/proxycurl-alternatives) six months later. Before you
+build on a LinkedIn API, it's worth knowing who runs it.
+
+<Where at={{ pipe0: [52.535, 13.348], Crustdata: [37.786, -122.401], HarvestAPI: [22.283, 114.156], Mindcase: [28.567, 77.321] }}>
+
+| API | Company | Based in | Founded | People behind it |
+| --- | --- | --- | --- | --- |
+| pipe0 | PWLL UG | Berlin, Germany | 2025 | [Florian Martens](https://www.linkedin.com/in/florian-martens-86b224b4/) |
+| Crustdata | Crustdata | San Francisco, United States | Y Combinator, fall 2024 | [Abhilash Chowdhary](https://www.linkedin.com/in/abhilashchowdhary), [Manmohit Grewal](https://www.linkedin.com/in/manmohitgrewal), [Chris Pisarski](https://www.linkedin.com/in/chris-pisarski) |
+| HarvestAPI | Aventra Technologies Limited | Hong Kong | First tools in 2025 | No one named |
+| Mindcase | Mindcase Technologies Private Limited | Noida, India | January 2024 | Kritish Puri, [Saurabh Shubham](https://in.linkedin.com/in/saurabh--shubham) |
+
+</Where>
+
+HarvestAPI is the one without a face. Its site, docs, GitHub and Apify
+pages name no founder or team member, and its terms name no court. You
+deal with a company registered at an office address in Central, Hong
+Kong. Our [HarvestAPI review](/reviews/harvestapi) has the details.
+
+Mindcase raised a pre-seed round of about $165,000 in February 2026 and
+has about ten people. Crustdata raised $6 million in October 2025.
+
+### Notable tools beyond this list [#left-out]
+
+<ToolTable>
+
+| Tool | What it is |
+| --- | --- |
+| Fiber AI | A live LinkedIn data API with employer domains. A profile costs about 4¢, on plans from $250 a month. |
+| Enrich Layer | A profile API and the closest replacement for Proxycurl. A profile costs about 3¢ to 20¢. |
+| Apify | A scraper marketplace. HarvestAPI's profile scraper there costs $4 per 1,000 profiles. |
+| Bright Data | A web data company. Its LinkedIn scraper costs $1.50 per 1,000 profiles. |
+
+</ToolTable>
+
+If you want an AI agent to work with LinkedIn data, our post on
+[LinkedIn MCP servers](/blog/linkedin-mcp) covers that route.
+
+## Get LinkedIn data in pipe0 [#pipe0]
+
+<Ways
+  pipe="person:profile:public:waterfall@1"
+  ask="Get the LinkedIn profiles of these people."
+>
+
+| LinkedIn profile `profile_url` | Job title | Headline |
+| --- | --- | --- |
+| https://www.linkedin.com/in/satyanadella | Chairman and CEO | Chairman and CEO at Microsoft |
+| https://www.linkedin.com/in/melanieperkins | CEO & Co-founder | Co-founder & CEO at Canva |
+| https://www.linkedin.com/in/dharmesh | Founder and CTO | Founder and CTO at HubSpot. Helping millions grow better. |
+
+</Ways>
