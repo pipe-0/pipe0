@@ -1,0 +1,235 @@
+---
+title: "How Does Email Verification Work?"
+date: 2026-12-22
+category: Engineering
+excerpt: "A verifier asks the mail server if a mailbox exists, without sending
+  an email. We built one to see where that works, and where a provider like
+  ZeroBounce does better."
+cover: /media/blog/covers/how-does-email-verification-work-2026-12.jpg
+tags:
+  - email verification
+  - data enrichment
+faq:
+  - q: "Does the recipient notice when their email is verified?"
+    a: "No. A normal check ends the conversation with the mail server before
+      any message is sent, so nothing arrives in the inbox. A few services
+      also sell a deeper check that does send a real email and waits to see
+      if it bounces."
+  - q: "Can a verified email still bounce?"
+    a: "Yes. A verdict describes the mailbox at the moment of the check. People
+      change jobs and companies close mailboxes, so check a list shortly
+      before you send to it."
+  - q: "Can I verify an email address for free?"
+    a: "You can check for free that the address is written correctly and that
+      its domain exists. The mailbox check needs a server whose IP address
+      mail providers trust, and that is what you pay a verification service
+      for."
+draft: false
+authors:
+  - name: Florian
+    title: Founder
+---
+
+{/*
+FACT BASE. Our test of 2026-12-22. Method, raw numbers and what was left off
+this page: closed repo memory, own-email-verifier-feasibility.
+
+The 100 addresses are the set of /blog/best-email-verification-tools (50 real,
+50 made up; brain/positioning/evidence.md section G). ZeroBounce and
+MillionVerifier are their October 2026 answers on the same rows. Our verifier
+ran twice: 81 and 80 right (Google 69 and 68 of 73). The page uses the first
+run and names the second. In both runs: 0 made-up addresses passed as valid, 2 real
+ones rejected (ZeroBounce rejects the same two).
+
+By mail host, right answers, ours / ZeroBounce / MillionVerifier:
+- Google, 73: 69 / 70 / 45
+- Outlook.com, 10, all made up: 0 (all "unknown") / 10 / 10
+- Domain doesn't exist, 10: 10 / 10 / 10
+- Other company mail servers, 7: 2 / 6 / 1
+- Sum: 81 / 96 / 66
+
+Catch-all share: 256 domains of pipe0 signups with a Google mail server; 155
+accepted two made-up addresses.
+
+Timing: 22 real addresses at companies whose Google server accepts everything,
+3 rounds each. Median answer 105 ms, against 38 ms for made-up names at the
+same companies.
+
+Second test: 135 other such companies, one signup and one made-up
+first.last each. All 135 made-up ones rejected. ZeroBounce called 94 of the
+signups valid; of those we confirmed 81, rejected 4, left 9 open. ZeroBounce's
+verdict is the yardstick here, not a known truth.
+
+Microsoft 365: 60 company domains, all refused with a Spamhaus notice, with
+the same text for the signup and the made-up address.
+
+ZeroBounce on catch-all Microsoft 365 domains (its own label): 5 of 5 made-up
+names rejected, 1.7 to 4.4 s. Repeats of three of them: 0.08 to 0.11 s.
+*/}
+
+An email to an address that doesn't exist bounces. And bounces hurt your
+sender reputation. An email verifier finds these addresses before you send. It
+does that without sending an email.
+
+In this post, we explain how that works.
+
+We also built a verifier of our own to see how hard it is, and compared it with
+ZeroBounce on 100 addresses. On addresses hosted by Google, ours got 69 of 73
+right and ZeroBounce got 70. On all the others, ours got 12 of 27 right and
+ZeroBounce got 26.
+
+The second result is why people pay for a verifier.
+
+## The three checks
+
+<Figure art="mailbox" />
+
+A verifier runs three checks and stops at the first one that fails.
+
+1. Syntax: is the address written like an address?
+2. Domain: does the domain exist, and does it name a mail server?
+3. Mailbox: does the mail server accept email for this address?
+
+The first two are easy.
+
+The third one requires a check with the company's mail server.
+
+The check happens as follows: The verifier introduces itself. It says that it
+has an email to deliver and names the recipient. The server accepts or rejects
+the recipient. Then the verifier hangs up.
+
+```text title="A verifier asks about two addresses"
+Verifier   RCPT TO:<jane@acme.com>
+Server     250 OK
+Verifier   RCPT TO:<jnae@acme.com>
+Server     550 This account does not exist
+Verifier   QUIT
+```
+
+This is the same conversation every mail server has when it delivers an email.
+The verifier leaves before the message goes out, so nothing arrives in the
+inbox.
+
+## Many company servers say yes to everyone
+
+Some mail servers accept every address at their domain. These domains are called
+[catch-all](/blog/best-email-verification-tools). Companies set them up for
+various reasons. One reason is to limit cold outreach. Another is to receive
+even misspelled emails.
+
+Catch-all domains are common. We made up addresses at 256 companies that host
+their email with Google. At 155 of them, the server accepted the made-up
+address. In short, 155 of 256 domains were catch-all.
+
+On these domains, the third check proves nothing. A basic verifier returns
+"catch-all" and leaves the decision to you.
+
+## How we built our own
+
+Our verifier runs the three checks and adds a fourth one for catch-all domains.
+It measures how long the server takes to say yes.
+
+A Google mail server accepts a real mailbox and a made-up one with the same
+words. But it needs more time for the real one. We asked about 22 addresses we
+knew to be real, and about made-up names at the same companies.
+
+<Figure name="Bars" title="Time until Google's mail server says yes" id="answer-time" data={{ unit: " ms", rows: [{ label: "Real mailbox", value: 105, tone: "pipe0" }, { label: "Made-up address", value: 38 }] }} shows="Two bars. A real mailbox takes 105 milliseconds, a made-up address 38.">
+The median answer, at companies whose server accepts every address.
+</Figure>
+
+A single answer can be slow by chance. So our verifier asks at least five
+times, mixes in made-up names at the same company, and compares. That takes
+about three seconds.
+
+To check that this holds up, we tried it at 135 other companies with
+catch-all domains on Google. We made up a believable name at each one, and our
+verifier rejected all 135.
+
+We also gave it 100 real addresses. ZeroBounce called 94 of them valid. Ours
+confirmed 81 of those, couldn't decide on nine, and rejected four.
+
+## How our self-rolled verifier compares with ZeroBounce
+
+We ran the same 100 addresses that we used to
+[test six email verifiers](/blog/best-email-verification-tools). Half are real,
+half are made up. The table shows how many each verifier got right.
+
+<Matrix>
+
+| | pipe0 prototype | ZeroBounce | MillionVerifier |
+| --- | --- | --- | --- |
+| Hosted by Google (73) | 69 | 70 | 45 |
+| Outlook.com (10) | 0 | 10 | 10 |
+| Domain doesn't exist (10) | 10 | 10 | 10 |
+| Other company mail servers (7) | 2 | 6 | 1 |
+| All 100 addresses | 81 | 96 | 66 |
+
+</Matrix>
+
+Our verifier never passed a made-up address as valid. It couldn't find
+an answer for 17 addresses and wrongly rejected two.
+
+## What premium verifiers have that we don't
+
+### Mail servers trust their IP addresses
+
+Our hand-rolled verifier performed worse than ZeroBounce because email servers
+refused to talk to it.
+
+We asked the mail servers of 60 companies on Microsoft 365. All 60 turned us
+away.
+
+Microsoft
+[checks the sender's reputation first](https://learn.microsoft.com/en-us/defender-office-365/eop-about).
+Our verifier runs on a shared IP address at a cloud host.
+
+If Microsoft trusts you, you get a clear answer. By default, it
+[rejects addresses that don't exist](https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/use-directory-based-edge-blocking)
+for companies that keep all their mailboxes there.
+
+Earning that trust is slow. You need your own fixed IP address with a proper
+name attached to it. Hosts like Hetzner
+[block email traffic by default](https://docs.hetzner.com/cloud/servers/faq/)
+for new cloud customers. Microsoft says a new IP address can take
+[a couple of weeks](https://learn.microsoft.com/en-us/defender-office-365/external-senders-mail-flow-troubleshooting)
+to be accepted.
+
+You can also lose that hard-earned IP reputation again.
+
+A verifier starts many deliveries and finishes none, which looks like a
+spammer.
+
+Spamhaus says mail providers
+[have long treated this as abusive](https://www.spamhaus.org/resource-hub/deliverability/you-cant-buy-data-hygiene/).
+
+The value of a premium verifier is the IP reputation that you can buy when
+performing checks.
+
+### They have more ways to settle a catch-all domain
+
+Our timing check works on Google. Every other mail system needs its own trick,
+and someone has to find it.
+
+ZeroBounce has one for Microsoft. We made up five addresses at Microsoft 365
+companies with catch-all domains. ZeroBounce rejected all five, each in under
+five seconds. It doesn't publish how.
+
+### They remember
+
+Our verifier starts from zero with every address. ZeroBounce has a history. It
+keeps a list of catch-all domains that
+[have delivered in the past](https://www.zerobounce.net/docs/email-validation-api-quickstart/v2-status-codes),
+and returns addresses on them as valid.
+
+### They keep up when mail servers change
+
+Google never promised that a real mailbox answers more slowly. If it changes
+that, our verifier loses its answer on more than half of the companies we
+looked at. A verification company has people whose job is to notice that and
+find another way. For us, it would be a second job.
+
+## What you can build yourself
+
+Build the first two checks. They take a few lines of code, cost next to
+nothing to run, and caught all ten dead domains in our test. Put them in front
+of a paid verifier and you stop paying for addresses that could never work.
