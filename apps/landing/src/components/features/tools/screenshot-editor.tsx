@@ -6,6 +6,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { Play } from "lucide-react";
 import { radius } from "@/components/grid";
 import { Editor, controlLabel } from "@/components/features/tools/editor";
 import { Button } from "@/components/ui/button";
@@ -73,6 +74,7 @@ export function ScreenshotEditor({
   onFiles,
   onSettle,
   onVideo,
+  onPlay,
 }: {
   canvas: RefObject<HTMLCanvasElement | null>;
   /** The image's size in pixels before it is first drawn, twice its size on
@@ -100,6 +102,8 @@ export function ScreenshotEditor({
   /** Makes the image's video, an MP4, telling how much of it is made. With
    *  it the editor has a third button. */
   onVideo?: (progress: (share: number) => void) => Promise<Blob>;
+  /** Plays the video on the stage, from its start. */
+  onPlay?: () => void;
 }) {
   const [copied, setCopied] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -188,19 +192,32 @@ export function ScreenshotEditor({
       className={cn(dragging && "ring-2 ring-primary")}
       input={input}
       stage={
-        <canvas
-          ref={canvas}
-          width={width}
-          height={height}
-          role="img"
-          aria-label={alt}
-          style={{ maxWidth: width / 2 }}
-          className={cn(
-            "h-auto w-full transition-opacity",
-            radius.card,
-            busy && "opacity-60",
+        <div className="flex w-full flex-col items-center gap-4">
+          <canvas
+            ref={canvas}
+            width={width}
+            height={height}
+            role="img"
+            aria-label={alt}
+            style={{ maxWidth: width / 2 }}
+            className={cn(
+              "h-auto w-full transition-opacity",
+              radius.card,
+              busy && "opacity-60",
+            )}
+          />
+          {onPlay && (
+            <Button
+              type="button"
+              variant="ctaOutline"
+              disabled={busy || making !== undefined}
+              onClick={onPlay}
+            >
+              <Play aria-hidden className="size-3.5 fill-current" />
+              Play video
+            </Button>
           )}
-        />
+        </div>
       }
     >
       {options}

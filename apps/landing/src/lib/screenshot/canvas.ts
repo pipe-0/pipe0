@@ -88,12 +88,13 @@ export function roundRect(
 /**
  * Sizes the canvas to a card on a frame of ground and paints both: the
  * ground, and the card lifted off it by a soft shadow. Returns the context
- * with the card's top left corner as its origin.
+ * with the card's top left corner as its origin. A card that is not a plain
+ * rounded rectangle brings its `outline`, from that corner too.
  */
 export function paintStage(
   canvas: HTMLCanvasElement,
   background: Background,
-  card: { width: number; height: number; fill: string },
+  card: { width: number; height: number; fill: string; outline?: Path2D },
   scale = 2,
 ) {
   const width = card.width + FRAME * 2;
@@ -107,16 +108,18 @@ export function paintStage(
   paintBackground(ctx, background, width, height);
 
   ctx.save();
-  roundRect(ctx, FRAME, FRAME, card.width, card.height, 24);
+  ctx.translate(FRAME, FRAME);
+  const outline = card.outline ?? new Path2D();
+  if (!card.outline) outline.roundRect(0, 0, card.width, card.height, 24);
   ctx.shadowColor = "rgba(16, 24, 48, 0.14)";
   ctx.shadowBlur = 48;
   ctx.shadowOffsetY = 20;
   ctx.fillStyle = card.fill;
-  ctx.fill();
+  ctx.fill(outline);
   ctx.shadowColor = "rgba(16, 24, 48, 0.06)";
   ctx.shadowBlur = 3;
   ctx.shadowOffsetY = 1;
-  ctx.fill();
+  ctx.fill(outline);
   ctx.restore();
 
   ctx.translate(FRAME, FRAME);

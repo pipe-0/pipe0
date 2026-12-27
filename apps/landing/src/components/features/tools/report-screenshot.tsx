@@ -5,19 +5,18 @@ import { Input } from "@/components/ui/input";
 import { controlLabel, track } from "@/components/features/tools/editor";
 import { ScreenshotEditor } from "@/components/features/tools/screenshot-editor";
 import { droppedFiles, readUpload } from "@/lib/performance-report/files";
-import {
-  drawnAt,
-  film,
-  filmSeconds,
-  layOut,
-  loadAssets,
-  type Paint,
-} from "@/lib/performance-report/render";
+import { filmOf, layOut, loadAssets, type Paint } from "@/lib/performance-report/render";
 import { sources } from "@/lib/performance-report/sources";
+import { during, periodsOf } from "@/lib/performance-report/trends";
 import type { Source } from "@/lib/performance-report/types";
 import { backgrounds } from "@/lib/screenshot/backgrounds";
 import { recordVideo } from "@/lib/screenshot/video";
 import { cn } from "@/lib/utils";
+
+const optionLabel = cn(
+  type.small,
+  "flex cursor-pointer items-center gap-2.5 text-foreground",
+);
 
 /**
  * Upload a performance export, get an image of it, or a video of its chart
@@ -31,6 +30,9 @@ export function ReportScreenshot({ source: id }: { source: Source }) {
   const [report, setReport] = useState(source.example);
   const [subject, setSubject] = useState(source.example.subject);
   const [shown, setShown] = useState(source.shown);
+  const [chosen, setChosen] = useState("whole");
+  /** Whether the image says how the numbers have changed. */
+  const [changed, setChanged] = useState(true);
   const [background, setBackground] = useState(backgrounds[0]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>();
@@ -43,7 +45,9 @@ export function ReportScreenshot({ source: id }: { source: Source }) {
   /** Set when a report arrives, so that it draws itself once. */
   const arrived = useRef(true);
 
-  const drawing = { ...report, subject: subject.trim() };
+  const periods = periodsOf(report);
+  const period = periods.find((p) => p.id === chosen) ?? periods[0];
+  const drawing = { ...during(report, period), subject: subject.trim() };
 
   /** Stops the chart where it is and shows the finished image. */
   function settle() {
@@ -51,28 +55,38 @@ export function ReportScreenshot({ source: id }: { source: Source }) {
     if (canvas.current) paint.current?.(canvas.current);
   }
 
+  /** Plays the film on the stage from its start, then rests on the finished
+   *  image. */
+  function play() {
+    const stage = canvas.current;
+    if (!stage || !paint.current) return;
+    cancelAnimationFrame(playing.current);
+    const film = filmOf(drawing);
+    const start = performance.now();
+    const step = (now: number) => {
+      const second = Math.max(0, now - start) / 1000;
+      if (second >= film.total) return settle();
+      paint.current?.(stage, second);
+      playing.current = requestAnimationFrame(step);
+    };
+    step(start);
+  }
+
   useEffect(() => {
     let live = true;
     void loadAssets(source).then((assets) => {
-      const stage = canvas.current;
-      if (!live || !stage) return;
-      paint.current = layOut(drawing, shown, background, assets, source);
+      if (!live || !canvas.current) return;
+      paint.current = layOut(drawing, shown, period, changed, background, assets, source);
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!arrived.current || still) return settle();
       arrived.current = false;
-      const start = performance.now();
-      const step = (now: number) => {
-        const second = film.lead + (now - start) / 1000;
-        paint.current?.(stage, drawnAt(second));
-        if (second < film.lead + film.draw) playing.current = requestAnimationFrame(step);
-      };
-      step(start);
+      play();
     });
     return () => {
       live = false;
       cancelAnimationFrame(playing.current);
     };
-  }, [report, subject, shown, background, source]);
+  }, [report, subject, shown, chosen, changed, background, source]);
 
   async function load(handed: Promise<{ files: File[]; container?: string }>) {
     setError(undefined);
@@ -86,6 +100,7 @@ export function ReportScreenshot({ source: id }: { source: Source }) {
       }
       arrived.current = true;
       setReport(next);
+      setChosen("whole");
       // A lone CSV does not say whose it is: keep what was typed, and take
       // the example's name away.
       setSubject((typed) => next.subject || (typed === source.example.subject ? "" : typed));
@@ -112,13 +127,22 @@ export function ReportScreenshot({ source: id }: { source: Source }) {
    * 1050, which is inside what X takes. The stage shows it as it is made.
    */
   async function video(progress: (share: number) => void) {
-    const frames = layOut(drawing, shown, background, await loadAssets(source), source, 1.5);
+    const frames = layOut(
+      drawing,
+      shown,
+      period,
+      changed,
+      background,
+      await loadAssets(source),
+      source,
+      1.5,
+    );
     const stage = canvas.current;
     cancelAnimationFrame(playing.current);
     try {
       return await recordVideo({
-        seconds: filmSeconds,
-        draw: (frame, second) => frames(frame, drawnAt(second)),
+        seconds: filmOf(drawing).total,
+        draw: frames,
         onFrame: (frame, share) => {
           const ctx = stage?.getContext("2d");
           if (stage && ctx) {
@@ -159,6 +183,7 @@ export function ReportScreenshot({ source: id }: { source: Source }) {
       onError={setError}
       onFiles={(data) => void load(droppedFiles(data))}
       onSettle={settle}
+      onPlay={play}
       onVideo={video}
       input={
         <>
@@ -227,10 +252,7 @@ export function ReportScreenshot({ source: id }: { source: Source }) {
               {report.metrics.map((metric) => (
                 <label
                   key={metric.id}
-                  className={cn(
-                    type.small,
-                    "flex cursor-pointer items-center gap-2.5 text-foreground",
-                  )}
+                  className={optionLabel}
                 >
                   <input
                     type="checkbox"
@@ -242,6 +264,38 @@ export function ReportScreenshot({ source: id }: { source: Source }) {
                 </label>
               ))}
             </div>
+          </div>
+          <div className="flex flex-col gap-3">
+            <span id="report-period-label" className={controlLabel}>
+              Period
+            </span>
+            <div
+              role="radiogroup"
+              aria-labelledby="report-period-label"
+              className="grid grid-cols-2 gap-x-4 gap-y-2.5"
+            >
+              {periods.map((option) => (
+                <label key={option.id} className={optionLabel}>
+                  <input
+                    type="radio"
+                    name="report-period"
+                    checked={period.id === option.id}
+                    onChange={() => setChosen(option.id)}
+                    className="size-4 accent-[var(--primary)]"
+                  />
+                  {option.label}
+                </label>
+              ))}
+            </div>
+            <label className={optionLabel}>
+              <input
+                type="checkbox"
+                checked={changed}
+                onChange={(event) => setChanged(event.target.checked)}
+                className="size-4 accent-[var(--primary)]"
+              />
+              Show the change
+            </label>
           </div>
         </>
       }

@@ -1,5 +1,5 @@
 import type { Upload } from "./files";
-import type { Report } from "./types";
+import type { Metric, Report } from "./types";
 
 /**
  * Google Search Console's performance report. On the Performance page,
@@ -65,15 +65,29 @@ const oneDecimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
  *  all clicks over all impressions, and a day's position counts for as much
  *  as it had impressions. */
 export function searchConsoleReport(rows: Day[], subject: string): Report {
-  /** The sum of something up to and including each day. */
-  const soFar = (pick: (day: Day) => number) => {
-    let sum = 0;
-    return rows.map((day) => (sum += pick(day)));
+  /** Up to each day, the sum of something over the days before it. */
+  const sums = (pick: (day: Day) => number) => {
+    const all = [0];
+    for (const day of rows) all.push(all.at(-1)! + pick(day));
+    return (from: number, to: number) => all[to] - all[from];
   };
-  const clicks = soFar((day) => day.clicks);
-  const impressions = soFar((day) => day.impressions);
-  const weighted = soFar((day) => day.position * day.impressions);
-  const positions = soFar((day) => day.position);
+  const clicks = sums((day) => day.clicks);
+  const impressions = sums((day) => day.impressions);
+  const weighted = sums((day) => day.position * day.impressions);
+  const positions = sums((day) => day.position);
+  const ctr = (from: number, to: number) => {
+    const seen = impressions(from, to);
+    return seen ? (100 * clicks(from, to)) / seen : 0;
+  };
+  const position = (from: number, to: number) => {
+    const seen = impressions(from, to);
+    return seen ? weighted(from, to) / seen : positions(from, to) / (to - from);
+  };
+  /** The two forms a metric's total is needed in. */
+  const totals = (over: Metric["over"]) => ({
+    over,
+    running: rows.map((_, i) => over(0, i + 1)),
+  });
 
   return {
     source: "search-console",
@@ -86,7 +100,7 @@ export function searchConsoleReport(rows: Day[], subject: string): Report {
         name: "Clicks",
         kind: "count",
         values: rows.map((day) => day.clicks),
-        running: clicks,
+        ...totals(clicks),
         write: (value) => compact.format(Math.round(value)),
         color: colors.clicks,
       },
@@ -96,7 +110,7 @@ export function searchConsoleReport(rows: Day[], subject: string): Report {
         name: "Impressions",
         kind: "count",
         values: rows.map((day) => day.impressions),
-        running: impressions,
+        ...totals(impressions),
         write: (value) => compact.format(Math.round(value)),
         color: colors.impressions,
       },
@@ -108,7 +122,7 @@ export function searchConsoleReport(rows: Day[], subject: string): Report {
         values: rows.map((day) =>
           day.impressions ? (100 * day.clicks) / day.impressions : 0,
         ),
-        running: clicks.map((n, i) => (impressions[i] ? (100 * n) / impressions[i] : 0)),
+        ...totals(ctr),
         write: (value) => `${oneDecimal.format(value)}%`,
         color: colors.ctr,
       },
@@ -118,9 +132,7 @@ export function searchConsoleReport(rows: Day[], subject: string): Report {
         name: "Position",
         kind: "decimal",
         values: rows.map((day) => day.position),
-        running: weighted.map((n, i) =>
-          impressions[i] ? n / impressions[i] : positions[i] / (i + 1),
-        ),
+        ...totals(position),
         write: (value) => oneDecimal.format(value),
         color: colors.position,
         inverted: true,
@@ -139,9 +151,19 @@ export function readSearchConsole(upload: Upload): Report | undefined {
     : undefined;
 }
 
+/** The course of the example: how far along, the impressions, the share of
+ *  them that turn into clicks, and the position. */
+const course = [
+  { at: 0, impressions: 4200, rate: 0.015, position: 17 },
+  { at: 0.34, impressions: 7600, rate: 0.03, position: 12.5 },
+  { at: 0.54, impressions: 4700, rate: 0.019, position: 15.5 },
+  { at: 1, impressions: 12600, rate: 0.045, position: 9.6 },
+];
+
 /**
  * Made-up numbers for the image the page opens on: three months of a site
- * that is growing, with quieter weekends. The same every time.
+ * that climbs, takes a hit and climbs past it, with quieter weekends. The
+ * same every time.
  */
 export function exampleDays(): Day[] {
   let seed = 7;
@@ -149,17 +171,18 @@ export function exampleDays(): Day[] {
   return Array.from({ length: 91 }, (_, i) => {
     const date = new Date(Date.UTC(2026, 8, 7 + i));
     const done = i / 90;
+    const next = Math.max(1, course.findIndex((stop) => done <= stop.at));
+    const [from, to] = [course[next - 1], course[next]];
+    const t = (done - from.at) / (to.at - from.at);
+    const along = (key: "impressions" | "rate" | "position") =>
+      from[key] + (to[key] - from[key]) * t * t * (3 - 2 * t);
     const weekend = date.getUTCDay() % 6 === 0 ? 0.7 : 1;
-    const impressions = Math.round(
-      4200 * (1 + 1.9 * done ** 1.5) * weekend * (0.9 + 0.2 * random()),
-    );
-    // More of the impressions turn into clicks as the site climbs.
-    const rate = (0.014 + 0.03 * done ** 1.3) * (0.85 + 0.3 * random());
+    const impressions = Math.round(along("impressions") * weekend * (0.9 + 0.2 * random()));
     return {
       date: date.toISOString().slice(0, 10),
-      clicks: Math.round(impressions * rate),
+      clicks: Math.round(impressions * along("rate") * (0.85 + 0.3 * random())),
       impressions,
-      position: 17 - 7 * done + 1.6 * (random() - 0.5),
+      position: along("position") + 1.6 * (random() - 0.5),
     };
   });
 }

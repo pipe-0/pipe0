@@ -24,6 +24,9 @@ export type Metric = {
   /** The tile's number as it stood after each date: the sum so far of a
    *  count, the average so far of a rate. The last one is the total. */
   running: number[];
+  /** The tile's number for a stretch of the points alone, `to` left out. In a
+   *  report cut to a period, points before it count down from -1. */
+  over: (from: number, to: number) => number;
   /** A tile's number the way the source writes it: 50761 as "50.8K". */
   write: (value: number) => string;
   /** The colour of its tile and of its line. */

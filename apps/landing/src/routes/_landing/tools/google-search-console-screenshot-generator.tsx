@@ -34,12 +34,20 @@ const faqs = [
     a: "Total clicks, total impressions, average CTR and average position over the days in the export, and one line per metric you tick. They are worked out the way Search Console does it, so they match the tiles in your account.",
   },
   {
+    q: "How is the change worked out?",
+    a: "From the days in your export, since it holds none from before. For the whole export, the last seven days are compared with the first seven. For a shorter period, such as the last 28 days, the period is compared with the one just before it when your export reaches back that far. The image says which days were compared, and you can turn the change off.",
+  },
+  {
+    q: "Can I show only part of the export?",
+    a: "Yes. Pick a period, such as the last 28 days or the last 7, and the chart, the totals and the video cover only those days.",
+  },
+  {
     q: "Can I leave my domain out?",
     a: "Yes. Clear the Site field and the image shows the numbers without a name.",
   },
   {
     q: "Can I get the chart as a video?",
-    a: "Yes. Download video gives you six seconds of the chart drawing itself while the totals count up, ending on the finished image. It is an H.264 MP4 at 60 frames a second, 1,512 by 1,050 pixels, the kind of file X and LinkedIn take. It is made in your browser too.",
+    a: "Yes. Your clicks burn across the chart like a lit fuse: bright sparks while they climb, a faint glow while they fall. If you gained over the period, it ends in a burst and settles on the finished image. Three months take about 13 seconds. It is an H.264 MP4 at 60 frames a second, 1,512 by 1,050 pixels, the kind of file X and LinkedIn take. It is made in your browser too.",
   },
   {
     q: "What size is the image?",
@@ -88,7 +96,7 @@ function SearchConsoleScreenshotGeneratorPage() {
     <>
       <PageHero
         title="Free Google Search Console screenshot generator."
-        lede="Upload the export from your Performance report. You get a clean image of your clicks and impressions, or a video of the chart drawing itself, made in your browser."
+        lede="Upload the export from your Performance report. You get a clean image of your clicks and impressions, or a video of your clicks burning across the chart like a fuse, made in your browser."
         actions={false}
       />
 
