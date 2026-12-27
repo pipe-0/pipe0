@@ -119,7 +119,6 @@ const footerColumns = (
           label: "Best waterfall enrichment tools",
           href: "/blog/best-waterfall-enrichment-tools",
         },
-        { label: "Does Clay have an API?", href: "/blog/clay-api" },
         {
           label: "Best MCP servers for GTM",
           href: "/blog/best-mcp-servers-gtm",
