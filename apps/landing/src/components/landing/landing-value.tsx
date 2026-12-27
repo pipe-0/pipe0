@@ -44,10 +44,17 @@ import { cn } from "@/lib/utils";
  * (Florian: "very monotonous, uninspired"; the stack and its tilt are his
  * idea).
  *
- * The cards are dealt only on a screen high enough for one, with a script to
- * move them and for a reader who has not asked for less motion. That is
- * decided in CSS alone, so nothing jumps when the script arrives.
- * Everywhere else they stand under one another.
+ * They fly in by themselves only for a mouse or a trackpad, on a screen
+ * large enough. Under a finger the page's travel is no measure: one flick
+ * is worth two or three cards, and they came all at once (Florian, on his
+ * phone, 2026-12-27: "pretty hard to scroll them correctly"). There every
+ * card is a piece of the page. It comes up with the finger, stops in the
+ * middle, and the next one slides over it; the one it covers tilts back as
+ * on a desktop. Nothing is held and nothing is counted.
+ *
+ * Which of the two it is, is decided in CSS alone, so nothing jumps when the
+ * script arrives. With less motion asked for, or on a very low screen, the
+ * cards simply stand under one another.
  *
  * The numbers are not kept here. They come from landing-proof and
  * landing-economics, which also document their sources, so a figure can
@@ -55,16 +62,22 @@ import { cn } from "@/lib/utils";
  * most teams end up on. /pricing shows both.
  */
 
-/* Tailwind reads class names as they are written, so the condition is
-   spelled out in each: a phone needs 640px of height, a desktop 720px. */
+/* Tailwind reads class names as they are written, so the conditions are
+   spelled out in each. */
 const stops =
-  "max-lg:motion-safe:[@media(min-height:640px)_and_(scripting:enabled)]:sticky lg:motion-safe:[@media(min-height:720px)_and_(scripting:enabled)]:sticky top-[max(4.25rem,calc(50svh-17.5rem))] sm:top-[max(4.25rem,calc(50svh-21rem))] lg:top-[max(4.25rem,calc(50svh-19.5rem))]";
+  "motion-safe:[@media(min-width:64rem)_and_(min-height:720px)_and_(scripting:enabled)_and_(pointer:fine)]:sticky top-[max(4.25rem,calc(50svh-19.5rem))]";
 /** The page's travel while the cards are dealt. */
 const travels =
-  "hidden h-[210svh] max-lg:motion-safe:[@media(min-height:640px)_and_(scripting:enabled)]:block lg:motion-safe:[@media(min-height:720px)_and_(scripting:enabled)]:block";
+  "hidden h-[210svh] motion-safe:[@media(min-width:64rem)_and_(min-height:720px)_and_(scripting:enabled)_and_(pointer:fine)]:block";
 /** All of them in one place. */
 const piled =
-  "max-lg:motion-safe:[@media(min-height:640px)_and_(scripting:enabled)]:[&>*]:[grid-area:1/1] lg:motion-safe:[@media(min-height:720px)_and_(scripting:enabled)]:[&>*]:[grid-area:1/1]";
+  "motion-safe:[@media(min-width:64rem)_and_(min-height:720px)_and_(scripting:enabled)_and_(pointer:fine)]:grid motion-safe:[@media(min-width:64rem)_and_(min-height:720px)_and_(scripting:enabled)_and_(pointer:fine)]:[&>*]:[grid-area:1/1]";
+/** Under a finger: far enough apart that one is read before the next one
+ *  reaches it, and each stops where the one before it did. */
+const apart =
+  "motion-safe:[@media((max-width:63.99rem)_or_(pointer:coarse))_and_(min-height:560px)]:gap-[14svh]";
+const slides =
+  "motion-safe:[@media((max-width:63.99rem)_or_(pointer:coarse))_and_(min-height:560px)]:sticky motion-safe:[@media((max-width:63.99rem)_or_(pointer:coarse))_and_(min-height:560px)]:top-[max(4.75rem,calc(50svh-13.5rem))]";
 
 /** Where along the travel the second card and those after it are sent for.
  *  The first comes when the head has risen to the middle of the screen. */
@@ -132,7 +145,7 @@ function Card({
   return (
     <div
       ref={box}
-      className="grid h-full grid-rows-[auto_1fr] gap-x-16 gap-y-8 px-6 py-8 sm:p-10 lg:min-h-[440px] lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] lg:grid-rows-1"
+      className="grid h-full grid-rows-[auto_1fr] gap-x-16 gap-y-8 px-6 py-8 max-lg:min-h-[28rem] sm:max-lg:min-h-[30rem] sm:p-10 lg:min-h-[440px] lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] lg:grid-rows-1"
     >
       <h3 className={cn(type.title, "text-muted-foreground")}>
         <span className="text-foreground">{card.figure}</span> {card.what}
@@ -162,13 +175,16 @@ function lies(i: number, last: number): CSSProperties {
 export function LandingValue({ head }: { head: ReactNode }) {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  /** The last card that has been sent for, from -1; null where the cards
-   *  are not dealt. */
+  const pile = useRef<HTMLUListElement>(null);
+  /** The card on top, from -1; null where the cards do not lie on one
+   *  another. */
   const [last, setLast] = useState<number | null>(null);
+  /** Whether they fly in by themselves, or come with the page. */
+  const [dealt, setDealt] = useState(false);
 
   useEffect(() => {
-    const [t, s] = [track.current, stage.current];
-    if (!t || !s) return;
+    const [t, s, p] = [track.current, stage.current, pile.current];
+    if (!t || !s || !p) return;
     let raf = 0;
     let wait = 0;
     let now: number | null = null;
@@ -189,10 +205,23 @@ export function LandingValue({ head }: { head: ReactNode }) {
     const read = () => {
       raf = 0;
       const travel = t.offsetHeight - s.offsetHeight;
+      setDealt(travel > 1);
       if (travel <= 1) {
         window.clearTimeout(wait);
         wait = 0;
-        if (now !== null) go(null);
+        const lying = [...p.children] as HTMLElement[];
+        const { position, top } = getComputedStyle(lying[0]);
+        // A card is on top once most of the one before it is covered.
+        const line = parseFloat(top) + lying[0].offsetHeight * 0.4;
+        const to =
+          position === "sticky"
+            ? Math.max(
+                0,
+                lying.filter((el) => el.getBoundingClientRect().top <= line)
+                  .length - 1,
+              )
+            : null;
+        if (now !== to) go(to);
         return;
       }
       const from = t.getBoundingClientRect().top;
@@ -234,29 +263,36 @@ export function LandingValue({ head }: { head: ReactNode }) {
       <div ref={stage} className={stops}>
         {head}
         <ul
+          ref={pile}
           className={cn(
             frameBox,
-            "mt-9 grid gap-3 [--lift:9px] sm:mt-14 sm:[--lift:15px]",
+            "mt-9 flex flex-col gap-3 [--lift:9px] sm:mt-14 sm:[--lift:15px]",
+            apart,
             piled,
           )}
         >
           {cards.map((card, i) => (
-            <li
-              key={card.figure}
-              className={cn(
-                paperCard,
-                "relative overflow-hidden shadow-[0_-1px_0_rgba(82,90,138,0.05),0_18px_50px_-24px_rgba(50,56,110,0.28)]",
-              )}
-              style={last === null ? undefined : lies(i, last)}
-            >
-              <Card card={card} here={last === null ? null : i <= last} />
-              {/* A card that others lie on turns to the pictures' lavender, so
-                  it is told from the paper behind it. */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 bg-[#d8d2f8] transition-opacity duration-700"
-                style={{ opacity: last !== null && i < last ? 0.82 : 0 }}
-              />
+            <li key={card.figure} className={slides}>
+              <div
+                className={cn(
+                  paperCard,
+                  "relative h-full overflow-hidden shadow-[0_-1px_0_rgba(82,90,138,0.05),0_18px_50px_-24px_rgba(50,56,110,0.28)]",
+                )}
+                style={
+                  last === null
+                    ? undefined
+                    : lies(i, dealt ? last : Math.max(i, last))
+                }
+              >
+                <Card card={card} here={dealt && last !== null ? i <= last : null} />
+                {/* A card that others lie on turns to the pictures' lavender,
+                    so it is told from the paper behind it. */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-[#d8d2f8] transition-opacity duration-700"
+                  style={{ opacity: last !== null && i < last ? 0.82 : 0 }}
+                />
+              </div>
             </li>
           ))}
         </ul>
