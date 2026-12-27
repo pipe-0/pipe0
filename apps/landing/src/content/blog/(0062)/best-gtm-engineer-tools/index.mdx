@@ -322,13 +322,13 @@ checks for the record first.
 A source answers one question about one record: this person's work email,
 that company's headcount. It does so in one of three ways.
 
-A _provider_ answers from a dataset of its own. Apollo and ZoomInfo are
-large ones with an app around them. Surfe and Wiza are ones you mostly call
-through an API. A
-[_waterfall_](/blog/what-is-waterfall-enrichment) asks several providers
-in order and stops at the first answer. _Web search_ built for agents,
-like Exa and Parallel, reads the open web for facts no contact provider
-keeps, such as a pricing change or a job post.
+A _provider_ answers from a dataset of its own. Apollo and ZoomInfo are large
+ones with an app around them. Surfe and Wiza are ones you mostly call through an
+API. A [_waterfall_](/blog/what-is-waterfall-enrichment) asks several providers
+in order and stops at the first answer. _Web search_ built for agents, like
+[Exa](/reviews/exa) and Parallel, reads the open web for facts no contact
+provider keeps, such as a pricing change or a
+[job post](/blog/job-postings-api).
 
 A _gateway_ is a fourth option for agents. It gives one key for many
 providers' raw APIs, and the agent picks which to call and in what order.
@@ -366,17 +366,18 @@ Some of those providers charge for a lookup even when they find nothing.
 </Tool>
 
 <Tool name="FullEnrich" href="https://fullenrich.com" art="list" credit="Photo: FullEnrich" founders={[{ name: "Benjamin Douablin", role: "Co-founder, CEO", photo: "/media/reviews/people/fullenrich-benjamin-douablin.webp" }]}>
-FullEnrich runs a waterfall of 20+ providers for work emails and mobile
-numbers in one call. It works through an API, an MCP server, or a CLI.
+[FullEnrich](/compare/pipe0-vs-fullenrich) runs a waterfall of 20+ providers for
+work emails and mobile numbers in one call. It works through an API, an MCP
+server, or a CLI.
 
 The order of the providers isn't published. A lookup that finds nothing
 costs nothing.
 </Tool>
 
 <Tool name="Treg" href="https://treg.to" art="gateway">
-Treg is a gateway. An agent gets one key and one prepaid balance for 4,300+
-endpoints from 140+ providers, at each provider's own price with no added
-fee.
+[Treg](/reviews/treg) is a gateway. An agent gets one key and one prepaid
+balance for 4,300+ endpoints from 140+ providers, at each provider's own price
+with no added fee.
 
 Treg's docs say it compares providers but doesn't route between them or
 fail over. The agent picks which to call and in what order.
@@ -517,8 +518,8 @@ a scheduled table in Clay or pipe0. A tool without a home layer can't run
 next week unless you start it.
 
 An MCP server opens the layers a tool already has. Treg's opens sources.
-Clay's CLI reads tables and builds workflows. HubSpot's reads and writes CRM
-records. Before you connect one, ask which layer is behind it.
+[Clay's CLI](/blog/clay-cli) reads tables and builds workflows. HubSpot's reads
+and writes CRM records. Before you connect one, ask which layer is behind it.
 [The best MCP servers for GTM engineers](/blog/best-mcp-servers-gtm) goes
 through them one by one.
 

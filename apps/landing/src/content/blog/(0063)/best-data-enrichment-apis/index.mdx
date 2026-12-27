@@ -324,9 +324,9 @@ A dataset API sells one provider's own data. People Data Labs, Crustdata,
 Apollo and ZoomInfo each built a database of people and companies, and the
 API is the way into it. One call returns a record in one schema.
 
-For company enrichment (headcount, industry, funding, tech stack), one call
-to a dataset API returns a whole company profile. People Data Labs alone
-lists 70 million companies.
+For company enrichment (headcount, industry, funding,
+[tech stack](/blog/builtwith-api)), one call to a dataset API returns a whole
+company profile. People Data Labs alone lists 70 million companies.
 
 <Figure name="OneSource" title="What your code still does" id="dataset-apis-code" shows="A square holds a dot for every person you look for. A circle inside it stands for one provider's dataset. The dots inside the circle are found. The dots outside it stay missing, however often you ask.">
 Everything outside the dataset. When a person isn't in it, the API returns
@@ -338,10 +338,10 @@ waterfall, and with a dataset API you write it yourself.
 </Figure>
 
 Contact data is where the gaps show. On 120 LinkedIn profiles, the best
-single-source provider found a work email for 65.8% of them, and Surfe,
-which runs its own waterfall, 69.2%. A waterfall over four providers found
-84.2%. The profiles passed a resolvability filter, so all the
-rates run high; the gap between them is the point.
+single-source provider found a [work email](/blog/find-email-from-linkedin) for
+65.8% of them, and Surfe, which runs its own waterfall, 69.2%. A waterfall over
+four providers found 84.2%. The profiles passed a resolvability filter, so all
+the rates run high; the gap between them is the point.
 
 <Chart>
 
@@ -475,8 +475,9 @@ right, is in
 [the best waterfall enrichment tools](/blog/best-waterfall-enrichment-tools).
 
 <Tool name="FullEnrich" href="https://fullenrich.com" art="webhook" credit="Photo: FullEnrich" founders={[{ name: "Benjamin Douablin", role: "Co-founder, CEO", photo: "/media/reviews/people/fullenrich-benjamin-douablin.webp" }]}>
-[FullEnrich](/reviews/fullenrich) finds work emails, personal emails and
-mobile numbers through 20+ sources. It returns contact data only.
+[FullEnrich](/reviews/fullenrich) finds work emails,
+[personal emails](/blog/personal-email-finder) and mobile numbers through 20+
+sources. It returns contact data only.
 
 A work email costs 3.5 to 5.8 cents and a mobile number 35 to 58 cents,
 depending on the plan. Pro starts at $29 a month for 500 credits. The API and

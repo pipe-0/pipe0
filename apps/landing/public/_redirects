@@ -164,6 +164,14 @@
 /docs/pipe-catalog/website%3Ascrape%3Afirecrawl/1.mdx                            /docs/pipe-catalog/website:markdown:parallel/1.mdx 308
 /docs/search-catalog/companies%3Aprofiles%3Aamplemarket/1                        /docs/search-catalog/companies:profiles:amplemarket/2 308
 /docs/search-catalog/companies%3Aprofiles%3Aamplemarket/1.mdx                    /docs/search-catalog/companies:profiles:amplemarket/2.mdx 308
+/docs/search-catalog/companies%3Aprofiles%3Acrustdata/1                          /docs/search-catalog/companies:profiles:crustdata/3 308
+/docs/search-catalog/companies%3Aprofiles%3Acrustdata/1.mdx                      /docs/search-catalog/companies:profiles:crustdata/3.mdx 308
+/docs/search-catalog/companies%3Aprofiles%3Acrustdata/2                          /docs/search-catalog/companies:profiles:crustdata/3 308
+/docs/search-catalog/companies%3Aprofiles%3Acrustdata/2.mdx                      /docs/search-catalog/companies:profiles:crustdata/3.mdx 308
+/docs/pipe-catalog/sheet%3Aappend/1                                              /docs/pipe-catalog/row:append:sheet/1 308
+/docs/pipe-catalog/sheet%3Aappend/1.mdx                                          /docs/pipe-catalog/row:append:sheet/1.mdx 308
+/docs/pipe-catalog/sheet%3Aexpandappend/1                                        /docs/pipe-catalog/row:expandappend:sheet/1 308
+/docs/pipe-catalog/sheet%3Aexpandappend/1.mdx                                    /docs/pipe-catalog/row:expandappend:sheet/1.mdx 308
 /docs/search-catalog/reactors%3Apost%3Aaviato/1                                  /docs/search-catalog/reactors:post:crustdata/1 308
 /docs/search-catalog/reactors%3Apost%3Aaviato/1.mdx                              /docs/search-catalog/reactors:post:crustdata/1.mdx 308
 

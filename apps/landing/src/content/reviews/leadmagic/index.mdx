@@ -219,9 +219,9 @@ less detail, the company's story):
 LeadMagic is a contact data API. You send a name and a company domain. It
 returns a work email.
 
-One key covers more than email: personal emails, mobile numbers, LinkedIn
-profile enrichment, job change detection, company funding, technographics
-and ad library search.
+One key covers more than email: [personal emails](/blog/personal-email-finder),
+mobile numbers, LinkedIn profile enrichment, job change detection, company
+funding, technographics and [ad library](/blog/meta-ad-library-api) search.
 
 Many teams never open its web app. They call it from Clay, where it is a
 native provider, from their own code, or from an agent.
@@ -267,10 +267,10 @@ plenty for an agent and enough for most batch jobs.
 
 <Note title="LeadMagic and pipe0">
 
-We buy data from LeadMagic. It runs first in several pipe0 waterfalls,
-including name and domain to work email and email to LinkedIn profile. We
-put it there for its low price and for answers that agree with premium
-sources. The providers behind it pick up the people it doesn't find.
+We buy data from LeadMagic. It runs first in several pipe0 waterfalls, including
+name and domain to work email and [email to LinkedIn](/blog/email-to-linkedin)
+profile. We put it there for its low price and for answers that agree with
+premium sources. The providers behind it pick up the people it doesn't find.
 
 </Note>
 
@@ -364,9 +364,10 @@ On the same lookup Hunter took 1.5 seconds, Amplemarket 0.6 and Prospeo 0.2.
 LeadMagic also validates email addresses. Validation answers one question:
 will mail to this address bounce?
 
-It takes three checks. Is the address written correctly? Does its domain
-take mail? Does the mailbox exist? LeadMagic rejects a malformed address
-first. Then it asks the domain's mail server about the mailbox.
+It takes three checks. Is the address written correctly? Does its domain take
+mail? Does the mailbox exist? LeadMagic rejects a malformed address first. Then
+it asks the domain's [mail server](/blog/how-does-email-verification-work) about
+the mailbox.
 
 Some domains accept mail for any name. They are called **catch-all
 domains**. The server says yes to every mailbox, so the mailbox cannot be

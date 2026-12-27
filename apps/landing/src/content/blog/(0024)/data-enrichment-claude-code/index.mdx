@@ -174,9 +174,10 @@ the provider's API into tools, about one per endpoint: search people, enrich
 a contact, find a phone number. Each call looks up a record, or a small
 batch, in that provider's own data.
 
-For a list, the agent loops. It sends a row, reads the answer, copies the
-field it needs into the next call, and moves on. 2,000 contacts with two
-enrichments become 4,000 calls, each one read by the agent before the next.
+For a list, the [agent loops](/blog/what-is-an-agent-turn). It sends a row,
+reads the answer, copies the field it needs into the next call, and moves on.
+2,000 contacts with two enrichments become 4,000 calls, each one read by the
+agent before the next.
 
 <Figure name="Overflows" title="Where it breaks for agents" id="single-source-agents" tools={["Claude"]} shows="A list stands in the agent's context. It gets longer until it runs out of the bottom, and wider until it runs out of the side. What is outside does not count, and the agent is dizzy.">
 The context is the agent's working memory, and every answer it reads takes
@@ -251,9 +252,9 @@ On a list, a gateway has the same limit as a single-source server. Every
 call is one the agent makes, and every answer lands in its context.
 
 <Tool name="Treg" href="https://treg.to" art="gateway">
-Treg is a gateway to more than 4,300 endpoints at 140 providers, with one
-credential and one prepaid balance. Calls cost the provider's own rate,
-with no markup.
+[Treg](/reviews/treg) is a gateway to more than 4,300 endpoints at 140
+providers, with one credential and one prepaid balance. Calls cost the
+provider's own rate, with no markup.
 
 When several providers do the same job, Treg shows their success rate and
 speed, and the agent picks. It doesn't fail over to the next provider on a
@@ -356,9 +357,9 @@ or more was started by an agent, as one call. The largest returned 100,672
 results across two enrichment columns, started from an MCP client.
 
 <Tool name="pipe0" art="contract" founders={[{ name: "Florian Martens", role: "Founder", photo: "https://imagedelivery.net/3B3AWuP94-S3Ro5eEac6JA/9a5da7c5-b8e7-44fb-5070-f2b1c8842e00/catalogpreview", linkedin: "https://www.linkedin.com/in/florian-martens-86b224b4/" }]}>
-pipe0 runs declared jobs behind an MCP server and an API. Its email and
-phone lookups are open waterfalls: you can see and change the order of the
-providers.
+pipe0 runs declared jobs behind an MCP server and an API. Its email and phone
+lookups are [open waterfalls](/blog/best-waterfall-enrichment-tools#open): you
+can see and change the order of the providers.
 
 A list lives in a sheet of up to 2 million rows. Each cell shows whether it
 completed, found nothing, or failed, and running a finished sheet again
@@ -508,9 +509,10 @@ agent's context.
 
 ### Enrich your CRM [#crm]
 
-CRM enrichment is the same declared job with a read at the start and a
-write at the end. Connect HubSpot, Salesforce, or Attio to pipe0 once,
-through the [connections](/docs/connections) page in the dashboard. Then:
+CRM enrichment is the same declared job with a read at the start and a write at
+the end. Connect [HubSpot](/blog/hubspot-data-enrichment),
+[Salesforce](/blog/salesforce-data-enrichment), or Attio to pipe0 once, through
+the [connections](/docs/connections) page in the dashboard. Then:
 
 ```text title="Prompt"
 Pull our HubSpot companies that have no industry into a sheet, add industry

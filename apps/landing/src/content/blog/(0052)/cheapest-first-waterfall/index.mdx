@@ -52,10 +52,10 @@ advertise: return nothing when it isn't sure.
 
 ## How often a cheap answer matches a premium one
 
-We ran 120 LinkedIn profiles through every work email provider in our
-benchmark. Then we looked at the rows where a provider and one of two premium
-sources, Amplemarket or Crustdata, both returned an email, and counted how
-often the two matched.
+We ran 120 LinkedIn profiles through every
+[work email provider](/blog/find-email-from-linkedin) in our benchmark. Then we
+looked at the rows where a provider and one of two premium sources, Amplemarket
+or Crustdata, both returned an email, and counted how often the two matched.
 
 ![Bar chart: share of work emails that differ from Amplemarket or Crustdata. Prospeo 10% (5 of 50), Hunter 15% (3 of 20), LeadMagic 21% (6 of 29), Aviato 58% (38 of 66), Mixrank 72% (33 of 46).](/media/blog/charts/first-slot-agreement.svg)
 
@@ -77,21 +77,23 @@ every row before anyone better gets a turn.
 The other half of the cheapest-first pitch is coverage: chain enough cheap
 providers and the gaps close. Our phone numbers don't support that.
 
-On 150 LinkedIn profiles, LeadMagic, Prospeo, and Aviato found 62 mobile
-numbers between them. Amplemarket or Crustdata found 61 of those same 62, and
-80 more that none of the three cheap providers had.
+On 150 LinkedIn profiles, LeadMagic, Prospeo, and Aviato found 62
+[mobile numbers](/blog/linkedin-phone-number-finder) between them. Amplemarket
+or Crustdata found 61 of those same 62, and 80 more that none of the three cheap
+providers had.
 
 The cheap providers also overlap with each other. Prospeo found 17 of the 22
-numbers LeadMagic found. Adding a fourth cheap provider adds a fourth price,
-not much else. Coverage comes from datasets that are actually different, which
-is why we [curate instead of chain](/blog/what-is-waterfall-enrichment).
+numbers LeadMagic found. [Adding a fourth cheap provider](/blog/long-waterfalls)
+adds a fourth price, not much else. Coverage comes from datasets that are
+actually different, which is why we
+[curate instead of chain](/blog/what-is-waterfall-enrichment).
 
 ## What cheapest-first looks like on a real list
 
-Treg's phone catalog lists 16 providers, priced per number found from $0.00483
-(QuickEnrich) to $0.749 (Lusha), each at the provider's own rate with no
-markup. Four of them are in our benchmark: Aviato at $0.08, LeadMagic at
-$0.125, Wiza at $0.15, and Prospeo at $0.245.
+[Treg](/reviews/treg)'s phone catalog lists 16 providers, priced per number
+found from $0.00483 (QuickEnrich) to $0.749 (Lusha), each at the provider's own
+rate with no markup. Four of them are in our benchmark: Aviato at $0.08,
+LeadMagic at $0.125, Wiza at $0.15, and Prospeo at $0.245.
 
 We replayed our benchmark results through those four in Treg's order,
 cheapest first, at Treg's prices.

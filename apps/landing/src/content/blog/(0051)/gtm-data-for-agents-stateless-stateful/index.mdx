@@ -25,9 +25,10 @@ authors:
 Someone recently asked me how pipe0 compares to [Treg](https://treg.to). I
 wrote back a long email. This is that email, with the numbers attached.
 
-Treg is building a set of stateless API endpoints that give agents access to data vendors.
-Deepline, Orthogonal, and Landbase take the same approach. You ask for
-data, they give it to you. You are responsible to store, own and maintain the data.
+Treg is building a set of [stateless](/blog/stateless-enrichment-data-model) API
+endpoints that give agents access to data vendors. Deepline, Orthogonal, and
+Landbase take the same approach. You ask for data, they give it to you. You are
+responsible to store, own and maintain the data.
 
 While the story for tools like Treg, Orthogonal, and Deepline ends after you've received your data.
 Pipe0 takes things a further.
@@ -40,9 +41,10 @@ On the first shelf are the stateless tools: Treg, Deepline, Landbase,
 Orthogonal. Your agent calls an endpoint and gets data back. Nothing
 is kept.
 
-On the second shelf are the stateful tools: Clay, Floqer, Bitscale. Data
-lives in tables, tables run on schedules, webhooks write new rows. They are
-very good at this, and they were built for a person clicking through a UI.
+On the second shelf are the [stateful](/blog/stateful-enrichment-data-model)
+tools: Clay, Floqer, Bitscale. Data lives in tables, tables run on schedules,
+webhooks write new rows. They are very good at this, and they were built for a
+person clicking through a UI.
 
 An agent working inside one has to deal with columns appearing and rows
 still running under its feet.
@@ -78,18 +80,19 @@ fixed outputs. The agent reads one, understands it, and clicks it onto the
 next.
 
 A catalog of 3,800 raw endpoints gives the agent more to choose from. It also
-leaves the agent to work out which provider to call, in which order, and what
-to do when one returns garbage. Our blocks make those decisions before the
-agent arrives, based on benchmarks we run ourselves. A phone number block is
-already a waterfall that has been tested against a real list.
+leaves the agent to work out which provider to call, in which order, and what to
+do when one returns garbage. Our blocks make those decisions before the agent
+arrives, based on benchmarks we run ourselves. A phone number block is already a
+[waterfall](/blog/what-is-waterfall-enrichment) that has been tested against a
+real list.
 
 ## The coverage part
 
-Treg routes each lookup to the cheapest provider first. In our benchmark,
-the four phone providers from Treg's catalog that we could test found 72% of
-mobile numbers on 150 LinkedIn profiles. pipe0's waterfall found 94%, at
-about 1/2 the cost per number found. The gap comes from premium sources,
-sold at custom rates.
+Treg routes each lookup to the cheapest provider first. In our benchmark, the
+four phone providers from Treg's catalog that we could test found 72% of
+[mobile numbers](/blog/linkedin-phone-number-finder) on 150 LinkedIn profiles.
+pipe0's waterfall found 94%, at about 1/2 the cost per number found. The gap
+comes from premium sources, sold at custom rates.
 
 Deepline and Landbase we tested by hand on 20 records in September. pipe0
 found 18 mobile numbers, Landbase 13, Deepline 12. A number cost us 14 cents

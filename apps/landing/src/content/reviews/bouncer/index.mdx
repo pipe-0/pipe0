@@ -254,7 +254,8 @@ Kaczynski is still CEO. Bouncer is a small team in Wroclaw, Poland.
 A verifier makes three checks. Is the address written like an address? Does
 its domain accept mail? Does the mailbox exist?
 
-The last check does not work on a catch-all domain. A catch-all domain
+The last check does not work on a
+[catch-all domain](/blog/how-does-email-verification-work). A catch-all domain
 accepts mail for any name. Its server says yes to every address, so **the
 mailbox cannot be confirmed**. Bouncer calls these domains accept-all.
 
@@ -318,9 +319,10 @@ differences are on work domains.
 This is Bouncer's strength. It flagged 17 of our 30 real work domains as
 accept-all. It still **confirmed 16 of those addresses** as deliverable.
 
-MillionVerifier and Emailable returned catch-all for most of the same
-addresses. MillionVerifier, the budget verifier in our test, called 18 of the
-30 catch-all. A catch-all answer leaves the decision to you.
+[MillionVerifier](/blog/zerobounce-vs-millionverifier) and Emailable returned
+catch-all for most of the same addresses. MillionVerifier, the budget verifier
+in our test, called 18 of the 30 catch-all. A catch-all answer leaves the
+decision to you.
 
 </Passage>
 

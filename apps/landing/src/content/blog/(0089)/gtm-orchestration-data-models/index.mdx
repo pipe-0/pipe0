@@ -83,9 +83,9 @@ A table-first tool is built around a table. Each row is a company or a
 person. Each enrichment is a column: one column finds a work email, the next
 scores the company. A column fills cell by cell, row by row, or all at once.
 
-Clay made this data model popular. The table lets you see the data and work
-incrementally, so a person can build and check a job one step at a time.
-Bitscale, Loopster and Freckle use roughly the same data model.
+[Clay](/blog/what-is-clay) made this data model popular. The table lets you see
+the data and work incrementally, so a person can build and check a job one step
+at a time. Bitscale, Loopster and Freckle use roughly the same data model.
 
 <Figure name="TableTool" title="Where it breaks for agents" id="table-first-agents" tools={["Grok", "Claude", "Codex"]} shows="The agent goes from its context to a table on a server and back, one row a trip, and is worn out before it is through.">
 The table is stored on the tool's server, not in the agent's context. The
@@ -115,9 +115,10 @@ thousands of data APIs and passes each call through. The agent calls a
 provider, reads the answer, and decides on the next call. A single lookup
 is fast, because nothing sits between the agent and the provider.
 
-Treg and Monid work this way. Deepline mixes the agent-first and
-workflow-first approaches: the agent calls providers directly, and saves a
-job it wants to keep as a Play, a workflow stored on Deepline's servers.
+[Treg](/reviews/treg) and [Monid](/compare/pipe0-vs-monid) work this way.
+[Deepline](/compare/pipe0-vs-deepline) mixes the agent-first and workflow-first
+approaches: the agent calls providers directly, and saves a job it wants to keep
+as a Play, a workflow stored on Deepline's servers.
 
 <Figure name="ProxyTool" seconds={8} title="Where it breaks for agents" id="agent-first-agents" tools={["Grok", "Claude", "Codex"]} shows="The agent sends single calls to providers. Each answer comes back in its own shape, and the agent works out how it fits the next one.">
 Agent-first tools answer with raw data in the provider's own shape. To

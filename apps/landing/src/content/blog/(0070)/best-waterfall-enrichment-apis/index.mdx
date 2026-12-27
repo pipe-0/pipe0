@@ -360,10 +360,10 @@ In return, the vendor owns the chain. You never maintain a provider list,
 and every value that comes back has been checked.
 
 <Tool name="FullEnrich" href="https://fullenrich.com" art="webhook" credit="Photo: FullEnrich" founders={[{ name: "Benjamin Douablin", role: "Co-founder, CEO", photo: "/media/reviews/people/fullenrich-benjamin-douablin.webp" }]}>
-[FullEnrich](/reviews/fullenrich) finds work emails, personal emails and
-mobile numbers through 20+ providers. A request takes 100 contacts. The
-results go to your webhook for the whole batch, or for each contact as it
-finishes.
+[FullEnrich](/reviews/fullenrich) finds work emails,
+[personal emails](/blog/personal-email-finder) and mobile numbers through 20+
+providers. A request takes 100 contacts. The results go to your webhook for the
+whole batch, or for each contact as it finishes.
 
 Your own provider keys can run before its chain or after it, and a value
 they find carries the provider's name; this is in beta. A work email costs
@@ -391,8 +391,8 @@ and 50 mobile numbers. It has an MCP server.
 
 ### Notable embedded waterfall APIs beyond this list [#embedded-left-out]
 
-Two contact databases run a waterfall from their API too. Their own data
-always answers first.
+Two [contact databases](/blog/zoominfo-alternatives) run a waterfall from their
+API too. Their own data always answers first.
 
 <ToolTable>
 
@@ -466,17 +466,17 @@ agent or your code writes.
 
 <Figure art="open" />
 
-An open waterfall API takes the order from you. You send the providers you
-want, in the order you want, with each request, or leave them out and get a
-default order. The response names the provider that answered, and you pay
-that provider's price.
+An [open waterfall](/blog/best-waterfall-enrichment-tools#open) API takes the
+order from you. You send the providers you want, in the order you want, with
+each request, or leave them out and get a default order. The response names the
+provider that answered, and you pay that provider's price.
 
 That makes the chain something you can test and change. When one provider's
 answers turn out wrong on your list, you move it down or drop it in the next
 request. Nothing else changes.
 
-Here is a work email from a LinkedIn URL, with three providers in an order of
-your choosing:
+Here is a [work email from a LinkedIn URL](/blog/find-email-from-linkedin), with
+three providers in an order of your choosing:
 
 <Tabs items={["pipe0 SDK", "Python", "cURL"]} defaultIndex={2}>
 <Tab value="pipe0 SDK">

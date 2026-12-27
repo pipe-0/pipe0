@@ -57,12 +57,12 @@ it without learning a UI.
 The model has one hard edge: it only does something while an agent is
 calling it.
 
-Take a schedule. "Re-check these 2,000 accounts for job changes every Monday"
-is a normal GTM job. With a stateless tool, the schedule has to live in the
-agent. You can set that up, but most agent schedules run on your own
-machine. If the laptop is closed on Monday morning, nothing happens. And when
-it does run, the agent rebuilds the whole workflow from its instructions,
-making fresh decisions each time.
+Take a schedule. "Re-check these 2,000 accounts for
+[job changes](/blog/sales-signals) every Monday" is a normal GTM job. With a
+stateless tool, the schedule has to live in the agent. You can set that up, but
+most agent schedules run on your own machine. If the laptop is closed on Monday
+morning, nothing happens. And when it does run, the agent rebuilds the whole
+workflow from its instructions, making fresh decisions each time.
 
 Webhooks are worse. A webhook is someone else's system knocking on your door
 when something happens: a form fill, a new signup, a reply. That needs a
@@ -71,8 +71,9 @@ with a tunnel like ngrok, which is a developer tool most GTM teams shouldn't
 need to learn, and the machine still has to stay on around the clock.
 
 Signals and monitoring have the same problem. Watching 40,000 companies for
-funding rounds is a job for something that runs in the cloud and remembers
-what it saw last week. A stateless catalog remembers nothing by design.
+[funding rounds](/blog/company-news-api) is a job for something that runs in the
+cloud and remembers what it saw last week. A stateless catalog remembers nothing
+by design.
 
 So these tools are optimized for retrieval. They're very good at getting
 data. The logic you can build around that data is limited to whatever an
@@ -81,17 +82,18 @@ agent can rebuild in one session.
 ## Primitives the agent has to assemble
 
 The second limit is the level of abstraction. Most catalogs give the agent
-single-provider endpoints: this provider's email finder, that provider's
-phone lookup. Concepts like waterfalls, fallback providers, and verification
-are rarely built in. Deepline is the exception with real waterfalls, and
-Treg routes some lookups through providers cheapest first. For most of the
-catalog the agent gets raw parts.
+single-provider endpoints: this provider's email finder, that provider's phone
+lookup. Concepts like [waterfalls](/blog/what-is-waterfall-enrichment), fallback
+providers, and verification are rarely built in. Deepline is the exception with
+real waterfalls, and Treg routes some lookups through providers cheapest first.
+For most of the catalog the agent gets raw parts.
 
 So the agent assembles them, every time. Call one provider, read the answer,
 decide whether it's good enough, try the next one, verify. That's a lot of
 reasoning per row, and reasoning is slow.
 
-We measured it. Asked for a single mobile number from a LinkedIn URL, pipe0
+We measured it. Asked for a single
+[mobile number from a LinkedIn URL](/blog/linkedin-phone-number-finder), pipe0
 answered in 17 seconds. Deepline took between 2.5 and 4 minutes, most of it
 spent working through the profile before it returned a number.
 

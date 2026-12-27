@@ -315,9 +315,10 @@ its own lists. Most servers keep nothing, so the next session starts from
 scratch.
 
 <Tool name="Apollo" href="https://www.apollo.io" art="sequence" credit="Photos: Apollo" founders={[{ name: "Tim Zheng", role: "Co-founder, chairman", photo: "/media/reviews/people/apollo-tim-zheng.webp" }, { name: "Ray Li", role: "Co-founder, CTO", photo: "/media/reviews/people/apollo-ray-li.webp" }]}>
-Apollo is a contact database with sequences. Its MCP server has around 60
-actions for search, enrichment, Apollo's own records and outreach. Search
-and enrichment use credits.
+Apollo is a contact database with sequences. Its
+[MCP server](/blog/apollo-mcp-alternatives) has around 60 actions for search,
+enrichment, Apollo's own records and outreach. Search and enrichment use
+credits.
 
 Apollo also runs a waterfall over the data sources an admin has set up for
 the team.
@@ -378,9 +379,9 @@ or a lookup that feeds the next, runs on pipe0's side as one call.
 </Tool>
 
 <Tool name="Treg" href="https://treg.to" art="gateway">
-Treg is a gateway to more than 4,300 endpoints at 140 providers, with one
-credential and one prepaid balance. Calls cost the provider's own rate,
-with no markup.
+[Treg](/reviews/treg) is a gateway to more than 4,300 endpoints at 140
+providers, with one credential and one prepaid balance. Calls cost the
+provider's own rate, with no markup.
 
 When several providers do the same job, Treg shows their success rate,
 speed and price, and the agent picks. It doesn't fail over to the next
@@ -429,9 +430,9 @@ and it is still there next week. Clay says its MCP is meant for small
 batches of records, and that large jobs belong in its tables.
 
 <Tool name="Clay" href="https://www.clay.com" art="templates" credit="Photos: Clay" founders={[{ name: "Kareem Amin", role: "Co-founder, CEO", photo: "/media/reviews/people/clay-kareem-amin.webp", linkedin: "https://www.linkedin.com/in/kareemamin" }, { name: "Varun Anand", role: "Co-founder, COO", photo: "/media/reviews/people/clay-varun-anand.webp", linkedin: "https://www.linkedin.com/in/vaanand" }]}>
-Clay is a table-based tool for enrichment, with the largest template library
-and the most integrations. It has two MCP servers. The Clay MCP reads
-tables, builds workflows and runs functions; tables are read-only through
+Clay is a table-based tool for enrichment, with the largest template library and
+the most integrations. It has two MCP servers. The [Clay MCP](/blog/clay-mcp)
+reads tables, builds workflows and runs functions; tables are read-only through
 it.
 
 MCP for Reps lets sellers run the functions an admin has enabled, within a
@@ -513,12 +514,13 @@ The first way runs through the agent. It reads contacts from the CRM,
 looks each one up on a data server, and writes the result back, so every
 record crosses its context twice. Fine for a few dozen records.
 
-The second way runs beside the agent. One server reads the CRM, enriches
-the records, and writes them back on its own side. In pipe0, a search pulls
-HubSpot, Salesforce or Attio records into a sheet, pipes fill the new
-columns, and an update pipe writes each row back. Each row's cell shows
-whether its write went through; [CRM sync](/docs/sheets/export) has the
-details.
+The second way runs beside the agent. One server reads the CRM, enriches the
+records, and writes them back on its own side. In pipe0, a search pulls
+[HubSpot](/blog/hubspot-data-enrichment),
+[Salesforce](/blog/salesforce-data-enrichment) or Attio records into a sheet,
+pipes fill the new columns, and an update pipe writes each row back. Each row's
+cell shows whether its write went through; [CRM sync](/docs/sheets/export) has
+the details.
 
 Before an agent writes to a system of record, check how its servers handle
 three things: asking before they spend credits or write, recording what

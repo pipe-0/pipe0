@@ -262,7 +262,7 @@ and a $129 one shows up on work addresses.
 We ran the same 100 addresses through six verifiers and knew the right answer
 for each one. Fifty were real and fifty were fake. LeadMagic got 97 right and
 ZeroBounce 96. MillionVerifier got 66, and nearly all of its misses were work
-addresses it called catch-all.
+addresses it called [catch-all](/blog/how-does-email-verification-work).
 
 | Verifier | Right of 100 | Fakes passed as valid | Undetermined | Median time | 10,000 checks |
 | --- | --- | --- | --- | --- | --- |
@@ -491,10 +491,10 @@ Some verifiers belong to tools that find email addresses. The same tool
 checks the addresses you bring and the ones it finds, so an address can be
 checked at the moment it enters your list.
 
-The evidence goes beyond one conversation with a mail server. MixRank keeps
-an index of earlier checks: it can answer that an address was valid at some
-point, or check it again. A waterfall can go one step further and refuse a
-catch-all answer, then ask the next provider.
+The evidence goes beyond one conversation with a mail server. MixRank keeps an
+index of earlier checks: it can answer that an address was valid at some point,
+or check it again. A [waterfall](/blog/what-is-waterfall-enrichment) can go one
+step further and refuse a catch-all answer, then ask the next provider.
 
 <Figure name="Share" title="What it settles" id="inside-a-finder-settles" data={{ parts: [{ label: "Real, confirmed", hit: 49, of: 50 }, { label: "Fakes, caught", hit: 48, of: 50 }] }} shows="Two blocks of a hundred cells. LeadMagic confirmed 49 of 50 real addresses (98 cells filled) and caught 48 of 50 fakes (96 cells filled).">
 Nearly every address. LeadMagic confirmed 49 of our 50 real addresses, and
@@ -505,9 +505,9 @@ atlassian.com.
 </Figure>
 
 <Tool name="pipe0 email waterfalls" id="pipe0-waterfalls" art="skip" founders={[{ name: "Florian Martens", role: "Founder", photo: "https://imagedelivery.net/3B3AWuP94-S3Ro5eEac6JA/9a5da7c5-b8e7-44fb-5070-f2b1c8842e00/catalogpreview", linkedin: "https://www.linkedin.com/in/florian-martens-86b224b4/" }]}>
-pipe0 finds work emails through a waterfall of providers, such as LeadMagic,
-Wiza, Amplemarket and Hunter. Each address comes back with the provider's
-verdict: valid, invalid, catch-all or unknown.
+pipe0 finds [work emails](/blog/email-finder-by-name) through a waterfall of
+providers, such as LeadMagic, Wiza, Amplemarket and Hunter. Each address comes
+back with the provider's verdict: valid, invalid, catch-all or unknown.
 
 Set a waterfall to refuse catch-all answers, and a catch-all counts as no
 answer: the next provider is asked. [ZeroBounce](/docs/pipe-catalog/email:validate:zerobounce/1)

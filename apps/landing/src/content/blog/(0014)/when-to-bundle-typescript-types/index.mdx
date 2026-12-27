@@ -71,8 +71,10 @@ allows defining entry points of a package. It's supported in Node.js 12+ and all
 }
 ```
 
-One feature of the `exports` property is restricting module imports. It prevents consumers of a library from importing internal files.
-When the `exports` property is specified, imports like `import { X } from 'lib/internal/foo'` will fail unless `lib/internal/foo` is a 
+One feature of the [`exports` property](/blog/exports-property-in-package-json)
+is restricting module imports. It prevents consumers of a library from importing
+internal files. When the `exports` property is specified, imports like
+`import { X } from 'lib/internal/foo'` will fail unless `lib/internal/foo` is a
 valid entry point listed in the `exports` property.
 
 In many ways, defining a root entry point with the `exports` property for `.` makes your library behave like it is bundled - even if it is not.

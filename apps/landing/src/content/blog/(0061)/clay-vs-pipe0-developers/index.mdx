@@ -40,10 +40,10 @@ before the call. The call is the contract.
 
 Clay's API is a remote control for a Clay workspace. Someone first sets up a
 table, its columns, or a function in Clay, and your code then operates that
-remote, deeply stateful asset by ID. The logic lives in Clay, where anyone
-can change what your code gets back without a pull request. And none of the
-things you expect when you build on top of something are there: no
-idempotency, no versioned contracts, no test mode.
+remote, deeply [stateful](/blog/stateful-enrichment-data-model) asset by ID. The
+logic lives in Clay, where anyone can change what your code gets back without a
+pull request. And none of the things you expect when you build on top of
+something are there: no idempotency, no versioned contracts, no test mode.
 
 pipe0 is a stateless, idempotent data API. You ask for data and get it
 back. Ask for the same data again and you get the same answer, unless the
@@ -52,10 +52,11 @@ nothing has to exist before the call. Every enrichment is a _pipe_ with a
 versioned ID and fixed inputs and outputs, and a shipped version never
 changes.
 
-That's also what makes pipe0 more than an enrichment API. Pipes don't only
-look things up: they decide, branch, and write to other systems. The flow
-you'd draw in Zapier or n8n becomes a list of pipes in one request. Think
-Terraform for automation, as an API.
+That's also what makes pipe0 more than an
+[enrichment API](/blog/best-data-enrichment-apis). Pipes don't only look things
+up: they decide, branch, and write to other systems. The flow you'd draw in
+Zapier or n8n becomes a list of pipes in one request. Think Terraform for
+automation, as an API.
 
 ## Job 1: enrichment inside your product
 
@@ -138,22 +139,23 @@ curl -X POST "https://api.pipe0.com/v1/pipes/run/sync" \
 </Tab>
 </Tabs>
 
-The waterfall behind `person:workemail:profileurl:waterfall@1` starts from a
-LinkedIn URL, asks providers in a fixed order, and bills only the one that
-answered. Small batches come back
-in one round trip; larger ones queue and the SDK polls for you. Work is
-accepted and prioritized instead of rejected, so a well-behaved client
-never sees a rate-limit error. And `config.environment: "sandbox"` returns
-mock data in the real shape for free, so the code path runs in CI.
+The [waterfall](/blog/what-is-waterfall-enrichment) behind
+`person:workemail:profileurl:waterfall@1` starts from a LinkedIn URL, asks
+providers in a fixed order, and bills only the one that answered. Small batches
+come back in one round trip; larger ones queue and the SDK polls for you. Work
+is accepted and prioritized instead of rejected, so a well-behaved client never
+sees a rate-limit error. And `config.environment: "sandbox"` returns mock data
+in the real shape for free, so the code path runs in CI.
 
 Clay's API has no equivalent. It can trigger work that lives in the Clay
 workspace, but it isn't an enrichment endpoint you can build a product on.
 
 ## Job 2: the sync
 
-Your users live in Postgres or Databricks, your accounts in Salesforce or
-HubSpot. Every night, new contacts should get a verified work email, and the
-result should land back where your team works.
+Your users live in Postgres or Databricks, your accounts in
+[Salesforce](/blog/salesforce-data-enrichment) or
+[HubSpot](/blog/hubspot-data-enrichment). Every night, new contacts should get a
+verified work email, and the result should land back where your team works.
 
 With pipe0, the whole sync is one request. Your job reads the new rows and
 sends them with the pipes that describe the automation:

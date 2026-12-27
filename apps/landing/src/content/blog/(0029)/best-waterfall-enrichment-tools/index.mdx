@@ -290,23 +290,24 @@ answers first.
 
 ## What decides a waterfall's results [#results]
 
-A waterfall raises coverage: the share of your list it finds an answer for.
-It doesn't make an answer more accurate. Three things decide how well it
-does both.
+A [waterfall](/blog/what-is-waterfall-enrichment) raises coverage: the share of
+your list it finds an answer for. It doesn't make an answer more accurate. Three
+things decide how well it does both.
 
 ### The datasets in the chain [#datasets]
 
-Most contact data providers don't collect their own data. They buy it from
-a handful of large datasets and resell it. Two providers that resell the
-same dataset find the same people.
+Most [contact data providers](/blog/how-to-choose-the-right-b2b-data-provider)
+don't collect their own data. They buy it from a handful of large datasets and
+resell it. Two providers that resell the same dataset find the same people.
 
 <Figure name="OneSource" title="Why more providers stop helping" id="results-datasets" shows="A square stands for everyone you are looking for, with a dot for each person. One provider's dataset is a circle inside the square. The people inside the circle are found. The people outside it stay missing, however often you ask.">
 A provider finds the people inside its dataset. Asking a second provider
 helps only if its dataset reaches people the first one can't.
 
-On 150 LinkedIn profiles, three cheap providers found 62 mobile numbers
-between them. Two premium providers, Amplemarket and Crustdata, had found 61
-of those 62, plus 80 that the cheap three missed.
+On 150 LinkedIn profiles, three cheap providers found 62
+[mobile numbers](/blog/linkedin-phone-number-finder) between them. Two premium
+providers, Amplemarket and Crustdata, had found 61 of those 62, plus 80 that the
+cheap three missed.
 </Figure>
 
 A provider earns its place in a chain by finding data nobody else in it has.
@@ -367,10 +368,10 @@ last in an open waterfall, and cheaper providers answer the easy records
 before it. pipe0's default work email waterfall asks Surfe last.
 
 <Tool name="FullEnrich" href="https://fullenrich.com" art="checks" credit="Photo: FullEnrich" founders={[{ name: "Benjamin Douablin", role: "Co-founder, CEO", photo: "/media/reviews/people/fullenrich-benjamin-douablin.webp" }]}>
-FullEnrich finds work emails, personal emails and mobile numbers through 20+
-providers, in an order set for each contact by location and industry. Every
-email passes three checks before it comes back: syntax, mail server and
-mailbox.
+[FullEnrich](/compare/pipe0-vs-fullenrich) finds work emails, personal emails
+and mobile numbers through 20+ providers, in an order set for each contact by
+location and industry. Every email passes three checks before it comes back:
+syntax, mail server and mailbox.
 
 Pro starts at $29 a month for 500 credits, so a mobile number costs 35 to 58
 cents. Landlines come back free. It has an API and an MCP server.
@@ -534,9 +535,9 @@ waterfalls may bill an attempted lookup. In our test of 20 records, it found
 
 <Figure art="fallback" />
 
-A contact database sells its own dataset. Apollo, ZoomInfo and Lusha now run
-a waterfall behind it. A lookup asks the database first, and only what the
-database doesn't hold goes on to outside providers.
+A [contact database](/blog/zoominfo-alternatives) sells its own dataset. Apollo,
+ZoomInfo and Lusha now run a waterfall behind it. A lookup asks the database
+first, and only what the database doesn't hold goes on to outside providers.
 
 The outside providers are picked by you or by the vendor, depending on the
 tool. The database keeps the first place either way, and you pay in its

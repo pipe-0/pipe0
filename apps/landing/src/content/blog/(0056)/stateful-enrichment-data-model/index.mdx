@@ -33,11 +33,11 @@ handed to an AI agent, is in
 In a table-based tool, you start by creating a canvas. Clay calls it a table,
 Bitscale a grid, Floqer a workflow sheet. Then you add columns and rows.
 
-A column is a step: find the company domain, then find the work email, then
-verify it. A row is a record moving through those steps. Columns depend on
-other columns, so the table is really a directed graph of enrichment steps
-with the data sitting inside it. The table is the program and the data at the
-same time.
+A column is a step: find the company domain, then
+[find the work email](/blog/email-finder-by-name), then verify it. A row is a
+record moving through those steps. Columns depend on other columns, so the table
+is really a directed graph of enrichment steps with the data sitting inside it.
+The table is the program and the data at the same time.
 
 That's why people like it. You can see every step, every input, and every
 result. When one cell is wrong, you can click on it and find out why.
@@ -81,13 +81,14 @@ table, which still come back as a task you poll. Bitscale's API is
 Enterprise-only and runs an existing grid one record at a time, adding a row
 to it on every call.
 
-Clay shipped its [public API](https://developers.clay.com/routines/api.md)
-in July 2026. People expected a stateless enrichment API: send records, get
-enriched records back. That's not what it is. You build a function in the
-Clay UI first, then send it 1 to 100 items, get a 202 back, and poll until
-the run completes. Tables are read-only, and Clay's FAQ says there are "no
-current plans to support table building from the API or CLI." It's a remote
-control for things you set up by hand.
+Clay shipped its [public API](https://developers.clay.com/routines/api.md) in
+July 2026. People expected a stateless
+[enrichment API](/blog/best-data-enrichment-apis): send records, get enriched
+records back. That's not what it is. You build a function in the Clay UI first,
+then send it 1 to 100 items, get a 202 back, and poll until the run completes.
+Tables are read-only, and Clay's FAQ says there are "no current plans to support
+table building from the API or CLI." It's a remote control for things you set up
+by hand.
 
 ## Agents and tables don't mix well
 

@@ -112,11 +112,12 @@ searches the files on your computer, `git` tracks changes to your code.
 What most CLIs have in common is that they use your computer in some way:
 your files, your processes, your local network.
 
-A GTM tool needs none of them. It finds people, enriches records, and writes
-to your CRM, and all of that happens on servers somewhere else. You may
-object and say that you enrich CSV files stored on your machine. But GTM
-CLIs are built for agents, and your agent already has access to your file
-system. It reads the file and passes the rows on.
+A GTM tool needs none of them. It finds people,
+[enriches records](/blog/what-is-data-enrichment), and writes to your CRM, and
+all of that happens on servers somewhere else. You may object and say that you
+enrich CSV files stored on your machine. But GTM CLIs are built for agents, and
+your agent already has access to your file system. It reads the file and passes
+the rows on.
 
 Any tool that doesn't need access to your computer and wants to work with
 your agent should use the Model Context Protocol (MCP).
@@ -124,10 +125,11 @@ your agent should use the Model Context Protocol (MCP).
 ## What is MCP? [#what-is-mcp]
 
 The [Model Context Protocol](https://modelcontextprotocol.io) is an open
-standard for connecting agents to tools. A hosted MCP server is a URL. The
-agent connects to it once, reads a short description of each tool, and
-calls the tools it needs. Nothing is installed on your machine, and the
-vendor updates the server for everyone.
+standard for connecting agents to tools. A
+[hosted MCP server](/blog/best-mcp-servers-gtm) is a URL. The agent connects to
+it once, reads a short description of each tool, and calls the tools it needs.
+Nothing is installed on your machine, and the vendor updates the server for
+everyone.
 
 Claude Code, Codex, and Grok Build connect to MCP servers, and so do chat
 apps like claude.ai and ChatGPT. Clients load a tool's full definition only
@@ -225,9 +227,10 @@ statelessly.
 
 ### Stateless workflows [#stateless-workflows]
 
-Stateless workflows are easy for agents to understand and fit behind an MCP
-server. The agent writes the whole enrichment workflow in its context, in
-one request, which makes it about 30 times faster.
+[Stateless workflows](/blog/stateless-enrichment-data-model) are easy for agents
+to understand and fit behind an MCP server. The agent writes the whole
+enrichment workflow in its context, in one request, which makes it about 30
+times faster.
 
 <Figure name="Contract" title="Why it works for agents" id="stateless-workflows-agents" tools={["Grok", "Claude", "Codex"]} shows="A slim contract in the agent's context, its cells connected by lines to the columns of a large table outside. The table fills while the agent works with the contract alone.">
 The workflow is small enough to sit in the agent's context. The rows are

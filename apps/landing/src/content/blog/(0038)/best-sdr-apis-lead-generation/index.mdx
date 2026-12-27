@@ -136,12 +136,12 @@ The single-dataset search APIs we would look at, in order:
 
 ### Multi provider APIs
 
-Multi provider APIs are a newer concept. Here, the datasets of many
-different providers become available through one single API. Coverage
-is higher, and you get to learn the strengths and weaknesses of
-specific datasets instead of marrying one. This is especially useful
-for MCP servers, where an agent can compare datasets autonomously and
-reason about the best one for a given job.
+Multi provider APIs are a newer concept. Here, the datasets of many different
+providers become available through one single API. Coverage is higher, and you
+get to learn the strengths and weaknesses of specific datasets instead of
+marrying one. This is especially useful for
+[MCP servers](/blog/best-mcp-servers-gtm), where an agent can compare datasets
+autonomously and reason about the best one for a given job.
 
 It also has advantages for TAM sourcing: you can query all datasets
 simultaneously and build a list of the entire market you are trying to
@@ -166,10 +166,10 @@ do.
 
 ### Waterfall APIs
 
-Waterfall APIs chain multiple contact datasets behind one call: if the
-first dataset misses, the request falls through to the next. You pay
-only the dataset that delivered. We explained the mechanics in
-[FullEnrich vs Clay](/blog/fullenrich-vs-clay).
+[Waterfall APIs](/blog/best-waterfall-enrichment-apis) chain multiple contact
+datasets behind one call: if the first dataset misses, the request falls through
+to the next. You pay only the dataset that delivered. We explained the mechanics
+in [FullEnrich vs Clay](/blog/fullenrich-vs-clay).
 
 The effect on coverage is not subtle. In our runs, waterfalls beat the
 best single dataset on every contact-data task we measure, and on the
