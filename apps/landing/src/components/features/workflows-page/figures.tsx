@@ -13,7 +13,6 @@ import { figureRoom } from "@/components/landing/figure-tile";
 import {
   Drawing,
   INDIGO,
-  Marble,
   Stage,
   sway,
   Tile,
@@ -135,6 +134,7 @@ function Said({ className }: { className?: string }) {
       seconds={1.6}
       className={className}
       words={[]}
+      ball={{ seat: SPEAKER }}
       shows="The four steps in a speech bubble. Under it, the ball: an agent says them."
     >
       {(progress) => <Speech progress={progress} />}
@@ -145,8 +145,6 @@ function Said({ className }: { className?: string }) {
 const SPEAKER: Pt = [38, 122];
 
 function Speech({ progress }: Drawn) {
-  /* The ball stays where it sits. */
-  const still = useTransform(progress, () => 0);
   return (
     <>
       <path
@@ -154,7 +152,6 @@ function Speech({ progress }: Drawn) {
         {...stroke}
       />
       <Four progress={progress} />
-      <Marble seat={SPEAKER} x={still} />
     </>
   );
 }
@@ -379,6 +376,20 @@ const wires = [sway(outOf(boxes[0]), into(boxes[1])), sway(outOf(boxes[1]), into
 /** The run starts on the first step's port. */
 const CANVAS_SEAT: Pt = outOf(boxes[0]);
 
+/* The run: along the first wire, through the middle step, along the
+   second, and it stops short of the triangle with a small knock back. */
+const ran = (p: number): Pt => {
+  if (p < 0.6) return CANVAS_SEAT;
+  if (p < 0.72) return wires[0].at(ease(span(p, 0.6, 0.72)));
+  if (p < 0.77) {
+    const t = ease(span(p, 0.72, 0.77));
+    const [a, b] = [into(boxes[1]), outOf(boxes[1])];
+    return [a[0] + (b[0] - a[0]) * t, a[1]];
+  }
+  const knock = Math.sin(Math.PI * span(p, 0.9, 0.97)) * 0.08;
+  return wires[1].at(Math.max(0, ease(span(p, 0.77, 0.9)) * 0.9 - knock));
+};
+
 export function CanvasKind({ className }: { className?: string }) {
   return (
     <Stage
@@ -392,6 +403,7 @@ export function CanvasKind({ className }: { className?: string }) {
         ["Add to CRM", boxes[2][0] + 16, boxes[2][1] + 26],
         ["Wrong field", boxes[2][0] - 22, boxes[2][1] + BOX.h + 14, [0.9, 2]],
       ]}
+      ball={{ seat: CANVAS_SEAT, at: ran }}
       shows="Three steps on a canvas, wired by hand, one wire after the other. The first wire joins a circle to a circle. The second joins a square to a triangle. A run goes along the first wire, then the second, and stops at the triangle."
     >
       {(progress) => <Wired progress={progress} />}
@@ -402,21 +414,6 @@ export function CanvasKind({ className }: { className?: string }) {
 function Wired({ progress }: Drawn) {
   const first = useTransform(progress, (p) => ease(span(p, 0.05, 0.3)));
   const second = useTransform(progress, (p) => ease(span(p, 0.32, 0.57)));
-  /* The run: along the first wire, through the middle step, along the
-     second, and it stops short of the triangle with a small knock back. */
-  const where = (p: number): Pt => {
-    if (p < 0.6) return CANVAS_SEAT;
-    if (p < 0.72) return wires[0].at(ease(span(p, 0.6, 0.72)));
-    if (p < 0.77) {
-      const t = ease(span(p, 0.72, 0.77));
-      const [a, b] = [into(boxes[1]), outOf(boxes[1])];
-      return [a[0] + (b[0] - a[0]) * t, a[1]];
-    }
-    const knock = Math.sin(Math.PI * span(p, 0.9, 0.97)) * 0.08;
-    return wires[1].at(Math.max(0, ease(span(p, 0.77, 0.9)) * 0.9 - knock));
-  };
-  const x = useTransform(progress, (p) => where(p)[0] - CANVAS_SEAT[0]);
-  const y = useTransform(progress, (p) => where(p)[1] - CANVAS_SEAT[1]);
   /* The hand that draws the wires: a pointer at the end of the wire being
      drawn, which goes back for the second one. That is the slow part. */
   const hand = (p: number): Pt =>
@@ -440,7 +437,6 @@ function Wired({ progress }: Drawn) {
       <PortMark at={into(boxes[1])} shape="circle" />
       <PortMark at={outOf(boxes[1])} shape="square" />
       <PortMark at={into(boxes[2])} shape="triangle" />
-      <Marble seat={CANVAS_SEAT} x={x} y={y} />
       <motion.g style={{ opacity: handSeen, x: handX, y: handY }}>
         <path
           d="M0 0L0 15L4 11.4L6.8 17.6L9.4 16.4L6.7 10.4L11.5 10.2Z"

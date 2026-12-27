@@ -62,3 +62,14 @@ done
 ```
 
 The boxes' proportions are the `ratio` table in `landing-well.tsx`.
+
+## 3. The lift
+
+The render's undersides are a dark indigo, much darker than anything in the
+level pictures. `well/lift.py` brings only that shade up (2026-12-26). Run
+it once on freshly cut clouds; a second run lifts them again.
+
+```sh
+uv run --with opencv-python-headless --with numpy \
+  python well/lift.py cloud-1.webp cloud-2.webp cloud-3.webp cloud-4.webp
+```

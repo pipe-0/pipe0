@@ -157,17 +157,17 @@ export function WellSheet({
         <radialGradient id={`${id}-light`}>
           <stop
             offset="0"
-            stopColor={inverse ? "#fff" : "#3b49e0"}
+            stopColor={inverse ? "#fff" : "#ffc9b4"}
             stopOpacity={inverse ? 0.5 : 0.55}
           />
           <stop
             offset="0.3"
-            stopColor={inverse ? "#dfe4ff" : "#5f6ae8"}
-            stopOpacity="0.22"
+            stopColor={inverse ? "#dfe4ff" : "#f0b4d2"}
+            stopOpacity={inverse ? 0.22 : 0.34}
           />
           <stop
             offset="1"
-            stopColor={inverse ? "#fff" : "#8fa0ff"}
+            stopColor={inverse ? "#fff" : "#beb2f6"}
             stopOpacity="0"
           />
         </radialGradient>

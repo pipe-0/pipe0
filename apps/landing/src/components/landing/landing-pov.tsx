@@ -16,9 +16,20 @@ import { cn } from "@/lib/utils";
  * "Router-based" was "proxy-based" until 2026-12-14. Florian: the tools
  * meant here (Treg, Monid) call themselves a router for agents.
  *
- * The homepage's and /mcp's, under each page's own head.
+ * /mcp shows it as one group under its head. On the homepage its two parts
+ * stand apart, and the sun comes up behind the second (landing-sunrise.tsx).
  */
 export function LandingPov() {
+  return (
+    <>
+      <SlowKinds />
+      <OurKind />
+    </>
+  );
+}
+
+/** The two kinds of tool an agent is slow with. */
+export function SlowKinds() {
   return (
     <Cells className={tiles}>
       <Tile figure={<TableKind className={figureRoom} />} title="Table-based tools">
@@ -31,7 +42,15 @@ export function LandingPov() {
         for one-step answers. Things fall apart once you build &amp; scale
         multi-step workflows.
       </Tile>
-      <Cell className="lg:col-span-2 lg:grid lg:grid-cols-2">
+    </Cells>
+  );
+}
+
+/** What pipe0 does instead. */
+export function OurKind() {
+  return (
+    <Cells>
+      <Cell className="lg:grid lg:grid-cols-2">
         <div className={cn(paperPad, "flex flex-col justify-center")}>
           <h3 className={cn(type.runIn, "max-w-[20em]")}>
             <span className="text-foreground">

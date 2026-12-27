@@ -12,8 +12,11 @@ import {
   Cell,
   Cells,
   GridCtas,
+  PaperHead,
   paperPad,
+  Section,
   SectionHead,
+  sectionRoom,
 } from "@/components/grid";
 import { CrmFilm, CrmStill } from "@/components/landing/crm-film";
 import { figureRoom, Tile } from "@/components/landing/figure-tile";
@@ -278,10 +281,11 @@ function CrmEnrichmentPage() {
           <Quality rows={quality} className="mx-auto max-w-[1040px]" />
         </div>
       </Band>
-      <Band>
-        <SectionHead title="It finds more of what your CRM is missing, for less." />
-        <LandingValue />
-      </Band>
+      <Section className={cn(sectionRoom, "pb-0 sm:pb-0 lg:pb-0")}>
+        <LandingValue
+          head={<PaperHead title="It finds more of what your CRM is missing, for less." />}
+        />
+      </Section>
 
       {/* ===== Questions ===== */}
       <Band>

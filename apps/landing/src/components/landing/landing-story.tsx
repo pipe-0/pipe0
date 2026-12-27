@@ -1,10 +1,11 @@
-import { BEAT, takeTurns } from "@/components/features/compare/blueprint";
 import { frameBox, paperCard, type } from "@/components/grid";
 import { Image } from "@/components/image";
+import { Liquid, type Level } from "@/components/landing/landing-liquid";
 import { useNear } from "@/components/loop-video";
 import { cn } from "@/lib/utils";
 import { Plus } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useInView } from "motion/react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * What pipe0 is, said early: the three levels go-to-market work happens on.
@@ -31,12 +32,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * nothing. See "Stopping" below for when the row does not stop.
  *
  * Below xl there is no room for a narrow card, so the three are stacked,
- * all open, each with its picture beside its words (on a phone, above
+ * all open, each with its picture beside its words (on a phone, under
  * them). There the scrolling shows one after the other by itself.
  *
- * Each name has a small mark of three bars before it, one more filled per
- * level. That is the only place the page says "level one, two, three",
- * and it says it without a label above the name.
+ * Nothing stands before a name. Until 2026-12-27 a small mark of three
+ * bars did, one more filled per level; it read as a phone's signal
+ * strength, and the order of the cards already says it.
  *
  * pipe0's line stands at the foot of the open card, short and bare. It
  * stood behind pipe0's mark until 2026-12-14; Florian: "I actually don't
@@ -53,118 +54,25 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * the attention from the sentences, and the sentences are what explain the
  * product.
  *
- * Each picture runs once, as a short clip, and then stands still (Florian,
- * 2026-12-14: "They should not run forever, since that's a bit annoying
- * when people want to read"). The glass passes over the card, the belt
- * turns out envelopes, the pipe drops its balls. In the row it is the open
- * card's picture that runs, when the card opens; where the cards are
- * stacked, each runs when the page reaches it. A clip starts and ends on
- * the still, so the still is what stands before, after, and for a reader
- * who has asked for less motion (see `Clip`). Until that day they were
- * stills only, for the reason he gave.
+ * Something flows into every picture from outside its card (Florian,
+ * 2026-12-26: "it should seem like it is created outside of the bounds of
+ * the cards and then just flows into the illustration itself"): one pearl
+ * liquid for all three. It lights the magnifying glass, feeds the machine
+ * that turns out envelopes, and fills the pipe. A closed card is dry, so
+ * the best of it is kept for the card one opens (the same day: "we're giving
+ * away our best effect before the card is even opened").
  *
- * Each is one simple
- * object cast in one pale lavender plastic, the clouds' own, as if it had
- * just come out of the mould: no second colour, no face
- * (assets/illustrations/scenes_fal.md, "Pale level pictures"). Until
- * 2026-12-14 they were indigo with yellow and coral accents; Florian: far
- * more saturated than the clouds, which set the page's palette. They are
- * rendered on white, the card's own colour, and all three point the same
- * way, down to the right, so the row reads as a set.
+ * The liquid is a still that the page moves by itself: landing-liquid.tsx.
+ *
+ * What makes it come from the card's edge, open or closed: a card has one
+ * picture, not one for each state, and it hangs in the card's lower right
+ * corner and is scaled from there. The liquid leaves the picture by its
+ * bottom or its right side only, so it always meets the card's own edge.
+ * Never move a picture off that corner, or give it room around it. How they
+ * were made: assets/illustrations/scenes_fal.md, "Level pictures".
  */
 
 const media = "/media/website/illustrations";
-
-/** How long a picture has stood in view before its clip starts. */
-const START = 350;
-
-/* Where the cards are stacked, two or all three of the pictures can be on
-   screen together. Their clips start a beat apart and not in one moment
-   (`takeTurns`). Until 2026-12-15 one waited for the other to end: on a
-   phone a reader scrolling at reading pace then had the second picture in
-   view for five seconds and its clip running for three of them, and a
-   reader on an iPhone 13 mini found the clips "didn't always run". */
-const turn = takeTurns<HTMLVideoElement>({ hold: BEAT });
-
-/**
- * A still's clip (`scene-<name>.mp4`, assets/illustrations/scenes_fal.md,
- * "Level clips"): the same picture, moving for a few seconds. It lies over
- * the still and is seen only while it runs. Its first and its last frame
- * are the still, so it starts out of the still and comes to rest in it.
- *
- * It runs once: when most of the picture is on screen and `run` holds,
- * a beat after any other clip that has just started (`turn`). Taken off
- * the screen before its end, it starts over the next time; once it has
- * reached its end it does not run again. Not at all for a reader who has
- * asked for less motion, and not on an iPhone that is saving power, which
- * refuses to play a video nobody tapped: there the still stays. The file
- * is fetched when the picture
- * comes within half a screen of the viewport, not with the page: on a
- * phone the first picture is less than a screen below the fold.
- */
-function Clip({ src, run }: { src: string; run: boolean }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const near = useNear(ref, "50% 0px");
-  const [inView, setInView] = useState(false);
-  const [running, setRunning] = useState(false);
-  const done = useRef(false);
-
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.6 },
-    );
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const v = ref.current;
-    if (!v || done.current || !run || !inView) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // React doesn't render the `muted` attribute, and iOS Safari refuses to
-    // play an unmuted video without a gesture: set it before play().
-    v.muted = true;
-    v.defaultMuted = true;
-    const wait = window.setTimeout(() => {
-      turn.ask(v, () => {
-        v.currentTime = 0;
-        // Refused (a phone saving power) or not loadable: the still stays.
-        v.play().catch(() => turn.leave(v));
-      });
-    }, START);
-    return () => {
-      window.clearTimeout(wait);
-      v.pause();
-      turn.leave(v);
-    };
-  }, [run, inView]);
-
-  return (
-    <video
-      ref={ref}
-      src={src}
-      muted
-      playsInline
-      preload={near ? "auto" : "none"}
-      aria-hidden
-      // A video that ends is paused first, so one handler hides it in both
-      // cases.
-      onPlaying={() => setRunning(true)}
-      onPause={() => setRunning(false)}
-      onEnded={() => {
-        done.current = true;
-        turn.leave(ref.current!);
-      }}
-      className={cn(
-        "pointer-events-none absolute inset-0 size-full transition-opacity duration-200 motion-reduce:hidden",
-        running ? "opacity-100" : "opacity-0",
-      )}
-    />
-  );
-}
 
 /** A still from the scene set: lazy, and with no box around it. */
 export function Scene({
@@ -173,8 +81,6 @@ export function Scene({
   className,
   width = 1000,
   height = 750,
-  clip,
-  run = true,
 }: {
   name: string;
   alt: string;
@@ -182,12 +88,8 @@ export function Scene({
   /** The still's own size; all but the tall one are 1000 by 750. */
   width?: number;
   height?: number;
-  /** The still has a clip, and runs it once (`Clip`). */
-  clip?: boolean;
-  /** Whether the clip may run now: the open card's does. */
-  run?: boolean;
 }) {
-  const still = (
+  return (
     <Image
       src={`${media}/scene-${name}.webp`}
       alt={alt}
@@ -196,31 +98,21 @@ export function Scene({
       sizes="(min-width: 1024px) 420px, 80vw"
       // Until it has loaded there is nothing to see: no alt text set in
       // the card in its place.
-      className={cn(
-        "h-auto text-transparent mix-blend-multiply",
-        clip ? "w-full" : className,
-      )}
+      className={cn("h-auto text-transparent mix-blend-multiply", className)}
     />
-  );
-  if (!clip) return still;
-  return (
-    <span className={cn("block", className)}>
-      <span className="relative block">
-        {still}
-        <Clip src={`${media}/scene-${name}.mp4`} run={run} />
-      </span>
-    </span>
   );
 }
 
 const levels: {
-  key: string;
+  key: Level;
   name: string;
   /** The rest of the sentence the name opens. */
   what: string;
   /** What pipe0 does about this level: the one line in its cell. */
   here: string;
   alt: string;
+  /** How much larger the picture is in the open card. */
+  grows: number;
 }[] = [
     {
       key: "research",
@@ -228,14 +120,17 @@ const levels: {
       what: "questions about leads, markets, and accounts.",
       /* Florian's figure, from his own testing (2026-11-13). */
       here: "Get answers to research questions up to 17x faster.",
-      alt: "A profile card under a magnifying glass",
+      alt: "A profile card under a magnifying glass whose ring is lit by the liquid that flows into its handle",
+      grows: 1.3,
     },
     {
       key: "systems",
       name: "Systems",
       what: "that turn working plays into automations that reach people on autopilot.",
-      here: "Create any GTM play manually or with AI in minutes.",
-      alt: "A small machine turning out a row of envelopes",
+      /* A non-breaking space: "or" goes to the next line, off the machine. */
+      here: "Create any GTM play manually or\u00a0with AI in minutes.",
+      alt: "A small machine that takes in a stream of liquid and turns out a row of envelopes",
+      grows: 1.17,
     },
     {
       key: "infrastructure",
@@ -243,12 +138,54 @@ const levels: {
       what: "built on workflows, signal engines, CRM enrichment, lead routing, and sync.",
       /* Non-breaking hyphens: "no-" and "code-" must not end a line. */
       here: "Primitives to run any no\u2011code and code\u2011based GTM infrastructure.",
-      alt: "A pipe with a valve that drops balls into a bin",
+      alt: "A pipe with a valve that takes in a stream of liquid and fills a bucket",
+      grows: 1.2,
     },
   ];
 
-/** The still of a level: the pale set. */
-const still = (key: string) => `${key}-pale`;
+/** A level's picture: the object, dry, and the liquid over it. */
+function Picture({
+  level,
+  on,
+  className,
+}: {
+  level: (typeof levels)[number];
+  /** Whether the card is open. */
+  on: boolean;
+  className?: string;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const near = useNear(box, "50% 0px");
+  const reached = useInView(box, { amount: 0.5 });
+  // On a phone every card is open: each fills as the page reaches it, and
+  // is dry again only once it is off the screen.
+  const seen = useInView(box);
+  const [flows, setFlows] = useState(false);
+  useEffect(() => {
+    if (on && reached) setFlows(true);
+    else if (!on || !seen) setFlows(false);
+  }, [on, reached, seen]);
+
+  return (
+    <div
+      ref={box}
+      role="img"
+      aria-label={level.alt}
+      className={cn("relative aspect-[3/4]", className)}
+    >
+      <img
+        src={`${media}/level-${level.key}.webp`}
+        alt=""
+        width={900}
+        height={1200}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 size-full"
+      />
+      <Liquid level={level.key} on={flows} near={near} />
+    </div>
+  );
+}
 
 /* ---- Stopping ----------------------------------------------------------
 
@@ -283,72 +220,45 @@ function along(track: HTMLElement, stage: HTMLElement) {
 /** How much wider the open card is than a closed one. */
 const OPEN = 2.2;
 const GAP = 12;
-/* A card's two layouts are set at the widths the cards end up at, not at
+/* The words and the picture are set at the widths the cards end up at, not at
    the width the card has while it is opening, so no line of text re-wraps
    on the way. The widths come from the row's own (100cqw). */
 const row = `(100cqw - ${GAP * 2}px)`;
 const wide = `calc(${row} * ${OPEN} / ${OPEN + 2})`;
 const narrow = `calc(${row} / ${OPEN + 2})`;
 
-/** The level's place among the three: one bar more filled each time. */
-function Rung({ level }: { level: number }) {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 18 16"
-      className="inline-block h-[0.62em] w-auto shrink-0 -translate-y-[0.04em]"
-    >
-      {[0, 1, 2].map((i) => (
-        <rect
-          key={i}
-          x={i * 7}
-          y={10 - i * 5}
-          width="4"
-          height={6 + i * 5}
-          rx="1.5"
-          className={i <= level ? "fill-primary" : "fill-[var(--rule-strong)]"}
-        />
-      ))}
-    </svg>
-  );
-}
+/* One movement for all that changes size: the open card, the cards beside it
+   and the pictures. A spring that settles without swinging past. */
+const SPRING =
+  "linear(0,0.012 2.4%,0.05 5.4%,0.12 9%,0.33 17.6%,0.5 25%,0.655 33%,0.775 41.5%,0.865 51%,0.93 62%,0.972 75%,0.993 88%,1)";
+const moves = "duration-[820ms] motion-reduce:transition-none";
 
-function Name({ level, i }: { level: (typeof levels)[number]; i: number }) {
-  return (
-    <span className="inline-flex items-baseline gap-[0.4em] text-foreground">
-      <Rung level={i} />
-      {level.name}
-    </span>
-  );
-}
-
-/** A level, whole: what a phone shows for each, and what the open card
- *  shows from lg. */
-function Whole({
-  level,
-  i,
-  className,
+/** A sentence that arrives a word after the other while its card opens, and
+ *  goes at once when it closes. */
+function Arriving({
+  text,
+  on,
+  after = 0,
 }: {
-  level: (typeof levels)[number];
-  i: number;
-  className?: string;
+  text: string;
+  on: boolean;
+  /** How many words came before it. */
+  after?: number;
 }) {
-  return (
-    <div className={cn("flex flex-col", className)}>
-      <h3 className={cn("max-w-[26ch]", type.runIn)}>
-        <Name level={level} i={i} /> {level.what}
-      </h3>
-      <p
+  return text.split(" ").map((word, n) => (
+    <Fragment key={n}>
+      {n > 0 && " "}
+      <span
         className={cn(
-          "mt-auto max-w-[30ch] text-pretty pt-8",
-          type.subheading,
-          "text-foreground",
+          "inline-block transition-[opacity,translate] motion-reduce:transition-none",
+          on ? "opacity-100 duration-[420ms]" : "translate-y-1 opacity-0 duration-[140ms]",
         )}
+        style={{ transitionDelay: on ? `${190 + (after + n) * 22}ms` : "0ms" }}
       >
-        {level.here}
-      </p>
-    </div>
-  );
+        {word}
+      </span>
+    </Fragment>
+  ));
 }
 
 export function LandingLevels({ head }: { head: ReactNode }) {
@@ -412,26 +322,35 @@ export function LandingLevels({ head }: { head: ReactNode }) {
         <div className={cn(frameBox, "mt-10 sm:mt-14")}>
           {/* ---- Below xl: three cards, stacked, all open ---- */}
           <ul className="grid gap-3 xl:hidden">
-            {levels.map((level, i) => (
-              // On a phone the picture is above the words; on a tablet it is
-              // beside them, as in the open card on a desktop.
+            {levels.map((level) => (
+              // The picture ends the card on a phone and stands beside the
+              // words on a tablet: in the card's corner in both.
               <li
                 key={level.key}
                 className={cn(
                   paperCard,
-                  "overflow-hidden px-6 pb-8 pt-6 sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:items-center sm:gap-4 sm:px-10 sm:py-8",
+                  "flex flex-col overflow-hidden sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]",
                 )}
               >
-                <Scene
-                  name={still(level.key)}
-                  alt={level.alt}
-                  clip
-                  className="-ml-[8%] w-[76%] max-w-[340px] sm:order-2 sm:ml-0 sm:w-full sm:max-w-none"
-                />
-                <Whole
+                <div className="relative z-10 flex flex-col px-6 pt-7 sm:py-10 sm:pl-10 sm:pr-0">
+                  <h3 className={cn("max-w-[26ch]", type.runIn)}>
+                    <span className="text-foreground">{level.name}</span>{" "}
+                    {level.what}
+                  </h3>
+                  <p
+                    className={cn(
+                      "mt-3.5 max-w-[30ch] text-pretty sm:mt-auto sm:pt-8",
+                      type.subheading,
+                    )}
+                  >
+                    {level.here}
+                  </p>
+                </div>
+                {/* The top of the picture is empty: the words may reach in. */}
+                <Picture
                   level={level}
-                  i={i}
-                  className="mt-2 sm:order-1 sm:mt-0 sm:h-full sm:py-2"
+                  on
+                  className="-mt-[14%] ml-auto w-full max-w-[440px] self-end sm:mt-0"
                 />
               </li>
             ))}
@@ -450,59 +369,71 @@ export function LandingLevels({ head }: { head: ReactNode }) {
                   aria-label={level.name}
                   className={cn(
                     paperCard,
-                    "relative min-w-0 basis-0 overflow-hidden transition-[flex-grow] duration-500 ease-[cubic-bezier(0.3,0.9,0.3,1)] motion-reduce:transition-none",
+                    "group relative min-w-0 basis-0 overflow-hidden transition-[flex-grow]",
+                    moves,
                   )}
-                  style={{ flexGrow: on ? OPEN : 1 }}
+                  style={{
+                    flexGrow: on ? OPEN : 1,
+                    transitionTimingFunction: SPRING,
+                  }}
                 >
-                  {/* Closed: the name and the picture, and the whole card is
-                  the button that opens it. */}
+                  <div
+                    className={cn(
+                      "absolute bottom-0 right-0 origin-bottom-right transition-transform",
+                      moves,
+                    )}
+                    style={{
+                      width: narrow,
+                      transform: `scale(${on ? level.grows : 1})`,
+                      transitionTimingFunction: SPRING,
+                    }}
+                  >
+                    <Picture level={level} on={on} className="w-full" />
+                  </div>
+
+                  {/* The name stays where it is; the rest of its sentence and
+                  pipe0's line are there in the open card. */}
+                  <div
+                    id={`level-${level.key}`}
+                    className="absolute inset-y-0 left-0 flex flex-col py-10 pl-10"
+                    style={{ width: `calc(${wide} * 0.53)` }}
+                  >
+                    <h3 className={cn("max-w-[26ch]", type.runIn)}>
+                      <span className="text-foreground">{level.name}</span>{" "}
+                      <Arriving text={level.what} on={on} />
+                    </h3>
+                    <p
+                      className={cn(
+                        "mt-auto max-w-[27ch] text-pretty",
+                        type.subheading,
+                      )}
+                    >
+                      <Arriving text={level.here} on={on} after={6} />
+                    </p>
+                  </div>
+
+                  {/* The questions' own plus, further down the page. */}
+                  <Plus
+                    aria-hidden
+                    strokeWidth={2}
+                    className={cn(
+                      "absolute right-10 top-12 size-4 text-muted-foreground transition-[opacity,rotate,color] duration-300 group-hover:text-primary motion-reduce:transition-none",
+                      on && "rotate-90 opacity-0",
+                    )}
+                  />
+                  {/* A closed card is all button. */}
                   <button
                     type="button"
+                    aria-label={`Open ${level.name}`}
                     aria-expanded={on}
                     aria-controls={`level-${level.key}`}
                     tabIndex={on ? -1 : 0}
                     onClick={() => show(i)}
                     className={cn(
-                      "group absolute inset-y-0 left-0 flex flex-col text-left outline-none transition-opacity duration-300 motion-reduce:transition-none",
-                      on ? "pointer-events-none opacity-0" : "cursor-pointer opacity-100 delay-150",
+                      "absolute inset-0 rounded-[inherit] outline-none ring-inset ring-primary focus-visible:ring-2",
+                      on ? "pointer-events-none" : "cursor-pointer",
                     )}
-                    style={{ width: narrow }}
-                  >
-                    <span className="flex w-full items-start justify-between gap-3 px-10 pt-10">
-                      <span className={type.runIn}>
-                        <Name level={level} i={i} />
-                      </span>
-                      {/* The questions' own plus, further down the page. */}
-                      <Plus
-                        aria-hidden
-                        strokeWidth={2}
-                        className="mt-2 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary group-focus-visible:text-primary"
-                      />
-                    </span>
-                    <span className="mt-auto block w-full px-3 pb-7">
-                      <Scene name={still(level.key)} alt="" className="w-full" />
-                    </span>
-                  </button>
-
-                  {/* Open: the sentence, pipe0's line, and the picture. */}
-                  <div
-                    id={`level-${level.key}`}
-                    inert={!on}
-                    className={cn(
-                      "absolute inset-y-0 left-0 grid grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] items-center transition-opacity duration-300 motion-reduce:transition-none",
-                      on ? "opacity-100 delay-200" : "pointer-events-none opacity-0",
-                    )}
-                    style={{ width: wide }}
-                  >
-                    <Whole level={level} i={i} className="h-full py-10 pl-10" />
-                    <Scene
-                      name={still(level.key)}
-                      alt={level.alt}
-                      clip
-                      run={on}
-                      className="w-full pr-4"
-                    />
-                  </div>
+                  />
                 </section>
               );
             })}

@@ -21,9 +21,12 @@ import { useEffect, useRef } from "react";
  * claim of the section, as physics: enough of the right things in one
  * place, and something starts.
  *
- * The marbles are the glossy plastic of the illustrations above, in their
- * three colours: indigo, yellow, coral. The lines are the page's own. This
- * section is where the two meet, which is the point of it visually as well.
+ * Each marble is one of the colours that run through the pearl: blush,
+ * peach and aqua. What they fall into is the pearl itself, and in the next
+ * section it is what flows into the three levels (landing-story.tsx). Until
+ * 2026-12-26 they were indigo, yellow and coral and the light was indigo,
+ * and the pearl came from nowhere (Florian: the level pictures "stick out
+ * a bit too much").
  *
  * Around them, clouds: a handful of glossy toy clouds (one render, cut
  * into four; assets/illustrations/well_sume.md) that come in from beyond
@@ -57,8 +60,13 @@ const TURNS = 0.9;
 /** Points along a path, evenly spaced by distance travelled on screen. */
 const STEPS = 240;
 
-/* The plastic's three colours, each as highlight, body and edge. */
+/* The plastic's colours, each as highlight, body and edge: the pearl's
+   three, which are the marbles here, and the stronger three of the tags in
+   the films. */
 export const colours = {
+  blush: ["#fff1f4", "#f4bccb", "#cf87a0"],
+  peach: ["#fff5ea", "#f9c9a6", "#d69670"],
+  aqua: ["#f0fcfd", "#aadfe6", "#6fb2c0"],
   indigo: ["#8a94f6", "#3b49e0", "#2a35b0"],
   yellow: ["#ffe38f", "#f6bf38", "#d99d1c"],
   coral: ["#ffa091", "#f0593f", "#cc432c"],
@@ -68,6 +76,9 @@ export const colours = {
    deeper one for its rim, and a dark shade for the name, which is pressed
    into the face. Each name clears 4.5:1 against its face. */
 const tags = {
+  blush: { face: ["#fffafb", "#fdeaef"], rim: "#efc3d0", ink: "#7a3049" },
+  peach: { face: ["#fffbf6", "#feeedf"], rim: "#f1cdb0", ink: "#7a4217" },
+  aqua: { face: ["#f8fdfe", "#e0f4f7"], rim: "#b0dce3", ink: "#1d5661" },
   indigo: { face: ["#f1f3ff", "#e0e4fd"], rim: "#b9c0f6", ink: "#27319c" },
   yellow: { face: ["#fff8dc", "#ffecae"], rim: "#ecc864", ink: "#6a4a00" },
   coral: { face: ["#fff0ec", "#ffdcd4"], rim: "#f3aa9c", ink: "#96291a" },
@@ -77,9 +88,9 @@ export type Colour = keyof typeof colours;
 
 const blocks = (
   [
-    { name: "Clay-like tables", short: "Tables", at: 187, side: "left", colour: "indigo", rest: 0.4 },
-    { name: "GTM MCPs", short: "MCPs", at: 90, side: "top", colour: "yellow", rest: 0.62 },
-    { name: "B2B data APIs", short: "APIs", at: 353, side: "right", colour: "coral", rest: 0.3 },
+    { name: "Clay-like tables", short: "Tables", at: 187, side: "left", colour: "aqua", rest: 0.4 },
+    { name: "GTM MCPs", short: "MCPs", at: 90, side: "top", colour: "peach", rest: 0.62 },
+    { name: "B2B data APIs", short: "APIs", at: 353, side: "right", colour: "blush", rest: 0.3 },
   ] as const
 ).map((block, index) => {
   const start = (block.at * Math.PI) / 180;
@@ -399,7 +410,7 @@ export function LandingWell() {
           the marbles and the dashes that trail them. */}
       <WellLayer view={VIEW} scale="var(--well-scale, 1)">
         <defs>
-          {(Object.keys(colours) as Colour[]).map((colour) => (
+          {blocks.map(({ colour }) => (
             <radialGradient
               key={colour}
               id={`marble-${colour}`}
@@ -470,7 +481,7 @@ export function LandingWell() {
       <span
         ref={glow}
         aria-hidden
-        className="pointer-events-none absolute size-[300px] rounded-full will-change-transform bg-[radial-gradient(closest-side,rgba(59,73,224,0.5)_0%,rgba(95,106,232,0.2)_38%,rgba(143,160,255,0)_100%)]"
+        className="pointer-events-none absolute size-[300px] rounded-full will-change-transform bg-[radial-gradient(closest-side,rgba(255,247,240,0.95)_0%,rgba(255,212,196,0.6)_24%,rgba(243,196,220,0.36)_48%,rgba(196,186,246,0.18)_74%,rgba(190,178,246,0)_100%)]"
         style={{
           ...place(0, MOUTH_Y),
           opacity: 0.15,

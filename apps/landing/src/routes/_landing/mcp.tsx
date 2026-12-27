@@ -7,8 +7,11 @@ import {
   Band,
   Cell,
   Cells,
+  PaperHead,
   paperPad,
+  Section,
   SectionHead,
+  sectionRoom,
   type,
 } from "@/components/grid";
 import { Image } from "@/components/image";
@@ -230,10 +233,11 @@ function McpPage() {
       </Band>
 
       {/* ===== Data quality and cost ===== */}
-      <Band>
-        <SectionHead title="More numbers found, at a lower price." />
-        <LandingValue />
-      </Band>
+      <Section className={cn(sectionRoom, "pb-0 sm:pb-0 lg:pb-0")}>
+        <LandingValue
+          head={<PaperHead title="More numbers found, at a lower price." />}
+        />
+      </Section>
 
       {/* ===== Questions ===== */}
       <Band>

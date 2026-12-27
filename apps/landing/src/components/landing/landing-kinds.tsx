@@ -1,5 +1,10 @@
-import { motion, useTransform, type MotionValue } from "motion/react";
-import { useRef, type ReactNode } from "react";
+import {
+  motion,
+  useMotionValue,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+import { createContext, useContext, useId, useRef, type ReactNode } from "react";
 import {
   caption,
   clamp01,
@@ -20,9 +25,20 @@ import { cn } from "@/lib/utils";
  * in the homepage's own things instead of on blueprint paper. Florian,
  * 2026-12-14: those were noisy here, and not of a piece with the rest of
  * the page. So there is no paper, no grid, no hatching and no face. A
- * drawing is a few soft tiles on the white of its card, and one marble,
- * the agent, in the plastic of the well's marbles (landing-well.tsx),
- * going its way along a hairline as it does there.
+ * drawing is a few moulded pieces on the white of its card, like parts of
+ * one toy: a tray the agent lives in, keys that stand up and can be pressed
+ * (`Tray`, `Key`), and one marble, the agent, going its way along a
+ * hairline.
+ *
+ * What the pieces carry is the reader's own work: people, and their email,
+ * phone number and website. They are few and large. For a day (2026-12-27)
+ * there were six rows with names, checks and highlights, a crowd in the
+ * agent's tray and a face on the ball; Florian: "you're trying to fix issues
+ * here by designing more, which leads to a worse result".
+ *
+ * There is no word on them. "Agent", "Table", "Contract" and "Data" stood
+ * beside the pieces until 2026-12-27 (Florian: "unnecessary bloat"); the
+ * card's text says what is what.
  *
  * The way is the argument. To a table it is a fan: one trip for every row.
  * To a router it is a star: one errand for every tool, and what comes back
@@ -31,8 +47,11 @@ import { cn } from "@/lib/utils";
  * still on the card when the drawing has stopped, with the agent at home
  * in every one of them, so the three can be compared as pictures.
  *
- * Grey is what is there anyway, indigo is pipe0, and the marble is the
- * only thing that shines. Each plays once, when it reaches the middle of
+ * Grey is what the others are made of and lavender what pipe0 is made of,
+ * the plastic of the pictures above. (For a few hours on 2026-12-26 pipe0's
+ * parts were filled with the pictures' liquid; Florian: the "multicolored
+ * thing doesn't lend itself super well in these illustrations".) Each plays
+ * once, when it reaches the middle of
  * the screen, and then stands still (`usePlayOnce`); the two slow ones
  * take their time on purpose, and pipe0's is over in a third of it.
  *
@@ -51,7 +70,7 @@ import { cn } from "@/lib/utils";
  *  leaves home. */
 const turn = takeTurns<object>({ media: "(min-width: 64rem)", hold: BEAT });
 
-/* The kit below (the colours, the ways, `Marble`, `Tile`, `Stage`) is also
+/* The kit below (the colours, the ways, `Tile`, `Stage`) is also
    what the product pages' drawings are made of (features/signals-page,
    crm-page and workflows-page), so every drawing on a white card is of one
    piece with these three. */
@@ -66,7 +85,6 @@ export const TILE = "var(--paper)";
 export const TOUCHED = "var(--rule-strong)";
 export const LINE = "var(--mark-text-large)";
 export const INDIGO = "var(--primary)";
-
 /** When the marble sets out, and when it is back or has arrived. */
 export const FROM = 0.05;
 export const TO = 0.95;
@@ -114,17 +132,11 @@ export const home = (i: number, count: number) =>
   FROM + ((i + 1) / count) * (TO - FROM);
 
 /** The marble on its rounds: out along one way after another and home.
- *  How far it is from `seat`, where every way begins. */
-export function useRounds(progress: MotionValue<number>, ways: Way[], seat: Pt) {
-  const where = (p: number) => {
-    const { index, u } = trip(p, ways.length);
-    return ways[index].at(reach(u));
-  };
-  return {
-    x: useTransform(progress, (p) => where(p)[0] - seat[0]),
-    y: useTransform(progress, (p) => where(p)[1] - seat[1]),
-  };
-}
+ *  Where it is at `p`. */
+const rounds = (ways: Way[]) => (p: number) => {
+  const { index, u } = trip(p, ways.length);
+  return ways[index].at(reach(u));
+};
 
 /** A way, drawn as the marble first goes along it. It stays. */
 export function Trace({
@@ -168,24 +180,46 @@ export function Drawing({
 
 /* ---- Parts --------------------------------------------------------------- */
 
-/** The agent: one ball of the pale plastic the page's pictures are cast
- *  in (a render, assets/illustrations/scenes_fal.md, "The ball"). It was a
- *  coral marble drawn here until 2026-12-14; Florian: not red. It sits at
- *  `seat`, which is in the markup, and `x` and `y` are how far it has gone
- *  from there: the server prints no motion values, and a ball placed only
- *  by them lies in the picture's corner until the page's script has run. */
-export function Marble({
+/** The agent, as a drawing's `Stage` is told about it: where it sits, how
+ *  large it is, and where it is at each point of the run. */
+export type Ball = { seat: Pt; size?: number; at?: (p: number) => Pt };
+
+/**
+ * One ball of the pale plastic the page's pictures are cast in (a render,
+ * assets/illustrations/scenes_fal.md, "The ball"). It was a coral marble
+ * until 2026-12-14; Florian: not red.
+ *
+ * It is not part of the <svg>. It lies over it as an element of its own,
+ * which the graphics chip moves: inside, every step redrew the whole
+ * drawing, and a picture in an <svg> steps from pixel to pixel instead of
+ * gliding (Florian, 2026-12-27: it "looks very laggy"). It moves only when
+ * it goes somewhere, and never bobs in place. It is placed by CSS and moved
+ * from there, so the server's page has it in the right spot.
+ */
+function Marble({
+  progress,
+  w,
+  h,
   seat,
-  x,
-  y,
-}: {
-  seat: Pt;
-  x: MotionValue<number>;
-  y?: MotionValue<number>;
-}) {
+  size = 22,
+  at,
+}: Drawn & Ball & { w: number; h: number }) {
+  const gone = (p: number, axis: 0 | 1) =>
+    `${at ? ((at(p)[axis] - seat[axis]) / size) * 100 : 0}%`;
+  const x = useTransform(progress, (p) => gone(p, 0));
+  const y = useTransform(progress, (p) => gone(p, 1));
   return (
-    <g transform={`translate(${seat[0]} ${seat[1]})`}>
-      <motion.g style={{ x, y }}>
+    <motion.div
+      className="absolute aspect-square will-change-transform"
+      style={{
+        left: `${((seat[0] - size / 2) / w) * 100}%`,
+        top: `${((seat[1] - size / 2) / h) * 100}%`,
+        width: `${(size / w) * 100}%`,
+        x,
+        y,
+      }}
+    >
+      <svg viewBox="-11 -11 22 22" className="block size-full overflow-visible">
         <ellipse cx="2.5" cy="11" rx="10" ry="3.2" fill="#1c2466" opacity="0.12" />
         <image
           href="/media/website/illustrations/ball-pale.webp"
@@ -194,8 +228,8 @@ export function Marble({
           width={22}
           height={22}
         />
-      </motion.g>
-    </g>
+      </svg>
+    </motion.div>
   );
 }
 
@@ -217,6 +251,161 @@ export function Tile({
   return <rect x={x} y={y} width={w} height={h} rx={r} fill={fill} />;
 }
 
+/** The three plastics a piece can be of: its face, lit from above, the side
+ *  it stands on, and the light along its upper edge. */
+const plastics = {
+  grey: { face: ["#fbfcfe", "#e4e7f0"], side: "#c9cedd" },
+  worn: { face: ["#e6e8f0", "#d0d4e1"], side: "#aeb4c7" },
+  lavender: { face: ["#f1eeff", "#c9c0f8"], side: "#9d8fe2" },
+} as const;
+type Plastic = keyof typeof plastics;
+
+const Kit = createContext("");
+const usePlastic = (of: Plastic | "tray") => `url(#${useContext(Kit)}-${of})`;
+
+function Plastics({ id }: { id: string }) {
+  return (
+    <defs>
+      {(Object.keys(plastics) as Plastic[]).map((of) => (
+        <linearGradient key={of} id={`${id}-${of}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={plastics[of].face[0]} />
+          <stop offset="1" stopColor={plastics[of].face[1]} />
+        </linearGradient>
+      ))}
+      <linearGradient id={`${id}-tray`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#e3e6f0" />
+        <stop offset="0.22" stopColor="#eff1f7" />
+        <stop offset="1" stopColor="#f5f6fa" />
+      </linearGradient>
+    </defs>
+  );
+}
+
+/** How far a key stands up from the card. */
+const TALL = 3.5;
+
+/** A piece that stands up. `down` is how far it is pressed, 0 to 1. */
+function Key({
+  x,
+  y,
+  w,
+  h = w,
+  r = 7,
+  of = "grey",
+  down,
+  children,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h?: number;
+  r?: number;
+  of?: Plastic;
+  down?: MotionValue<number>;
+  /** What is moulded into its face, and goes down with it. */
+  children?: ReactNode;
+}) {
+  const up = useMotionValue(0);
+  const sink = useTransform(down ?? up, (t) => t * (TALL - 0.8));
+  const face = usePlastic(of);
+  return (
+    <>
+      <rect x={x} y={y + TALL} width={w} height={h} rx={r} fill={plastics[of].side} />
+      <motion.g style={{ y: sink }}>
+        <rect x={x} y={y} width={w} height={h} rx={r} fill={face} />
+        {/* The light: a line along the upper edge. */}
+        <path
+          d={`M${x + r} ${y + 1}H${x + w - r}`}
+          stroke="#fff"
+          strokeOpacity="0.7"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+        {children}
+      </motion.g>
+    </>
+  );
+}
+
+/** A hollow: where the agent is at home, and what a tool's piece lies in. */
+function Tray({
+  x,
+  y,
+  w,
+  r = 18,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  r?: number;
+}) {
+  return (
+    <rect
+      x={x + 0.5}
+      y={y + 0.5}
+      width={w - 1}
+      height={w - 1}
+      rx={r}
+      fill={usePlastic("tray")}
+      stroke="#dfe2ec"
+      strokeWidth="1"
+    />
+  );
+}
+
+/** The pieces of the strip, in its order: the four people, then what is
+ *  known about them. */
+const pieces = ["quiff", "curls", "bun", "beanie", "email", "phone", "globe"] as const;
+type Piece = (typeof pieces)[number];
+const people = pieces.slice(0, 4);
+
+/** A person or an icon, cast in one piece from the plastic of the page's
+ *  pictures (assets/illustrations/cast): one colour, and a face that is
+ *  only pressed into it. Florian, 2026-12-27, of people with dark hair and
+ *  painted eyes: "you now came up with your own new full illustration
+ *  style"; avatars and icons are "cast from the same material". `x` is its
+ *  middle and `y` its foot. */
+function Cast({
+  of,
+  x,
+  y,
+  size,
+  grey,
+}: {
+  of: Piece;
+  x: number;
+  y: number;
+  size: number;
+  grey?: boolean;
+}) {
+  return (
+    <svg x={x - size / 2} y={y - size} width={size} height={size} viewBox="0 0 192 192">
+      <image
+        href={`/media/website/illustrations/cast${grey ? "-grey" : ""}.webp`}
+        x={-192 * pieces.indexOf(of)}
+        width={192 * pieces.length}
+        height={192}
+      />
+    </svg>
+  );
+}
+
+/** What a row holds: a person, and a line for what is known about them. No
+ *  two lines are as long as each other. */
+const known = [92, 64, 108, 78];
+function Line({ i, row, fill }: { i: number; row: Row; fill: string }) {
+  return (
+    <rect
+      x={row.x + 67}
+      y={row.y + row.h / 2 - 3.5}
+      width={known[i]}
+      height="7"
+      rx="3.5"
+      fill={fill}
+    />
+  );
+}
+
 /** A drawing on its card: the picture, the few words on it in the page's
  *  own type, and what it shows for readers who do not see it. The picture
  *  has no margin of its own: its left edge is the left edge of the card's
@@ -226,7 +415,8 @@ export function Stage({
   h,
   seconds,
   shows,
-  words,
+  words = [],
+  ball,
   className,
   children,
 }: {
@@ -239,18 +429,21 @@ export function Stage({
    *  it comes and when it goes, as points of the run. A word that `ends`
    *  at x is set from its right edge, so it stays on a narrow card, where
    *  the words keep their size and the picture does not. */
-  words: [
+  words?: [
     text: string,
     x: number,
     y: number,
     said?: [number, number] | null,
     ends?: boolean,
   ][];
+  /** The agent, on its way over the drawing. */
+  ball?: Ball;
   className?: string;
   children: (progress: MotionValue<number>) => ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
   const progress = usePlayOnce(ref, seconds, true, turn);
+  const id = useId();
   return (
     <figure ref={ref} className={className}>
       <figcaption className={caption}>{shows}</figcaption>
@@ -260,8 +453,10 @@ export function Stage({
           fill="none"
           className="block w-full overflow-visible"
         >
-          {children(progress)}
+          <Plastics id={id} />
+          <Kit.Provider value={id}>{children(progress)}</Kit.Provider>
         </svg>
+        {ball && <Marble progress={progress} w={w} h={h} {...ball} />}
         {words.map(([text, x, y, said, ends]) => (
           <Word
             key={text}
@@ -320,35 +515,38 @@ function Word({
    comes back, and goes over for the next. */
 
 const SEAT: Pt = [42, 120];
-const rows = Array.from({ length: 6 }, (_, i) => ({
-  x: 276,
-  y: 27 + i * 33,
-  w: 204,
-  h: 20,
-}));
+/** How large the agent is in these three. */
+const AGENT = 30;
+/** The table: where its rows start, how large one is, and how many. */
+const TABLE = { x: 236, w: 244, h: 42 };
+type Row = typeof TABLE & { y: number };
+const table = (top: number): Row[] =>
+  Array.from({ length: 4 }, (_, i) => ({ ...TABLE, y: top + i * 53 }));
+const rows = table(18);
 const trips = rows.map((row) =>
   sway(SEAT, [row.x, row.y + row.h / 2]),
 );
 
-function Read({
-  progress,
-  i,
-  row,
-}: Drawn & { i: number; row: (typeof rows)[number] }) {
+/** A row the agent goes to: pressed in when it gets there, and worn after. */
+function Read({ progress, i, row }: Drawn & { i: number; row: Row }) {
   const from = there(i, rows.length);
-  const width = useTransform(
-    progress,
-    (p) => row.w * ease(span(p, from, from + 0.03)),
-  );
+  const down = useTransform(progress, (p) => {
+    const t = span(p, from - 0.008, from + 0.05);
+    return t < 0.3 ? ease(t / 0.3) : 1 - 0.55 * ease((t - 0.3) / 0.7);
+  });
+  const worn = useTransform(progress, (p) => ease(span(p, from, from + 0.025)));
   return (
-    <motion.rect
-      x={row.x}
-      y={row.y}
-      height={row.h}
-      rx={7}
-      fill={TOUCHED}
-      width={width}
-    />
+    <>
+      <Key {...row} r={11} down={down}>
+        <Line i={i} row={row} fill="#d3d7e4" />
+      </Key>
+      <motion.g style={{ opacity: worn }}>
+        <Key {...row} r={11} of="worn" down={down}>
+          <Line i={i} row={row} fill="#a8aec4" />
+        </Key>
+      </motion.g>
+      <Cast of={people[i]} x={row.x + 38} y={row.y + row.h - 2.5} size={37} grey />
+    </>
   );
 }
 
@@ -359,33 +557,21 @@ export function TableKind({ className }: { className?: string }) {
       h={240}
       seconds={7.5}
       className={className}
-      words={[
-        ["Agent", 0, 174],
-        ["Table", 276, 224],
-      ]}
-      shows="A table stands apart from the agent. The agent goes over to it for one row and comes back, then goes over for the next, six trips for six rows."
+      ball={{ seat: SEAT, size: AGENT, at: rounds(trips) }}
+      shows="A table stands apart from the agent. The agent goes over to it for one row and comes back, then goes over for the next, four trips for four people."
     >
-      {(progress) => <Trips progress={progress} />}
+      {(progress) => (
+        <>
+          {trips.map((way, i) => (
+            <Trace key={i} progress={progress} way={way} i={i} count={trips.length} />
+          ))}
+          <Tray x={0} y={SEAT[1] - 42} w={84} />
+          {rows.map((row, i) => (
+            <Read key={i} progress={progress} i={i} row={row} />
+          ))}
+        </>
+      )}
     </Stage>
-  );
-}
-
-function Trips({ progress }: Drawn) {
-  const { x, y } = useRounds(progress, trips, SEAT);
-  return (
-    <>
-      {trips.map((way, i) => (
-        <Trace key={i} progress={progress} way={way} i={i} count={trips.length} />
-      ))}
-      <Tile x={0} y={78} w={84} />
-      {rows.map((row, i) => (
-        <g key={i}>
-          <Tile {...row} r={7} />
-          <Read progress={progress} i={i} row={row} />
-        </g>
-      ))}
-      <Marble seat={SEAT} x={x} y={y} />
-    </>
   );
 }
 
@@ -405,34 +591,48 @@ const tools: { x: number; y: number; stop: Pt }[] = [
   { x: 0, y: 184, stop: [56, 212] },
 ];
 const errands = tools.map((tool) => sway(CENTRE, tool.stop));
-/** Where each answer is put down, around the agent. */
-const put: Pt[] = [
-  [-27, -27],
-  [27, -27],
-  [27, 27],
-  [-27, 27],
+/** Where each answer is dropped, around the agent, and how it lies. */
+const put: [x: number, y: number, turn: number][] = [
+  [-40, -34, -14],
+  [38, -40, 17],
+  [41, 32, -20],
+  [-34, 41, 12],
 ];
-/** The four shapes an answer comes in, about 22 across. */
-const shapes = [
-  "M0 -11a11 11 0 1 1 0 22a11 11 0 1 1 0 -22z",
-  "M0 -11L12.5 10H-12.5z",
-  "M-10 -10H10V10H-10z",
-  "M0 -13L13 0L0 13L-13 0z",
-];
+/** What each tool is asked for: the four things a list needs. */
+const asked = ["quiff", "email", "phone", "globe"] as const;
 
-/** An answer, back in the agent's context. */
+/** A tool's answer. The agent carries it home from the tool's tray, and it
+ *  stays where it is dropped, crooked beside the others. */
 function Answer({ progress, i }: Drawn & { i: number }) {
-  const at = home(i, tools.length);
-  const seen = useTransform(progress, (p) => ease(span(p, at - 0.035, at)));
-  const [x, y] = put[i];
+  const tool = tools[i];
+  const away: Pt = [tool.x + 28, tool.y + 28];
+  const [px, py, lies] = put[i];
+  /** How far home it is. */
+  const t = useTransform(progress, (p) => {
+    const now = trip(p, tools.length);
+    if (now.index !== i) return now.index > i ? 1 : 0;
+    return 1 - (now.u < BACK ? 1 : reach(now.u));
+  });
+  const where = (k: number): Pt => {
+    const [x, y] = errands[i].at(1 - k);
+    return [
+      x + (away[0] - tool.stop[0]) * (1 - k) + px * k,
+      y + (away[1] - tool.stop[1]) * (1 - k) + py * k,
+    ];
+  };
+  const x = useTransform(t, (k) => where(k)[0] - away[0]);
+  const y = useTransform(t, (k) => where(k)[1] - away[1]);
+  const rotate = useTransform(t, (k) => k * lies);
   return (
-    <motion.path
-      d={shapes[i]}
-      transform={`translate(${CENTRE[0] + x} ${CENTRE[1] + y})`}
-      fill={INK}
-      strokeLinejoin="round"
-      style={{ opacity: seen }}
-    />
+    <g transform={`translate(${away[0]} ${away[1]})`}>
+      <motion.g style={{ x, y }}>
+        {/* Round its own middle. By default it would be the middle of all
+            that is drawn, and that is the whole strip the piece is cut from. */}
+        <motion.g style={{ rotate, originX: "0px", originY: "0px", transformBox: "view-box" }}>
+          <Cast of={asked[i]} x={0} y={i ? 16 : 18} size={i ? 32 : 37} grey />
+        </motion.g>
+      </motion.g>
+    </g>
   );
 }
 
@@ -443,8 +643,8 @@ export function RouterKind({ className }: { className?: string }) {
       h={240}
       seconds={7.5}
       className={className}
-      words={[["Agent", 172, 200]]}
-      shows="Four tools stand around the agent, each with an answer of a different shape. The agent fetches them one at a time, and the four shapes lie in its context without fitting together."
+      ball={{ seat: CENTRE, size: AGENT, at: rounds(errands) }}
+      shows="Four tools stand around the agent: one for the person, one for the email, one for the phone number and one for the website. The agent fetches the answers one at a time, and they lie about in its context without fitting together."
     >
       {(progress) => <Errands progress={progress} />}
     </Stage>
@@ -452,7 +652,6 @@ export function RouterKind({ className }: { className?: string }) {
 }
 
 function Errands({ progress }: Drawn) {
-  const { x, y } = useRounds(progress, errands, CENTRE);
   return (
     <>
       {errands.map((way, i) => (
@@ -464,108 +663,83 @@ function Errands({ progress }: Drawn) {
           count={errands.length}
         />
       ))}
-      <Tile x={CENTRE[0] - 68} y={CENTRE[1] - 68} w={136} r={24} />
+      <Tray x={CENTRE[0] - 68} y={CENTRE[1] - 68} w={136} r={24} />
       {tools.map((tool, i) => (
-        <g key={i}>
-          <Tile x={tool.x} y={tool.y} w={56} r={14} />
-          <path
-            d={shapes[i]}
-            transform={`translate(${tool.x + 28} ${tool.y + 28}) scale(0.8)`}
-            stroke={TOUCHED}
-            strokeWidth={2.4}
-            strokeLinejoin="round"
-          />
-          <Answer progress={progress} i={i} />
-        </g>
+        <Tray key={i} x={tool.x} y={tool.y} w={56} r={14} />
       ))}
-      <Marble seat={CENTRE} x={x} y={y} />
+      {tools.map((_, i) => (
+        <Answer key={i} progress={progress} i={i} />
+      ))}
     </>
   );
 }
 
 /* ---- pipe0 --------------------------------------------------------------- */
 
-/* The same agent and the same table as in the first drawing, so the two
-   can be told apart at a glance: there a fan of six ways, here one. Over
-   the table lies the contract, a short strip with a cell for each column.
-   The agent goes to the strip once and comes home. The rows fill without
-   it. */
+/* The same agent, the same table and the same people as in the first
+   drawing, so the two can be told apart at a glance: there a fan of ways,
+   here one. Over the table lies the contract, a short strip of keys, one
+   for each thing to find. The agent goes to the strip once and comes home.
+   The rows fill under it without the agent. */
 
-const HOME: Pt = [42, 48];
-const strip = Array.from({ length: 5 }, (_, c) => ({
-  x: 276 + c * 42,
-  y: 30,
-  w: 36,
-  h: 36,
+const HOME: Pt = [42, 42];
+const strip = asked.map((holds, c) => ({
+  holds,
+  x: TABLE.x + c * 63,
+  y: 21,
+  w: 55,
+  h: 42,
 }));
-const data = Array.from({ length: 6 }, (_, i) => ({
-  x: 276,
-  y: 92 + i * 33,
-  w: 204,
-  h: 20,
-}));
-const once = sway(HOME, [276, 48]);
+const data = table(86);
+const once = sway(HOME, [TABLE.x, 42]);
 /* The run: out, the cells are set, home, and the rows fill meanwhile. */
 const GONE = 0.28;
 const TURNS = 0.36;
 const BACK_HOME = 0.6;
 const FILLS = 0.46;
+const errand = (p: number) =>
+  once.at(p < TURNS ? ease(span(p, FROM, GONE)) : 1 - ease(span(p, TURNS, BACK_HOME)));
 
-const size = ({ x, y, w, h }: (typeof strip)[number]) => ({
-  x,
-  y,
-  width: w,
-  height: h,
-});
-
-/** A cell of the contract: an outline in indigo, solid once it is set.
- *  The contract is pipe0's, so it is the one indigo thing in the three
- *  drawings. */
+/** A key of the contract: grey and flat until it is set, then it comes up in
+ *  lavender with what it asks for on it. */
 function Set({ progress, c }: Drawn & { c: number }) {
   const at = GONE + c * 0.035;
-  const set = useTransform(progress, (p) => ease(span(p, at, at + 0.04)));
+  const { holds, ...cell } = strip[c];
+  const set = useTransform(progress, (p) => ease(span(p, at, at + 0.05)));
+  const down = useTransform(progress, (p) => 1 - ease(span(p, at, at + 0.08)));
   return (
     <>
-      <rect {...size(strip[c])} rx={9} fill="#fff" />
-      <motion.rect
-        {...size(strip[c])}
-        rx={9}
-        fill={INDIGO}
-        style={{ opacity: set }}
-      />
-      <rect
-        {...size(strip[c])}
-        rx={9}
-        stroke={INDIGO}
-        strokeWidth={1.5}
-        vectorEffect="non-scaling-stroke"
-      />
+      <Key {...cell} r={11} down={down} />
+      <motion.g style={{ opacity: set }}>
+        <Key {...cell} r={11} of="lavender" down={down}>
+          <Cast
+            of={holds}
+            x={cell.x + cell.w / 2}
+            y={cell.y + (c ? 36 : 38.5)}
+            size={c ? 30 : 36}
+          />
+        </Key>
+      </motion.g>
     </>
   );
 }
 
-/** A row of the data, filling by itself, in the grey the table's rows
- *  take in the first drawing: the same table, filled, with one trip
- *  instead of six. (In indigo the six rows were the heaviest thing in the
- *  section, and they are the thing the agent never looks at.) */
+/** A row of the data: empty, then the person and what is known about them
+ *  are there. The same table, filled, with one trip instead of four. The
+ *  row itself stays grey, so the contract is the one lavender piece. */
 function Filled({ progress, i }: Drawn & { i: number }) {
   const row = data[i];
-  const from = FILLS + i * 0.07;
-  const width = useTransform(
-    progress,
-    (p) => row.w * ease(span(p, from, from + 0.1)),
-  );
+  const at = FILLS + i * 0.09;
+  const seen = useTransform(progress, (p) => ease(span(p, at, at + 0.14)));
   return (
     <>
-      <Tile {...row} r={7} />
-      <motion.rect
-        x={row.x}
-        y={row.y}
-        height={row.h}
-        rx={7}
-        fill={TOUCHED}
-        width={width}
-      />
+      <Key {...row} r={11}>
+        <Line i={i} row={row} fill="#d9dce8" />
+        <motion.g style={{ opacity: seen }}>
+          <Line i={i} row={row} fill="#a99cf0" />
+          <Cast of={people[i]} x={row.x + 38} y={row.y + row.h - 2.5} size={37} />
+        </motion.g>
+      </Key>
     </>
   );
 }
@@ -574,15 +748,11 @@ export function ContractKind({ className }: { className?: string }) {
   return (
     <Stage
       w={480}
-      h={304}
+      h={291}
       seconds={3}
       className={className}
-      words={[
-        ["Agent", 0, 102],
-        ["Contract", 276, 8],
-        ["Data", 276, 289],
-      ]}
-      shows="The same agent and the same table of six rows. Over the table lies a short strip of five cells, the contract. The agent goes to the strip once and comes home, and the six rows fill by themselves. The agent never goes to the data."
+      ball={{ seat: HOME, size: AGENT, at: errand }}
+      shows="The same agent and the same table of four people. Over the table lies a short strip of four keys, the contract: person, email, phone and website. The agent goes to the strip once and comes home, and the four rows fill by themselves. The agent never goes to the data."
     >
       {(progress) => <Once progress={progress} />}
     </Stage>
@@ -590,23 +760,17 @@ export function ContractKind({ className }: { className?: string }) {
 }
 
 function Once({ progress }: Drawn) {
-  const far = (p: number) =>
-    p < TURNS
-      ? ease(span(p, FROM, GONE))
-      : 1 - ease(span(p, TURNS, BACK_HOME));
-  const x = useTransform(progress, (p) => once.at(far(p))[0] - HOME[0]);
   const drawn = useTransform(progress, (p) => ease(span(p, FROM, GONE)));
   return (
     <>
       <Drawing d={once.d} drawn={drawn} stroke={INDIGO} />
-      <Tile x={0} y={6} w={84} />
+      <Tray x={0} y={HOME[1] - 42} w={84} />
       {strip.map((_, c) => (
         <Set key={c} progress={progress} c={c} />
       ))}
       {data.map((_, i) => (
         <Filled key={i} progress={progress} i={i} />
       ))}
-      <Marble seat={HOME} x={x} />
     </>
   );
 }

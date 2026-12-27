@@ -517,6 +517,52 @@ every frame, which a browser draws as white), and in Chrome the clip's last
 frame against the still in the same place on the page (the card's white
 255 in both, the objects within 2 of 255).
 
+## Level pictures: dry, and with the liquid (Sume, `levels/liquid.py`)
+
+The homepage's three cards since 2026-12-27. There is no video: the page
+moves the liquid itself, with WebGL (`landing-liquid.tsx`), over stills.
+About 180 KB for all three levels.
+
+1. **With the liquid** (`levels/<n>.webp`) and **dry** (`levels/<n>-dry.webp`,
+   the same picture edited: "Remove the liquid [...] only the pale lavender
+   plastic", fitted back with `levels/dry.py`). Both `nano-banana-pro`
+   through `scripts/film/keyframes.ts`.
+2. **The empty belt** (`levels/systems-belt.png`), the dry machine edited:
+   "Remove the three envelopes from the conveyor belt, with their seals and
+   their shadows."
+3. `levels/edges.py` holds the streams' two edges as matched pairs of
+   points. The page has the same ones (`streams`): change both.
+4. `levels/liquid.py` writes what the page loads: the dry picture, the wet
+   one, `-when` (when the liquid gets to each place) and the belt.
+
+```sh
+O=../../../public/media/website/illustrations
+R="uv run --with opencv-python-headless --with numpy --with scipy python liquid.py"
+sh -c "$R research $O"
+sh -c "$R infrastructure $O"
+sh -c "$R systems $O systems-belt.png"
+```
+
+Prompts, renders and the two earlier versions are in `video-pipeline`:
+the video in `film/levels/fuel/site-2026-12-26/`, the one where the objects
+were switched on like lamps in `film/levels/versions/2026-12-27-switched-on/`.
+
+## The cast pieces: people and icons (Sume, `cast/cast.py`)
+
+The people and the icons in the homepage's drawings (`cast.webp`,
+`cast-grey.webp`: quiff, curls, bun, beanie, envelope, phone, globe). They
+are cast from the plastic of the level pictures: one colour, and every
+detail only relief. No painted eyes, no darker hair, no second colour.
+
+`nano-banana-pro` through `scripts/film/keyframes.ts`, 1K, with the dry
+machine (`levels/systems-dry.webp`) as the reference for the material. The
+renders are `cast/people.png` and `cast/icons.png`; prompts and runners-up
+are in `video-pipeline/film/levels/cast/` (`a.json`, `b.json`). The
+sentence that does it: "Every object is cast in one piece from one single
+material [...] No second colour, no paint, no print, no dark parts, no
+black. Details exist only as relief: raised or pressed into the form, seen
+through soft shade alone." The grey set is made from the same pictures.
+
 ## The ball
 
 `ball-pale.webp`: the agent in the three drawings of the homepage's and

@@ -9,8 +9,9 @@ import { LandingReplaces } from "@/components/landing/landing-replaces";
 // Off the homepage for now; see where it used to render, below.
 // import { LandingSpotlight } from "@/components/landing/landing-spotlight";
 import { LandingLevels } from "@/components/landing/landing-story";
+import { Sunrise } from "@/components/landing/landing-sunrise";
 import { LandingWell } from "@/components/landing/landing-well";
-import { LandingPov } from "@/components/landing/landing-pov";
+import { OurKind, SlowKinds } from "@/components/landing/landing-pov";
 import { LandingValue } from "@/components/landing/landing-value";
 import {
   GridCtas,
@@ -306,14 +307,17 @@ function Home() {
 
       {/* ===== Our point of view, from /mcp: the two kinds of tool an
               agent is slow with, each drawn, and then what pipe0 does
-              instead. The two kinds are cards; pipe0's answer is one wide
-              card under them, its words beside its drawing. No tool is
-              named. ===== */}
+              instead, one wide card with its words beside its drawing and
+              the sun coming up behind it. No tool is named. ===== */}
       <Section>
         <PaperHead title="Why today’s agentic GTM tools are slow & brittle." />
-        <div className={cn(frame, "mt-10 sm:mt-14")}>
-          <LandingPov />
+        {/* In front of the sunrise, whose first light reaches up to it. */}
+        <div className={cn(frame, "relative z-10 mt-10 sm:mt-14")}>
+          <SlowKinds />
         </div>
+        <Sunrise>
+          <OurKind />
+        </Sunrise>
       </Section>
 
       {/* ===== The stack it replaces, and what the one system holds:
@@ -353,13 +357,14 @@ function Home() {
         </div>
       </Section>
 
-      {/* ===== Proof: how much comes back and what it costs, side by
-              side. ===== */}
+      {/* ===== Proof: how much comes back, how fresh it is and what it
+              costs, on three cards the page’s scrolling deals onto one another. ===== */}
       <Section>
-        <PaperHead title={"Built for companies betting on world-class data quality."} />
-        <div className={cn(frame, "mt-10 sm:mt-14")}>
-          <LandingValue />
-        </div>
+        <LandingValue
+          head={
+            <PaperHead title="Built for companies betting on world-class data quality." />
+          }
+        />
       </Section>
 
       {/* ===== Founder: a person and a sentence, with no card. ===== */}
