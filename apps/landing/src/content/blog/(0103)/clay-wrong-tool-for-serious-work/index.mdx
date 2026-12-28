@@ -1,0 +1,463 @@
+---
+title: How Clay Became the Wrong Tool for Serious Work
+date: 2026-12-28
+category: Thinking
+excerpt: "Clay made the enrichment table famous. Then came agents, volume and
+  a toll on your own API keys. The story of how the default GTM tool set
+  hard."
+description: "How Clay, the default GTM tool, fell behind: no
+  versions, one credit for all data, 50,000-row tables, and a fee on your own
+  API keys."
+tags:
+    - Clay
+    - GTM engineering
+    - AI agents
+cover: /media/blog/covers/clay-wrong-tool-for-serious-work-2026-12.jpg
+draft: true
+authors:
+    - name: Florian
+      title: Founder
+sourcesChecked: 2026-12-28
+sources:
+    - title: "Inside Clay Workflows: the story behind our new building primitive"
+      url: https://www.clay.com/blog/the-story-of-clay-workflows
+      group: Clay
+    - title: "Clay's internal pricing memo, March 2026"
+      url: https://www.clay.com/blog/clay-pricing-memo-internal
+      group: Clay
+    - title: Clay pricing
+      url: https://www.clay.com/pricing
+      group: Clay
+    - title: "Clay docs: actions and data credits"
+      url: https://university.clay.com/docs/actions-data-credits
+      group: Clay
+    - title: "Clay docs: API and CLI"
+      url: https://university.clay.com/docs/clay-api-cli
+      group: Clay
+    - title: "Clay docs: Workflows"
+      url: https://university.clay.com/docs/workflows
+      group: Clay
+    - title: "Clay docs: Workflow FAQs"
+      url: https://university.clay.com/docs/workflow-faqs
+      group: Clay
+    - title: "Clay docs: Sculptor"
+      url: https://university.clay.com/docs/sculptor
+      group: Clay
+    - title: "Clay docs: the global agent"
+      url: https://university.clay.com/docs/global-agent
+      group: Clay
+    - title: "Clay docs: table versions"
+      url: https://university.clay.com/docs/table-versions
+      group: Clay
+    - title: "Clay docs: table alerts"
+      url: https://university.clay.com/docs/table-alerts
+      group: Clay
+    - title: "Clay docs: sources and row limits"
+      url: https://university.clay.com/docs/sources
+      group: Clay
+    - title: "Clay docs: table-based campaigns"
+      url: https://university.clay.com/docs/email-sequencer
+      group: Clay
+    - title: "Clay docs, change of August 31, 2026: Google Sheets action deprecated"
+      url: https://github.com/clay-run/public-docs/pull/2487
+      group: Clay
+    - title: "Clay docs, change of December 7, 2026: Trigify deprecated"
+      url: https://github.com/clay-run/public-docs/pull/4152
+      group: Clay
+    - title: "Clay docs, change of June 24, 2026: brand mentions discontinued"
+      url: https://github.com/clay-run/public-docs/pull/1077
+      group: Clay
+    - title: "Clay at Sculpt 2025: six launches"
+      url: https://www.clay.com/blog/sculpt-2025-product-launches
+      group: Clay
+    - title: "Clay: announcing Audiences"
+      url: https://www.clay.com/blog/announcing-audiences
+      group: Clay
+    - title: "Clay: the agent plugin, API and CLI"
+      url: https://www.clay.com/blog/build-on-clay-with-agent-plugin
+      group: Clay
+    - title: "Clay: the global agent"
+      url: https://www.clay.com/blog/clay-global-agent-beta
+      group: Clay
+    - title: "Clay: the new Sequencer"
+      url: https://www.clay.com/blog/clay-email-sequencer
+      group: Clay
+    - title: "Clay's brand team on the GTM Engineer page"
+      url: https://www.clay.com/blog/behind-the-scenes-brand-team-gtme-page
+      group: Clay
+    - title: "Clay: Series D announcement"
+      url: https://www.clay.com/blog/series-d
+      group: Clay
+    - title: "First Round Review: The Pivot to Product-Market Fit"
+      url: https://review.firstround.com/the-pivot-to-product-market-fit/
+      group: Others
+    - title: "Victor (@vimtor) on X, September 13, 2026"
+      url: https://x.com/vimtor/status/2099189234192052708
+      group: Others
+    - title: "Cloudflare Workers pricing"
+      url: https://developers.cloudflare.com/workers/platform/pricing/
+      group: Others
+---
+
+{/*
+FACT BASE, read 2026-12-28 on the pages in `sources`.
+
+FLORIAN'S CLAIMS, his word, no outside source:
+- Clay's competitors copied its credit model. Deepline shows dollars today;
+  its docs keep "older Deepline-credit fields ... for compatibility".
+- Programmatic use of Clay "remains close to impossible" (his edit).
+- No Clay enrichment is versioned. (Consistent with the docs: actions are
+  deprecated and replaced under a new name, there is no version field.)
+- Email price example, 10 cents at 100 and 0.1 cent at 2 million: his
+  illustration.
+- Tables get hard to manage from about 10,000 rows. Third-party echo:
+  lucabarberis.com review (2026-11-21) lists community threads on slow tables
+  at 10,000, 20,000 and 29,000 rows, "batching as the standard answer".
+- Sculptor did not live up to its launch. Workflows and Audiences as a return
+  to the Zapier, Make and n8n model. Media company.
+- No view of how fast or reliable each provider is. Workflow run traces do
+  record per-step timing and errors, so the text says "across your runs".
+
+CHANGED AGAINST HIS NOTES, because Clay's docs say otherwise:
+- "You cannot restore a table": table versions restore columns and settings
+  (30 days on Launch and Growth, 180 on Enterprise). "Cell value data is not
+  versioned ... it cannot be recovered through versioning." The post says the
+  data can't be restored.
+- "No error monitoring": table alerts exist, "available for all Enterprise
+  users". Workflows trace each run.
+- "1.2 cents an action": the plan price over its actions ($185 / 15,000 =
+  1.23; $495 / 40,000 = 1.24). Clay's list price for the actions alone is $60
+  for 15,000 = 0.4 cents. The post gives both. 1.2 holds for own-key users,
+  who can't drop the Data Credits half. It falls at higher tiers (Launch with
+  200,000 actions: $665, 0.33 cents).
+- "No human in the loop": Sequencer replies can go to Slack for approval. The
+  claim is limited to workflows: the docs list no step that waits for a
+  person.
+- "No native polling": a Delay node exists (up to 45 days), but "the graph
+  runs one way, so there's no cycle".
+- "No combining rows": table lookups count and list matching rows. In
+  workflows "a run can't read another run's output".
+
+OTHER:
+- Deprecations: Google Sheets "Lookup, Add, or Update Row" is "no longer
+  available for new columns", existing ones "will continue to work" (public
+  docs PRs 2413 and 2487, Aug 31 and Sep 2). Brand mentions "discontinued in
+  early March 2026" (PR 1077). Trigify actions "now named Deprecated: ..."
+  (PR 4152, Dec 7).
+- API, CLI and plugin: July 9, 2026. Actions list: docs on actions and data
+  credits.
+- Credit tiers, monthly billing: 2,500 $125, 6,000 $290, 10,000 $460, 20,000
+  $880, 50,000 $2,125 = 5.0, 4.83, 4.6, 4.4, 4.25 cents. 15% off at 20 times
+  the volume. Enterprise is custom, plus a bulk data add-on.
+- Memo of March 11, 2026, verbatim: "Our smallest self-serve customers pay
+  close to 8 cents per credit, while others pay ~80% less"; "With a spread
+  that large, you either end up overpricing small customers or losing money on
+  large ones. In 2022, we made the second mistake."; "we've been operating at
+  a loss in this segment for years"; "Direct API usage would no longer be
+  unbounded". Reasoning models moved to per-token prices, no markup.
+- Workflow story, August 18, 2026: tables "coupled your data and your logic
+  into a single surface"; "Agents work more easily with graphs than with
+  grids"; the 81-column table "took hours of daily work to keep running".
+- API and CLI: "Can I build or write to Clay tables via CLI or API? No."
+  Global agent: "It cannot build or edit a table for you." Sculptor can.
+- Clay Cup: 32 competitors, $50,000 prize (ampere.app teardown, 2026-08).
+- Cloudflare: Free plan 100,000 requests a day; $0.30 a million on paid, so
+  15,000 = 0.45 cents.
+- Global agent: open beta November 19, 2026, "an agent inside Clay that plans,
+  runs and improves your plays". The docs say it "runs on the same engine as
+  the Clay CLI", so the point is where it lives, not that outside agents can't
+  reach Clay.
+- Victor's post, verbatim: "i don't want AI in your app / i want your app in
+  my AI".
+- Beginner course on tables is "Legacy Clay 001" (university.clay.com).
+*/}
+
+[Clay](/blog/what-is-clay) is a spreadsheet for sales and marketing teams. Every
+row is a person or a company, and every column can look something up: a work
+email, a phone number, a funding round, or an answer from an AI model.
+
+It made [data enrichment](/blog/what-is-data-enrichment) something a person
+could do in an afternoon without writing code. It also created a new job title:
+["GTM engineer."](/blog/best-gtm-engineer-tools)
+
+In September, investors [valued it at $7.1
+billion](https://www.clay.com/blog/series-d).
+
+If you have come across Clay lately, though, it was probably in a video.
+
+There is a [mini documentary](https://www.youtube.com/watch?v=3MkQwr_6imk) about
+the GTM engineer. There are murals and billboards in San Francisco and New York,
+an animated film to open the annual conference, and a [live-streamed
+tournament](https://community.clay.com/x/clay-cup) with 32 competitors and a
+$50,000 prize.
+
+The work is beautiful. Clay has become very good at being watched.
+
+But somewhere along the way, it stopped being the tool you would pick for
+serious work.
+
+That took nine years, and most of it follows from decisions that were right when
+Clay made them.
+
+<Chapter number="1" />
+
+## A spreadsheet built for clicking
+
+[Kareem Amin](https://www.linkedin.com/in/kareemamin) and [Nicolae
+Rusan](https://www.linkedin.com/in/nicolaerusan) started Clay to [make the power
+of programming available to more
+people](https://review.firstround.com/the-pivot-to-product-market-fit/). Their
+first product pulled data from dozens of databases into a spreadsheet.
+Recruiters used it, salespeople used it, and one customer ran accounting data
+through it. It took years to settle on outbound sales.
+
+The interface was the product. You opened a table, clicked to add a column, and
+picked a provider from a menu.
+
+For a person, this is a wonderful way to work, because you see every result the
+moment it arrives.
+
+But Clay never bothered to build an API. Other programs were kept at the door.
+For most of its life, programmatic use was a footnote. The customers were
+people.
+
+People click.
+
+In July 2026, nine years after launch, Clay finally shipped a first, sparse
+version of a [public API](/blog/clay-api). By then, the product had been shaped
+around the mouse, and programmatic use remains close to impossible.
+
+<Chapter number="2" />
+
+## One credit for everything
+
+The credit often gets overlooked when people try to figure out why Clay is so
+hard to use at scale.
+
+It is a mistake in the way billing is modeled, and every Clay competitor
+repeated it. From [Deepline](/alternatives/deepline) to
+[Bitscale](/alternatives/bitscale) to [Freckle](/alternatives/freckle), they all
+copied Clay's billing model without questioning it.
+
+When Clay started to grow, one balance paid for everything: an email address, a
+phone number, a company profile, an AI prompt. But these things don't get
+cheaper in the same way.
+
+An email address is a database lookup. The vendor already has the data, so
+selling it once more costs almost nothing. Buy 100 addresses and you may pay 10
+cents each. Buy two million and it can be a tenth of a cent.
+
+An AI prompt burns electricity every time. The billionth costs about as much as
+the first.
+
+<Figure name="OneLever" title="One price can't fit both" id="one-price" seconds={9} shows="As volume grows, the price of an email address collapses while the cost of an AI prompt stays flat. One credit pays for both. Its price moves down until AI is sold at a loss, then up until emails are too expensive, and comes to rest in between, wrong for both.">
+Every credit has one price.
+
+Set it low enough to sell two million emails, and AI is sold at a loss.
+
+Set it high enough to cover AI, and anyone who [buys data in
+volume](/blog/high-volume-data-enrichment) goes elsewhere.
+</Figure>
+
+Clay knows this. In a [pricing
+memo](https://www.clay.com/blog/clay-pricing-memo-internal) from March 2026, it
+wrote that its discounts had grown so far apart that "you either end up
+overpricing small customers or losing money on large ones."
+
+In 2022, it said, "we made the second mistake."
+
+The memo gave the expensive AI models a price of their own. All the data still
+shares one credit. On [Clay's public plans](/blog/clay-pricing), you can buy
+twenty times as many credits, and each one gets 15% cheaper.
+
+<Chapter number="3" />
+
+## Enrichments without versions
+
+Clay sells access to more than 150 data vendors, and vendors change their APIs
+all the time.
+
+Software has an old answer to this: version numbers. Version one keeps doing
+what it always did. Version two does the new thing. Customers move when they are
+ready.
+
+Clay's enrichments have no versions.
+
+<Figure name="Unversioned" title="One change reaches every table" id="one-change" seconds={8} shows="Three tables use one enrichment. Without versions, the enrichment changes and all three tables go blank. With versions, version two appears next to version one: two tables stay as they are, and one moves over.">
+Once an enrichment is live in thousands of tables, there is no clean way to
+change it.
+
+Clay can break the tables that use it. Or it can leave the old enrichment to rot
+and put a new one with a different name next to it.
+</Figure>
+
+You can watch this happen. This summer, Clay [deprecated the Google Sheets
+action](https://github.com/clay-run/public-docs/pull/2487) that added or updated
+a row. In December, it [renamed every Trigify
+action](https://github.com/clay-run/public-docs/pull/4152) to start with the
+word "Deprecated".
+
+If a table feeds your CRM every night, you are building on ground that can move.
+
+<Chapter number="4" />
+
+## The agents arrive, and the table is in the way
+
+In September 2025, Clay launched Sculptor, an AI assistant that builds tables
+from a prompt. Clay called it ["our biggest release
+yet"](https://www.clay.com/blog/sculpt-2025-product-launches).
+
+<Figure name="TableTool" title="Why a table is hard for an agent" id="table-and-agents" tools={["Claude", "Codex"]} shows="The agent goes from its context to a table on a server and back, one row a trip, and is worn out before it is through.">
+A person glances at 40 columns and knows where they are.
+
+An agent has to fetch that picture piece by piece, and the picture is out of
+date as soon as a cell changes.
+</Figure>
+
+Fifteen months later, Sculptor still can't set up an enrichment, the thing Clay
+is made of. [Clay's docs](https://university.clay.com/docs/sculptor) say
+"configuration coming soon."
+
+Outside of tables, a newer assistant has taken Sculptor's place. That one, [the
+docs say](https://university.clay.com/docs/global-agent), "cannot build or edit
+a table for you."
+
+The table made Clay famous, and Clay's newest agent can't build one.
+
+Agents are now meant to use
+[Workflows](https://www.clay.com/blog/the-story-of-clay-workflows), launched in
+August 2026. You lay out steps on a canvas, and every record travels along them.
+Anyone who has used n8n or Make will recognize it.
+
+A workflow is smaller than a table, and that helps. But it still lives on Clay's
+server. The agent builds a step, tests it, reads back what happened, and builds
+the next one.
+
+The problem got smaller. It didn't go away.
+
+<Chapter number="5" />
+
+## A toll on your own API keys
+
+Many of Clay's most serious users didn't buy data from Clay at all. They brought
+their own API keys, paid the vendors directly, and used Clay to connect the
+pieces.
+
+In March 2026, Clay put a price on that. Every enrichment, AI prompt, HTTP call,
+and CRM update now costs an
+[Action](https://university.clay.com/docs/actions-data-credits), even when it
+runs on your own key.
+
+The Launch plan costs $185 a month and holds 15,000 Actions. With three steps
+for each contact, they are gone after 5,000 contacts.
+
+The plan also includes credits for Clay's data. If you bring your own keys, you
+have little use for them, and you can't take them out.
+
+<Figure name="Toll" title="What 15,000 requests cost" id="toll" seconds={6} shows="Two squares, drawn to scale. The one for Clay's $185 plan fills the sheet. The one for Cloudflare, half a cent, is a dot.">
+When an Action runs on your own key, Clay sends a request to somebody else's
+server, waits, and writes the answer into a cell.
+
+On top of its paid plan, [Cloudflare
+charges](https://developers.cloudflare.com/workers/platform/pricing/) less than
+half a cent for 15,000 requests like that.
+
+The two squares are drawn to scale.
+</Figure>
+
+Clay's software does more than pass on a request, and that is worth paying for.
+
+But the price says something: Clay doesn't want to be the plumbing between your
+other tools. For many people doing serious work, that was the reason to use it.
+
+<Chapter number="6" />
+
+## Clay leaves its own table
+
+[A Clay table](/blog/stateful-enrichment-data-model) stops at 50,000 rows. In
+practice, the trouble starts at around 10,000. Tables get slow and hard to
+manage, and the usual advice is to split the list into smaller ones.
+
+Clay didn't lift the limit. It built around it.
+
+<Figure name="Apart" title="The table comes apart" id="apart" seconds={8} shows="A table holds data and logic side by side. The columns with the logic slide out and become the steps of a flow. A flat list is left, and its records go through the flow one at a time.">
+In June 2026 came [Audiences](https://www.clay.com/blog/announcing-audiences), a
+flat list of people and companies that can hold millions of records.
+
+In August came Workflows, which send that list through a series of steps, one
+record at a time.
+
+Together they scale, because the logic has moved out of the table.
+</Figure>
+
+That is how [Zapier, Make, and n8n](/blog/gtm-automation-tools) have worked all
+along. (We wrote about [the different
+models](/blog/gtm-orchestration-data-models) and what each one is good at.)
+
+What made Clay special was that the data and the logic sat in the same place,
+where you could see both. When Clay launched Workflows, it described that as the
+flaw: tables "coupled your data and your logic into a single surface."
+
+Clay's beginner course on tables is now called "Legacy Clay 001".
+
+### A year of first drafts
+
+The table is still the best thing Clay has made. The products around it keep
+starting over.
+
+- **Sequencer** launched in September 2025. A year later, it was rebuilt, and
+  the docs now point new campaigns away from the first version.
+- **Audiences** was announced on the same day. It came back in March 2026 for
+  enterprise customers, and in June as a launch for everybody.
+- **Sculptor** was the biggest release yet. Fourteen months later, a new agent
+  took its place almost everywhere.
+
+Each one was launched well. Few of them feel thought through.
+
+The newest is that agent. Clay calls it the [global
+agent](https://www.clay.com/blog/clay-global-agent-beta), and it launched in
+November 2026. You chat with it inside Clay, and it plans and builds for you.
+
+But by 2026, people had already picked their agent. They work in Claude, Codex,
+or Grok all day, and they expect their tools to show up there. Victor, who
+builds the coding agent OpenCode, [said it
+best](https://x.com/vimtor/status/2099189234192052708):
+
+> I don't want AI in your app. I want your app in my AI.
+
+Clay's global agent is AI in the app. To use it, you leave the agent you already
+work with and start over with another one.
+
+Clay does have a [connector for Claude](/blog/clay-mcp) and a [command
+line](/blog/clay-cli). Its biggest agent release of the year went the other way.
+
+<Chapter number="7" />
+
+## What is still missing
+
+Nobody makes a film about these things. You miss them at two in the morning.
+
+- **You can't get your data back.** Clay can [restore a table's columns and
+  settings](https://university.clay.com/docs/table-versions), but not what was
+  in the cells. If a run overwrites them, the data is gone.
+- **[Alerts](https://university.clay.com/docs/table-alerts) are for
+  Enterprise.** On every other plan, you find out that a column is failing by
+  opening the table. No plan shows how fast or how reliable each provider has
+  been across your runs.
+- **No workflow step waits for a person.** A workflow can pause for up to 45
+  days, but it can't stop and ask somebody to approve the next step.
+- **Nothing polls.** Many APIs take a job and ask you to check back until it's
+  done. A Clay workflow [can't
+  loop](https://university.clay.com/docs/workflow-faqs), so it can't check
+  again.
+- **Workflow runs can't see each other.** Combining several people into one
+  decision about their company takes a detour through Audiences.
+
+Clay is still a good place to try an idea. With a few hundred rows, a person at
+the screen, and an afternoon to spend, little beats it.
+
+Clay picked its name well. The material takes any shape you like while it is
+wet, and for years this one did.
+
+Then it dries. You can still paint it, light it, and film it from its best side.
+You just can't change the shape.

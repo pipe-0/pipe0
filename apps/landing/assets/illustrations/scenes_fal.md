@@ -563,6 +563,15 @@ material [...] No second colour, no paint, no print, no dark parts, no
 black. Details exist only as relief: raised or pressed into the form, seen
 through soft shade alone." The grey set is made from the same pictures.
 
+## The chapter lettering (Sume)
+
+"Chapter 1" to "Chapter 7" over the headings of an essay told in chapters
+(`<Chapter>` in `blog/explainers.tsx`, files in `public/media/blog/chapters/`).
+`nano-banana-pro`, 16:9, 2K, with `cast.webp` and `well/cloud-1.webp` from
+pipe0.com as references for the material only. The word and all seven
+numerals come from one render, so they match. The render, the prompt, the
+cutting and the runners-up are in `video-pipeline/film/covers/chapters/`.
+
 ## The ball
 
 `ball-pale.webp`: the agent in the three drawings of the homepage's and

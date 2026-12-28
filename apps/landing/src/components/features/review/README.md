@@ -101,6 +101,10 @@ Principles, no `data`:
 | `Upkeep` | Two lanes of records. A scraper's lane cracks when the page changes and stays empty until another scraper routes around it; a managed provider's lane keeps flowing. |
 | `Scrape` | A LinkedIn profile page read by a scan line into a record: name, headline, job title, employer. The employer's domain is not on the page and stays empty; with `data={{ joined: true }}` a stack of company records joins it in. |
 | `Roundtrip` | A new CRM contact goes to the providers and comes back with email and mobile filled, then goes on to a sequence. |
+| `OneLever` | As volume grows, an email's price collapses and an AI prompt's stays flat. One credit pays for both: its price moves down (AI at a loss), up (emails too expensive), and rests in between. |
+| `Unversioned` | Three tables on one enrichment. Without versions, a change blanks all three. With versions, v2 appears next to v1 and one table moves over. |
+| `Toll` | Two prices as two squares, true to scale: $185 for 15,000 Actions on Clay, half a cent for as many requests on Cloudflare. |
+| `Apart` | The columns with logic slide out of a table and become a flow. A flat list is left, and its records go through one at a time. |
 | `Keyword` | A news search for "Clay" returns eight articles with the word in them. Looking up the company strikes out two about something else, keeping articles about it strikes out two that name it in passing, and three copies of one story stack into one. Two are left. |
 | `Hub` | A CRM, data providers, a warehouse and a sequencer stand apart. An orchestrator appears between them and is wired to each; records then move through it into the CRM and on to the sequencer. |
 | `Sync` | Four users in the product and the same four in the CRM. When a user's use of the product grows, the change travels across and the CRM row grows to match; the biggest change also goes on to outreach. |

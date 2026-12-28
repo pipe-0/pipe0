@@ -1,6 +1,6 @@
 import { ToolBar, ToolRow } from "@/components/charts/tool-bars";
 import { Mark, toolOf } from "@/components/tool-mark";
-import { motion, type MotionValue } from "motion/react";
+import { motion, useReducedMotion, type MotionValue } from "motion/react";
 import {
   Children,
   isValidElement,
@@ -36,6 +36,7 @@ import { OurPaint, Plug } from "@/components/features/review/art";
 import { figures } from "@/components/features/review/article";
 import { Paper } from "@/components/features/review/passage";
 import { barSkin, radius, Tick, type } from "@/components/grid";
+import { Image } from "@/components/image";
 import { cn } from "@/lib/utils";
 
 /**
@@ -58,6 +59,9 @@ import { cn } from "@/lib/utils";
  * - `<Tool name art>`: one tool as a card. Its name, what it is in a few
  *   plain sentences and the people behind it on the left; on the right a
  *   sheet of the paper with a drawing of what sets it apart.
+ *
+ * - `<Chapter number>`: the chapter's number over its heading, for an essay
+ *   told in chapters.
  *
  * Three parts are written around a markdown table, so the post's text holds
  * every fact once, and the post reads the same as plain markdown
@@ -186,6 +190,33 @@ function Opening({ art }: { art: Art }) {
         <Drawing progress={progress} />
       </g>
     </Strip>
+  );
+}
+
+/** The number over a chapter's heading, for an essay told in chapters: a
+ *  picture of the lettering, cast in the landing page's pale plastic, that
+ *  comes out of a blur once. There are seven. */
+export function Chapter({ number }: { number: string }) {
+  const reduced = useReducedMotion();
+  return (
+    <p className="not-prose !mb-0 !mt-24 [&+h2]:!mt-5">
+      <span className="sr-only">Chapter {number}</span>
+      <motion.span
+        className="block w-fit"
+        initial={{ opacity: 0, filter: "blur(16px)" }}
+        whileInView={{ opacity: 1, filter: "blur(0px)" }}
+        viewport={{ once: true, margin: "0px 0px -20% 0px" }}
+        transition={{ duration: reduced ? 0 : 0.9, ease: "easeOut" }}
+      >
+        <Image
+          src={`/media/blog/chapters/${number}.webp`}
+          sizes="280px"
+          width={986}
+          height={284}
+          className="!m-0 !h-[68px] !w-auto !max-w-none sm:!h-20"
+        />
+      </motion.span>
+    </p>
   );
 }
 

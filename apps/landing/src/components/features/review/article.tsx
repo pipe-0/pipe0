@@ -68,6 +68,7 @@ import {
 import { History } from "./tech-history-figures";
 import { Agreement, Upkeep } from "./contact-finder-figures";
 import { Scrape } from "./scrape-figures";
+import { Apart, OneLever, Toll, Unversioned } from "./clay-essay-figures";
 import { Roundtrip } from "./crm-figures";
 import { Keyword } from "./news-figures";
 import {
@@ -152,6 +153,11 @@ export const figures = {
   // Drawn for the LinkedIn data reviews and post: a page read into a
   // record, the employer's domain left open unless a second source joins.
   Scrape,
+  // Drawn for the essay on Clay.
+  Apart,
+  OneLever,
+  Toll,
+  Unversioned,
   // Drawn for the post on enriching HubSpot.
   Roundtrip,
   // Drawn for the post on company news APIs.

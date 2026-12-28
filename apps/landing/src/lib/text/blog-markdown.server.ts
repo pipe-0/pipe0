@@ -55,6 +55,7 @@ export function explainersAsMarkdown(text: string) {
         },
       )
       .replace(/<\/?Contrast>\n?/g, "")
+      .replace(/<Chapter number="(\d+)" \/>/g, "Chapter $1")
       .replace(
         /<Figure\b([^>]*?)(?:\/>|>([\s\S]*?)<\/Figure>)/g,
         (_, attributes: string, inner = "") => {
