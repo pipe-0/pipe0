@@ -1,0 +1,518 @@
+---
+title: "RevenueBase review (2026): emails at half a cent, but few mobile numbers"
+description: "RevenueBase is a B2B contact database with an app and an API. A
+  work email costs half a cent and a mobile number 3 cents, with no
+  subscription. In our test it found a work email for 38% of people and a
+  mobile number for 10%. Its data accuracy is average."
+tool:
+  name: RevenueBase
+  url: https://revenuebase.ai
+  logo: /media/reviews/logos/revenuebase.png
+  category: Contact finder
+verdict: "One of the cheapest ways to buy B2B contacts, with no subscription.
+  What it returns is mostly right. But it finds fewer than half the emails and
+  few mobile numbers."
+relationship: competitor
+sourcesChecked: 2026-12-28
+sources:
+  - title: RevenueBase pricing
+    url: https://revenuebase.ai/pricing
+  - title: RevenueBase API credits
+    url: https://docs.revenuebase.ai/api-reference/v2/credits
+  - title: RevenueBase enrich endpoint
+    url: https://docs.revenuebase.ai/api-reference/enrich
+  - title: RevenueBase MCP server
+    url: https://docs.revenuebase.ai/docs/getting-started/mcp
+  - title: About RevenueBase
+    url: https://revenuebase.ai/company
+  - title: RevenueBase data processing addendum
+    url: https://revenuebase.ai/dpa
+  - title: RevenueBase privacy policy
+    url: https://revenuebase.ai/privacy-policy
+  - title: RevenueBase sub-processors
+    url: https://revenuebase.ai/subprocessors
+  - title: RevenueBase terms
+    url: https://revenuebase.ai/stc-01-14-2024
+  - title: "GZ Consulting: RevenueBase launched (2021)"
+    url: https://gzconsulting.org/2021/05/03/revenuebase-launched/
+  - title: "GZ Consulting: RevenueBase $6M seed round (2022)"
+    url: https://gzconsulting.org/tag/revenuebase/
+scores:
+  easeOfUse:
+    score: 4
+    why: "You sign up and get a key without a sales call. The docs are clear.
+      A LinkedIn lookup takes two calls."
+  dataQuality:
+    score: 2.5
+    why: "It found a work email for 38% of profiles and a mobile number for
+      10%. A waterfall found 84% and 97%."
+  pricingValue:
+    score: 4.7
+    why: "Half a cent per email and 3 cents per mobile number. No subscription,
+      and misses are free."
+  agentAccess:
+    score: 4
+    why: "Answers in half a second. A free call shows what it has before you
+      pay. It also has an MCP server."
+bestFor:
+  - "You buy emails in bulk and the price per email decides"
+  - "You want to see what a provider has before you pay for it"
+  - "You want a contact dataset delivered to Snowflake or Amazon S3"
+skipIf:
+  - "You need a mobile number for most people on your list"
+  - "You need an email for as many people on your list as possible"
+  - "You need personal emails"
+  - "Your customers' contacts must not end up in a vendor's database"
+pricing:
+  asOf: 2026-12-28
+  source: https://revenuebase.ai/pricing
+  startingAt: 27
+  startingAtNote: "for 10,000 prepaid credits, after 500 free credits"
+  startingAtPeriod: one-time
+  freePlan: true
+authors:
+  - name: Florian
+    title: Founder
+date: 2026-12-28
+faq:
+  - q: "How much does RevenueBase cost?"
+    a: "You start with 500 free credits. After that, 10,000 credits cost $27
+      and there is no monthly fee. A work email comes to about half a cent and
+      a mobile number to 3 cents. The Unlimited plan costs $10,000 a year and
+      includes contact downloads."
+  - q: "How good is RevenueBase's email data?"
+    a: "It finds few emails, and most of them are right. In our test of 120
+      LinkedIn profiles, RevenueBase found a work email for 38%. pipe0's
+      waterfall found one for 84% of the same people. Its data accuracy is
+      average."
+  - q: "Does RevenueBase have mobile numbers?"
+    a: "Yes, but not many. It found a mobile number for 20 of 200 people in our
+      test. Coverage is best in the United States, where it has a number for
+      about one in three people. In the United Kingdom and Germany it has one
+      for fewer than one in ten."
+  - q: "Does RevenueBase have personal email addresses?"
+    a: "No. It returns work emails only."
+  - q: "Does RevenueBase have an MCP server?"
+    a: "Yes. An agent can count and search contacts, look people up by email,
+      and verify addresses. It signs in with OAuth. An API key does not work
+      there."
+  - q: "RevenueBase or pipe0: which should I choose?"
+    a: "RevenueBase is cheaper per email. But it found a work email for 46 of
+      120 people where pipe0's waterfall found 101, and a mobile number for 20
+      of 200 people where pipe0's found 193. Use RevenueBase if price per
+      contact matters most. Use pipe0 if coverage does."
+---
+
+{/*
+FACT BASE (2026-12-28). Benchmark: closed/assets/provider-benchmark, live
+RevenueBase runs on a trial key (500 credits, 489 spent, no failed calls).
+Every other provider's answers are the stored ones from its own live runs on
+the same rows, July 31 to December 4, 2026. Contact API v2: free /view to
+look the person up, then /enrich for the one detail.
+
+Coverage, same rows for every provider in a line:
+- LinkedIn URL to work email, runs 20261228T130723Z-fcfe (RevenueBase) and
+  20261228T131128Z-09d8 (all): 46 of 120 (38.3%). Surfe 83, Wiza 79, Aviato
+  76, Amplemarket 68, Crustdata 61, MixRank 59, Prospeo 55, Blitz 45,
+  LeadMagic 33, Hunter 23. AI Ark 50 of 117. pipe0's default waterfall (Wiza,
+  Amplemarket, Surfe, Crustdata) 101 of 120; RevenueBase added 0.
+- Next 108 rows, run 20261228T131059Z-7e43: 47. All 228: 93 (40.8%). Blitz 94
+  of 228, AI Ark 97 of 225.
+- LinkedIn URL to mobile, runs 20261228T130723Z-740f and
+  20261228T131127Z-6925: 20 of 200 (10%). Surfe 191, Crustdata 149, Wiza 132,
+  Forager 91, Prospeo 65, LeadMagic 30, Aviato 22. Default waterfall (Wiza,
+  Surfe, Crustdata) 193 of 200; RevenueBase added 0.
+- Name and company domain to work email (pipe0 signups), runs
+  20261228T130723Z-cbc7 and 20261228T131127Z-a209: 20 of 100. Hunter 77, Wiza
+  73, LeadMagic 50, Amplemarket 27, Prospeo 27 of 98, MixRank 0.
+- Work email to LinkedIn URL (pipe0 signups), runs 20261228T130723Z-b305 and
+  20261228T131127Z-856a: 21 of 150 (14%). Fiber 57 (stored run), MixRank 39,
+  Amplemarket 33, Prospeo 31, Wiza 30, Aviato 28, LeadMagic 26, Crustdata 20,
+  Hunter 16, Forager 2.
+- Work email to mobile, run 20261228T130723Z-da16: 2 of 100. Wiza 8, Prospeo
+  8, LeadMagic 6, Crustdata 4, Aviato 0.
+- Personal emails: not in the dataset. A free count for gmail.com addresses
+  returned 0.
+
+What RevenueBase has, by its own free lookup, for all 1,204 LinkedIn profiles
+(no credits spent): it knows 1,135 people (94.3%), has an email for 498
+(41.4%) and a mobile for 165 (13.7%). The free lookup was right: of 228
+profiles we then paid for, 92 of the 93 emails returned were announced, and
+no announced one failed to arrive. Mobiles: 19 of 20, same.
+By country, mobile then email: US 24 and 37 of 67; India 24 and 35 of 91;
+Singapore 13 and 25 of 67; France 14 and 36 of 78; Netherlands 25 and 71 of
+143; Canada 17 and 36 of 123; Australia 17 and 63 of 124; Japan 7 and 30 of
+80; Germany 5 and 31 of 76; Brazil 8 and 49 of 128; Spain 8 and 55 of 150; UK
+3 and 30 of 77.
+
+Accuracy:
+- Same work email for the same person, 120 rows: Blitz 31/32, LeadMagic
+  23/26, Prospeo 26/30, Wiza 32/39, AI Ark 24/33: low-cost providers together
+  136/160 (85%). Amplemarket 28/34, Surfe 32/43, Crustdata 22/31: premium
+  together 82/108 (76%). Aviato 22/38, MixRank 7/27 (left out: both disagree
+  with everyone).
+- Control on the 46 people RevenueBase answered: the other low-cost providers
+  agree with the three premium ones at the same rate (Blitz 60/78, LeadMagic
+  46/62, Wiza 68/94, AI Ark 61/79; Prospeo higher, 64/75). So the lower
+  figure with premium providers is not special to RevenueBase.
+- Name and domain: the seed holds the person's real address. RevenueBase
+  20/20 right, Amplemarket 26/27, LeadMagic 48/50, Prospeo 25/27, Hunter
+  69/77, Wiza 62/73.
+- Mobiles: 19 of 20 equal at least one other provider's number. Pairs:
+  LeadMagic 19/20, Surfe 18/20, Prospeo 16/18, Wiza 16/20, Crustdata 14/20.
+- Reverse lookup: 21 of 21 profiles equal another provider's.
+- Emails on the domain of the company in the profile: 74% (n=120), 67%
+  (n=228; AI Ark 73%, Blitz 72%).
+
+Speed, medians: 0.53 s on the 120 email rows, 0.30 s on the next 108, 0.42 s
+on the 200 mobile rows. Name and domain (5.1 s) and reverse (3.5 s) were
+measured with five runs in parallel, so they are not on the page.
+
+LinkedIn URLs with characters outside ASCII: 0 of 42 found when sent decoded,
+37 of 42 when sent percent-encoded.
+
+Our bill: 113 work emails at 2 credits, 22 mobiles at 11, 21 reverse lookups
+at 1, together 489 credits = $1.32 at $0.0027.
+
+Vendor facts, read 2026-12-28:
+- Pricing page: $0.0027 a credit, from 10,000 credits for $27 to 1,000,000
+  for $2,700; purchased credits expire after 12 months; Unlimited $833.33 a
+  month, "$10,000 paid annually", 100,000 credits a year, 1 million records
+  an export and 5 million a month; email verification 1 credit per valid or
+  invalid result on both plans, unknown free; semantic search 10 credits per
+  filter per request; company lookalike 10 credits plus 1 per company.
+  $10,000 / $0.0054 = 1.85 million emails.
+- Credits docs: "Omitting reveal, or sending null, selects both email and
+  mobile."
+- Enrich takes emails or RevenueBase's own ids, up to 10,000 a request; a
+  LinkedIn URL goes through the free view first. 10 requests a second.
+- MCP docs: OAuth only, "a REST API key alone cannot authenticate it"; tools
+  to count, search, enrich by email and verify. Not tested.
+- Company page: Mark Feldman, Founder and CEO, "First head of product and
+  marketing at NetProspex prior to D&B acquisition". GZ Consulting, May 3,
+  2021 (launch; custom databases built in customer workshops) and April 26,
+  2022 ($6 million seed led by Bessemer Venture Partners; founders Mark
+  Feldman and Milenko Beslic; quarterly CSV delivery). RevenueBase's own page
+  names Feldman only as founder. Contact page: Waltham, MA.
+- DPA (effective December 11, 2026) section 2.4(b): "retaining, verifying,
+  and using Submitted Data to operate, provide, maintain, and improve
+  RevenueBase's products, services, and data", under a "perpetual and
+  irrevocable license". Privacy policy 1.4 and 2.2(c): records derived from
+  what customers submit are added to the database after verification; the
+  customer is not named as the source.
+- Sub-processors (December 1, 2026): production applications and databases in
+  Sweden, search database in Frankfurt, processing in the United States.
+- Privacy policy: registered as a data broker in California, Texas, Oregon
+  and Vermont. No SOC 2 or ISO 27001 on the site or in the docs.
+- Terms (January 15, 2024): liability capped at the lesser of $100,000 and
+  what was paid in 12 months; Massachusetts law.
+- Vendor claims not used: the size of the dataset, how often it is
+  re-verified, the 90% accuracy warranty, its customer names.
+
+Photo: revenuebase.ai/company, the portrait beside Mark Feldman's name.
+pipe0 relationship: not used in any pipe0 waterfall.
+Not tested: Audience Builder, email verifier, company data, data feeds, MCP.
+*/}
+
+<Section title="How RevenueBase works.">
+
+<Passage
+  title="What is RevenueBase?"
+  figure="OneSource"
+  shows="A square stands for everyone you look for, with a dot for each person. A circle inside the square is one provider's dataset, here RevenueBase's. The dots inside the circle are found. The dots outside it stay missing."
+>
+
+RevenueBase is a B2B database of people and companies. Use it to build
+contact lists, or to add [work emails](/blog/find-email-from-linkedin) and
+[mobile numbers](/blog/linkedin-phone-number-finder) to a list you have.
+
+There are three ways to get the data: an app, an API, and a monthly feed to
+Snowflake or Amazon S3. It also verifies emails.
+
+**RevenueBase is a single provider.** Every answer comes from its own
+dataset.
+
+</Passage>
+
+<Passage
+  title="Who is behind RevenueBase?"
+  figure="People"
+  seconds={4}
+  data={{ credit: "Photo: RevenueBase", people: [{ name: "Mark Feldman", role: "Founder, CEO", photo: "/media/reviews/people/revenuebase-mark-feldman.webp", linkedin: "https://www.linkedin.com/in/markfeldman" }] }}
+  dated="Looked up on December 28, 2026."
+  shows="A photograph of Mark Feldman, the founder and CEO of RevenueBase."
+>
+
+Mark Feldman launched RevenueBase in 2021 with Milenko Beslic. Feldman had led
+product and marketing at NetProspex, a contact database that Dun & Bradstreet
+bought.
+
+RevenueBase first built a custom database for each customer and delivered it
+as a file every quarter. In 2022 it raised **a $6 million seed round** led by
+Bessemer Venture Partners.
+
+Today anyone can sign up and buy from the same dataset. The company is based
+in Waltham, Massachusetts.
+
+</Passage>
+
+<Passage
+  title="Single provider or waterfall?"
+  figure="Tradeoff"
+  seconds={6}
+  shows="Two ways to ask for a contact. In the upper one, a call goes to one provider and is back at once, and six of ten people are found. In the lower one, a call passes down a waterfall of three providers and takes longer, and nine of ten are found. The counts illustrate the principle. They are not test results."
+>
+
+A single provider makes one lookup and answers fast. But one company decides
+how accurate the data is and how often it is refreshed.
+
+A [waterfall](/blog/what-is-waterfall-enrichment) asks several providers in a
+row and stops at the first answer. It finds **far more people**. In our
+benchmarks, coverage and accuracy are much higher with a waterfall.
+
+RevenueBase charges only for what it finds. So it can sit in front of a
+waterfall without wasting money on misses.
+
+</Passage>
+
+<Note title="RevenueBase for developers and agents">
+
+A LinkedIn URL takes two calls. The first is free and shows whether
+RevenueBase has an email or a mobile number for the person. The second buys
+it.
+
+**Say which details you want.** A request that names none buys the email and
+the mobile number, and the mobile number costs ten times as much.
+
+Percent-encode LinkedIn URLs that contain accents or emoji. Sent as plain
+text, none of our 42 were found. Encoded, 37 were.
+
+</Note>
+
+<Note title="RevenueBase and pipe0">
+
+pipe0 competes with RevenueBase and doesn't use it in its waterfalls. We tested
+it on the same people as every other provider in our benchmark.
+
+The two can work together. Ask RevenueBase first and send only the people it
+misses through pipe0. In our test that left 74 of 120 people for the
+waterfall, and the two together still found an email for 101.
+
+</Note>
+
+<Note title="What we tested">
+
+We tested the API on LinkedIn profiles and on real pipe0 signups. The other
+providers ran on the same people between July and December 2026.
+
+The profiles had passed another vendor's check that they can be found. On your
+own list, every provider can find fewer. The comparison between them stays
+fair.
+
+We did not test the app, the data feeds, the email verifier or the MCP server.
+
+</Note>
+
+</Section>
+
+<Section title="Data quality.">
+
+<Passage
+  title="Work emails"
+  figure="Share"
+  data={{ parts: [{ label: "RevenueBase", hit: 46, of: 120 }, { label: "pipe0 waterfall", hit: 101, of: 120 }] }}
+  dated="Tested on December 28, 2026."
+  shows="Two blocks of a hundred cells, one cell for each percent. In the first, 38 are filled: RevenueBase found a work email for 46 of 120 LinkedIn profiles. In the second, 84 are filled: pipe0's default waterfall found one for 101 of the same 120."
+>
+
+We gave RevenueBase 120 LinkedIn profiles and asked for the work email. It
+found one for **46 of 120 people**, or 38%.
+
+That is close to [Blitz](/reviews/blitz) and [AI Ark](/reviews/ai-ark), two
+other low-cost providers. [Surfe](/reviews/surfe) found 69% and
+[Wiza](/reviews/wiza) 66%.
+
+pipe0's waterfall found an email for 84%. Every person RevenueBase found was
+among them.
+
+From a name and a company domain, RevenueBase finds less. It returned an
+address for 20 of 100 people. [Hunter](/reviews/hunter) returned one for 77.
+
+</Passage>
+
+<Passage
+  title="Are the emails right?"
+  figure="Bars"
+  data={{ unit: "%", rows: [{ label: "RevenueBase", value: 100, tone: "tool" }, { label: "LeadMagic", value: 96 }, { label: "Hunter", value: 90 }, { label: "Wiza", value: 85 }] }}
+  dated="Tested on December 28, 2026."
+  shows="Four bars for the share of returned addresses that were the person's real address. RevenueBase 100 percent, 20 of 20. LeadMagic 96 percent, 48 of 50. Hunter 90 percent, 69 of 77. Wiza 85 percent, 62 of 73."
+>
+
+For the 100 people we looked up by name and company domain, we know the real
+address. They signed up to pipe0 with it.
+
+RevenueBase returned 20 addresses, and **all 20 were right**. Every other
+provider that found any got at least one wrong.
+
+</Passage>
+
+<Passage
+  title="Does RevenueBase agree with premium providers?"
+  figure="Bars"
+  data={{ unit: "%", rows: [{ label: "Blitz, low-cost", value: 97 }, { label: "LeadMagic, low-cost", value: 88 }, { label: "Amplemarket, premium", value: 82 }, { label: "Surfe, premium", value: 74 }] }}
+  dated="Tested on December 28, 2026."
+  shows="Four bars: how often RevenueBase and another provider returned the same work email for the same person. Blitz 97 percent, 31 of 32 people. LeadMagic 88 percent, 23 of 26. Amplemarket 82 percent, 28 of 34. Surfe 74 percent, 32 of 43."
+>
+
+Agreement is another sign of accuracy. When two providers return a work email
+for the same person, is it the same one?
+
+RevenueBase returned the same email as low-cost providers **85% of the time**.
+With the premium providers Surfe, Amplemarket and Crustdata it was 76%.
+
+Blitz and LeadMagic match the premium providers about as often. So RevenueBase
+is about as reliable as other low-cost providers.
+
+**RevenueBase's data accuracy is average.**
+
+</Passage>
+
+<Passage
+  title="Mobile numbers"
+  figure="Share"
+  data={{ parts: [{ label: "RevenueBase", hit: 20, of: 200 }, { label: "pipe0 waterfall", hit: 193, of: 200 }] }}
+  dated="Tested on December 28, 2026."
+  shows="Two blocks of a hundred cells, one cell for each percent. In the first, 10 are filled: RevenueBase found a mobile number for 20 of 200 LinkedIn profiles. In the second, 97 are filled: pipe0's default phone waterfall found one for 193 of the same 200."
+>
+
+RevenueBase finds few mobile numbers. We asked for the numbers of 200 people
+by LinkedIn profile, and it found **20**. That is the lowest of the eight
+providers in this test.
+
+The numbers it does return are reliable. 19 of the 20 were the same as another
+provider's.
+
+From a work email instead of a LinkedIn profile, it found a mobile number for
+2 of 100 people.
+
+</Passage>
+
+<Passage
+  title="Where does it have mobile numbers?"
+  figure="Bars"
+  data={{ unit: "%", rows: [{ label: "United States", value: 36, tone: "tool" }, { label: "India", value: 26, tone: "tool" }, { label: "Germany", value: 7, tone: "tool" }, { label: "United Kingdom", value: 4, tone: "tool" }] }}
+  dated="Looked up on December 28, 2026."
+  shows="Four bars for the share of people RevenueBase has a mobile number for. United States 36 percent, 24 of 67 people. India 26 percent, 24 of 91. Germany 7 percent, 5 of 76. United Kingdom 4 percent, 3 of 77."
+>
+
+Coverage depends on the country. RevenueBase shows for free whether it has a
+number, so we checked 1,204 people in 12 countries.
+
+**The United States is its strongest market.** Most of Europe is thin. In
+France and the Netherlands it has a number for about 18% of people, in Spain
+for 5%.
+
+Work emails vary less. They range from 29% in Canada to 55% in the United
+States.
+
+</Passage>
+
+<Passage
+  title="From an email to a LinkedIn profile"
+  figure="Bars"
+  data={{ unit: " of 150", rows: [{ label: "Fiber AI", value: 57 }, { label: "Amplemarket", value: 33 }, { label: "LeadMagic", value: 26 }, { label: "RevenueBase", value: 21, tone: "tool" }] }}
+  dated="Tested on December 28, 2026."
+  shows="Four bars. Out of 150 work emails, Fiber AI found the person's LinkedIn profile for 57, Amplemarket for 33, LeadMagic for 26 and RevenueBase for 21."
+>
+
+RevenueBase also finds a [LinkedIn profile from an
+email](/blog/email-to-linkedin). We sent it the work emails of 150 pipe0
+signups. It found the profile for **21 of them**. All 21 were the profile
+another provider returned.
+
+This works for work emails only. RevenueBase has no
+[personal emails](/blog/personal-email-finder), so a Gmail address finds
+nothing.
+
+</Passage>
+
+<Passage
+  title="Speed"
+  figure="Bars"
+  data={{ unit: " s", rows: [{ label: "RevenueBase", value: 0.5, tone: "tool" }, { label: "Blitz", value: 0.3 }, { label: "Wiza", value: 5.6 }, { label: "Surfe", value: 10.7 }] }}
+  dated="Tested on December 28, 2026."
+  shows="Four bars on one scale: the median time to look up a work email from a LinkedIn profile. RevenueBase took 0.5 seconds, Blitz 0.3, Wiza 5.6 and Surfe 10.7."
+>
+
+RevenueBase looked up a work email in a median of **0.5 seconds**. That is
+fast enough for an agent or a live form that waits on the answer.
+
+</Passage>
+
+</Section>
+
+<Section title="Compliance.">
+
+| What we checked | What we found in December 2026 |
+| --- | --- |
+| Data processing agreement | Published. RevenueBase is an independent controller of the contacts it sells. Once you buy them, so are you. |
+| Data you submit | RevenueBase keeps it and uses it to improve its own database. |
+| SOC 2, ISO 27001 | None published |
+| Hosting | Main databases in Sweden and Germany. Data is also processed in the United States. |
+| Data broker registration | California, Texas, Oregon and Vermont |
+| Liability | What you paid in the last twelve months, up to $100,000 |
+| Company | RevenueBase, Inc. The terms are under Massachusetts law. |
+
+<Note title="What you submit can end up in the database" art="shield">
+
+RevenueBase learns from its customers. When you send an email to look up or
+verify, RevenueBase keeps it. If the address passes its checks, the contact can
+join the database that all customers buy from.
+
+You grant it a **permanent license** to do this. RevenueBase says it doesn't
+name you as the source.
+
+Ask your legal team before you upload customer records.
+
+</Note>
+
+</Section>
+
+<Section title="Pricing.">
+
+| What you pay for | What it costs in December 2026 |
+| --- | --- |
+| Free credits | 500 at signup. The app and the API are included. |
+| Pay as you go | $27 for 10,000 credits. No monthly fee, and no volume discount up to 1 million credits. |
+| A work email | 2 credits, about half a cent |
+| A mobile number | 11 credits, about 3 cents |
+| A LinkedIn profile from an email | 1 credit |
+| Misses | Free. A person without an email or a mobile number still costs 1 credit if you buy the record. The free call shows that first. |
+| Email verification | 1 credit for each valid or invalid result. Unknown is free. |
+| Unused credits | They expire 12 months after you buy them. |
+| Unlimited | $10,000 a year. Contact downloads include emails and mobile numbers, up to 5 million records a month. |
+| In our test | 113 work emails, 22 mobile numbers and 21 LinkedIn profiles used 489 credits. That is $1.32. |
+
+<Note title="Half a cent per email">
+
+RevenueBase is one of the cheapest providers we have tested. AI Ark charges
+about a cent for a work email and 5 cents for a mobile number.
+
+Unlimited pays off late. At the pay-as-you-go price, $10,000 buys about 1.85
+million work emails. Below that, credits are cheaper.
+
+</Note>
+
+</Section>
+
+<Section title="Alternatives.">
+
+| Alternative | Pick it when |
+| --- | --- |
+| [pipe0](/enrichment-api) | You want an email or a mobile number for as many people as possible, from a waterfall you can see, paying only when a result is found. |
+| [Blitz API](/reviews/blitz) | You look up emails from LinkedIn profiles all month and want a flat monthly fee. |
+| [Surfe](/reviews/surfe) | You need mobile numbers. Surfe found one for 191 of the same 200 people. |
+| [Hunter](/reviews/hunter) | You start from a name and a company domain. |
+| [Fiber AI](/reviews/fiber) | You start from an email and need the LinkedIn profile. |
+
+</Section>

@@ -119,7 +119,7 @@ const levels: {
       name: "Research",
       what: "questions about leads, markets, and accounts.",
       /* Florian's figure, from his own testing (2026-11-13). */
-      here: "Get answers to research questions up to 17x faster.",
+      here: "Get answers up to 17x faster.",
       alt: "A profile card under a magnifying glass whose ring is lit by the liquid that flows into its handle",
       grows: 1.3,
     },
