@@ -21,7 +21,7 @@ import {
   waysSeconds,
   type WaysTable,
 } from "@/components/blog/ways";
-import { readTable, textOf } from "@/components/blog/table-cells";
+import { readTable, textOf, type Cells } from "@/components/blog/table-cells";
 import { waysCode } from "@/components/blog/ways-request";
 import { Terminal, Tiles } from "@/components/features/compare/ahead";
 import {
@@ -603,9 +603,14 @@ const named =
  * with its mark, the sentence beside it. For the tools a post leaves out and
  * why, or which tool to pick when. Written as a markdown table of two
  * columns, the tool (a link, if it has a page) and the sentence.
+ *
+ * With more columns it is a ranking: a figure in each, the first one (what
+ * the tools are ranked by) in ink. A row with only its first cell filled is
+ * a line through the ranking, and the tools under it are set back.
  */
 export function ToolTable({ children }: { children: ReactNode }) {
   const { head, rows } = readTable(children);
+  if (head.length > 2) return <Ranking head={head} rows={rows} />;
   return (
     <figure className={cn("not-prose my-12 overflow-hidden", box)}>
       <table className="w-full border-collapse text-left">
@@ -635,6 +640,99 @@ export function ToolTable({ children }: { children: ReactNode }) {
           ))}
         </tbody>
       </table>
+    </figure>
+  );
+}
+
+function Ranking({ head, rows }: Cells) {
+  const isLine = (row: ReactNode[]) =>
+    row.slice(1).every((cell) => !textOf(cell).trim());
+  const line = rows.findIndex(isLine);
+  const name = "sticky left-0 z-10 bg-white pl-5 pr-4 text-left sm:pl-7";
+  const value = "px-3 text-right tabular-nums last:pr-5 sm:last:pr-7";
+  return (
+    <figure className={cn("not-prose my-12 overflow-hidden", box)}>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[720px] border-separate border-spacing-0">
+          <thead>
+            <tr>
+              {head.map((title, i) => (
+                <th
+                  key={i}
+                  scope="col"
+                  className={cn(
+                    "pb-3 pt-6 align-bottom font-normal",
+                    type.small,
+                    i === 0 ? name : value,
+                    i === 1 && "font-medium text-foreground",
+                  )}
+                >
+                  {title}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, r) => {
+              if (r === line)
+                return (
+                  <tr key={r}>
+                    <th
+                      scope="rowgroup"
+                      colSpan={head.length}
+                      className={cn(
+                        "border-t border-[var(--rule-strong)] bg-[var(--well)] px-5 py-3 text-left font-normal sm:px-7 [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4",
+                        type.small,
+                      )}
+                    >
+                      {/* Stays in view while the figures scroll sideways. */}
+                      <span className="sticky left-5 inline-block max-w-[calc(100vw-5rem)] sm:left-7">
+                        {row[0]}
+                      </span>
+                    </th>
+                  </tr>
+                );
+              const below = line >= 0 && r > line;
+              const [tool, ...values] = row;
+              return (
+                <tr key={r}>
+                  <th
+                    scope="row"
+                    className={cn(
+                      name,
+                      "border-t border-[var(--rule)] py-3.5 font-normal",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        named,
+                        "flex whitespace-nowrap",
+                        below &&
+                          "font-normal text-muted-foreground [&_img]:opacity-50 [&_img]:grayscale",
+                      )}
+                    >
+                      <Mark tool={textOf(tool)} size={18} />
+                      {tool}
+                    </span>
+                  </th>
+                  {values.map((cell, i) => (
+                    <td
+                      key={i}
+                      className={cn(
+                        value,
+                        "whitespace-nowrap border-t border-[var(--rule)] py-3.5 text-[16px] text-muted-foreground",
+                        i === 0 && !below && "font-medium text-foreground",
+                      )}
+                    >
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

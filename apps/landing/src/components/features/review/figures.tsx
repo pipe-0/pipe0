@@ -816,6 +816,129 @@ export function Checks({ progress }: Drawn) {
   );
 }
 
+/* ---- Who is asking ---------------------------------------------------- */
+
+/* A mail server judges the sender's IP address before it answers. Each
+   sender asks about two addresses, one real and one made up. The unknown
+   sender is turned away twice and learns nothing. The trusted one is let
+   through and gets both answers. */
+const SERVER = { x: 16, y: 3.4, w: 1.2, h: 12.6 };
+const ASKS = { from: 3, back: 10, end: 21 };
+const UNKNOWN = [5.6, 7.4];
+const TRUSTED = [12, 13.8];
+
+function TurnedAway({
+  progress,
+  y,
+  at,
+}: Drawn & { y: number; at: number }) {
+  const wall = SERVER.x - 0.6;
+  const x = useTransform(
+    progress,
+    (p) =>
+      ASKS.from +
+      (wall - ASKS.from) * span(p, at, at + 0.2) -
+      (wall - ASKS.back) * ease(span(p, at + 0.2, at + 0.34)),
+  );
+  const refused = useAppear(progress, at + 0.2, at + 0.26);
+  const asking = useTransform(refused, (v) => 1 - v);
+  return (
+    <motion.g style={{ x }}>
+      <motion.circle cy={y} r={0.36} fill={INK} style={{ opacity: asking }} />
+      <motion.circle
+        cy={y}
+        r={0.42}
+        fill="#fff"
+        stroke={INK}
+        strokeWidth={LINE * 1.4}
+        style={{ opacity: refused }}
+      />
+    </motion.g>
+  );
+}
+
+function LetThrough({
+  progress,
+  y,
+  at,
+  real,
+}: Drawn & { y: number; at: number; real: boolean }) {
+  const x = useTransform(
+    progress,
+    (p) => ASKS.from + (ASKS.end - ASKS.from) * span(p, at, at + 0.3),
+  );
+  const settled = useAppear(progress, at + 0.28, at + 0.34);
+  const asking = useTransform(settled, (v) => (real ? 1 : 1 - v));
+  return (
+    <motion.g style={{ x }}>
+      <motion.circle cy={y} r={0.36} fill={INK} style={{ opacity: asking }} />
+      {!real && (
+        <motion.path
+          d={`M-0.45 ${y - 0.45}l0.9 0.9m0 -0.9l-0.9 0.9`}
+          stroke={INK}
+          strokeWidth={LINE * 2}
+          strokeLinecap="round"
+          style={{ opacity: settled }}
+        />
+      )}
+    </motion.g>
+  );
+}
+
+export function Reputation({ progress }: Drawn) {
+  const refused = useAppear(progress, 0.42, 0.5);
+  const valid = useAppear(progress, 0.8, 0.86);
+  const invalid = useAppear(progress, 0.9, 0.96);
+  return (
+    <Plate
+      over={
+        <>
+          <Word x={2.5} y={3.6}>
+            Unknown IP address
+          </Word>
+          <Word x={2.5} y={10}>
+            Trusted IP address
+          </Word>
+          <Word x={SERVER.x + SERVER.w / 2} y={16.6} centred>
+            Mail server
+          </Word>
+          <Word x={18.2} y={6.2} style={{ opacity: refused }}>
+            No answer
+          </Word>
+          <Word x={ASKS.end + 0.9} y={TRUSTED[0] - 0.3} style={{ opacity: valid }}>
+            Valid
+          </Word>
+          <Word x={ASKS.end + 0.9} y={TRUSTED[1] - 0.3} style={{ opacity: invalid }}>
+            Invalid
+          </Word>
+        </>
+      }
+    >
+      <path
+        d={
+          UNKNOWN.map((y) => `M${ASKS.from} ${y}H${SERVER.x}`).join("") +
+          TRUSTED.map((y) => `M${ASKS.from} ${y}H${ASKS.end}`).join("")
+        }
+        stroke={GREY}
+        strokeWidth={LINE}
+      />
+      <TurnedAway progress={progress} y={UNKNOWN[0]} at={0.05} />
+      <TurnedAway progress={progress} y={UNKNOWN[1]} at={0.12} />
+      <LetThrough progress={progress} y={TRUSTED[0]} at={0.5} real />
+      <LetThrough progress={progress} y={TRUSTED[1]} at={0.6} real={false} />
+      <rect
+        x={SERVER.x}
+        y={SERVER.y}
+        width={SERVER.w}
+        height={SERVER.h}
+        fill="#fff"
+        stroke={INK}
+        strokeWidth={LINE}
+      />
+    </Plate>
+  );
+}
+
 /* ---- A measured share ------------------------------------------------ */
 
 /* A result from a test, as cells out of a hundred: one cell is one

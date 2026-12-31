@@ -8,6 +8,7 @@ import {
   usedCategories,
   type Category,
 } from "@/components/blog/blog-utils";
+import type { IndexPost } from "@/components/blog/post-search";
 import type { FeedPost } from "@/components/blog/post-feed";
 import { getAuthorBySlug } from "@/lib/authors";
 import {
@@ -99,6 +100,20 @@ function toFeedPost(post: BlogPost, ratio: number): FeedPost {
   };
 }
 
+/** A post as the index lists it, with the words its search looks through
+ *  beyond the title and the excerpt on the card. */
+function toIndexPost(post: BlogPost, ratio: number): IndexPost {
+  return {
+    ...toFeedPost(post, ratio),
+    keywords: [
+      post.slug,
+      post.data.category,
+      ...(post.data.tags ?? []),
+      ...(post.data.faq ?? []).map(({ q }) => q),
+    ].join(" "),
+  };
+}
+
 function indexView(activeCategory?: Category) {
   const all = listedPosts();
   const filtered = activeCategory
@@ -132,8 +147,8 @@ function indexView(activeCategory?: Category) {
         href: `/blog/category/${categorySlug(category)}`,
       })),
     ],
-    hero: hero && toFeedPost(hero, 16 / 9),
-    feed: rest.map((post) => toFeedPost(post, 2)),
+    hero: hero && toIndexPost(hero, 16 / 9),
+    feed: rest.map((post) => toIndexPost(post, 2)),
   };
 }
 

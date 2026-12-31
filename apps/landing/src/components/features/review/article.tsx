@@ -25,6 +25,7 @@ import {
   People,
   Pipeline,
   Query,
+  Reputation,
   Share,
   Tradeoff,
 } from "@/components/features/review/figures";
@@ -117,6 +118,7 @@ export const figures = {
   People,
   Pipeline,
   Query,
+  Reputation,
   Tradeoff,
   // Measurements, drawn from the passage's `data`.
   Bars,

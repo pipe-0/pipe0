@@ -97,6 +97,7 @@ Principles, no `data`:
 | `Detect` | A web page read top to bottom; the tools found in it are listed beside it. |
 | `Clean` | A list of ten addresses before a send: three that would bounce are taken out, one that cannot be confirmed stays marked open, six are confirmed. |
 | `Checks` | Three addresses through syntax, domain and mailbox checks: one valid, one invalid, one on a catch-all domain that nobody can confirm. |
+| `Reputation` | An unknown and a trusted IP address each ask a mail server about a real and a made-up mailbox. The unknown one is turned away twice, the trusted one gets both answers. |
 | `Agreement` | Five providers answer for one person: four return the same address and a bracket joins them, the fifth differs. The address is an invented example. |
 | `Upkeep` | Two lanes of records. A scraper's lane cracks when the page changes and stays empty until another scraper routes around it; a managed provider's lane keeps flowing. |
 | `Scrape` | A LinkedIn profile page read by a scan line into a record: name, headline, job title, employer. The employer's domain is not on the page and stays empty; with `data={{ joined: true }}` a stack of company records joins it in. |

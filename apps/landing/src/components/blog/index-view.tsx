@@ -3,10 +3,14 @@ import {
   CATEGORY_DESCRIPTIONS,
 } from "@/components/blog/blog-utils";
 import type { BlogIndexData } from "@/lib/blog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { cn, getBaseUrl } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@/components/image";
+import { Search } from "lucide-react";
 import { DraftMark, PostFeed, type FeedPost } from "./post-feed";
+import { searchPosts, useBlogQuery } from "./post-search";
 import { SummarizeActions } from "./share-actions";
 import { PreferredSourceButton } from "./preferred-source-button";
 
@@ -22,13 +26,19 @@ function monthYear(date: Date) {
 /**
  * The blog index — /blog shows every post, /blog/category/[category] one
  * section. Header first (what the blog is and how fresh it is), then
- * section chips, the editors' pick, and a three-column grid.
+ * section chips and search, the editors' pick, and a three-column grid. A
+ * search replaces the pick and the grid with the posts it finds.
  */
 export function BlogIndexView({
   view: { activeCategory, path, postCount, updated, chips, hero, feed },
 }: {
   view: BlogIndexData;
 }) {
+  const [query, setQuery] = useBlogQuery();
+  const searching = query.trim() !== "";
+  const found = searching
+    ? searchPosts(hero ? [hero, ...feed] : feed, query)
+    : feed;
   return (
     <>
       {/* Same container as the HomeLayout header: --fd-layout-width + px-4 */}
@@ -86,7 +96,8 @@ export function BlogIndexView({
           </div>
         </header>
 
-        <nav aria-label="Blog sections" className="mt-8 flex flex-wrap gap-2">
+        <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-8">
+        <nav aria-label="Blog sections" className="flex flex-wrap gap-2">
           {chips.map((chip) => {
             const active =
               (chip.key === "all" && !activeCategory) ||
@@ -95,6 +106,7 @@ export function BlogIndexView({
               <Link
                 key={chip.key}
                 to={chip.href}
+                search={searching ? { q: query } : {}}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] transition-colors",
@@ -111,8 +123,39 @@ export function BlogIndexView({
             );
           })}
         </nav>
+        <search className="relative w-full shrink-0 md:w-64">
+          <Search
+            aria-hidden
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-fd-muted-foreground"
+          />
+          <Input
+            type="search"
+            aria-label={`Search ${activeCategory ?? "all posts"}`}
+            placeholder={`Search ${activeCategory ?? "posts"}`}
+            className="pl-9"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </search>
+        </div>
 
-        {hero && (
+        <p role="status" className={searching ? "mt-10 text-[15px] text-fd-muted-foreground" : "sr-only"}>
+          {searching &&
+            (found.length === 0
+              ? `No posts found for “${query.trim()}”.`
+              : `${found.length} ${found.length === 1 ? "post" : "posts"} found`)}
+        </p>
+        {searching && found.length === 0 && (
+          <Button
+            variant="outline"
+            className="mt-4"
+            onClick={() => setQuery("")}
+          >
+            Clear search
+          </Button>
+        )}
+
+        {hero && !searching && (
           <>
             <div className="mt-10">
               <FeaturedPost post={hero} />
@@ -121,7 +164,10 @@ export function BlogIndexView({
           </>
         )}
 
-        <PostFeed key={activeCategory ?? "all"} posts={feed} />
+        <PostFeed
+          key={`${activeCategory ?? "all"} ${query.trim()}`}
+          posts={found}
+        />
       </main>
     </>
   );
