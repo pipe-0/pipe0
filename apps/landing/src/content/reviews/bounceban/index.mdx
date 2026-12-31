@@ -106,9 +106,9 @@ FACT BASE (checked 2026-12-31 on primary sources unless noted):
 - ZeroBounce the same day, 20261230T163901Z-1c5e: 96 right, same verdict on 99
   of 100, rejects the same three real addresses. The one difference is a role
   address (do_not_mail at ZeroBounce, valid at BounceBan).
-- Send decisions (real called valid + fakes not called valid): LeadMagic 99,
-  BounceBan 97, ZeroBounce 97 (October; 96 in the December rerun),
-  MillionVerifier 80. LeadMagic and MillionVerifier are October answers.
+- Send decisions (real called valid + fakes not called valid): LeadMagic 97
+  (rerun 20261231T201210Z-4f39; 99 in October), BounceBan 97, ZeroBounce 96
+  (97 in October), MillionVerifier 80 (October).
 - Times: ZeroBounce 0.3, MillionVerifier 0.7, LeadMagic 2.0 (October runs).
 - DIY verifier numbers and IP reputation: /blog/how-does-email-
   verification-work and its fact base. Median 105 ms real, 38 ms made up, 22
@@ -261,9 +261,8 @@ fake.
 BounceBan got **97 of 100 right**. It confirmed 47 of the 50 real addresses and
 caught all 50 fakes. It answered valid or invalid every time.
 
-It called 3 real addresses invalid. ZeroBounce rejected the same three when we
-ran it on the same day. One of them was rejected by every verifier we have
-tested, so the label itself may be wrong.
+It called 3 real addresses invalid. LeadMagic, ZeroBounce, MixRank and Hunter
+rejected the same three when we ran them in the same week.
 
 **BounceBan's verdict accuracy is high.**
 
@@ -272,9 +271,9 @@ tested, so the label itself may be wrong.
 <Passage
   title="Send or don't send"
   figure="Bars"
-  dated="BounceBan tested in December 2026, the others in October 2026."
-  data={{ rows: [{ label: "LeadMagic", value: 99 }, { label: "BounceBan", value: 97, tone: "tool" }, { label: "ZeroBounce", value: 97 }, { label: "MillionVerifier", value: 80 }] }}
-  shows="Four bars on one scale: how many of 100 send decisions were right. LeadMagic 99, BounceBan 97, ZeroBounce 97, MillionVerifier 80."
+  dated="Tested in December 2026, MillionVerifier in October 2026."
+  data={{ rows: [{ label: "BounceBan", value: 97, tone: "tool" }, { label: "LeadMagic", value: 97 }, { label: "ZeroBounce", value: 96 }, { label: "MillionVerifier", value: 80 }] }}
+  shows="Four bars on one scale: how many of 100 send decisions were right. BounceBan 97, LeadMagic 97, ZeroBounce 96, MillionVerifier 80."
 >
 
 What counts in the end is the decision. Suppose you send to every address a
@@ -283,8 +282,7 @@ verifier calls valid, and to no other. How often is that right?
 With BounceBan, **97 times out of 100**. No email would have bounced. You would
 have missed three real people.
 
-[LeadMagic](/reviews/leadmagic) got 99. It missed one person and passed no fake
-either. MillionVerifier, the budget verifier in our test, got 80. It would have
+[LeadMagic](/reviews/leadmagic) also got 97, and ZeroBounce got 96. MillionVerifier, the budget verifier in our test, got 80. It would have
 missed 19 people and caused one bounce.
 
 </Passage>
@@ -393,7 +391,7 @@ it. All results are in
 
 | Alternative | Pick it when |
 | --- | --- |
-| [LeadMagic](/reviews/leadmagic) | You want the most right send decisions we measured, or you also need to find the addresses. |
+| [LeadMagic](/reviews/leadmagic) | You also need to find the addresses. It made as many right send decisions in our test. |
 | [ZeroBounce](/reviews/zerobounce) | You need SOC 2 paperwork, an MCP server or answers in under a second, and can pay about three times as much at 10,000 checks. |
 | [Bouncer](/reviews/bouncer) | You want your data in the EU and a hosted MCP server, for $60 per 10,000 checks. |
 | [MillionVerifier](/reviews/millionverifier) | Your lists are mostly consumer addresses and price per check decides. |
