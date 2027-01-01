@@ -86,7 +86,7 @@ const path = "/alternatives/bouncer";
 /** The whole <title>, written for search results: the count and "Best"
  *  first, the way people search and click; the year says it is current,
  *  and the hook says what only this page has. Under 60 characters. */
-const title = "3 Best Bouncer Alternatives in 2026 (Tested and Priced)";
+const title = "3 Best Bouncer Alternatives in 2027 (Tested and Priced)";
 const description =
   "Three alternatives to the Bouncer email verifier (usebouncer.com): ZeroBounce, LeadMagic and pipe0. Our test of 100 known addresses and what a month costs.";
 

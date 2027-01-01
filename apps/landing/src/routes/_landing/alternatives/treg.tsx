@@ -78,7 +78,7 @@ const path = "/alternatives/treg";
 /** The whole <title>, written for search results: the count and "Best"
  *  first, the way people search and click; the year says it is current,
  *  and the hook says what only this page has. Under 60 characters. */
-const title = "3 Best Treg Alternatives in 2026 (Tested and Priced)";
+const title = "3 Best Treg Alternatives in 2027 (Tested and Priced)";
 const description =
   "Three alternatives to Treg (treg.to) for agent data: Monid, Deepline and pipe0. Who builds the workflow, what our test returned, the price and who runs it.";
 

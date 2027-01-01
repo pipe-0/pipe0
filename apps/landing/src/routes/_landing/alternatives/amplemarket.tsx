@@ -93,7 +93,7 @@ const path = "/alternatives/amplemarket";
 /** The whole <title>, written for search results: the count and "Best"
  *  first, the way people search and click; the year says it is current,
  *  and the hook says what only this page has. Under 60 characters. */
-const title = "4 Best Amplemarket Alternatives in 2026 (Data and Prices)";
+const title = "4 Best Amplemarket Alternatives in 2027 (Data and Prices)";
 const description =
   "Four alternatives to Amplemarket (amplemarket.com): pipe0, lemlist, Instantly and Nooks. Its data next to theirs, fresh lists, CRM sync and price.";
 

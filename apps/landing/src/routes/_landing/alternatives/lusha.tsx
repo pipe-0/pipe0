@@ -85,7 +85,7 @@ const path = "/alternatives/lusha";
 /** The whole <title>, written for search results: the count and "Best"
  *  first, the way people search and click; the year says it is current,
  *  and the hook says what only this page has. Under 60 characters. */
-const title = "3 Best Lusha Alternatives in 2026 (Tested and Priced)";
+const title = "3 Best Lusha Alternatives in 2027 (Tested and Priced)";
 const description =
   "Three alternatives to Lusha (lusha.com): Surfe, Crustdata and pipe0. How Lusha's waterfall works, what our mobile number test found and what a month costs.";
 

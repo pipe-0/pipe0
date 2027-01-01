@@ -92,7 +92,7 @@ const path = "/alternatives/freckle";
 /** The whole <title>, written for search results: the count and "Best"
  *  first, the way people search and click; the year says it is current,
  *  and the hook says what only this page has. Under 60 characters. */
-const title = "3 Best Freckle Alternatives in 2026 (Compared and Priced)";
+const title = "3 Best Freckle Alternatives in 2027 (Compared and Priced)";
 const description =
   "Three alternatives to Freckle (freckle.io): Clay, Deepline and pipe0. Who builds the workflow, an agent or your team, and what 2,000 contacts a month cost.";
 

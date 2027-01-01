@@ -49,7 +49,7 @@ export const Route = createFileRoute("/_article/reviews/")({
   head: ({ loaderData: reviews = [] }) => ({
     ...seo({
       title: "GTM and sales data tool reviews",
-      documentTitle: "GTM and sales data tool reviews (2026) | pipe0",
+      documentTitle: "GTM and sales data tool reviews (2027) | pipe0",
       description: REVIEWS_DESCRIPTION,
       path: "/reviews",
     }),

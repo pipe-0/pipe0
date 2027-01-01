@@ -79,7 +79,7 @@ const path = "/alternatives/lemlist";
 /** The whole <title>, written for search results: the count and "Best"
  *  first, the way people search and click; the year says it is current,
  *  and the hook says what only this page has. Under 60 characters. */
-const title = "4 Best lemlist Alternatives in 2026 (Features and Prices)";
+const title = "4 Best lemlist Alternatives in 2027 (Features and Prices)";
 const description =
   "Four alternatives to lemlist (lemlist.com): Instantly, Amplemarket, Nooks and HeyReach. How they differ, how to keep lists fresh and what a month costs.";
 

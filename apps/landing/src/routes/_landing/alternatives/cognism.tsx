@@ -84,7 +84,7 @@ const path = "/alternatives/cognism";
 /** The whole <title>, written for search results: the count and "Best"
  *  first, the way people search and click; the year says it is current,
  *  and the hook says what only this page has. Under 60 characters. */
-const title = "3 Best Cognism Alternatives in 2026 (With Test Results)";
+const title = "3 Best Cognism Alternatives in 2027 (With Test Results)";
 const description =
   "Three alternatives to Cognism (cognism.com): Surfe, Crustdata and pipe0. One database against waterfalls, our mobile number test, compliance and price.";
 

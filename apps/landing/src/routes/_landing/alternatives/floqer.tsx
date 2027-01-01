@@ -100,7 +100,7 @@ const path = "/alternatives/floqer";
 /** The whole <title>, written for search results: the count and "Best"
  *  first, the way people search and click; the year says it is current,
  *  and the hook says what only this page has. Under 60 characters. */
-const title = "3 Best Floqer Alternatives in 2026 (With Prices)";
+const title = "3 Best Floqer Alternatives in 2027 (With Prices)";
 const description =
   "Three alternatives to Floqer (floqer.com) for GTM data: Clay, Deepline and pipe0. How each one works, how AI agents use it and what a list costs.";
 

@@ -83,7 +83,7 @@ const path = "/alternatives/ai-ark";
 /** The whole <title>, written for search results: the count and "Best"
  *  first, the way people search and click; the year says it is current,
  *  and the hook says what only this page has. Under 60 characters. */
-const title = "3 Best AI Ark Alternatives in 2026 (Tested and Priced)";
+const title = "3 Best AI Ark Alternatives in 2027 (Tested and Priced)";
 const description =
   "Three alternatives to AI Ark (ai-ark.com): Surfe, Blitz and pipe0. One database against a waterfall, what our work email test found and what a month costs.";
 

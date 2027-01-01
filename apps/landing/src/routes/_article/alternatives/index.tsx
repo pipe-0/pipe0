@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_article/alternatives/")({
   head: () => ({
     ...seo({
       title: TITLE,
-      documentTitle: "GTM tool alternatives (2026) | pipe0",
+      documentTitle: "GTM tool alternatives (2027) | pipe0",
       description: DESCRIPTION,
       path: "/alternatives",
     }),

@@ -84,16 +84,18 @@ export const Route = createFileRoute("/_landing/reviews/$slug")({
     const tool = d.tool.name;
     const rating = overallScore(d.scores);
     const revised = lastRevised(page);
+    const year = new Date().getFullYear();
     const authors = d.authors.map((a) => getAuthor(a.name) ?? a);
     return {
       ...seo({
         title: `${tool} review: ${formatScore(rating)}/5`,
         // Written for search results: the rating is what people click on,
-        // and the year says the review is current. Under 60 characters.
+        // and the year is the current one at build time, like the footer's.
+        // Under 60 characters.
         documentTitle:
           rating === null
-            ? `${tool} Review (${revised.getFullYear()}): Pricing and Who It's For`
-            : `${tool} Review (${revised.getFullYear()}): Rated ${formatScore(rating)}/5, Pricing`,
+            ? `${tool} Review (${year}): Pricing and Who It's For`
+            : `${tool} Review (${year}): Rated ${formatScore(rating)}/5, Pricing`,
         description: d.description ?? d.verdict,
         path: page.url,
         ogType: "article",

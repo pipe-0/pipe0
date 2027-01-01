@@ -111,7 +111,7 @@ const path = "/alternatives/bitscale";
 /** The whole <title>, written for search results: the count and "Best"
  *  first, the way people search and click; the year says it is current,
  *  and the hook says what only this page has. Under 60 characters. */
-const title = "4 Best Bitscale Alternatives in 2026 (Tested and Priced)";
+const title = "4 Best Bitscale Alternatives in 2027 (Tested and Priced)";
 const description =
   "Four alternatives to Bitscale (bitscale.ai): Clay, Floqer, Deepline and pipe0. Who builds the workflow, how agents use it, what a list costs.";
 
