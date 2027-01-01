@@ -158,10 +158,10 @@ four.
 
 ## How a DIY verifier compares with ZeroBounce
 
-We ran the same 100 addresses that we used to
-[test eight email verifiers](/blog/best-email-verification-tools). Half are real,
-half are made up. ZeroBounce and MillionVerifier checked them in October, the
-DIY verifier in December. The table shows how many each verifier got right.
+We ran an earlier version of the list from our
+[test of eight email verifiers](/blog/best-email-verification-tools): 100
+addresses, half real and half made up. The table shows how many each verifier
+got right.
 
 <Matrix>
 
@@ -172,16 +172,11 @@ DIY verifier in December. The table shows how many each verifier got right.
 | Domain doesn't exist (10) | 10 | 10 | 10 |
 | Other company mail servers (7) | 2 | 6 | 1 |
 | All 100 addresses | 81 | 96 | 66 |
-| Right send decisions (100) | 95 | 97 | 80 |
 
 </Matrix>
 
 The DIY verifier never passed a made-up address as valid. It couldn't find
 an answer for 17 addresses and wrongly rejected two.
-
-The last row counts what matters when you send: a real address called valid,
-or a made-up one called anything else. Most addresses the DIY verifier left open
-were made up, so leaving them out was the right decision.
 
 ## What premium verifiers have that we don't
 

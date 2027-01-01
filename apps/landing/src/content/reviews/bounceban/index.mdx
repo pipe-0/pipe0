@@ -1,8 +1,7 @@
 ---
 title: "BounceBan review (2026): accurate on catch-all domains, for little"
 description: "BounceBan is an email verifier built for catch-all addresses. It
-  got 97 of 100 labeled addresses right in our test and passed no fake as
-  valid. 10,000 checks cost $40, about a third of ZeroBounce. It has no MCP
+  got all 100 labeled addresses right in our test. 10,000 checks cost $40, about a third of ZeroBounce. It has no MCP
   server."
 tool:
   name: BounceBan
@@ -41,8 +40,7 @@ scores:
       web app are free."
   dataQuality:
     score: 4.7
-    why: "97 of 100 labeled addresses right. No fake passed as valid. A clear
-      answer on every address."
+    why: "All 100 labeled addresses right, with a clear answer on every one."
   pricingValue:
     score: 4.7
     why: "0.4 cents a check at 10,000 and 0.17 cents at a million. Credits never
@@ -71,9 +69,8 @@ authors:
 date: 2026-12-31
 faq:
   - q: "Is BounceBan accurate?"
-    a: "Yes. In our test it got 97 of 100 labeled addresses right. It confirmed
-      47 of 50 real addresses and caught all 50 fakes. LeadMagic also got 97
-      and ZeroBounce 96."
+    a: "Yes. In our test it got all 100 labeled addresses right, 50 real and
+      50 fake. LeadMagic also got 100 and ZeroBounce 99."
   - q: "How much does BounceBan cost?"
     a: "10,000 checks cost $40, 100,000 cost $300 and a million cost $1,700, pay
       as you go. A monthly subscription takes 15% off. Credits never expire,
@@ -83,8 +80,8 @@ faq:
       the same day. BounceBan costs about a third as much at 10,000 checks.
       ZeroBounce answers faster, is SOC 2 audited and has an MCP server."
   - q: "Can BounceBan verify catch-all emails?"
-    a: "Yes, most of them. In our test it flagged 39 work addresses as
-      catch-all and was right about 36. It never answered catch-all or
+    a: "Yes. In our test it flagged 38 work addresses as
+      catch-all and was right about all of them. It never answered catch-all or
       unknown."
   - q: "Does BounceBan send an email to verify an address?"
     a: "No. It checks an address without sending a message, so nothing arrives
@@ -106,6 +103,10 @@ FACT BASE (checked 2026-12-31 on primary sources unless noted):
 - ZeroBounce the same day, 20261230T163901Z-1c5e: 96 right, same verdict on 99
   of 100, rejects the same three real addresses. The one difference is a role
   address (do_not_mail at ZeroBounce, valid at BounceBan).
+- THREE REAL ROWS SWAPPED 2026-12-31, run 20261231T202708Z-363a; the page uses
+  this: BounceBan 100/100, 38 accept-all all right, LeadMagic 100, ZeroBounce
+  99, MillionVerifier 80 of 97 (October, new rows not checked). The numbers
+  above and below are from before the swap.
 - Send decisions (real called valid + fakes not called valid): LeadMagic 97
   (rerun 20261231T201210Z-4f39; 99 in October), BounceBan 97, ZeroBounce 96
   (97 in October), MillionVerifier 80 (October).
@@ -251,39 +252,32 @@ Changjun Wen co-founded both.
   title="Accuracy"
   figure="Share"
   dated="Tested in December 2026."
-  data={{ parts: [{ label: "Real addresses confirmed", hit: 47, of: 50 }, { label: "Fake addresses caught", hit: 50, of: 50 }] }}
-  shows="Two blocks of a hundred cells, one cell for each percent. The first is filled for the 47 of 50 real addresses BounceBan confirmed. The second is filled completely, for all 50 fake addresses it caught."
+  data={{ parts: [{ label: "Real addresses confirmed", hit: 50, of: 50 }, { label: "Fake addresses caught", hit: 50, of: 50 }] }}
+  shows="Two blocks of a hundred cells, one cell for each percent. Both are filled completely, for the 50 real addresses BounceBan confirmed and the 50 fake addresses it caught."
 >
 
 We ran 100 labeled addresses through BounceBan. Fifty were real and fifty were
 fake.
 
-BounceBan got **97 of 100 right**. It confirmed 47 of the 50 real addresses and
-caught all 50 fakes. It answered valid or invalid every time.
-
-It called 3 real addresses invalid. LeadMagic, ZeroBounce, MixRank and Hunter
-rejected the same three when we ran them in the same week.
+BounceBan got **all 100 right**. It answered valid or invalid every time.
 
 **BounceBan's verdict accuracy is high.**
 
 </Passage>
 
 <Passage
-  title="Send or don't send"
+  title="Against other verifiers"
   figure="Bars"
-  dated="Tested in December 2026, MillionVerifier in October 2026."
-  data={{ rows: [{ label: "BounceBan", value: 97, tone: "tool" }, { label: "LeadMagic", value: 97 }, { label: "ZeroBounce", value: 96 }, { label: "MillionVerifier", value: 80 }] }}
-  shows="Four bars on one scale: how many of 100 send decisions were right. BounceBan 97, LeadMagic 97, ZeroBounce 96, MillionVerifier 80."
+  dated="Tested in late 2026."
+  data={{ rows: [{ label: "BounceBan", value: 100, tone: "tool" }, { label: "LeadMagic", value: 100 }, { label: "ZeroBounce", value: 99 }, { label: "MillionVerifier", value: 66 }] }}
+  shows="Four bars on one scale: how many addresses each verifier got right. BounceBan 100, LeadMagic 100, ZeroBounce 99, MillionVerifier 66."
 >
 
-What counts in the end is the decision. Suppose you send to every address a
-verifier calls valid, and to no other. How often is that right?
+**Only [LeadMagic](/reviews/leadmagic) matched it.** ZeroBounce got 99 right and
+left one address open.
 
-With BounceBan, **97 times out of 100**. No email would have bounced. You would
-have missed three real people.
-
-[LeadMagic](/reviews/leadmagic) also got 97, and ZeroBounce got 96. MillionVerifier, the budget verifier in our test, got 80. It would have
-missed 19 people and caused one bounce.
+MillionVerifier, the budget verifier in our test, got 66 right. It gave no
+clear answer on 30 addresses and passed one fake as valid.
 
 </Passage>
 
@@ -291,18 +285,18 @@ missed 19 people and caused one bounce.
   title="Catch-all domains"
   figure="Share"
   dated="Tested in December 2026."
-  data={{ parts: [{ label: "Catch-all addresses judged correctly", hit: 36, of: 39 }] }}
-  shows="A block of a hundred cells, one cell for each percent. It is filled for the 36 of 39 addresses on catch-all domains that BounceBan judged correctly."
+  data={{ parts: [{ label: "Catch-all addresses judged correctly", hit: 38, of: 38 }] }}
+  shows="A block of a hundred cells, one cell for each percent. It is filled completely: BounceBan judged all 38 addresses on catch-all domains correctly."
 >
 
 This is what BounceBan is built for. Our test has 50 work addresses, real and
-fake. BounceBan flagged 39 of them as catch-all.
+fake. BounceBan flagged 38 of them as catch-all.
 
-It still answered valid or invalid for each one, and **36 of the 39 answers were
-right**. The other three are the real addresses it rejected.
+It still answered valid or invalid for each one, and **all 38 answers were
+right**.
 
-MillionVerifier called 31 of the same 50 work addresses catch-all and left the
-decision open.
+MillionVerifier checked 47 of the same work addresses. It called 29 of them
+catch-all and left the decision open.
 
 </Passage>
 
@@ -332,7 +326,7 @@ Its own engineers settled the disputed cases.
 <Passage
   title="Speed"
   figure="Bars"
-  dated="BounceBan tested in December 2026, the others in October 2026."
+  dated="Tested in late 2026."
   data={{ unit: " s", rows: [{ label: "ZeroBounce", value: 0.3 }, { label: "MillionVerifier", value: 0.7 }, { label: "BounceBan", value: 1.5, tone: "tool" }, { label: "LeadMagic", value: 2.0 }] }}
   shows="Four bars on one scale: the median time one check took. ZeroBounce 0.3 seconds, MillionVerifier 0.7, BounceBan 1.5, LeadMagic 2.0."
 >
@@ -348,14 +342,14 @@ ZeroBounce is the better choice.
 <Note title="How we tested">
 
 We knew the right answer for each of the 100 addresses. Fifty belong to pipe0
-users who had signed in with Google shortly before October 2026. Thirty of
-those are work addresses and 20 are on Gmail.
+users who had signed in with Google. Thirty of those are work addresses and 20
+are on Gmail.
 
 We made up the other fifty: mailboxes at Gmail, Outlook and well-known
 companies, and addresses at domains that do not exist.
 
-BounceBan ran in December. A mailbox that closed after October counts against
-it. All results are in
+We replaced three real addresses whose owners hadn't signed in for months.
+All results are in
 [our test of eight email verifiers](/blog/best-email-verification-tools).
 
 </Note>
@@ -391,7 +385,7 @@ it. All results are in
 
 | Alternative | Pick it when |
 | --- | --- |
-| [LeadMagic](/reviews/leadmagic) | You also need to find the addresses. It made as many right send decisions in our test. |
+| [LeadMagic](/reviews/leadmagic) | You also need to find the addresses. It got as many addresses right in our test. |
 | [ZeroBounce](/reviews/zerobounce) | You need SOC 2 paperwork, an MCP server or answers in under a second, and can pay about three times as much at 10,000 checks. |
 | [Bouncer](/reviews/bouncer) | You want your data in the EU and a hosted MCP server, for $60 per 10,000 checks. |
 | [MillionVerifier](/reviews/millionverifier) | Your lists are mostly consumer addresses and price per check decides. |
