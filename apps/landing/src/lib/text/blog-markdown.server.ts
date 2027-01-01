@@ -94,6 +94,12 @@ export function explainersAsMarkdown(text: string) {
             .join("\n\n");
         },
       )
+      // A free tool's card is its link.
+      .replace(
+        /[ \t]*<FreeTool\b([^>]*)\/>/g,
+        (_, attributes: string) =>
+          `[${attribute(attributes, "action")}](${attribute(attributes, "href")})`,
+      )
       // One lookup in a sheet, from an agent and as a request.
       .replace(
         /[ \t]*<Ways\b([^>]*)>([\s\S]*?)<\/Ways>/g,

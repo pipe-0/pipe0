@@ -1,10 +1,10 @@
 ---
-title: "Clay review (2026): is it worth the price?"
-description: "Clay is a table that enriches a list one column at a time. It
+title: "Clay.com review (2027): is it worth the price?"
+description: "Clay.com is a table that enriches a list one column at a time. It
   has 150+ data providers and the largest template community. A table stops
   at 50,000 rows. Billing runs on two meters, data credits and actions."
 tool:
-  name: Clay
+  name: Clay.com
   url: https://www.clay.com
   logo: /media/reviews/logos/clay.png
   category: Enrichment platform
@@ -51,6 +51,20 @@ sources:
     url: https://sculpt.clay.com/
   - title: "Clay events: GTM in GMT"
     url: https://events.clay.com/event/gtm-in-gmt
+  - title: "Clay docs: table versions"
+    url: https://university.clay.com/docs/table-versions
+  - title: "Clay docs: table alerts"
+    url: https://university.clay.com/docs/table-alerts
+  - title: "Clay docs: Workflow FAQs"
+    url: https://university.clay.com/docs/workflow-faqs
+  - title: "Clay docs: Sculptor"
+    url: https://university.clay.com/docs/sculptor
+  - title: "Clay docs: the global agent"
+    url: https://university.clay.com/docs/global-agent
+  - title: "Clay docs, August 31, 2026: Google Sheets action deprecated"
+    url: https://github.com/clay-run/public-docs/pull/2487
+  - title: "Clay docs, December 7, 2026: Trigify actions deprecated"
+    url: https://github.com/clay-run/public-docs/pull/4152
 scores:
   easeOfUse:
     score: 3
@@ -76,6 +90,7 @@ skipIf:
   - "You need tables larger than 50,000 rows"
   - "You want agents or code to build and edit the table, not only run it"
   - "You need a bill you can forecast to the dollar"
+  - "You run tables every night and need to know when one breaks"
 pricing:
   asOf: 2026-12-01
   source: https://www.clay.com/pricing
@@ -86,7 +101,7 @@ authors:
   - name: Florian
     title: Founder
 date: 2026-10-06
-updated: 2026-12-01
+updated: 2027-01-01
 faq:
   - q: "Is Clay worth it?"
     a: "For a GTM engineer or an agency that builds tables every day, yes. No
@@ -246,19 +261,29 @@ less detail, the company's story with the founders' photos):
     at"; the pricing row is gone).
   - The FAQ entry on the row limit (50,000 paid, 200 free) is gone; the
     limit stays in its own passage.
+
+REVISION OF 2027-01-01 (Florian: call it Clay.com for search, bring in the
+lessons of the essay /blog/clay-wrong-tool-for-serious-work):
+- Added from the essay: no versions, no way back for cell data, alerts on
+  Enterprise only, no approval step in workflows, Sculptor and the global
+  agent, own API keys, tables slow from about 10,000 rows. The evidence and
+  Florian's own claims are in the essay's fact base, read 2026-12-28. Its
+  Clay pages were not read again for this revision.
+- Left in the essay: the credit model, the Cloudflare comparison, the
+  products that started over, marketing.
 */}
 
 <Section title="How Clay works.">
 
 <Passage
-  title="What is Clay?"
+  title="What is Clay.com?"
   figure="Columns"
   seconds={5}
   shows="A table that is filled one column at a time. A step is added and runs down the rows. Then the next step follows, until four columns are filled."
 >
 
-Clay is a [table tool](/blog/what-is-clay): a spreadsheet where every column
-can call a data provider, an AI model, or another tool.
+Clay.com is a [table tool](/blog/what-is-clay): a spreadsheet where every
+column can call a data provider, an AI model, or another tool.
 
 You load a list of companies or people. You add columns that find work
 emails, phone numbers, tech stack, or hiring signals. Then you push the
@@ -340,8 +365,9 @@ sequencer for cold email, and audiences that sync to ads.
 **A Clay table stops at 50,000 rows** on every paid plan. The free plan stops
 at 200.
 
-Larger lists are split across tables. Enterprise plans add ways around the
-limit.
+In practice, tables get slow and hard to manage from around 10,000 rows. The
+usual advice is to split the list into smaller tables. Enterprise plans add
+ways around the limit.
 
 </Passage>
 
@@ -361,6 +387,38 @@ Whoever that provider misses stays missing.
 The 150+ providers come in afterwards, when you enrich the rows you found.
 
 </Passage>
+
+<Passage
+  title="What happens when a provider changes?"
+  figure="Unversioned"
+  seconds={8}
+  shows="Three tables use one enrichment. Without versions, the enrichment changes and all three tables go blank. With versions, version two appears next to version one: two tables stay as they are, and one moves over."
+>
+
+Data providers change their APIs all the time. **Clay's enrichments have no
+versions**, so a change can reach every table that uses them.
+
+When an enrichment has to change, Clay retires it. In 2026 that happened to a
+Google Sheets action and to every Trigify action. Moving your tables to a
+replacement is your job.
+
+This matters most for a table that feeds your CRM every night. We cover it in
+[How Clay became the wrong tool for serious
+work](/blog/clay-wrong-tool-for-serious-work).
+
+</Passage>
+
+<Note title="When a run goes wrong">
+
+Clay can restore a table's columns and settings. It can't restore what was in
+the cells. If a run overwrites them, the old values are gone.
+
+Alerts for failing tables are part of Enterprise. On other plans, you notice a
+failing column when you open the table.
+
+Workflows can't stop and wait for a person to approve a step.
+
+</Note>
 
 <Note title="A learning curve of weeks">
 
@@ -392,6 +450,10 @@ functions that already exist in Clay, up to 100 items a call.
 **Tables are read-only over the API.** An agent cannot create a table, add a
 field, or write a record. Workflows are an early release. An agent can build
 them from the CLI.
+
+Clay's own assistants have gaps too. Sculptor builds tables from a prompt but
+can't set up an enrichment yet. The newer global agent can't build or edit a
+table.
 
 </Passage>
 
@@ -446,6 +508,17 @@ So one meter can run out while the other sits unused. A team that runs many
 cheap steps, such as HTTP calls or AI on its own keys, uses up actions while
 data credits pile up. A team that mostly buys data sees the reverse. Model
 both meters before you buy.
+
+</Note>
+
+<Note title="If you bring your own API keys">
+
+You pay your data vendors directly, and you still need a Clay plan for the
+actions. With three steps per contact, the 15,000 actions on Launch cover
+5,000 contacts.
+
+The plan also includes data credits. You have little use for them on your own
+keys, and you can't take them out of the price.
 
 </Note>
 

@@ -1,5 +1,6 @@
 import { ToolBar, ToolRow } from "@/components/charts/tool-bars";
 import { Mark, toolOf } from "@/components/tool-mark";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion, type MotionValue } from "motion/react";
 import {
   Children,
@@ -37,6 +38,7 @@ import { figures } from "@/components/features/review/article";
 import { Paper } from "@/components/features/review/passage";
 import { barSkin, radius, Tick, type } from "@/components/grid";
 import { Image } from "@/components/image";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -59,6 +61,9 @@ import { cn } from "@/lib/utils";
  * - `<Tool name art>`: one tool as a card. Its name, what it is in a few
  *   plain sentences and the people behind it on the left; on the right a
  *   sheet of the paper with a drawing of what sets it apart.
+ *
+ * - `<FreeTool href picture action>`: one of our own free tools, as a picture
+ *   of its editor with a button under it. The whole card opens the tool.
  *
  * - `<Chapter number>`: the chapter's number over its heading, for an essay
  *   told in chapters.
@@ -588,6 +593,59 @@ export function Tool({
           <Drawing progress={progress} />
         </Plate>
       </div>
+    </figure>
+  );
+}
+
+/**
+ * One of pipe0's free tools: its editor with a finished result in it, and a
+ * button under it. The card is one link, so a click anywhere on the picture
+ * opens the tool. On a phone the picture is cut to the editor's stage, on
+ * its right, where the result is large enough to see.
+ */
+export function FreeTool({
+  href,
+  picture,
+  shows,
+  note,
+  action,
+}: {
+  /** The tool's page: "/tools/tweet-screenshot-generator". */
+  href: string;
+  /** The editor without its frame, 1832 by 1122. */
+  picture: string;
+  /** What the picture shows, for readers who do not see it. */
+  shows: string;
+  /** A few words beside the button. */
+  note: string;
+  /** The button's words. */
+  action: string;
+}) {
+  return (
+    <figure className="not-prose my-8">
+      <a
+        href={href}
+        className={cn(
+          "group block overflow-hidden outline-none transition-colors hover:border-[var(--rule-strong)] focus-visible:ring-[3px] focus-visible:ring-ring/50",
+          box,
+        )}
+      >
+        <Image
+          src={picture}
+          alt={shows}
+          width={1832}
+          height={1122}
+          sizes="(min-width: 960px) 916px, 150vw"
+          className="!m-0 aspect-[1190/1122] !w-full !rounded-none object-cover object-right sm:aspect-[1832/1122]"
+        />
+        <span className="flex flex-col gap-4 border-t border-[var(--rule)] p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <span className={type.small}>{note}</span>
+          <span className={buttonVariants({ variant: "cta", size: "lg" })}>
+            {action}
+            <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </span>
+      </a>
     </figure>
   );
 }
